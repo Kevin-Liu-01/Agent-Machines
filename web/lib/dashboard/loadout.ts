@@ -27,10 +27,8 @@
 
 import type { Mark } from "@/components/Logo";
 import type { ServiceSlug } from "@/components/ServiceIcon";
-import { AGENTS } from "@/lib/agents";
 import type { McpServerWithBrand } from "@/lib/dashboard/mcps";
 import type { SkillSummary } from "@/lib/dashboard/types";
-import type { AgentKind } from "@/lib/types";
 
 export type ToolCategory =
 	| "shell"
@@ -75,8 +73,7 @@ export type BuiltinTool = {
 
 /**
  * Native tools exposed on the rig surface. Agent runtimes ship different
- * native sets (see AGENTS[].nativeToolNames); the loadout UI shows which
- * agents declare each tool natively vs via the shared rig extension.
+ * native sets (see AGENTS[].nativeToolNames).
  */
 export const BUILTIN_TOOLS: ReadonlyArray<BuiltinTool> = [
 	{
@@ -266,37 +263,6 @@ export const BUILTIN_TOOLS: ReadonlyArray<BuiltinTool> = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Per-tool agent support (informational only -- all tools always on)  */
-/* ------------------------------------------------------------------ */
-
-export type AgentToolBadge = {
-	agentId: AgentKind;
-	agentName: string;
-	native: boolean;
-	mark: Mark;
-};
-
-/**
- * For a given built-in tool, returns which agents ship it natively vs
- * via the rig extension layer.
- */
-export function getAgentSupportForTool(toolName: string): AgentToolBadge[] {
-	return AGENTS.map((agent) => ({
-		agentId: agent.id,
-		agentName: agent.name,
-		native: agent.nativeToolNames.includes(toolName),
-		mark: agent.logoMark as Mark,
-	}));
-}
-
-/**
- * Pre-computed map of tool name -> agent badges. Avoids recomputing
- * on every card render.
- */
-export const TOOL_AGENT_SUPPORT: ReadonlyMap<string, ReadonlyArray<AgentToolBadge>> =
-	new Map(BUILTIN_TOOLS.map((t) => [t.name, getAgentSupportForTool(t.name)]));
-
-/* ------------------------------------------------------------------ */
 /* Service registry (mirrors tool-hierarchy.mdc)                       */
 /* ------------------------------------------------------------------ */
 
@@ -312,7 +278,6 @@ export type ServiceInterface = {
 export type ServiceEntry = {
 	id: string;
 	name: string;
-	color?: string;
 	/** Brand slug for `<ServiceIcon>`. Omitted for cross-cutting services
 	 *  that don't map to a single vendor. */
 	brand?: ServiceSlug;
@@ -323,7 +288,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "vercel",
 		name: "Vercel",
-		color: "#fff",
 		brand: "vercel",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "plugin-vercel-vercel", use: "deploys, env, logs, project config, domains" },
@@ -334,7 +298,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "stripe",
 		name: "Stripe",
-		color: "#635bff",
 		brand: "stripe",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "plugin-stripe-stripe", use: "read customers, subscriptions, payments, invoices, products" },
@@ -346,7 +309,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "supabase",
 		name: "Supabase",
-		color: "#3ecf8e",
 		brand: "supabase",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "plugin-supabase-supabase", use: "schema, read-only queries, RLS policies, auth config" },
@@ -358,7 +320,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "clerk",
 		name: "Clerk",
-		color: "#6c47ff",
 		brand: "clerk",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "plugin-clerk-clerk", use: "auth mgmt, user lookup, org management" },
@@ -368,7 +329,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "firebase",
 		name: "Firebase",
-		color: "#ffcb2b",
 		brand: "firebase",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "plugin-firebase-firebase", use: "project config, deploys, auth, Firestore" },
@@ -378,7 +338,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "figma",
 		name: "Figma",
-		color: "#f24e1e",
 		brand: "figma",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "plugin-figma-figma", use: "read files, inspect designs, get component specs" },
@@ -388,7 +347,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "posthog",
 		name: "PostHog",
-		color: "#f9bd2b",
 		brand: "posthog",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "plugin-posthog-posthog", use: "HogQL queries, event data, session replays, feature flags" },
@@ -398,7 +356,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "sentry",
 		name: "Sentry",
-		color: "#362d59",
 		brand: "sentry",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "plugin-sentry-sentry", use: "issues, alerts, error details, performance data" },
@@ -408,7 +365,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "datadog",
 		name: "Datadog",
-		color: "#632ca6",
 		brand: "datadog",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "plugin-datadog-datadog", use: "logs, metrics, traces, dashboards, monitors (run ddsetup if MCP not responding)" },
@@ -418,7 +374,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "linear",
 		name: "Linear",
-		color: "#5e6ad2",
 		brand: "linear",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "plugin-linear-linear", use: "issues, projects, team workflows" },
@@ -428,7 +383,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "slack",
 		name: "Slack",
-		color: "#4a154b",
 		brand: "slack",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "plugin-slack-slack", use: "messages, channels, search" },
@@ -438,7 +392,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "shopify",
 		name: "Shopify",
-		color: "#95bf47",
 		brand: "shopify",
 		interfaces: [
 			{ rank: 1, kind: "plugin-skill", label: "20+ skills", use: "Admin API, Hydrogen, Liquid, Polaris, checkout, POS, customer accounts, Shopify Functions, custom data" },
@@ -447,7 +400,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "clickhouse",
 		name: "ClickHouse",
-		color: "#fc0",
 		brand: "clickhouse",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "plugin-clickhouse", use: "query runs, schema inspection" },
@@ -457,7 +409,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "github",
 		name: "GitHub",
-		color: "#fff",
 		brand: "github",
 		interfaces: [
 			{ rank: 1, kind: "cli", label: "gh", use: "PRs, issues, checks, releases, API calls" },
@@ -468,7 +419,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "aws",
 		name: "AWS",
-		color: "#ff9900",
 		brand: "amazonwebservices",
 		interfaces: [
 			{ rank: 1, kind: "cli", label: "aws", use: "SSO profiles: dcs (dev/preview), admin (prod), dcs-prod. S3, ECS, SSM, ECR." },
@@ -477,7 +427,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "cloudflare",
 		name: "Cloudflare",
-		color: "#f38020",
 		brand: "cloudflare",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "cloudflare-workers MCP", use: "deploy Workers, KV read/write, D1 queries, R2 storage" },
@@ -487,7 +436,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "neon",
 		name: "Neon",
-		color: "#00e599",
 		brand: "neon",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "neon MCP", use: "create branches, run SQL, inspect schema, get connection strings" },
@@ -496,7 +444,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "upstash",
 		name: "Upstash",
-		color: "#00e9a3",
 		brand: "upstash",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "upstash MCP", use: "Redis get/set/scan, QStash publish/schedule" },
@@ -505,7 +452,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "turso",
 		name: "Turso",
-		color: "#4ff8d2",
 		brand: "turso",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "turso MCP", use: "run queries, create databases, inspect schema" },
@@ -514,7 +460,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "resend",
 		name: "Resend",
-		color: "#000",
 		brand: "resend",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "resend MCP", use: "send emails, manage domains, track delivery" },
@@ -523,7 +468,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "notion",
 		name: "Notion",
-		color: "#000",
 		brand: "notion",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "notion MCP", use: "search pages, query databases, create/update content" },
@@ -532,7 +476,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "brave-search",
 		name: "Brave Search",
-		color: "#fb542b",
 		brand: "brave",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "brave-search MCP", use: "web search with independent index, local business search" },
@@ -541,7 +484,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "exa",
 		name: "Exa",
-		color: "#5046e5",
 		brand: "exa",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "exa MCP", use: "semantic search, content extraction, find similar pages" },
@@ -550,7 +492,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "memory-graph",
 		name: "Memory",
-		color: "#d97706",
 		brand: "anthropic",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "memory MCP", use: "create entities/relations, search graph, persist observations across sessions" },
@@ -559,7 +500,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "grafana",
 		name: "Grafana",
-		color: "#f46800",
 		brand: "grafana",
 		interfaces: [
 			{ rank: 1, kind: "mcp", label: "grafana MCP", use: "query datasources, list dashboards, search logs, check alerts" },
@@ -568,7 +508,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "vercel-ai-gateway",
 		name: "Vercel AI Gateway",
-		color: "#fff",
 		brand: "vercel",
 		interfaces: [
 			{ rank: 1, kind: "cli", label: "@ai-sdk/gateway", use: "provider/model paths, OIDC auth, 200+ models via one endpoint" },
@@ -579,7 +518,6 @@ export const SERVICES: ReadonlyArray<ServiceEntry> = [
 	{
 		id: "browser",
 		name: "Browser",
-		color: "#fff",
 		brand: "googlechrome",
 		interfaces: [
 			{ rank: 1, kind: "cli", label: "agent-browser", use: "ad-hoc browsing, frontend verification, scraping, computer use" },
@@ -604,23 +542,9 @@ export type TaskTool = {
 	brand?: ServiceSlug;
 };
 
-export type TaskCategoryIcon =
-	| "browser"
-	| "code"
-	| "vision"
-	| "search"
-	| "memory"
-	| "schedule"
-	| "filesystem"
-	| "shell"
-	| "image";
-
-export type TaskEntryIcon = TaskCategoryIcon;
-
 export type TaskEntry = {
 	id: string;
 	name: string;
-	tagline: string;
 	tools: TaskTool[];
 };
 
@@ -628,7 +552,6 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 	{
 		id: "browser-automation",
 		name: "Browser automation",
-		tagline: "Snapshots, visual diff, React introspection, batch commands",
 		tools: [
 			{ rank: 1, label: "agent-browser", brand: "googlechrome", use: "ref-based snapshots, visual diff, React introspection, Web Vitals, batch commands", skill: "agent-browser" },
 			{ rank: 2, label: "Chrome DevTools MCP", brand: "googlechrome", use: "inspect user's existing browser session" },
@@ -639,7 +562,6 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 	{
 		id: "frontend-verification",
 		name: "Frontend verification",
-		tagline: "Diff snapshots, screenshots, vitals, React renders",
 		tools: [
 			{ rank: 1, label: "agent-browser diff", brand: "googlechrome", use: "diff snapshot + diff screenshot + vitals + react renders", skill: "agent-browser" },
 			{ rank: 2, label: "agent-browser screenshot --annotate", brand: "googlechrome", use: "visual inspection" },
@@ -649,7 +571,6 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 	{
 		id: "generative-ui",
 		name: "Generative UI",
-		tagline: "Catalog-constrained UI generation",
 		tools: [
 			{ rank: 1, label: "json-render", use: "@json-render/core + shadcn + directives, catalog-constrained" },
 			{ rank: 2, label: "AI SDK structured output", use: "when json-render not installed" },
@@ -658,7 +579,6 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 	{
 		id: "code-review",
 		name: "Code review",
-		tagline: "Find bugs that pass CI but blow up in prod",
 		tools: [
 			{ rank: 1, label: "code-review", use: "staff-engineer review, production bugs", skill: "code-review" },
 			{ rank: 2, label: "counterfactual", use: "compare against minimal correct algorithm", skill: "counterfactual" },
@@ -668,7 +588,6 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 	{
 		id: "design-review",
 		name: "Design review",
-		tagline: "6-phase audit + animation + art direction",
 		tools: [
 			{ rank: 1, label: "design-review", use: "6-phase audit, 80-item checklist, letter grades", skill: "design-review" },
 			{ rank: 2, label: "design-engineering", use: "animation decisions, component polish, performance rules", skill: "design-engineering" },
@@ -680,7 +599,6 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 	{
 		id: "qa",
 		name: "QA + testing",
-		tagline: "Real-browser testing, regression tests, invariants",
 		tools: [
 			{ rank: 1, label: "qa", use: "exploratory QA with real browser", skill: "qa" },
 			{ rank: 2, label: "dogfood", use: "systematic app exploration, structured bug reports" },
@@ -692,7 +610,6 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 	{
 		id: "research",
 		name: "Research",
-		tagline: "Multi-platform social search, page extraction",
 		tools: [
 			{ rank: 1, label: "last30days", use: "multi-platform social search (Reddit, X, YouTube, TikTok, IG, HN)", skill: "last30days" },
 			{ rank: 2, label: "agent-reach", use: "17 platforms via CLI", skill: "agent-reach" },
@@ -702,7 +619,6 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 	{
 		id: "content",
 		name: "Content creation",
-		tagline: "Drafts, strategy, conversion copy",
 		tools: [
 			{ rank: 1, label: "social-draft", use: "platform-optimized drafting (X, LinkedIn)", skill: "social-draft" },
 			{ rank: 2, label: "social-content", use: "strategy, repurposing, engagement", skill: "social-content" },
@@ -713,7 +629,6 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 	{
 		id: "seo",
 		name: "SEO + GEO",
-		tagline: "AI-search optimization + traditional SEO + audits",
 		tools: [
 			{ rank: 1, label: "seo-geo-optimization", use: "GEO for AI search + traditional SEO", skill: "seo-geo-optimization" },
 			{ rank: 2, label: "seo-audit", use: "technical SEO audit", skill: "seo-audit" },
@@ -723,7 +638,6 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 	{
 		id: "security",
 		name: "Security",
-		tagline: "Vuln scans, CTF-style review, threat modeling",
 		tools: [
 			{ rank: 1, label: "deepsec", use: "agent-powered vulnerability scanner", skill: "deepsec" },
 			{ rank: 2, label: "bugs", use: "CTF-style adversarial review", skill: "bugs" },
@@ -734,7 +648,6 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 	{
 		id: "animation",
 		name: "Animation",
-		tagline: "Scroll, component, physics, AE",
 		tools: [
 			{ rank: 1, label: "GSAP + ScrollTrigger", brand: "gsap", use: "scroll-driven narratives, pinned sections" },
 			{ rank: 2, label: "Motion (Framer Motion)", brand: "framer", use: "component entrances, layout, gestures" },
@@ -745,7 +658,6 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 	{
 		id: "three-d",
 		name: "3D",
-		tagline: "WebGL / WebGPU rendering",
 		tools: [
 			{ rank: 1, label: "React Three Fiber + drei", brand: "react", use: "declarative 3D in React" },
 			{ rank: 2, label: "Three.js", brand: "threedotjs", use: "outside React or no abstraction needed" },
@@ -2381,47 +2293,3 @@ export function slug(value: string): string {
 		.replace(/[^a-z0-9]+/g, "-")
 		.replace(/^-+|-+$/g, "");
 }
-
-/* ------------------------------------------------------------------ */
-/* Aggregate counts                                                    */
-/* ------------------------------------------------------------------ */
-
-export type LoadoutCounts = {
-	skills: number;
-	mcpServers: number;
-	mcpTools: number;
-	builtinTools: number;
-	services: number;
-	tasks: number;
-	trustedAddOns: number;
-	total: number;
-};
-
-export function computeCounts(args: {
-	skills: number;
-	mcpServers: number;
-	mcpTools: number;
-	trustedAddOns?: number;
-}): LoadoutCounts {
-	const builtinTools = BUILTIN_TOOLS.length;
-	const services = SERVICES.length;
-	const tasks = TASKS.length;
-	const trustedAddOns = args.trustedAddOns ?? TRUSTED_ADDONS.length;
-	return {
-		skills: args.skills,
-		mcpServers: args.mcpServers,
-		mcpTools: args.mcpTools,
-		builtinTools,
-		services,
-		tasks,
-		trustedAddOns,
-		total: args.skills + args.mcpTools + builtinTools,
-	};
-}
-
-export const INTERFACE_LABEL: Record<InterfaceKind, string> = {
-	mcp: "MCP",
-	cli: "CLI",
-	"plugin-skill": "Plugin skill",
-	"personal-skill": "Personal skill",
-};

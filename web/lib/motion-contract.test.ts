@@ -4,10 +4,6 @@ import { describe, expect, it } from "vitest";
 
 describe("navigation motion contract", () => {
 	it("keeps route navigation native and free of panel wipes", () => {
-		const provider = readFileSync(
-			resolve(process.cwd(), "components/motion/MotionProvider.tsx"),
-			"utf8",
-		);
 		const css = readFileSync(resolve(process.cwd(), "app/globals.css"), "utf8");
 		const dashboard = readFileSync(
 			resolve(process.cwd(), "components/dashboard/DashboardShell.tsx"),
@@ -22,9 +18,6 @@ describe("navigation motion contract", () => {
 			"utf8",
 		);
 
-		expect(provider).not.toMatch(/router\.push|addEventListener\(["']click|route-curtain|transition-panel/);
-		expect(provider).not.toMatch(/gsap|lenis|usePathname|use client/);
-		expect(provider).not.toContain("am-route-shell");
 		expect(css).not.toContain("am-route-shell");
 		expect(css).toMatch(/\.ret-page-enter\s*\{\s*animation:\s*none;/);
 		expect(dashboard).not.toContain("data-motion-route-root");

@@ -5,9 +5,7 @@
  * Paths stay aligned with `src/lib/constants.ts`.
  */
 
-export { HARNESS, HARNESS_SUMMARY, HARNESS_TOOLS_ANSWER, PRODUCT, nativeToolsLabel } from "./harness";
-
-import { HARNESS, HARNESS_SUMMARY } from "./harness";
+import { HARNESS } from "./harness";
 
 export const RUNTIME = {
 	productName: "Agent Machines",
@@ -25,19 +23,9 @@ export const RUNTIME = {
 	gatewayLog: "~/.agent-machines/logs/gateway.log",
 	reloadScript: "~/.agent-machines/scripts/reload-from-git.sh",
 
-	/** @deprecated Use HARNESS.* — registry-derived, not static. */
-	skillCount: HARNESS.skillCount,
-	/** @deprecated Use HARNESS.mcpServerCount */
-	mcpCatalogCount: HARNESS.mcpServerCount,
-	/** @deprecated Agent-native count varies — use HARNESS.nativeToolsByAgent */
-	builtinToolCount: HARNESS.rigToolSurfaceCount,
-
 	agentKinds: ["hermes", "openclaw", "claude-code", "codex"] as const,
 	providersLive: HARNESS.providersLive,
 } as const;
-
-/** @deprecated Prefer HARNESS_SUMMARY */
-export const LOADOUT_SUMMARY = HARNESS_SUMMARY;
 
 export const PROVIDER_LABELS: Record<(typeof RUNTIME.providersLive)[number], string> = {
 	daytona: "Daytona",

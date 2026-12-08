@@ -33,9 +33,9 @@ The policy uses a small contextual bandit:
 - sparse task classes fall back to global arm statistics
 - substrate priors are seeded from provider benchmarks
 
-The dashboard consumes the policy as a recommendation. Humans still confirm the
-pick in `DeployAndTalk`; API callers can opt in with `autoRoute: true` when they
-want omitted axes filled from the policy.
+The dashboard shows the policy's pick as a recommendation in the benchmarks
+page's Routing insights panel; nothing applies it for the user. API callers can
+opt in with `autoRoute: true` when they want omitted axes filled from the policy.
 
 ## Loop B: Improve
 
@@ -58,7 +58,7 @@ already reports success, latency, and cost.
 - `web/app/api/dashboard/admin/route-recommendation/route.ts`
 - `web/app/api/internal/cron/tick/route.ts`
 - `web/lib/crons/service.ts`
-- `web/components/dashboard/DeployAndTalk.tsx`
+- `web/components/dashboard/benchmarks/BenchmarksClient.tsx`
 
 ## Verification
 

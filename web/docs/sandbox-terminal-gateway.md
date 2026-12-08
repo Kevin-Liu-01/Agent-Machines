@@ -72,7 +72,7 @@ output · done · error`) is identical across tiers, so the UI is unchanged.
 ## Data flow (bootstrap setup)
 
 ```
-OnboardingFlow / SetupWizard / DeployAndTalk
+OnboardingFlow / SetupWizard
   → POST /api/dashboard/admin/bootstrap (phased runner)
        → each phase wrapped with wrapPhaseCommand → bootstrap.log on VM
        → bootstrapState persisted after every phase
@@ -110,7 +110,6 @@ OnboardingFlow / SetupWizard / DeployAndTalk
 
 - `web/components/dashboard/InteractiveConsole.tsx` — xterm.js UI
 - `web/components/dashboard/TerminalWorkspace.tsx` — interactive vs one-shot tabs
-- `web/components/dashboard/DeployAndTalk.tsx` — provision → bootstrap → `?launch=1`
 - `web/lib/dashboard/terminal-session.ts` — tmux session commands + streamConsoleOutput
 - `web/app/api/dashboard/terminal/socket/route.ts` — authenticated pinned WebSocket/native PTY
 - `web/app/api/dashboard/terminal/{session,input,resize,stream}/route.ts` — portable fallback

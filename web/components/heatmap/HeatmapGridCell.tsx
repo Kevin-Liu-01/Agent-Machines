@@ -157,15 +157,3 @@ export function heatmapGridStyle(
 		aspectRatio: labelPx > 0 ? `${weekCount + labelPx / HEATMAP_CELL_PX} / 7` : `${weekCount} / 7`,
 	};
 }
-
-/**
- * Square cell size for a fixed-cell heatmap. The max cap matches the
- * ~6-month layout (its dense ~28-column grid lands here): capping every
- * range at the same ceiling keeps the section height consistent so short
- * ranges (week / month / quarter) don't balloon to taller cells. The floor
- * keeps a year of columns legible.
- */
-export function heatmapCellPx(weekCount: number, targetWidth = 720, labelPx = 24): number {
-	const ideal = Math.floor((targetWidth - labelPx) / Math.max(weekCount, 1));
-	return Math.max(12, Math.min(24, ideal));
-}

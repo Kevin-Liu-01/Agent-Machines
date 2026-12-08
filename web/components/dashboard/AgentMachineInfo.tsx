@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ExternalLink } from "@/components/ui/icons";
 
 import { Logo } from "@/components/Logo";
@@ -150,24 +149,6 @@ export function MachineInfoPanel({
 					sandbox. A larger allocation needs a larger E2B template.
 				</p>
 			) : null}
-		</div>
-	);
-}
-
-/** Inline credential gate with a deep-link to where keys are added. Shared by
- *  every provisioning entry point so the "add a key" affordance is identical. */
-export function GateBanner({ message }: { message: string }) {
-	return (
-		<div className={cn("flex flex-wrap items-center justify-between gap-2 border border-[var(--ret-red)]/40 bg-[var(--ret-red)]/5 px-3 py-2")}>
-			<p className={cn("min-w-0 text-[14px] leading-relaxed text-[var(--ret-red)]")}>
-				! {message}
-			</p>
-			<Link
-				href="/dashboard/settings"
-				className={cn("shrink-0 text-sm text-[var(--ret-red)] underline underline-offset-2 outline-none hover:text-[var(--ret-text)] focus-visible:ring-2 focus-visible:ring-[var(--ret-red)]")}
-			>
-				Add a key in Settings <ExternalLink size={16} aria-hidden="true" className={cn("inline")} />
-			</Link>
 		</div>
 	);
 }

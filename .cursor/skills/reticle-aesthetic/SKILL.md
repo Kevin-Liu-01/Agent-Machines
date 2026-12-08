@@ -47,7 +47,7 @@ for backgrounds/borders/text — always resolve through tokens.
 
 - **Body/UI:** Nacelle (`--font-sans`) — 14px base, `font-feature-settings: "ss01", "cv11", "tnum"`
 - **Headlines:** `.ret-display` — `font-weight: 600; letter-spacing: -0.02em; line-height: 1.05`
-- **Editorial serif:** `.ret-serif` — Instrument Serif italic, reserved moments only
+- **Editorial serif:** Instrument Serif italic through `var(--font-display-serif)` — the wordmark and reserved moments only
 - **Labels:** `ReticleLabel` — 11px, uppercase, `tracking-[0.2em]`, `--ret-text-muted`
 - **Mono:** `--font-mono` — Geist Mono / JetBrains Mono stack
 - **Fluid headings:** `text-[clamp(2rem,5.5vw,4.5rem)]`
@@ -204,24 +204,7 @@ to create a band that reads as a full-width stripe.
 **Deduplication:** Cells adjacent to a full-bleed hairline must remove their
 own matching border: `!border-t-0` or `!border-b-0`.
 
-### 3. Inline horizontal rules (`ReticleHRule`)
-
-Section-internal dividers with four variants:
-
-```tsx
-<ReticleHRule variant="plain" />   {/* single hairline, edge to edge within content */}
-<ReticleHRule variant="cross" />   {/* hairline with + mark in center (default) */}
-<ReticleHRule variant="hatch" />   {/* border-y strip filled with 45° hatch, h-6 */}
-<ReticleHRule variant="label">AGENTS</ReticleHRule>  {/* hairlines flanking centered text */}
-```
-
-The "label" variant creates the pattern:
-```
-─────────── AGENTS ───────────
-```
-Using `h-px flex-1 bg-[var(--ret-border)]` on both sides of the text.
-
-### 4. Cell-level borders (grid lines)
+### 3. Cell-level borders (grid lines)
 
 Every `Cell` in the hero/feature grids contributes to the grid-line mesh:
 
@@ -235,7 +218,7 @@ This creates a continuous grid of hairlines where:
 - Edges are deduplicated: last column gets `!border-r-0`, last row gets `!border-b-0`
 - `border-y` or `border-t` on hatch accent strips within components (e.g. FleetDemo's 1px hatch bar)
 
-### 5. Component-internal hairlines
+### 4. Component-internal hairlines
 
 Inside cards and panels, hairlines separate zones:
 
@@ -258,7 +241,7 @@ Inside cards and panels, hairlines separate zones:
 internal card subdivisions (resource stats, identity rows) and the rules
 flanking headline text. All structural/grid borders are solid.
 
-### 6. Framed panels (`ReticleFrame`)
+### 5. Framed panels (`ReticleFrame`)
 
 Bordered container with `+` cross marks pulled outside the border at all
 four corners:
@@ -284,8 +267,6 @@ Viewport edge
 │   │
 │   ├─ Full-bleed hairlines (200vw absolute, escapes content column)
 │   │
-│   ├─ ReticleHRule (content-width, with cross/hatch/label variants)
-│   │
 │   ├─ Cell borders (border-b + border-r, forms grid mesh)
 │   │
 │   └─ Component internals (border-t, border-b, border-dashed for subdivisions)
@@ -297,11 +278,10 @@ Viewport edge
 
 1. **Between sections** → `<ReticleSpacer />` (always, never skip)
 2. **Inside a section, full-bleed** → absolute `h-px` + `200vw` + `z-30`
-3. **Inside a section, content-width** → `<ReticleHRule variant="..." />`
-4. **Grid cells** → `border-b border-r` on each cell, deduplicate edges
-5. **Inside a card** → `border-t` or `border-b` (solid for structure, dashed for subdivision)
-6. **Accent strips** → `h-1 border-y` with hatch fill at reduced opacity
-7. **Never** use `<hr>` directly — always use a Reticle primitive
+3. **Grid cells** → `border-b border-r` on each cell, deduplicate edges
+4. **Inside a card** → `border-t` or `border-b` (solid for structure, dashed for subdivision)
+5. **Accent strips** → `h-1 border-y` with hatch fill at reduced opacity
+6. **Never** use `<hr>` directly — always use a Reticle primitive
 
 ## Hover Visual Primitives
 
@@ -353,7 +333,6 @@ For larger viewport marks (2px borders, h-2 w-2), used on the 3D card.
 ## 3D Scenes (React Three Fiber)
 
 - **HeroOrbitScene:** wireframe dodecahedron + torus rings center, 5 agent logos orbiting on a sphere
-- **WireframeShapes:** per-cell mini wireframes (Dashboard, Loadout, Hosts, Environment)
 - Canvas: DPR ≤ 1.5, antialias OFF (crisp 1px lines), `powerPreference: "low-power"`
 - All geometry is `lineSegments` + `wireframeGeometry` + `lineBasicMaterial`
 - No particles, no custom shaders, no solid meshes
@@ -363,7 +342,7 @@ For larger viewport marks (2px borders, h-2 w-2), used on the 3D card.
 | Technique | Use case |
 |-----------|----------|
 | React `useState` + `setTimeout` | Typewriter, brand mark cycle |
-| CSS `@keyframes` | `ret-caret`, `ret-skeleton-shimmer`, `fleet-wire-travel` |
+| CSS `@keyframes` | `ret-caret`, `ret-skeleton-shimmer` |
 | Three.js `useFrame` | Continuous 3D rotation + camera lerp |
 | CSS `transition-*` | Hover states (200–400ms) |
 | `animate-pulse` | Status dots |

@@ -1,8 +1,8 @@
 /**
  * GET /api/dashboard/machine
  *
- * Returns a thin MachineSummary with phase, desired state, spec, and the
- * last error reason if the machine is in `failed`. Auth-gated by Clerk
+ * Returns a thin MachineSummary with phase, desired state, lifecycle, and
+ * the last error reason if the machine is in `failed`. Auth-gated by Clerk
  * middleware; the route also re-checks `auth()` so a misconfigured matcher
  * can never leak machine state to anonymous callers.
  *

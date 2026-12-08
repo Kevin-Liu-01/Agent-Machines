@@ -24,15 +24,6 @@ export type MachineSummary = {
 	machineId: string;
 	phase: MachinePhase;
 	desired: "running" | "sleeping" | "destroyed" | "unknown";
-	/**
-	 * Null when the provider's live status read did not report the axis
-	 * (ROADMAP 0.2). These used to be backfilled with 1/2048/10, which told the
-	 * UI a size no vendor ever stated; the one renderer of these axes
-	 * (ObservabilityPanel) already handles null.
-	 */
-	vcpu: number | null;
-	memoryMib: number | null;
-	storageGib: number | null;
 	createdAt: string;
 	configuredAt: string | null;
 	/** Provider-reported deadline/policy; absent means unknown, not safe. */
@@ -86,13 +77,6 @@ export type McpServerSummary = {
 	transport: "stdio" | "http";
 	source: string;
 	tools: McpToolSummary[];
-};
-
-export type CronSummary = {
-	name: string;
-	schedule: string;
-	prompt: string;
-	skills: string[];
 };
 
 export type CronRunSummary = {

@@ -235,7 +235,6 @@ These are product tradeoffs, not failures. The goal is **operate agent runtimes*
 |-------|------|
 | Interactive UI | `web/components/dashboard/InteractiveConsole.tsx` |
 | Terminal page | `web/app/dashboard/machines/[machineId]/terminal/page.tsx` |
-| Deploy & Talk | `web/components/dashboard/DeployAndTalk.tsx` |
 | Session attach | `web/app/api/dashboard/terminal/session/route.ts` |
 | Native PTY socket | `web/app/api/dashboard/terminal/socket/route.ts` |
 | Input (send-keys) | `web/app/api/dashboard/terminal/input/route.ts` |

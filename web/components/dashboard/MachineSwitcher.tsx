@@ -41,8 +41,7 @@ import { compactSpec, reportedMachineSpec } from "@/lib/fleet/view-model";
  * a live state chip. Clicking a row PATCHes
  * `/api/dashboard/machines/<id>` with `active: true`, refreshes the
  * router so server components re-fetch their config, and closes the
- * popover. The "+ Spin up" footer link goes to /dashboard where the
- * `<FleetMonitor>` form lives.
+ * popover. The "New machine" footer link goes to /dashboard.
  */
 
 const POLL_MS = 8000;

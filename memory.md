@@ -304,3 +304,11 @@ agent-machines.dev."
 **Decision:** `/dashboard`, `/onboarding` and `/sign-in` never send analytics. gtag.js is not loaded when a visit starts there, and `web/instrumentation-client.ts` sets GA's `ga-disable-<id>` flag from `onRouterTransitionStart`, which runs before the URL changes, so a client navigation into those routes sends nothing. The existing CSP (`frame-ancestors`, `object-src`, `base-uri`) does not restrict scripts or connections, so it needed no GA origins.
 
 **Verification:** web typecheck clean; `lib/analytics.test.ts` covers the tracked/untracked path split.
+
+## [2026-12-08] chore/web | Delete the remaining dead web code
+
+**Changed:** Deleted 65 files no route reaches: 39 component files (dashboard panels such as FleetMonitor, ObservabilityPanel and DeployAndTalk, landing pieces such as HeroMachinery and SetupJourney, the reticle barrel, HeroAgentPortrait and four unused three.js scenes), 17 lib modules and one script only they used, and 8 tests of deleted code. Also removed the exports, data fields, CSS rules, two dependencies (react-type-animation, autoprefixer) and doc lines that only the deleted code used.
+
+**Decision:** A component is live only if an entry under `app/`, `scripts/` or a config file reaches it through imports. A type-only import does not keep a component alive: HeroAgentPortrait survived the first pass because HeroBlock imported its `HeroAgent` type. `GET /api/dashboard/machine` no longer returns `vcpu`, `memoryMib` and `storageGib`, which only the deleted ObservabilityPanel read.
+
+**Verification:** web `tsc --noEmit` clean; `vitest run` 199 files, 2183 passed, 37 skipped; root `pnpm build` passes.

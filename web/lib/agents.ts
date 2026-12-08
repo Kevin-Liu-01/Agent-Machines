@@ -1,4 +1,4 @@
-import type { AgentKind, AgentMeta, AgentOperationModel } from "@/lib/types";
+import type { AgentKind, AgentMeta } from "@/lib/types";
 
 /**
  * Canonical agent metadata registry.
@@ -91,17 +91,8 @@ export const AGENTS: ReadonlyArray<AgentMeta> = [
 	},
 ];
 
-export const AGENT_KINDS: ReadonlyArray<AgentKind> = AGENTS.map((a) => a.id);
-
 export function getAgentMeta(id: AgentKind): AgentMeta {
 	const found = AGENTS.find((a) => a.id === id);
 	if (!found) throw new Error(`Unknown agent kind: ${id}`);
 	return found;
 }
-
-export function agentsByModel(model: AgentOperationModel): AgentMeta[] {
-	return AGENTS.filter((a) => a.operationModel === model);
-}
-
-export const AUTONOMOUS_AGENTS = agentsByModel("autonomous");
-export const TASK_DRIVEN_AGENTS = agentsByModel("task-driven");

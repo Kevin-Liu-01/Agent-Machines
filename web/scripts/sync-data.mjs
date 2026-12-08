@@ -10,7 +10,6 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 for (const script of [
 	"sync-skills.mjs",
 	"sync-mcp-catalog.mjs",
-	"sync-harness-counts.mjs",
 	"sync-memory.mjs",
 	"sync-presets.mjs",
 	"sync-defaults.mjs",

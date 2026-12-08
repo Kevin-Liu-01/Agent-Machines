@@ -52,13 +52,6 @@ export const RANGE_OPTIONS_USAGE: TimeRangeOption[] = [
 	{ label: "90 days", value: 90 },
 ];
 
-export const RANGE_OPTIONS_MACHINES: TimeRangeOption[] = [
-	{ label: "24h", value: 1 },
-	{ label: "7d", value: 7 },
-	{ label: "14d", value: 14 },
-	{ label: "30d", value: 30 },
-];
-
 export const RANGE_OPTIONS_DETAIL: TimeRangeOption[] = [
 	{ label: "24h", value: 1 },
 	{ label: "7d", value: 7 },

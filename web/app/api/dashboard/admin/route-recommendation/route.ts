@@ -2,8 +2,8 @@
  * GET /api/dashboard/admin/route-recommendation -- Loop A greedy recommendation.
  *
  * Returns the best feasible {runtime, substrate, model, router} arm under the
- * active routing policy, for the DeployAndTalk "recommended" banner. Advisory:
- * the human still confirms (exploit at interactive provision).
+ * active routing policy, for the benchmarks page's "Routing insights" panel.
+ * Advisory: the human still confirms (exploit at interactive provision).
  */
 
 import { recommendArm } from "@/lib/learning/recommend";

@@ -48,7 +48,6 @@
 	--ret-border-hover: rgba(0, 0, 0, 0.36);
 	--ret-border-strong: rgba(0, 0, 0, 0.42);
 
-	--ret-grid: rgba(0, 0, 0, 0.14);
 	--ret-rail: rgba(0, 0, 0, 0.18);
 	--ret-cross: rgba(0, 0, 0, 0.3);
 
@@ -95,7 +94,6 @@
 	--ret-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ret-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 	--ret-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-	--ret-ease-soft: cubic-bezier(0.2, 0, 0, 1);
 	--ret-duration-press: 140ms;
 	--ret-duration-hover: 160ms;
 	--ret-duration-popover: 190ms;
@@ -135,7 +133,6 @@
 	--ret-border-hover: rgba(255, 255, 255, 0.26);
 	--ret-border-strong: rgba(255, 255, 255, 0.32);
 
-	--ret-grid: rgba(255, 255, 255, 0.08);
 	--ret-rail: rgba(255, 255, 255, 0.14);
 	--ret-cross: rgba(255, 255, 255, 0.22);
 
@@ -171,7 +168,6 @@
 		--ret-border-hover: rgba(255, 255, 255, 0.26);
 		--ret-border-strong: rgba(255, 255, 255, 0.32);
 
-		--ret-grid: rgba(255, 255, 255, 0.08);
 		--ret-rail: rgba(255, 255, 255, 0.14);
 		--ret-cross: rgba(255, 255, 255, 0.22);
 
@@ -419,24 +415,6 @@ li {
 	transform: scale(0.96);
 }
 
-.ret-icon-swap {
-	transition-property: transform, opacity, filter;
-	transition-duration: 220ms;
-	transition-timing-function: var(--ret-ease-soft);
-}
-
-.ret-icon-swap[data-active="false"] {
-	opacity: 0;
-	filter: blur(4px);
-	transform: scale(0.25);
-}
-
-.ret-icon-swap[data-active="true"] {
-	opacity: 1;
-	filter: blur(0);
-	transform: scale(1);
-}
-
 @keyframes ret-menu-enter {
 	from {
 		opacity: 0;
@@ -492,8 +470,7 @@ li {
 	transition-timing-function: var(--ret-ease-out);
 }
 
-.ret-interactive-card .ret-card-icon,
-.ret-interactive-card .ret-card-arrow {
+.ret-interactive-card .ret-card-icon {
 	transition-property: transform, color, border-color, opacity, filter;
 	transition-duration: 180ms;
 	transition-timing-function: var(--ret-ease-out);
@@ -508,10 +485,6 @@ li {
 	.ret-interactive-card:hover .ret-card-icon {
 		transform: translateY(-1px) scale(1.04);
 	}
-
-	.ret-interactive-card:hover .ret-card-arrow {
-		transform: translateX(4px);
-	}
 }
 
 .ret-details-content {
@@ -523,29 +496,18 @@ details[open] .ret-details-chevron {
 	transform: rotate(180deg);
 }
 
-.ret-segmented-indicator {
-	transition-property: transform;
-	transition-duration: 170ms;
-	transition-timing-function: var(--ret-ease-out);
-	will-change: transform;
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.ret-pressable,
 	.ret-nav-trigger,
-	.ret-icon-swap,
 	.ret-interactive-card,
-	.ret-interactive-card .ret-card-icon,
-	.ret-interactive-card .ret-card-arrow,
-	.ret-segmented-indicator {
+	.ret-interactive-card .ret-card-icon {
 		transition-duration: 1ms;
 	}
 
 	.ret-pressable:active,
 	.ret-nav-trigger:active,
 	.ret-interactive-card:hover,
-	.ret-interactive-card:hover .ret-card-icon,
-	.ret-interactive-card:hover .ret-card-arrow {
+	.ret-interactive-card:hover .ret-card-icon {
 		transform: none;
 	}
 
@@ -560,24 +522,6 @@ details[open] .ret-details-chevron {
 		transform: none;
 	}
 
-}
-
-/*
- * Editorial moments. Instrument Serif italic, used for kicker
- * captions, ceremonial headings, page-level subtitles -- anywhere
- * we want the brand voice to read instead of a UI label. The
- * `font-display-serif` variable comes from the next/font/local
- * import in app/layout.tsx; if it's not loaded yet the system serif
- * fallback keeps the italic identity intact. Reserved for
- * intentional editorial moments only -- mass-applying it makes the
- * dashboard read as marketing copy.
- */
-.ret-serif {
-	font-family: var(--font-display-serif), "Iowan Old Style", "Palatino",
-		"Georgia", serif;
-	font-style: italic;
-	font-weight: 400;
-	letter-spacing: -0.005em;
 }
 
 * {
@@ -782,17 +726,6 @@ details[open] .ret-details-chevron {
 	}
 }
 
-@keyframes fadeSlideIn {
-	from {
-		opacity: 0;
-		transform: translateY(4px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
 /* ------------------------------------------------------------------ *
  * Clerk OAuth icon theming.
  *
@@ -873,29 +806,6 @@ details[open] .ret-details-chevron {
 .cl-socialButtonsProviderIcon svg {
 	max-height: 18px;
 	width: auto;
-}
-
-/* ── Fleet demo: wire pulse dots ── */
-@keyframes fleet-wire-travel {
-	0% {
-		top: -2px;
-		opacity: 0;
-	}
-	10% {
-		opacity: 1;
-	}
-	90% {
-		opacity: 1;
-	}
-	100% {
-		top: calc(100% + 2px);
-		opacity: 0;
-	}
-}
-
-.fleet-wire-dot {
-	animation: fleet-wire-travel 2s ease-in-out infinite;
-	animation-delay: var(--wire-delay, 0s);
 }
 
 /* ── Fleet demo: hatch strip pulse sweep ── */

@@ -67,13 +67,11 @@ describe("actual allocation presentation", () => {
 		}
 	});
 
-	it.each([true, false])("renders card, monitor row, and table allocation from live data (available=%s)", (available) => {
+	it.each([true, false])("renders card and table allocation from live data (available=%s)", (available) => {
 		const current = { ...machine, live: available ? machine.live : { ok: false as const, reason: "provider unavailable" } };
 		const expected = available ? "2v · 0.5G · —G" : "—v · —G · —G";
 		const card = load("components/dashboard/MachineFleetCard.tsx").MachineFleetCard({ machine: current, card: viewModel.toFleetStreamCard(current, [], { active: true }), loadout: null, active: true, logsLoaded: false, editing: false, onChange: noOp, onToggleEdit: noOp, onSavedEdit: noOp, EditPanel: noOp });
 		expect(elements(card).find((node) => node.props.label === "actual allocation")?.props.value).toBe(expected);
-		const row = load("components/dashboard/FleetMonitor.tsx", "export { MachineRow };").MachineRow({ machine: current, active: true, onChange: noOp, onOpenDetails: noOp });
-		expect(text(elements(row).find((node) => node.props.label === "actual allocation"))).toBe(expected);
 		const table = load("components/dashboard/MachinesPanel.tsx", "export { MachineTable };").MachineTable({ machines: [current], activeMachineId: machine.id });
 		expect(text(table)).toContain("Actual allocation");
 		expect(text(table)).toContain(expected);

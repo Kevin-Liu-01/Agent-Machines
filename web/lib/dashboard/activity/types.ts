@@ -33,8 +33,6 @@ export type ActivityDay = {
 	events: ActivityEvent[];
 };
 
-export type HeatmapCell = ActivityDay | null;
-
 export type AgentFilterChip = {
 	id: string;
 	label: string;
@@ -52,8 +50,6 @@ export type ActivityDataBounds = {
 	first: string;
 	last: string;
 };
-
-export type ActivityTimeScale = "week" | "month" | "quarter" | "halfYear" | "all";
 
 export type ActivityPayload = {
 	ok: true;

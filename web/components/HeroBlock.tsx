@@ -19,7 +19,6 @@ import {
 import dynamic from "next/dynamic";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 
-import { type HeroAgent } from "@/components/HeroAgentPortrait";
 import { Logo, type CompositeMark } from "@/components/Logo";
 import { ServiceIcon, SERVICE_LABEL, type ServiceSlug } from "@/components/ServiceIcon";
 import { CircuitArt } from "@/components/reticle/CircuitArt";
@@ -36,6 +35,8 @@ const HeroOrbitScene = dynamic(
 );
 
 /* ── Agent metadata ── */
+
+type HeroAgent = "hermes" | "openclaw" | "claude-code" | "codex";
 
 const AGENT_HUE: Record<HeroAgent, string> = {
 	hermes: "#7c8cf8",

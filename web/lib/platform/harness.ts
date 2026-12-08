@@ -11,12 +11,10 @@ import mcpCatalog from "@/data/mcps-catalog.json";
 import skillsManifest from "@/data/skills.json";
 import { AGENTS } from "@/lib/agents";
 import {
-	BUILTIN_TOOLS,
 	SERVICES,
 	TRUSTED_ADDONS,
 	type TrustedAddOnKind,
 } from "@/lib/dashboard/loadout";
-import type { AgentKind } from "@/lib/types";
 
 /* ------------------------------------------------------------------ */
 /* Product copy (stable, not derived from counts)                     */
@@ -49,12 +47,6 @@ function mcpTierCounts(): Record<McpTier, number> {
 	return out;
 }
 
-function nativeToolCountByAgent(): Record<AgentKind, number> {
-	return Object.fromEntries(
-		AGENTS.map((a) => [a.id, a.nativeToolNames.length]),
-	) as Record<AgentKind, number>;
-}
-
 function minNativeTools(): number {
 	return Math.min(...AGENTS.map((a) => a.nativeToolNames.length));
 }
@@ -69,35 +61,13 @@ export const HARNESS = {
 	mcpServerCount: mcpCatalog.servers.length,
 	mcpTiers: mcpTierCounts(),
 	serviceRouteCount: SERVICES.length,
-	rigToolSurfaceCount: BUILTIN_TOOLS.length,
-	trustedAddonCount: TRUSTED_ADDONS.length,
 	cliCount: countAddons("cli"),
-	mcpAddonCount: countAddons("mcp"),
-	pluginAddonCount: countAddons("plugin"),
-	skillAddonCount: countAddons("skill"),
-	sourceCount: countAddons("source"),
-	nativeToolsByAgent: nativeToolCountByAgent(),
 	nativeToolMin: minNativeTools(),
 	nativeToolMax: maxNativeTools(),
 	agentRuntimeCount: AGENTS.length,
 	providersLive: ["daytona", "e2b", "sprites", "vercel"] as const,
-	catalogUpdated: mcpCatalog.updated,
 } as const;
-
-/** One-line harness summary for SEO / OG / hero pills. */
-export const HARNESS_SUMMARY = [
-	`${HARNESS.skillCount} skills`,
-	`${HARNESS.serviceRouteCount} service lanes`,
-	`${HARNESS.cliCount}+ CLIs`,
-	`${HARNESS.mcpServerCount} MCP servers`,
-	"agent-native tools",
-].join(" · ");
 
 /** FAQ answer for tools. Catalog counts are not installed counts. */
 export const HARNESS_TOOLS_ANSWER =
 	`The catalog lists ${HARNESS.skillCount} skills and ${HARNESS.mcpServerCount} MCP servers, plus guides for CLIs and services. An entry is not installed until you add it, and some entries need their own credentials or work only with certain agents. Pick what you need, connect its service and install it from the dashboard. Each agent also comes with its own built-in tools.`;
-
-export function nativeToolsLabel(agent: AgentKind = "hermes"): string {
-	const n = HARNESS.nativeToolsByAgent[agent];
-	return `${n} native tools (${AGENTS.find((a) => a.id === agent)?.name ?? agent})`;
-}

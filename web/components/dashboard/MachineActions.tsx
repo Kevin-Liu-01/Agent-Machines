@@ -13,8 +13,8 @@ import { deletionConfirmation, deletionStorageWarning, VERCEL_SNAPSHOT_CLEANUP_U
  *
  * Single source of truth for the four transitions a user can drive
  * on a machine they own: wake, sleep, set active, archive / destroy.
- * Used by every surface that lists machines (FleetMonitor cards,
- * MachineSwitcher dropdown rows, MachinesPanel cards, ChatShell
+ * Used by every surface that lists machines (MachinesPanel cards,
+ * MachineSwitcher dropdown rows, the machine detail page, ChatShell
  * asleep banner) so the buttons always read the same and always hit
  * the right route.
  *

@@ -1250,9 +1250,7 @@ export function InteractiveConsole({
 							 * #0a0a0e in both themes (see the xterm theme above) while the
 							 * light branch of globals.css sets --ret-text-muted to
 							 * rgba(0,0,0,0.35): dark grey on near-black, i.e. the error was
-							 * effectively invisible for anyone on the light theme. Same
-							 * white-scale-on-a-dark-terminal convention as
-							 * WorkflowNavigator's bg-[#0d0d12] panel.
+							 * effectively invisible for anyone on the light theme.
 							 */
 							<div className="pointer-events-auto flex w-full min-w-0 max-w-[min(80ch,100%)] flex-col gap-1.5 border border-white/10 bg-[#0d0d12] px-3 py-2 text-left">
 								<div className="flex items-center justify-between gap-3">

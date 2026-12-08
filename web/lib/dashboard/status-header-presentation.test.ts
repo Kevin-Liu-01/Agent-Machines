@@ -32,7 +32,6 @@ function elements(value: unknown, omitDetails = false): Element[] {
 
 const machine: MachineSummary = {
 	machineId: "fixture-worker", phase: "running", desired: "running",
-	vcpu: 1, memoryMib: 2048, storageGib: 10,
 	createdAt: "2026-09-09T20:00:00Z", configuredAt: null,
 	endAt: "2026-09-10T20:00:00Z", lifecycle: { onTimeout: "kill", autoResume: false },
 	reason: null, statusReason: null, lastTransitionAt: null, lastProgressAt: null,

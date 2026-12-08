@@ -6,7 +6,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { WorkerSystemMap } from "@/components/dashboard/WorkerSystemMap";
 import { WorkersLibrary } from "@/components/dashboard/WorkersLibrary";
 import { listPresets } from "@/lib/dashboard/presets";
 import { AGENT_LABEL, PROVIDER_LABEL } from "@/lib/user-config/schema";
@@ -66,15 +65,6 @@ function launchFixture(configured: boolean) {
 }
 
 describe("inspectable agent setup messaging", () => {
-	it("links concrete setup paths without a planned autonomous-worker promise", () => {
-		const html = renderToStaticMarkup(React.createElement(WorkerSystemMap));
-		for (const href of ["/dashboard/agents", "#launch-worker", "/dashboard/components"]) expect(html).toContain(`href="${href}"`);
-		expect(html).toContain("Open-source building blocks for agent harnesses");
-		expect(html).toContain("A Worker is the saved record for your configured workspace");
-		expect(html).toContain("does not transfer running processes or translate runtime-specific memory");
-		expect(html).not.toMatch(/tested role|Describe the job|Planned|Generate a proposed|One identity/);
-	});
-
 	it("makes a template an editable configuration and a saved setup distinct from compute", () => {
 		const presets = listPresets();
 		const html = renderToStaticMarkup(React.createElement(WorkersLibrary, { presets, initialPresetId: presets[0].id }));
