@@ -16,10 +16,10 @@ export const AGENTS: ReadonlyArray<AgentMeta> = [
 		by: "Nous Research",
 		operationModel: "autonomous",
 		tagline: "memory . cron . sessions . MCP-native",
-		capabilities: "Self-improving agent with persistent memory, cron scheduling, session history, MCP host, subagents, and FTS5 search. Works with any OpenAI-compatible endpoint -- 30+ providers out of the box.",
+		capabilities: "Hermes keeps persistent memory and session history, runs cron jobs, connects to MCP servers, starts subagents and searches past sessions with FTS5. It works with any OpenAI-compatible endpoint.",
 		providerKeys: ["AI_GATEWAY_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"],
 		providerOptions: [
-			{ key: "AI_GATEWAY_API_KEY", label: "Vercel AI Gateway", hint: "preferred gateway, OIDC auth, provider failover -- vercel.com/ai-gateway" },
+			{ key: "AI_GATEWAY_API_KEY", label: "Vercel AI Gateway", hint: "preferred gateway with OIDC auth and provider failover, vercel.com/ai-gateway" },
 			{ key: "OPENROUTER_API_KEY", label: "OpenRouter", hint: "fallback gateway to 200+ models" },
 			{ key: "OPENAI_API_KEY", label: "OpenAI direct", hint: "platform.openai.com" },
 			{ key: "ANTHROPIC_API_KEY", label: "Anthropic direct", hint: "console.anthropic.com" },
@@ -47,10 +47,10 @@ export const AGENTS: ReadonlyArray<AgentMeta> = [
 		by: "OpenClaw",
 		operationModel: "autonomous",
 		tagline: "computer use . browser . shell . vision",
-		capabilities: "Autonomous agent with browser, screenshot, shell, vision, and computer-use. Multi-channel gateway (Telegram, Slack, WhatsApp) with baked-in skills and scheduling. Accepts any provider key.",
+		capabilities: "OpenClaw is an autonomous agent with browser, screenshot, shell, vision and computer use tools. Its gateway connects to Telegram, Slack and WhatsApp, with built-in skills and scheduling. It accepts any provider key.",
 		providerKeys: ["AI_GATEWAY_API_KEY", "OPENROUTER_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY"],
 		providerOptions: [
-			{ key: "AI_GATEWAY_API_KEY", label: "Vercel AI Gateway", hint: "preferred gateway, OIDC auth, provider failover -- vercel.com/ai-gateway" },
+			{ key: "AI_GATEWAY_API_KEY", label: "Vercel AI Gateway", hint: "preferred gateway with OIDC auth and provider failover, vercel.com/ai-gateway" },
 			{ key: "OPENROUTER_API_KEY", label: "OpenRouter", hint: "fallback gateway to 200+ models" },
 			{ key: "ANTHROPIC_API_KEY", label: "Anthropic direct", hint: "console.anthropic.com" },
 			{ key: "OPENAI_API_KEY", label: "OpenAI direct", hint: "platform.openai.com" },
@@ -78,7 +78,7 @@ export const AGENTS: ReadonlyArray<AgentMeta> = [
 		by: "Anthropic",
 		operationModel: "task-driven",
 		tagline: "edit repos . run shell . SDK . headless",
-		capabilities: "Terminal coding agent with deep repo awareness, multi-step tool use, and the Agent SDK for programmatic headless runs. Can be automated via cron + claude -p --dangerously-skip-permissions.",
+		capabilities: "Claude Code is a terminal coding agent that works across a whole repository and chains tool calls over many steps. The Agent SDK runs it headless from code. A cron job can run it with claude -p --dangerously-skip-permissions.",
 		providerKeys: ["ANTHROPIC_API_KEY"],
 		providerOptions: [
 			{ key: "ANTHROPIC_API_KEY", label: "Anthropic API key", hint: "console.anthropic.com/settings/keys" },
@@ -104,7 +104,7 @@ export const AGENTS: ReadonlyArray<AgentMeta> = [
 		by: "OpenAI",
 		operationModel: "task-driven",
 		tagline: "ship tasks . sandbox . JSONL . CI",
-		capabilities: "Terminal coding agent with sandbox isolation, workspace-write and full-access modes. Non-interactive runs via codex exec for CI/CD and automation. JSONL output for programmatic parsing.",
+		capabilities: "Codex is a terminal coding agent with sandbox isolation plus workspace-write and full-access modes. The codex exec command runs it non-interactively for CI and automation, with JSONL output that scripts can parse.",
 		providerKeys: ["OPENAI_API_KEY"],
 		providerOptions: [
 			{ key: "OPENAI_API_KEY", label: "OpenAI API key", hint: "platform.openai.com/api-keys" },

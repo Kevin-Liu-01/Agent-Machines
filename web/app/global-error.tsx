@@ -53,20 +53,8 @@ export default function GlobalError({
 							style={{ display: "block", width: "100%" }}
 						/>
 					</div>
-					<p
-						style={{
-							fontFamily: "ui-monospace, monospace",
-							fontSize: "11px",
-							letterSpacing: "0.18em",
-							textTransform: "uppercase",
-							color: "#8b8b93",
-							margin: "0 0 12px",
-						}}
-					>
-						agent-machines
-					</p>
 					<h1 style={{ fontSize: "22px", fontWeight: 600, margin: "0 0 10px" }}>
-						The app hit an unexpected error
+						Couldn’t load Agent Machines
 					</h1>
 					<p
 						style={{
@@ -76,8 +64,8 @@ export default function GlobalError({
 							margin: "0 0 20px",
 						}}
 					>
-						We couldn’t open this page. Try again, or return to your dashboard.
-						{error.digest ? ` (ref ${error.digest})` : null}
+						Try again or go to your dashboard.
+						{error.digest ? ` Reference: ${error.digest}` : null}
 					</p>
 					<div
 						style={{
@@ -102,7 +90,7 @@ export default function GlobalError({
 								color: "#0d0d0f",
 							}}
 						>
-							Try again
+							Try Again
 						</button>
 						<a
 							href="/dashboard"
@@ -115,7 +103,7 @@ export default function GlobalError({
 								color: "#e7e7ea",
 							}}
 						>
-							Go to dashboard
+							Go to Dashboard
 						</a>
 					</div>
 				</div>

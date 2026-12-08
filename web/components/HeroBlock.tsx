@@ -23,7 +23,6 @@ import { type HeroAgent } from "@/components/HeroAgentPortrait";
 import { Logo, type CompositeMark } from "@/components/Logo";
 import { ServiceIcon, SERVICE_LABEL, type ServiceSlug } from "@/components/ServiceIcon";
 import { CircuitArt } from "@/components/reticle/CircuitArt";
-import { ReticleBadge } from "@/components/reticle/ReticleBadge";
 import { ReticleButton } from "@/components/reticle/ReticleButton";
 import { ProviderRouteBanner } from "@/components/ProviderRouteBanner";
 import type { SubstrateId } from "@/components/three/HeroOrbitScene";
@@ -218,11 +217,11 @@ const RAIL_AGENTS: ReadonlyArray<{
 	id: HeroAgent | null;
 	word: string;
 }> = [
-	{ mark: "nous", label: "Hermes", id: "hermes", word: "Create" },
-	{ mark: "openclaw", label: "OpenClaw", id: "openclaw", word: "Operate" },
-	{ mark: "claudecode", label: "Claude", id: "claude-code", word: "Supervise" },
-	{ mark: "codex", label: "Codex", id: "codex", word: "Move" },
-	{ mark: "cursor", label: "Cursor", id: null, word: "Automate" },
+	{ mark: "nous", label: "Hermes", id: "hermes", word: "Deploy" },
+	{ mark: "openclaw", label: "OpenClaw", id: "openclaw", word: "Run" },
+	{ mark: "claudecode", label: "Claude", id: "claude-code", word: "Schedule" },
+	{ mark: "codex", label: "Codex", id: "codex", word: "Monitor" },
+	{ mark: "cursor", label: "Cursor", id: null, word: "Configure" },
 ];
 
 const ALL_WORDS = RAIL_AGENTS.map((a) => a.word);
@@ -273,14 +272,14 @@ type ToolGroup = {
 
 const REGISTRY_GROUPS: ToolGroup[] = [
 	// Model paths — one key, any upstream.
-	{ id: "route", label: "Switch", hue: "#a78bfa", items: [svc("openrouter"), svc("vercel"), svc("openai"), svc("anthropic")] },
-	{ id: "automate", label: "Automate", hue: "#60a5fa", items: [svc("github"), svc("slack"), svc("linear"), svc("cloudflare")] },
+	{ id: "route", label: "Models", hue: "#a78bfa", items: [svc("openrouter"), svc("vercel"), svc("openai"), svc("anthropic")] },
+	{ id: "automate", label: "Automation", hue: "#60a5fa", items: [svc("github"), svc("slack"), svc("linear"), svc("cloudflare")] },
 	{ id: "code", label: "Code", hue: "#22d3ee", items: [svc("typescript"), svc("nextdotjs"), svc("react"), svc("tailwindcss")] },
 	{ id: "data", label: "Data", hue: "#34d399", items: [svc("supabase"), svc("neon"), svc("upstash"), svc("turso"), svc("firebase"), svc("clickhouse")] },
-	{ id: "observe", label: "Observe", hue: "#fbbf24", items: [svc("sentry"), svc("datadog"), svc("posthog"), svc("grafana")] },
-	{ id: "browse", label: "Browse", hue: "#fb923c", items: [svc("googlechrome"), svc("playwright"), svc("brave"), svc("exa")] },
-	{ id: "render", label: "Render", hue: "#f472b6", items: [svc("figma"), svc("gsap"), svc("framer"), svc("threedotjs"), svc("playcanvas")] },
-	{ id: "sell", label: "Sell", hue: "#fb7185", items: [svc("stripe"), svc("shopify")] },
+	{ id: "observe", label: "Monitoring", hue: "#fbbf24", items: [svc("sentry"), svc("datadog"), svc("posthog"), svc("grafana")] },
+	{ id: "browse", label: "Browser", hue: "#fb923c", items: [svc("googlechrome"), svc("playwright"), svc("brave"), svc("exa")] },
+	{ id: "render", label: "Design", hue: "#f472b6", items: [svc("figma"), svc("gsap"), svc("framer"), svc("threedotjs"), svc("playcanvas")] },
+	{ id: "sell", label: "Commerce", hue: "#fb7185", items: [svc("stripe"), svc("shopify")] },
 ];
 
 /** Capability features, illustrated with a glyph + terse value (no prose). */
@@ -293,21 +292,21 @@ type Feat = {
 };
 
 const AGENT_FEATURES: Feat[] = [
-	{ Icon: Network, label: "Model paths", value: "BYOK upstreams", logos: ["openrouter", "anthropic", "openai"] },
-	{ Icon: Boxes, label: "Install catalog", value: "2,595 audited", logos: ["figma", "slack", "react"] },
-	{ Icon: Terminal, label: "Browser terminal", value: "live PTY", logos: ["googlechrome", "playwright", "brave"] },
-	{ Icon: Plug, label: "Tools & MCPs", value: "runtime-aware", logos: ["linear", "slack", "github"] },
-	{ Icon: Clock, label: "Crons", value: "scheduled", logos: ["cloudflare", "upstash", "datadog"] },
-	{ Icon: Rocket, label: "Guided deploy", value: "phase-tracked", logos: ["vercel", "cloudflare", "firebase"] },
+	{ Icon: Network, label: "Models", value: "Your own keys", logos: ["openrouter", "anthropic", "openai"] },
+	{ Icon: Boxes, label: "Tool catalog", value: "2,595 entries", logos: ["figma", "slack", "react"] },
+	{ Icon: Terminal, label: "Web terminal", value: "Native CLI", logos: ["googlechrome", "playwright", "brave"] },
+	{ Icon: Plug, label: "Tools", value: "MCP and CLIs", logos: ["linear", "slack", "github"] },
+	{ Icon: Clock, label: "Schedules", value: "Cron prompts", logos: ["cloudflare", "upstash", "datadog"] },
+	{ Icon: Rocket, label: "Launch", value: "Tracked steps", logos: ["vercel", "cloudflare", "firebase"] },
 ];
 
 const SUBSTRATE_FEATURES: Feat[] = [
-	{ Icon: Brain, label: "Owned memory", value: "portable", logos: ["supabase", "neon", "upstash"] },
-	{ Icon: HardDrive, label: "Persistent state", value: "survives sleep", logos: ["e2b", "sprites", "vercel"] },
-	{ Icon: KeyRound, label: "Credential gate", value: "fail closed", logos: ["clerk", "stripe", "supabase"] },
-	{ Icon: Zap, label: "Benchmarked lanes", value: "boot · shell · IO", logos: ["sprites", "e2b", "cloudflare"] },
-	{ Icon: History, label: "Provider snapshots", value: "where supported", logos: ["turso", "e2b", "vercel"] },
-	{ Icon: Globe, label: "Four providers", value: "one interface", logos: ["cloudflare", "amazonwebservices", "vercel"] },
+	{ Icon: Brain, label: "Memory", value: "Markdown docs", logos: ["supabase", "neon", "upstash"] },
+	{ Icon: HardDrive, label: "Saved files", value: "Kept on pause", logos: ["e2b", "sprites", "vercel"] },
+	{ Icon: KeyRound, label: "Key check", value: "Before launch", logos: ["clerk", "stripe", "supabase"] },
+	{ Icon: Zap, label: "Benchmarks", value: "Boot and I/O", logos: ["sprites", "e2b", "cloudflare"] },
+	{ Icon: History, label: "Snapshots", value: "Per provider", logos: ["turso", "e2b", "vercel"] },
+	{ Icon: Globe, label: "Four providers", value: "One SDK", logos: ["cloudflare", "amazonwebservices", "vercel"] },
 ];
 
 function GroupIcon({ item, size = 14 }: { item: GroupItem; size?: number }) {
@@ -603,24 +602,8 @@ export function HeroBlock() {
 						))}
 					</div>
 				</div>
-				<Cell className="hidden border-b border-r md:block">
-					<div className="flex h-full flex-col items-center justify-center gap-0.5">
-						<span className="font-mono text-[8px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-							ver
-						</span>
-						<span className="font-mono text-[11px] text-[var(--ret-text-dim)]">
-							0.1.0
-						</span>
-					</div>
-				</Cell>
-				<Cell className="hidden border-b border-r md:block">
-					<div className="flex h-full items-center justify-center gap-1.5">
-						<span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--ret-border-strong)]" />
-						<ReticleBadge variant="default" className="!py-0 !text-[8px]">
-							LIVE
-						</ReticleBadge>
-					</div>
-				</Cell>
+				<Cell className="hidden border-b border-r md:block" circuit />
+				<Cell className="hidden border-b border-r md:block" circuit />
 				<Cell className="hidden border-b md:block" circuit />
 
 				{/* ═══ Row 2: one wide cell — heading + tilted "galaxy" orbit ═══ */}
@@ -679,20 +662,22 @@ export function HeroBlock() {
 							<span className="-mx-6 flex items-center whitespace-nowrap md:-mx-9">
 								<span className="mr-3 h-px w-3 shrink-0 border-t border-dashed border-[var(--ret-border)] md:mr-2 md:w-7" />
 								<span>
-									<AnimatedWord word={activeWord} hue={hue} /> Workers
+									<AnimatedWord word={activeWord} hue={hue} /> agents
 								</span>
 								<span className="ml-3 h-px flex-1 border-t border-dashed border-[var(--ret-border)] md:ml-4" />
 							</span>
 							<span className="-mx-6 flex items-center whitespace-nowrap md:-mx-9">
 								<span className="mr-3 h-px w-3 shrink-0 border-t border-dashed border-[var(--ret-border)] md:mr-2 md:w-7" />
-								<span className="text-[var(--ret-text-dim)]">that keep going.</span>
+								<span className="text-[var(--ret-text-dim)]">on cloud machines.</span>
 								<span className="ml-3 h-px flex-1 border-t border-dashed border-[var(--ret-border)] md:ml-4" />
 							</span>
 						</h1>
 						<p className={cn("max-w-[60ch] text-base leading-relaxed text-[var(--ret-text-dim)]")}>
-							Choose a specialist. Give it a job.{" "}
+							Pick Claude Code, Codex, Hermes or OpenClaw and a sandbox provider. Agent
+							Machines installs the agent, connects your model key and opens its CLI in
+							your browser.{" "}
 							<strong className={cn("font-medium text-[var(--ret-text)]")}>
-								Your Worker keeps its memory, tools, and files—even when the machinery changes.
+								Its files, memory and schedules stay when you switch providers.
 							</strong>
 						</p>
 						<div className="flex flex-wrap items-center gap-2.5">
@@ -707,7 +692,7 @@ export function HeroBlock() {
 								size="md"
 							>
 								<Boxes className="h-3.5 w-3.5" strokeWidth={1.75} />
-								Build your own
+								Build Your Own
 							</ReticleButton>
 						</div>
 					</div>
@@ -758,7 +743,7 @@ export function HeroBlock() {
 					<CircuitArt slug="machines" variant="feature" fit="contain" />
 					<div className="relative z-10 flex h-full flex-col gap-3 p-4">
 						<span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text-dim)]">
-							Substrates
+							Providers
 						</span>
 						<div className="flex flex-1 flex-wrap content-center items-center gap-2">
 							{SUBSTRATES.map((s) => (
@@ -793,10 +778,7 @@ export function HeroBlock() {
 					<div className="relative z-10 flex h-full flex-col gap-3 p-4">
 						<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
 							<span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text)]">
-								Use any tool
-							</span>
-							<span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ret-text-dim)]">
-								model routers · registry catalog · MCPs · CLIs
+								Tools in the catalog
 							</span>
 						</div>
 						<div className="flex flex-wrap items-start gap-x-5 gap-y-4">

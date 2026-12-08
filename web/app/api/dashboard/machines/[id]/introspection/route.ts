@@ -23,7 +23,7 @@ export async function GET(_request: Request, ctx: Ctx): Promise<Response> {
 			{
 				ok: false,
 				error: "machine_offline",
-				message: "Machine is not awake.",
+				message: "The machine is not awake. Wake it and try again.",
 			},
 			{ headers: { "Cache-Control": "no-store" } },
 		);

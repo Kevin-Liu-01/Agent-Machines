@@ -67,7 +67,7 @@ export async function GET(request: Request): Promise<Response> {
 
 	if (!machine.apiKey) {
 		return Response.json(
-			{ error: "not_provisioned", message: "Gateway not bootstrapped yet." },
+			{ error: "not_provisioned", message: "The gateway is not set up yet." },
 			{ status: 404 },
 		);
 	}

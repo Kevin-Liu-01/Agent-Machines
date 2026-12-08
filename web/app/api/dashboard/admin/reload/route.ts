@@ -37,7 +37,7 @@ export async function POST(): Promise<Response> {
 			{
 				error: "not_provisioned",
 				message:
-					"No active machine configured. Complete /dashboard/setup first.",
+					"No active machine. Launch one from Quickstart first.",
 			},
 			{ status: 404 },
 		);
@@ -47,7 +47,7 @@ export async function POST(): Promise<Response> {
 		return Response.json(
 			{
 				error: "machine_offline",
-				message: "Machine is not running. Wake it from /dashboard first.",
+				message: "The machine is not running. Wake it from the dashboard first.",
 			},
 			{ status: 503 },
 		);
@@ -75,7 +75,7 @@ export async function POST(): Promise<Response> {
 			{ headers: { "Cache-Control": "no-store" } },
 		);
 	} catch (err) {
-		const message = err instanceof Error ? err.message : "reload failed";
+		const message = err instanceof Error ? err.message : "Could not reload the machine. Try again.";
 		return Response.json(
 			{ error: "reload_failed", message },
 			{ status: 502 },

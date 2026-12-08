@@ -5,7 +5,7 @@
  * Paths stay aligned with `src/lib/constants.ts`.
  */
 
-export { HARNESS, HARNESS_DEPLOY_LINE, HARNESS_LAYERS, HARNESS_SUMMARY, HARNESS_TOOLS_ANSWER, PRODUCT, nativeToolsLabel } from "./harness";
+export { HARNESS, HARNESS_SUMMARY, HARNESS_TOOLS_ANSWER, PRODUCT, nativeToolsLabel } from "./harness";
 
 import { HARNESS, HARNESS_SUMMARY } from "./harness";
 

@@ -21,7 +21,7 @@ const STARTER_PROMPTS: ReadonlyArray<{ label: string; prompt: string }> = [
 			"Introduce yourself in three sentences. Mention which skills you have loaded, which tools you can call (including any MCP servers), and which scheduled crons are running.",
 	},
 	{
-		label: "Spawn a Cursor agent",
+		label: "Start a Cursor agent",
 		prompt:
 			"In /home/machine/work, scaffold a tiny TypeScript project that prints fibonacci(20). Use the cursor_agent tool with load_skills=['agent-ethos','taste-output']. Report what files it created and the final stdout.",
 	},
@@ -474,7 +474,7 @@ export function Chat({
 				if (!response.ok || !response.body) {
 					const detail = await response.json().catch(() => ({}));
 					throw new Error(
-						detail?.message || detail?.error || `HTTP ${response.status}`,
+						detail?.message || detail?.error || `Could not reach the agent. The server returned HTTP ${response.status}.`,
 					);
 				}
 
@@ -577,14 +577,14 @@ export function Chat({
 	const effectiveDisabledReason =
 		disabledReason ??
 		(gatewayUnavailable
-			? health?.message ?? health?.error ?? "Agent gateway is offline."
+			? health?.message ?? health?.error ?? "The agent gateway is offline."
 			: undefined);
 
 	const statusBadge = useMemo(() => {
 		if (!health) {
 			return (
 				<ReticleBadge>
-					<BrailleSpinner name="orbit" label="probing" className="text-[10px]" />
+					<BrailleSpinner name="orbit" label="Checking the gateway" className="text-[10px]" />
 				</ReticleBadge>
 			);
 		}
@@ -592,11 +592,11 @@ export function Chat({
 			return (
 				<ReticleBadge variant="success">
 					<span className="inline-block h-1.5 w-1.5 bg-[var(--ret-green)]" />
-					online
+					Online
 				</ReticleBadge>
 			);
 		}
-		return <ReticleBadge variant="warning">offline</ReticleBadge>;
+		return <ReticleBadge variant="warning">Offline</ReticleBadge>;
 	}, [health]);
 
 	const streamingBadge = state === "streaming" ? (
@@ -610,7 +610,7 @@ export function Chat({
 		<div className="flex flex-col gap-4">
 			<header className="flex flex-wrap items-center justify-between gap-3">
 				<div className="flex items-center gap-3">
-					<ReticleLabel>SESSION</ReticleLabel>
+					<ReticleLabel>Session</ReticleLabel>
 					{statusBadge}
 					{streamingBadge}
 					{health?.apiHost ? (
@@ -653,7 +653,7 @@ export function Chat({
 					))}
 					{errorMessage ? (
 						<div className="border border-[var(--ret-red)]/30 bg-[var(--ret-red)]/10 px-4 py-3 font-mono text-xs text-[var(--ret-red)]">
-							error: {errorMessage}
+							Error: {errorMessage}
 						</div>
 					) : null}
 				</div>
@@ -673,8 +673,8 @@ export function Chat({
 						)}
 						placeholder={
 							effectiveDisabled
-								? "Bootstrap or wake the agent gateway first."
-								: "Ask the agent something. Shift+Enter for newline."
+								? "Wake the machine or set up the gateway first."
+								: "Ask the agent something. Shift+Enter adds a new line."
 						}
 						value={input}
 						onChange={(e) => setInput(e.target.value)}
@@ -753,7 +753,7 @@ function MessageRow({
 				isUser ? "flex-row-reverse" : "flex-row",
 			)}>
 				<span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-					{isUser ? "you" : "agent"}
+					{isUser ? "You" : "Agent"}
 				</span>
 				{message.durationMs && !isStreaming ? (
 					<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
@@ -761,7 +761,7 @@ function MessageRow({
 					</span>
 				) : null}
 				{isStreaming && isEmpty ? (
-					<BrailleSpinner name="braille" label="thinking" className="text-[10px] text-[var(--ret-purple)]" />
+					<BrailleSpinner name="braille" label="Thinking" className="text-[10px] text-[var(--ret-purple)]" />
 				) : null}
 			</div>
 
@@ -795,7 +795,7 @@ function MessageRow({
 				</div>
 			) : isStreaming && !hasEvents ? (
 				<div className="border border-[var(--ret-purple)]/30 bg-[var(--ret-purple-glow)] px-4 py-3">
-					<span className="ret-caret" aria-label="thinking" />
+					<span className="ret-caret" aria-label="Thinking" />
 				</div>
 			) : null}
 		</div>
@@ -819,7 +819,7 @@ function EventsTimeline({
 					onClick={() => setExpandAll((v) => !v)}
 					className="mb-1 self-start font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)] transition-colors hover:text-[var(--ret-purple)]"
 				>
-					{expandAll ? "collapse all" : `${events.length} events · expand all`}
+					{expandAll ? "Collapse All" : `${events.length} events · Expand All`}
 				</button>
 			) : null}
 			{events.map((event, i) => {
@@ -907,7 +907,7 @@ function ThinkingCard({
 					)}
 				</span>
 				<span className="flex-1 font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--ret-text-muted)]">
-					thinking
+					Thinking
 					{thinking.completedAt ? (
 						<span className="ml-2 normal-case tracking-normal text-[var(--ret-text-muted)]">
 							{formatMs(thinking.completedAt - thinking.startedAt)}
@@ -1008,7 +1008,7 @@ function ToolCallCard({
 				<span className="flex-1 truncate font-mono text-[12px] text-[var(--ret-text)]">
 					{toolCall.name}
 					{active ? (
-						<span className="ml-2 text-[10px] text-[var(--ret-amber)]">running</span>
+						<span className="ml-2 text-[10px] text-[var(--ret-amber)]">Running</span>
 					) : null}
 				</span>
 				{duration ? (
@@ -1030,7 +1030,7 @@ function ToolCallCard({
 					{parsedArgs && parsedArgs !== "{}" ? (
 						<div>
 							<p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-								arguments
+								Arguments
 							</p>
 							<pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap border border-[var(--ret-border)] bg-[var(--ret-bg)] px-2 py-1.5 font-mono text-[11px] text-[var(--ret-text-dim)]">
 								{parsedArgs}
@@ -1040,7 +1040,7 @@ function ToolCallCard({
 					{toolCall.result ? (
 						<div>
 							<p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-								result
+								Result
 							</p>
 							<pre className="mt-1 max-h-60 overflow-auto whitespace-pre-wrap border border-[var(--ret-border)] bg-[var(--ret-bg)] px-2 py-1.5 font-mono text-[11px] text-[var(--ret-text-dim)]">
 								{toolCall.result}
@@ -1050,7 +1050,7 @@ function ToolCallCard({
 						<div className="flex items-center gap-2 py-1">
 							<BrailleSpinner name="scan" className="text-[10px] text-[var(--ret-amber)]" />
 							<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
-								awaiting result...
+								Waiting for the result
 							</span>
 						</div>
 					) : null}

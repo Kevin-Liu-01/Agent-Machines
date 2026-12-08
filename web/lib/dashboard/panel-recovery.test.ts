@@ -164,7 +164,7 @@ describe("memory editor recovery (actual TSX)", () => {
 		const save = ui.button("Save").props.onClick;
 		save(); save(); ui.draw();
 		expect(ui.request.mock.calls.filter(([, init]) => init?.method === "PATCH")).toHaveLength(1);
-		expect(ui.button("saving…").props.disabled).toBe(true);
+		expect(ui.button("Saving…").props.disabled).toBe(true);
 		ui.change("Memory bundle name", "Typed while saving");
 		pending.resolve({ body: { ok: true, bundle: { ...bundle, name: "Submitted edit" } } });
 		await ui.settle();
@@ -191,9 +191,9 @@ describe("memory editor recovery (actual TSX)", () => {
 		await ui.settle();
 		expect(ui.copy()).toContain("Could not load your machines");
 		expect(ui.copy()).not.toContain("You can edit memory without a machine");
-		expect(ui.button("Install to machine").props.disabled).toBe(true);
+		expect(ui.button("Install to Machine").props.disabled).toBe(true);
 		ui.respond("/api/dashboard/machines", { body: { machines: [] } });
-		ui.click("Retry machine list"); await ui.settle();
+		ui.click("Try Again"); await ui.settle();
 		expect(ui.copy()).toContain("You can edit memory without a machine");
 		expect(ui.find(node => node.props.href === "/dashboard/setup")).toBeDefined();
 	});
@@ -204,16 +204,16 @@ describe("memory editor recovery (actual TSX)", () => {
 		await ui.settle();
 		const selector = ui.find(node => node.props.ariaLabel === "Install target machine");
 		expect(selector.props.options).toEqual([{ value: "worker/a", label: "Current" }]);
-		ui.confirm.mockReturnValueOnce(false); ui.click("Install to machine");
+		ui.confirm.mockReturnValueOnce(false); ui.click("Install to Machine");
 		expect(ui.request.mock.calls.some(([, init]) => init?.method === "POST")).toBe(false);
-		const install = ui.button("Install to machine").props.onClick;
+		const install = ui.button("Install to Machine").props.onClick;
 		install(); install(); ui.draw();
 		const writes = ui.request.mock.calls.filter(([, init]) => init?.method === "POST");
 		expect(writes).toHaveLength(1);
 		expect(JSON.parse(writes[0][1]!.body!)).toEqual({ machineId: "worker/a" });
 		selector.props.onChange("archived"); ui.draw();
 		expect(ui.find(node => node.props.ariaLabel === "Install target machine").props.value).toBe("worker/a");
-		expect(ui.button("installing…").props.disabled).toBe(true);
+		expect(ui.button("Installing…").props.disabled).toBe(true);
 		pending.resolve({ status: 500, body: { ok: true } }); await ui.settle();
 		expect(ui.copy()).not.toContain("Installed to machine.");
 		expect(ui.copy()).toContain("Installation failed");
@@ -228,10 +228,10 @@ describe("machine memory read ownership", () => {
 		ui.respond(endpoint, second.promise, "POST"); ui.update({ machineId: "second" });
 		expect(ui.request.mock.calls[0][1]?.signal?.aborted).toBe(true);
 		second.resolve({ body: { ok: true, docs } }); await ui.settle();
-		expect(ui.copy()).toContain("in sync");
+		expect(ui.copy()).toContain("In sync");
 		first.resolve({ status: 503, body: { ok: false } }); await ui.settle();
-		expect(ui.copy()).toContain("in sync");
-		expect(ui.copy()).not.toContain("Machine is asleep");
+		expect(ui.copy()).toContain("In sync");
+		expect(ui.copy()).not.toContain("The machine is asleep");
 		ui.unmount();
 		expect(ui.request.mock.calls[1][1]?.signal?.aborted).toBe(true);
 	});
@@ -242,9 +242,9 @@ describe("machine memory read ownership", () => {
 		await ui.settle();
 		expect(text(ui.find(node => node.props.role === "alert"))).toBe("Read unavailable");
 		ui.respond(endpoint, { status: 503, body: { ok: false } }, "POST");
-		ui.click("Retry comparison"); await ui.settle();
+		ui.click("Retry Comparison"); await ui.settle();
 		expect(ui.find(node => node.props.href === "/dashboard/machines/worker%2Fa")).toBeDefined();
-		expect(ui.copy()).not.toContain("in sync");
+		expect(ui.copy()).not.toContain("In sync");
 	});
 });
 
@@ -267,7 +267,7 @@ describe("data and library empty-state recovery", () => {
 	it("invariant_logs_empty_state_leads_to_the_same_machine_and_follow_has_toggle_semantics", async () => {
 		const ui = mount("LogsTail", "LogsTail", {}, { machineId: "worker/a", plans: { "GET /api/dashboard/logs?n=200&machineId=worker%2Fa": { body: { ok: true, data: { lines: [], files: [], tailLines: 200 }, fetchedAt: "2026-09-10" } } } });
 		expect(ui.loading()).toBe("Loading logs…"); await ui.settle();
-		expect(ui.button("Open agent console").props.href).toBe("/dashboard/machines/worker%2Fa/console");
+		expect(ui.button("Open Agent Console").props.href).toBe("/dashboard/machines/worker%2Fa/console");
 		expect(ui.button("Following").props["aria-pressed"]).toBe(true);
 		ui.click("Following");
 		expect(ui.button("Paused").props["aria-pressed"]).toBe(false);
@@ -282,9 +282,9 @@ describe("data and library empty-state recovery", () => {
 		expect(ui.loading()).toBeUndefined();
 		expect(ui.copy()).not.toContain("No artifacts yet");
 		ui.respond(endpoint, { body: { ok: true, artifacts: [], machineId: "worker/a" } });
-		ui.click("Retry files"); await ui.settle();
+		ui.click("Reload Files"); await ui.settle();
 		expect(ui.copy()).toContain("No artifacts yet");
-		expect(ui.button("Open agent console").props.href).toBe("/dashboard/machines/worker%2Fa/console");
+		expect(ui.button("Open Agent Console").props.href).toBe("/dashboard/machines/worker%2Fa/console");
 		expect(ui.request.mock.calls.every(([, init]) => !init?.method)).toBe(true);
 		ui.unmount();
 	});
@@ -292,12 +292,12 @@ describe("data and library empty-state recovery", () => {
 	it("invariant_memory_empty_state_offers_local_creation_and_filtered_empty_can_reset", async () => {
 		const ui = mount("MemoryLibrary", "MemoryLibrary", {}, { plans: { "GET /api/dashboard/memory": { body: { ok: true, bundles: [] } } } });
 		expect(ui.loading()).toBe("Loading memory bundles…"); await ui.settle();
-		ui.click("Create a memory bundle");
+		ui.click("Create a Memory Bundle");
 		expect(ui.find(node => node.props.title === "New memory bundle")).toBeDefined();
 		expect(ui.request).toHaveBeenCalledTimes(1);
 		ui.find(node => node.props.title === "New memory bundle").props.onCancel(); ui.draw();
 		ui.find(node => node.props.label === "Search memory").props.onChange("missing"); ui.draw();
-		ui.click("Clear search");
+		ui.click("Clear Search");
 		expect(ui.find(node => node.props.label === "Search memory").props.value).toBe("");
 	});
 
@@ -305,7 +305,7 @@ describe("data and library empty-state recovery", () => {
 		const props = file === "McpLibrary" ? { servers: [{ name: "Docs", owner: "Team", source: "docs", tools: [] }] } : { skills: [{ slug: "review", name: "Review", description: "Review code", category: "engineering" }], categories: ["engineering"] };
 		const ui = mount(file, file, props);
 		ui.find(node => node.props.label === (file === "McpLibrary" ? "Search servers and tools" : "Search skills")).props.onChange("missing"); ui.draw();
-		ui.click(file === "McpLibrary" ? "Clear search" : "Clear filters");
+		ui.click(file === "McpLibrary" ? "Clear Search" : "Clear Filters");
 		expect(ui.find(node => node.props.label === (file === "McpLibrary" ? "Search servers and tools" : "Search skills")).props.value).toBe("");
 		expect(ui.request).not.toHaveBeenCalled();
 	});
@@ -315,7 +315,7 @@ describe("data and library empty-state recovery", () => {
 		await ui.settle();
 		expect(ui.copy()).toContain("History unavailable");
 		ui.respond("/api/dashboard/crons", { body: { ok: true, crons: [], runs: [] } });
-		ui.click("Retry run history"); await ui.settle();
+		ui.click("Try Again"); await ui.settle();
 		expect(ui.copy()).toContain("No recorded runs yet");
 		expect(ui.request.mock.calls.filter(([url]) => url === "/api/dashboard/crons")).toHaveLength(2);
 		expect(ui.request.mock.calls.every(([, init]) => !init?.method)).toBe(true);

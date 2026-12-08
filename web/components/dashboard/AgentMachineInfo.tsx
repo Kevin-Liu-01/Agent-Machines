@@ -50,10 +50,10 @@ const READINESS_GLYPH = {
 
 function upstreamSummary(agentKind: AgentKind): string {
 	const native = requiredNativeUpstream(agentKind);
-	if (native === "openai") return "Native OpenAI key (Responses API)";
-	if (native === "anthropic") return "Native Anthropic key (Messages API)";
+	if (native === "openai") return "OpenAI key for the Responses API";
+	if (native === "anthropic") return "Anthropic key for the Messages API";
 	if (agentUsesRouter(agentKind)) {
-		return "Any OpenAI-compatible router (Vercel / OpenRouter / custom)";
+		return "Any OpenAI-compatible router: Vercel, OpenRouter or a custom endpoint";
 	}
 	return "—";
 }
@@ -80,11 +80,11 @@ export function AgentInfoPanel({
 				{meta.capabilities}
 			</p>
 			<dl className={cn("grid gap-1")}>
-				<InfoRow label="runtime" value={meta.runCmd} mono />
+				<InfoRow label="Command" value={meta.runCmd} mono />
 				{meta.headlessCmd ? (
-					<InfoRow label="headless" value={meta.headlessCmd} mono />
+					<InfoRow label="Headless" value={meta.headlessCmd} mono />
 				) : null}
-				<InfoRow label="upstream" value={upstreamSummary(agentKind)} />
+				<InfoRow label="Upstream" value={upstreamSummary(agentKind)} />
 			</dl>
 			{readiness ? (
 				<p className={cn("flex items-start gap-1.5 text-[14px] leading-relaxed", READINESS_TONE[readiness.status])}>
@@ -135,19 +135,19 @@ export function MachineInfoPanel({
 			</div>
 			{spec ? (
 				<dl className={cn("grid grid-cols-3 gap-1")} aria-label="Requested sizing">
-					<SpecCell label="requested vCPU" value={`${normalizeMachineSpec(spec).vcpu ?? "—"}`} />
-					<SpecCell label="requested memory" value={specMemoryGib(spec)} />
-					<SpecCell label="requested storage" value={`${normalizeMachineSpec(spec).storageGib ?? "—"} GiB`} />
+					<SpecCell label="Requested vCPU" value={`${normalizeMachineSpec(spec).vcpu ?? "—"}`} />
+					<SpecCell label="Requested memory" value={specMemoryGib(spec)} />
+					<SpecCell label="Requested storage" value={`${normalizeMachineSpec(spec).storageGib ?? "—"} GiB`} />
 				</dl>
 			) : null}
 			<p className={cn("text-[14px] leading-relaxed text-[var(--ret-text-dim)]")}>
-				Creates a cloud workspace and prepares the selected runtime. Requested
-				sizing is intent; the provider-reported allocation appears after launch.
+				Creates a cloud workspace and prepares the selected runtime. Sizing is a
+				request. The provider reports the allocated size after launch.
 			</p>
 			{provider === "e2b" ? (
 				<p className={cn("text-[14px] leading-relaxed text-[var(--ret-amber)]")}>
-					E2B allocation is defined by its template. Sizing requests do not resize
-					the sandbox; a larger allocation requires a suitable E2B template.
+					The E2B template sets the allocation. Sizing requests do not resize the
+					sandbox. A larger allocation needs a larger E2B template.
 				</p>
 			) : null}
 		</div>

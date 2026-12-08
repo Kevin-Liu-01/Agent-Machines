@@ -188,12 +188,12 @@ export function StatusHeader({ machines = [] }: Props) {
 				{!inMachineView && (
 						<Link
 							href="/dashboard/setup"
-							aria-label="New setup"
-							title="New setup"
+							aria-label="New Setup"
+							title="New Setup"
 							className={cn("inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--ret-purple)]/35 bg-[var(--ret-purple-glow)] px-2 text-sm font-medium text-[var(--ret-purple)] transition-colors duration-150 hover:bg-[var(--ret-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ret-text)] motion-reduce:transition-none sm:px-3")}
 						>
 								<Plus className={cn("size-4")} aria-hidden="true" />
-								<span className={cn("hidden sm:inline")}>New setup</span>
+								<span className={cn("hidden sm:inline")}>New Setup</span>
 						</Link>
 				)}
 				<details ref={optionsRef} className={cn("relative")} onKeyDown={event => {
@@ -201,7 +201,7 @@ export function StatusHeader({ machines = [] }: Props) {
 					event.currentTarget.open = false;
 					event.currentTarget.querySelector("summary")?.focus();
 				}}>
-					<summary role="button" aria-label={state.error ? "Dashboard options — Worker status unavailable" : "Dashboard options"} title={state.error ? "Worker status unavailable" : "Dashboard options"} className={cn("grid size-9 cursor-pointer list-none place-items-center rounded-md hover:bg-[var(--ret-bg-soft)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)] [&::-webkit-details-marker]:hidden", state.error ? "text-[var(--ret-amber)]" : "text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]")}>
+					<summary role="button" aria-label={state.error ? "Dashboard options, Worker status unavailable" : "Dashboard options"} title={state.error ? "Worker status unavailable" : "Dashboard options"} className={cn("grid size-9 cursor-pointer list-none place-items-center rounded-md hover:bg-[var(--ret-bg-soft)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)] [&::-webkit-details-marker]:hidden", state.error ? "text-[var(--ret-amber)]" : "text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]")}>
 						{state.error ? <TriangleAlert className={cn("size-[18px]")} aria-hidden="true" /> : <SlidersHorizontal className={cn("size-[18px]")} aria-hidden="true" />}
 					</summary>
 					<div className={cn("absolute right-0 top-[calc(100%+8px)] z-50 w-64 space-y-4 rounded-lg border border-[var(--ret-border)] bg-[var(--ret-bg)] p-4 shadow-xl")}>
@@ -225,7 +225,7 @@ export function StatusHeader({ machines = [] }: Props) {
 		</header>
 			{inMachineView && legacyTimeout && machinePhase !== "destroyed" && machinePhase !== "destroying" ? (
 				<p role="alert" className={cn("sticky top-12 z-30 border-b border-[var(--ret-amber)]/40 bg-[var(--ret-bg)] px-4 py-3 text-sm leading-relaxed text-[var(--ret-text)]")}>
-					This older sandbox deletes its disk at timeout{expiresAt && Number.isFinite(expiresAt.getTime()) ? ` (${expiresAt.toLocaleString()})` : ""}. Pause it to preserve its state, or migrate while enough time remains. New E2B Workers pause automatically; this Worker’s policy has not changed.
+					This older Worker deletes its disk at timeout{expiresAt && Number.isFinite(expiresAt.getTime()) ? ` on ${expiresAt.toLocaleString()}` : ""}. Pause it to preserve its state, or migrate it before then. New E2B Workers pause automatically. This Worker’s setting has not changed.
 				</p>
 			) : null}
 		</>

@@ -114,7 +114,7 @@ function FilesTab({
 	if (artifacts.length === 0) {
 		return (
 			<div className="flex h-full items-center justify-center p-6 font-mono text-[11px] text-[var(--ret-text-muted)]">
-				No file changes yet. Diffs and edits will appear here.
+				No file changes yet. Diffs appear here when the agent edits files.
 			</div>
 		);
 	}
@@ -234,7 +234,7 @@ function TerminalTab({ artifacts }: { artifacts: ConversationArtifact[] }) {
 	if (artifacts.length === 0) {
 		return (
 			<div className="flex h-full items-center justify-center p-6 font-mono text-[11px] text-[var(--ret-text-muted)]">
-				No terminal output yet. Shell commands will appear here.
+				No terminal output yet. Commands the agent runs appear here.
 			</div>
 		);
 	}
@@ -262,7 +262,7 @@ function BrowserTab({ artifacts }: { artifacts: ConversationArtifact[] }) {
 	if (artifacts.length === 0) {
 		return (
 			<div className="flex h-full items-center justify-center p-6 font-mono text-[11px] text-[var(--ret-text-muted)]">
-				No browser captures yet. Screenshots will appear here.
+				No browser captures yet. Screenshots appear here.
 			</div>
 		);
 	}
@@ -303,14 +303,11 @@ function ScratchpadTab({
 				<span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
 					Session scratchpad
 				</span>
-				<span className="ml-2 text-[9px] text-[var(--ret-text-dim)]">
-					Notes and intermediate output
-				</span>
 			</div>
 			<textarea
 				value={value}
 				onChange={(e) => onChange(e.target.value)}
-				placeholder="Paste notes, intermediate results, or context here..."
+				placeholder="Paste notes, results or context"
 				className={cn(
 					"flex-1 resize-none bg-[var(--ret-bg)] p-4",
 					"font-mono text-[12px] leading-relaxed text-[var(--ret-text)]",

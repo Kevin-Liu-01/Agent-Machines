@@ -5,8 +5,8 @@ import { cn } from "@/lib/cn";
 
 type ProviderChip = { mark: Mark; label: string };
 
-// One renderer (Logo) for every substrate so each mark uses its correct
-// per-brand tone — including Vercel's theme-adaptive triangle.
+// One renderer (Logo) for every provider so each mark uses its correct
+// per-brand tone, including Vercel's theme-adaptive triangle.
 const PROVIDERS: ReadonlyArray<ProviderChip> = [
 	{ mark: "e2b", label: "E2B" },
 	{ mark: "sprites", label: "Sprites" },
@@ -47,11 +47,6 @@ export function ProviderRouteBanner() {
 						</span>
 					))}
 				</div>
-
-				<p className="hidden min-w-0 truncate text-[11px] font-normal leading-snug text-[var(--ret-text-dim)] lg:block">
-					Pair runtime and machine lane in one account. Spin up persistent
-					workers with tools, then watch the fleet from one dashboard.
-				</p>
 			</div>
 
 			<span

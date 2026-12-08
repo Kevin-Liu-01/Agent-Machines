@@ -50,11 +50,17 @@ const SOURCE_BADGE: Record<MemoryBundleSource, "accent" | "success" | "default">
 	imported: "default",
 };
 
+const SOURCE_LABEL: Record<MemoryBundleSource, string> = {
+	default: "Default",
+	custom: "Custom",
+	imported: "Imported",
+};
+
 const DOC_FIELDS: ReadonlyArray<{ key: keyof MemoryBundle["docs"]; label: string; hint: string }> = [
-	{ key: "soul", label: "Persona & voice", hint: "SOUL.md — who the agent is, how it talks" },
-	{ key: "agentDocs", label: "Operating rules & agent docs", hint: "AGENTS.md — principles, dispatch, hard rules" },
-	{ key: "memory", label: "Working memory", hint: "MEMORY.md — durable facts, env, context" },
-	{ key: "user", label: "Operator profile", hint: "USER.md — who you are, preferences" },
+	{ key: "soul", label: "Persona & voice", hint: "SOUL.md · who the agent is and how it talks" },
+	{ key: "agentDocs", label: "Operating rules & agent docs", hint: "AGENTS.md · principles, dispatch and hard rules" },
+	{ key: "memory", label: "Working memory", hint: "MEMORY.md · lasting facts, environment and context" },
+	{ key: "user", label: "Operator profile", hint: "USER.md · who you are and your preferences" },
 ];
 
 export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
@@ -97,7 +103,7 @@ export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
 				error?: string;
 			};
 			if (controller.signal.aborted) return;
-			if (!r.ok || !body.ok || !body.bundle) throw new Error(body.error ?? `HTTP ${r.status}`);
+			if (!r.ok || !body.ok || !body.bundle) throw new Error(body.error ?? `The server returned HTTP ${r.status}.`);
 			setBundle(body.bundle);
 			setSavedSnapshot(JSON.stringify(body.bundle));
 			setAbilities(body.abilities ?? { skills: [], tools: [], mcps: [] });
@@ -175,11 +181,11 @@ export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
 		try {
 			const r = await fetch(`/api/dashboard/memory/${encodeURIComponent(bundleId)}/export`, { method: "POST" });
 			const body = (await r.json()) as { ok?: boolean; prompt?: string; filename?: string; error?: string };
-			if (!r.ok || !body.ok || typeof body.prompt !== "string") throw new Error(body.error ?? "Could not export this bundle. Please try again.");
+			if (!r.ok || !body.ok || typeof body.prompt !== "string") throw new Error(body.error ?? "Could not export this bundle. Try again.");
 			setExportText(body.prompt);
 			setExportName(body.filename ?? "memory.md");
 		} catch (failure) {
-			setActionError(failure instanceof Error ? failure.message : "Could not export this bundle. Please try again.");
+			setActionError(failure instanceof Error ? failure.message : "Could not export this bundle. Try again.");
 		} finally { requestBusy.current = false; setExporting(false); }
 	}, [bundleId, dirty]);
 
@@ -233,7 +239,7 @@ export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
 						className="min-w-0 border-0 bg-transparent text-[18px] tracking-tight text-[var(--ret-text)] focus:outline-none"
 						style={{ fontFamily: "var(--font-display-serif)" }}
 					/>
-					<ReticleBadge variant={SOURCE_BADGE[bundle.source]}>{bundle.source}</ReticleBadge>
+					<ReticleBadge variant={SOURCE_BADGE[bundle.source]}>{SOURCE_LABEL[bundle.source] ?? bundle.source}</ReticleBadge>
 				</div>
 				<div className="flex flex-wrap items-center gap-2">
 					<span role="status" className="text-sm text-[var(--ret-text-muted)]">{saving ? "Saving…" : dirty ? "Unsaved changes" : "Saved"}</span>
@@ -241,7 +247,7 @@ export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
 						<Download className="h-3.5 w-3.5" aria-hidden="true" /> {exporting ? "Exporting…" : "Export"}
 					</ReticleButton>
 					<ReticleButton variant="primary" size="sm" onClick={() => void save()} disabled={actionBusy}>
-						{saving ? "saving…" : "Save"}
+						{saving ? "Saving…" : "Save"}
 					</ReticleButton>
 				</div>
 			</div>
@@ -252,7 +258,7 @@ export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
 					aria-label="Memory bundle description"
 					value={bundle.description}
 					onChange={(e) => setBundle({ ...bundle, description: e.target.value })}
-					placeholder="short description…"
+					placeholder="Short description…"
 					className={cn(
 						"w-full border border-[var(--ret-border)] bg-[var(--ret-bg)] px-2.5 py-1.5",
 						"text-sm text-[var(--ret-text)] placeholder:text-[var(--ret-text-muted)]",
@@ -262,7 +268,7 @@ export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
 
 				{/* Memory docs */}
 				<section className="space-y-3">
-					<SectionLabel label="Memory" hint="persona · rules · context · operator" />
+					<SectionLabel label="Memory" />
 					{DOC_FIELDS.map((f) => (
 						<DocField
 							key={f.key}
@@ -284,7 +290,7 @@ export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
 							href="/dashboard/registry"
 							className="flex items-center gap-1 text-xs font-medium text-[var(--ret-accent)] hover:underline"
 						>
-							<Plus className="h-3 w-3" strokeWidth={1.75} /> add from registry
+							<Plus className="h-3 w-3" strokeWidth={1.75} /> Add from Registry
 						</Link>
 					</div>
 					<div className="grid gap-3 lg:grid-cols-3">
@@ -340,7 +346,7 @@ export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
 				<section className="space-y-3">
 					<SectionLabel label="Install" hint="Replaces this machine's memory documents" />
 					{dirty ? <p className="text-sm text-[var(--ret-amber)]">Save changes before exporting or installing.</p> : null}
-					{machineStatus === "loading" ? <p role="status" className="text-sm text-[var(--ret-text-muted)]">Loading installation targets…</p> : machineStatus === "error" ? <div role="alert" className="text-sm text-[var(--ret-red)]">Could not load your machines. <button type="button" onClick={() => setMachineRetry(value => value + 1)} className="min-h-11 underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Retry machine list</button></div> : !machines.length ? <p className="text-sm text-[var(--ret-text-muted)]">You can edit memory without a machine. <Link href="/dashboard/setup" className="inline-flex min-h-11 items-center underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Set up a machine</Link> to install it.</p> : null}
+					{machineStatus === "loading" ? <p role="status" className="text-sm text-[var(--ret-text-muted)]">Loading your machines…</p> : machineStatus === "error" ? <div role="alert" className="text-sm text-[var(--ret-red)]">Could not load your machines. <button type="button" onClick={() => setMachineRetry(value => value + 1)} className="min-h-11 underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Try Again</button></div> : !machines.length ? <p className="text-sm text-[var(--ret-text-muted)]">You can edit memory without a machine. <Link href="/dashboard/setup" className="inline-flex min-h-11 items-center underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Set up a machine</Link> to install it.</p> : null}
 					<ReticleFrame className="flex flex-wrap items-center gap-2 p-3">
 						<HardDriveDownload className="h-4 w-4 text-[var(--ret-text-dim)]" strokeWidth={1.75} />
 						<ReticleSelect
@@ -348,11 +354,11 @@ export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
 							className="w-52"
 							value={installTarget}
 							onChange={value => { if (!requestBusy.current) { setInstallTarget(value); setInstallMsg(null); } }}
-							placeholder={machines.length === 0 ? "no machines" : "pick a machine"}
+							placeholder={machines.length === 0 ? "No machines" : "Choose a machine"}
 							options={machines.map((m) => ({ value: m.id, label: m.name }))}
 						/>
 						<ReticleButton variant="secondary" size="sm" disabled={!installTarget || actionBusy || dirty || machineStatus !== "ready"} onClick={() => void doInstall()}>
-							{installing ? "installing…" : "Install to machine"}
+							{installing ? "Installing…" : "Install to Machine"}
 						</ReticleButton>
 						{installMsg ? (
 							<span role="status" className="text-sm text-[var(--ret-text-muted)]">{installMsg}</span>
@@ -369,11 +375,11 @@ export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
 	);
 }
 
-function SectionLabel({ label, hint }: { label: string; hint: string }) {
+function SectionLabel({ label, hint }: { label: string; hint?: string }) {
 	return (
 		<div className="flex items-baseline justify-between gap-2 border-b border-[var(--ret-border)] pb-1.5">
 			<span className="text-xs font-medium text-[var(--ret-text-muted)]">{label}</span>
-			<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{hint}</span>
+			{hint ? <span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{hint}</span> : null}
 		</div>
 	);
 }
@@ -445,7 +451,7 @@ function AbilityColumn({
 						onChange={(e) => onToggleAll(e.target.checked)}
 						className="accent-[var(--ret-accent)]"
 					/>
-					all
+					All
 				</label>
 			</div>
 			<div className="max-h-44 space-y-0.5 overflow-y-auto">
@@ -453,13 +459,13 @@ function AbilityColumn({
 					<p className="font-mono text-xs text-[var(--ret-text-muted)]">
 						{emptyFromRegistry ? (
 							<>
-								none imported --{" "}
+								None imported.{" "}
 								<Link href="/dashboard/registry" className="text-[var(--ret-accent)] hover:underline">
-									add from Registry
+									Add from Registry
 								</Link>
 							</>
 						) : (
-							"none available"
+							"None available"
 						)}
 					</p>
 				) : (
@@ -500,7 +506,7 @@ function ExportModal({ text, filename, onClose }: { text: string; filename: stri
 			<div className="flex max-h-[80dvh] w-full max-w-[720px] flex-col border border-[var(--ret-border)] bg-[var(--ret-bg)] shadow-[0_24px_80px_rgba(0,0,0,0.5)]">
 				<div className="flex items-center justify-between border-b border-[var(--ret-border)] px-4 py-2.5">
 					<span className="text-xs font-medium text-[var(--ret-text-muted)]">
-						pastable prompt
+						Exported prompt
 					</span>
 					<div className="flex items-center gap-2">
 						<ReticleButton
@@ -516,13 +522,13 @@ function ExportModal({ text, filename, onClose }: { text: string; filename: stri
 								}
 							}}
 						>
-							<Copy className="h-3.5 w-3.5" strokeWidth={1.75} /> {copied ? "copied" : "copy"}
+							<Copy className="h-3.5 w-3.5" strokeWidth={1.75} /> {copied ? "Copied" : "Copy"}
 						</ReticleButton>
 						<ReticleButton variant="secondary" size="sm" onClick={download}>
-							<Download className="h-3.5 w-3.5" strokeWidth={1.75} /> .md
+							<Download className="h-3.5 w-3.5" strokeWidth={1.75} /> Download
 						</ReticleButton>
 						<button type="button" onClick={onClose} className="font-mono text-[13px] text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]">
-							close
+							Close
 						</button>
 					</div>
 				</div>

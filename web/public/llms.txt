@@ -2,14 +2,15 @@
 
 > Open-source building blocks for agent harnesses.
 
-Agent Machines connects runtimes, tools, configuration, managed state, and
-remote compute in a working implementation developers can inspect, adopt,
-tune, and extend. It includes a real browser agent CLI and a dashboard for
-operating multiple configured agents.
+Agent Machines runs Claude Code, Codex, Hermes or OpenClaw on a cloud machine
+from Daytona, E2B, Sprites or Vercel Sandbox. It installs the agent, connects
+the model key and opens the agent's own CLI in the browser. One dashboard
+manages every agent with its files, logs, schedules and usage. The source is
+MIT licensed, and every part of it can be changed.
 
-“shadcn for agent harnesses” describes the source-first adoption model. It does
-not mean shadcn registry compatibility, a component-install CLI, independently
-packaged components, or a public Worker marketplace.
+The design borrows the shadcn idea of source that you adopt and own. There is
+no shadcn registry compatibility, component install CLI, separately packaged
+component or public Worker marketplace.
 
 ## Canonical pages
 
@@ -31,8 +32,8 @@ packaged components, or a public Worker marketplace.
   sessions with native terminal transports or a portable fallback.
 - Hosted Memory documents, pasted import, instruction editing, and selected
   abilities; runtime-specific document installation.
-- Multiple-agent dashboard with recipes, lifecycle operations, terminals, files,
-  logs, sessions, loadouts, schedules, and usage.
+- Multiple-agent dashboard with templates, lifecycle operations, terminals,
+  files, logs, sessions, loadouts, schedules and usage.
 - Direct provider SDK, hosted client, and a declarative lifecycle kernel.
 
 ## Catalog facts
@@ -129,10 +130,10 @@ A **Worker** is the dashboard/API name for a configured agent workspace and
 its lifecycle intent. Lasting configuration and managed files make a harness
 reusable; this is not a promise of autonomous labor or unlimited uptime.
 
-A **recipe** is a preconfigured starting point. A **loadout** is selected
-abilities, not proof of installation or connection. The **registry** discovers
-tools, skills, integrations, and supported imports; it is not a public
-marketplace for complete harnesses.
+A **template**, called a recipe in the API, is a preconfigured starting point. A
+**loadout** is selected abilities, not proof of installation or connection. The
+**registry** discovers tools, skills, integrations, and supported imports; it is
+not a public marketplace for complete harnesses.
 
 Memory export produces Markdown instructions plus ability labels, not a full
 executable harness/configuration archive. Provider and model accounts and

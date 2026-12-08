@@ -69,24 +69,23 @@ describe("product screenshot walkthrough", () => {
 	it("lets evidence lead with short captions instead of repeated explanatory paragraphs", () => {
 		const html = render();
 		const paragraphs = [...html.matchAll(/<p\b[^>]*>(.*?)<\/p>/gs)].map(([, content]) => content.replace(/<[^>]+>/g, "").trim());
-		// Eyebrow + short setup context, one recorded-view note, seven captions,
-		// and one migration boundary. Evidence still leads the section.
-		expect(paragraphs).toHaveLength(11);
+		// Short setup context, one recorded-view note and seven captions.
+		// Evidence still leads the section.
+		expect(paragraphs).toHaveLength(9);
 		for (const paragraph of paragraphs) expect(paragraph.split(/\s+/).length).toBeLessThanOrEqual(20);
 		expect(html).not.toMatch(/Know where it runs|Inspect what it did|Manage the next step|Keep the Worker\. Choose the machinery\./);
 	});
 
 	it("distinguishes recorded views and retired providers from current support", () => {
 		const html = render();
-		expect(html).toContain("Recorded product views, not live status.");
-		expect(html).toContain("This older capture includes retired Dedalus");
+		expect(html).toContain("Some screenshots come from earlier versions of the app.");
+		expect(html).toContain("This older capture still shows Dedalus, which is retired.");
 		const footer = html.slice(html.indexOf("<footer"));
 		for (const label of ["Claude Code", "Codex", "OpenClaw", "Hermes"]) expect(html).toContain(label);
 		for (const label of ["E2B", "Sprites", "Daytona", "Vercel"]) {
 			expect(footer).toContain(label);
 		}
 		expect(footer).not.toContain("Dedalus");
-		expect(footer).toContain("Migration moves saved state—not running processes or RAM.");
 	});
 
 	it("limits pointer feedback to a short border transition with immediate keyboard focus", () => {

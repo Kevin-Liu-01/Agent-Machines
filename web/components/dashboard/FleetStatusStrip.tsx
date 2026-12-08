@@ -59,7 +59,7 @@ export function FleetStatusStrip() {
 	return (
 		<div
 			className={cn("flex shrink-0 items-center gap-2 whitespace-nowrap text-sm text-[var(--ret-text-muted)]")}
-			title={`${running} running of ${total} machines`}
+			title={`${running} of ${total} machines running`}
 		>
 			<span
 				aria-hidden

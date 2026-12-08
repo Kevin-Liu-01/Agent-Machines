@@ -28,7 +28,7 @@ export async function POST(_req: Request, ctx: Ctx): Promise<Response> {
 
 	if (!(await isMachineRunning(cron.machineId))) {
 		return Response.json(
-			{ error: "machine_offline", message: "Wake the machine before running this cron." },
+			{ error: "machine_offline", message: "Wake the machine before running this schedule." },
 			{ status: 503 },
 		);
 	}

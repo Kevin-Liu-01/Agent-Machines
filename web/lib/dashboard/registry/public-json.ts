@@ -33,7 +33,7 @@ export function publicManifestUrl(input: string): URL {
 	if (input.length > 2048) throw new Error("Manifest URL is too long.");
 	const url = new URL(input);
 	if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.port) {
-		throw new Error("Manifest URLs must use public HTTP(S), standard ports, and no embedded credentials.");
+		throw new Error("Manifest URLs need public HTTP or HTTPS, a standard port and no credentials.");
 	}
 	const host = url.hostname.replace(/^\[|\]$/g, "").replace(/\.$/, "").toLowerCase();
 	if (!host || (isIP(host) ? !isPublicAddress(host) :
@@ -78,14 +78,14 @@ function requestJson(url: URL, address: Address, signal: AbortSignal, request: t
 			}
 			if ((res.headers["content-encoding"] && res.headers["content-encoding"] !== "identity") ||
 				Number(res.headers["content-length"] ?? 0) > MAX_BYTES) {
-				res.destroy(); reject(new Error("Manifest response is encoded or exceeds 1 MiB.")); return;
+				res.destroy(); reject(new Error("The manifest is compressed or larger than 1 MiB.")); return;
 			}
 			const chunks: Buffer[] = [];
 			let bytes = 0;
 			res.on("data", (chunk: Buffer) => {
 				bytes += chunk.length;
 				if (bytes > MAX_BYTES) {
-					res.destroy(); reject(new Error("Manifest response exceeds 1 MiB.")); return;
+					res.destroy(); reject(new Error("The manifest is larger than 1 MiB.")); return;
 				}
 				chunks.push(chunk);
 			});
@@ -122,12 +122,12 @@ export async function fetchPublicJson(input: string, dependencies: Dependencies 
 			if (response.location) {
 				if (hop === MAX_REDIRECTS) throw new Error("Manifest has too many redirects.");
 				const next = publicManifestUrl(new URL(response.location, url).href);
-				if (url.protocol === "https:" && next.protocol !== "https:") throw new Error("Manifest redirect cannot downgrade HTTPS.");
+				if (url.protocol === "https:" && next.protocol !== "https:") throw new Error("The manifest redirect switches from HTTPS to HTTP.");
 				url = next;
 				continue;
 			}
 			try { return JSON.parse(response.body ?? ""); }
-			catch { throw new Error("Manifest response must be valid JSON."); }
+			catch { throw new Error("The manifest is not valid JSON."); }
 		}
 		throw new Error("Manifest has too many redirects.");
 	} finally {

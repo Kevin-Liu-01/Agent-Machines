@@ -67,7 +67,7 @@ export function MachineRouterCard() {
 		} catch (err) {
 			if (isCurrent()) {
 				setValue(previous); setStatus("error");
-				setDetail(err instanceof Error ? err.message : "Runtime update failed.");
+				setDetail(err instanceof Error ? err.message : "Could not update the model router. Try again.");
 			}
 		}
 	};
@@ -75,10 +75,7 @@ export function MachineRouterCard() {
 	return (
 		<div className="mx-5 mt-5 grid gap-2 border border-[var(--ret-border)] bg-[var(--ret-bg)] p-4">
 			<div className="flex items-center justify-between gap-2">
-				<ReticleLabel>model router</ReticleLabel>
-				<span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
-					which LLM upstream this agent talks to
-				</span>
+				<ReticleLabel>Model router</ReticleLabel>
 			</div>
 			<RouterSelect
 				agentKind={agentKind}

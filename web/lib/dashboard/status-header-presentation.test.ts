@@ -87,21 +87,21 @@ describe("dashboard header warning presentation", () => {
 	])("names the %s page and setup action consistently", (pathname, label) => {
 		const view = renderHeader({ pathname });
 		expect(view.html).toContain(`title="${label}"`);
-		expect(view.html).toContain('aria-label="New setup"');
+		expect(view.html).toContain('aria-label="New Setup"');
 		expect(view.html).not.toMatch(/Agent templates|New Worker/);
 	});
 
 	it("does not show a cached healthy phase anywhere after its status request fails", () => {
 		const view = renderHeader({ error: "Machine status unavailable (HTTP 502)" });
 		expect(view.nodes.filter((node) => node.type === StatusPill)).toHaveLength(0);
-		expect(view.html).not.toMatch(/>running<|>Ready<|bg-\[var\(--ret-green\)\]/);
+		expect(view.html).not.toMatch(/>Running<|>Ready<|bg-\[var\(--ret-green\)\]/);
 		expect(view.html).toContain("Status unavailable");
 	});
 
 	it("exposes the error on the visible summary and outside the closed details", () => {
 		const view = renderHeader({ error: "fetch_failed" });
 		const summary = view.nodes.find((node) => node.type === "summary")!;
-		expect(summary.props["aria-label"]).toBe("Dashboard options — Worker status unavailable");
+		expect(summary.props["aria-label"]).toBe("Dashboard options, Worker status unavailable");
 		const cue = elements(summary).map((node) => node.props.className ?? "").join(" ");
 		expect(cue).toContain("text-[var(--ret-amber)]");
 		const visibleStatuses = elements(view.header, true).filter((node) => node.props.role === "status");
@@ -113,7 +113,7 @@ describe("dashboard header warning presentation", () => {
 		const pills = view.nodes.filter((node) => node.type === StatusPill);
 		expect(pills.length).toBeGreaterThan(0);
 		expect(pills.every((node) => node.props.phase === "running")).toBe(true);
-		expect(view.html).toContain(">running</span>");
+		expect(view.html).toContain(">Running</span>");
 		expect(view.html).not.toContain("Status unavailable");
 		expect(view.nodes.find((node) => node.type === "summary")!.props["aria-label"]).toBe("Dashboard options");
 	});

@@ -32,8 +32,8 @@ describe("Worker system explanation", () => {
 
 	it("distinguishes saved Worker state from live process migration", () => {
 		const html = render();
-		expect(html).toContain("each provider supplies its own capabilities");
-		expect(html).toContain("not live process memory");
+		expect(html).toContain("Each provider has its own sleep and snapshot rules.");
+		expect(html).toContain("copies its saved files, and its running processes restart");
 		expect(html).not.toMatch(/work verified|verified output|zero.downtime/i);
 	});
 
@@ -73,9 +73,9 @@ describe("Worker system explanation", () => {
 		expect(html).toContain("group-data-[gear-motion=paused]/engine:[animation-play-state:paused]");
 		expect(html).toContain('data-gear-motion="paused"');
 		expect(html).toContain('type="checkbox"');
-		expect(html).toContain("Animate engine");
+		expect(html).toContain("Animate gears");
 		expect(html).toContain("Reduced motion");
-		expect(html).toContain('aria-label="Interlocking Worker engine"');
+		expect(html).toContain('aria-label="A Worker and the four parts you can change"');
 	});
 });
 
@@ -97,9 +97,9 @@ describe("capability section presentation", () => {
 	it("keeps migration and credential limitations visible with the related capability", () => {
 		const claims = CAPABILITY_GROUPS.flatMap((group) => group.capabilities);
 		const migration = claims.find((claim) => claim.dashboardId === "migration")!;
-		expect(`${migration.description} ${migration.meta}`).toMatch(/not a transfer of running processes or RAM/i);
+		expect(`${migration.description} ${migration.meta}`).toMatch(/does not copy RAM, and running processes restart/i);
 		const credentials = claims.find((claim) => claim.title === "Scoped credentials")!;
-		expect(credentials.description).toContain("credential presence");
-		expect(credentials.meta).toContain("not vendor credential validation");
+		expect(credentials.description).toContain("checks that each key is present");
+		expect(credentials.meta).toContain("does not test the key with the vendor");
 	});
 });

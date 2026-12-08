@@ -19,9 +19,8 @@ export default async function AgentsPage({ searchParams }: {
 	return (
 		<div className="flex flex-col">
 			<PageHeader
-				kicker="Studio"
 				title="Studio"
-				description="Shape the agent. Keep its knowledge. Launch when you’re ready."
+				description="Studio holds your saved agent setups and Memory bundles."
 			/>
 			<WorkspaceTabs label="Studio sections" active={tab} items={STUDIO_TABS} />
 			<DashboardPageBody>

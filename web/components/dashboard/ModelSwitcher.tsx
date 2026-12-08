@@ -164,7 +164,7 @@ export function ModelSwitcher({ activeMachineId, surface = "header" }: Props) {
 					body: JSON.stringify({ draftModel: modelId }),
 				});
 				const body = await response.json().catch(() => ({}));
-				if (!response.ok) throw new Error(body.message ?? body.error ?? `Draft update failed (HTTP ${response.status}).`);
+				if (!response.ok) throw new Error(body.message ?? body.error ?? `Could not save the default model (HTTP ${response.status}). Try again.`);
 				if (isCurrent()) setNotice("Default model saved for your next Worker.");
 			}
 			if (!isCurrent()) return;
@@ -173,7 +173,7 @@ export function ModelSwitcher({ activeMachineId, surface = "header" }: Props) {
 			router.refresh();
 			setOpen(false);
 		} catch (err) {
-			if (isCurrent()) { setNotice(null); setError(err instanceof Error ? err.message : "Model switch failed."); }
+			if (isCurrent()) { setNotice(null); setError(err instanceof Error ? err.message : "Could not switch the model. Try again."); }
 		} finally {
 			if (isCurrent()) setPending(null);
 		}
@@ -184,7 +184,7 @@ export function ModelSwitcher({ activeMachineId, surface = "header" }: Props) {
 			? [
 				modelOptionFromId({
 					id: currentPickerId,
-					hint: "current",
+					hint: "Current",
 				}),
 				...catalog,
 			]
@@ -211,8 +211,8 @@ export function ModelSwitcher({ activeMachineId, surface = "header" }: Props) {
 				)}
 				title={
 					currentModel
-						? `Model: ${currentModel}. Click to change.`
-					: "Pick a model for the active machine"
+						? `Model: ${currentModel}`
+					: "Choose a model for the active machine"
 				}
 			>
 				<span
@@ -252,7 +252,7 @@ export function ModelSwitcher({ activeMachineId, surface = "header" }: Props) {
 							: "w-[280px]",
 					)}
 				>
-					<p className={headerPopoverTitle}>Inference model</p>
+					<p className={headerPopoverTitle}>Model</p>
 					<ul className="max-h-[min(420px,55dvh)] overflow-y-auto py-1">
 						{groups.map(({ group, label, models }) => (
 							<li key={group}>
@@ -299,7 +299,7 @@ export function ModelSwitcher({ activeMachineId, surface = "header" }: Props) {
 													</span>
 													{selected ? (
 														<span className="shrink-0 text-[10px] font-medium text-[var(--ret-purple)]">
-															active
+															Active
 														</span>
 													) : null}
 												</button>
@@ -313,7 +313,7 @@ export function ModelSwitcher({ activeMachineId, surface = "header" }: Props) {
 					<p className="border-t border-[var(--ret-border)] px-3 py-2 text-[11px] leading-relaxed text-[var(--ret-text-muted)]">
 						{targetId && !active ? data ? "This Worker is unavailable." : "Loading this Worker's runtime…" : scopedResult
 							? `${scopedResult.fallback ? "Suggestions" : "Catalog"} from ${scopedResult.source}. Model availability depends on your endpoint and account.`
-							: "Compatible local suggestions. Availability has not been verified with your endpoint."}
+							: "These are local suggestions. Your endpoint has not confirmed these models."}
 					</p>
 				</div>
 			) : null}

@@ -10,9 +10,8 @@ export default async function SettingsPage() {
 	return (
 		<div className="flex flex-col">
 			<PageHeader
-				kicker="Settings"
 				title="Accounts and defaults"
-				description="Connect accounts, manage API keys, and set workspace defaults."
+				description="Manage compute and model keys, workspace defaults and your developer API key."
 			/>
 			<SettingsPanel initialConfig={toPublicConfig(config)} />
 		</div>

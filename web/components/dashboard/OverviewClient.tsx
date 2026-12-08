@@ -60,7 +60,7 @@ export function OverviewClient({ savedSetupCount }: { savedSetupCount: number })
           </div>
         ))}
       </dl>
-      {error ? <div role="alert" className="rounded-lg border border-[var(--ret-amber)]/30 px-4 py-3 text-sm text-[var(--ret-amber)]">{error} Showing saved workspace records. <button type="button" onClick={() => setRefreshKey((key) => key + 1)} className="ml-2 min-h-9 underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Retry status</button></div> : null}
+      {error ? <div role="alert" className="rounded-lg border border-[var(--ret-amber)]/30 px-4 py-3 text-sm text-[var(--ret-amber)]">{error} Showing saved workspace records. <button type="button" onClick={() => setRefreshKey((key) => key + 1)} className="ml-2 min-h-9 underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Try Again</button></div> : null}
       {!machines && !config && !error ? <DashboardLoadingState label="Loading your workspaces…" variant="table" /> : null}
       {active ? (
         <section className="rounded-xl border border-[var(--ret-border)] bg-[var(--ret-bg)] p-5 sm:p-6" aria-labelledby="continue-work-title">
@@ -70,7 +70,7 @@ export function OverviewClient({ savedSetupCount }: { savedSetupCount: number })
               <h2 id="continue-work-title" className="mt-2 break-words text-xl font-medium text-[var(--ret-text)]">{active.name}</h2>
               <p className="mt-2 text-sm text-[var(--ret-text-dim)]">{AGENT_LABEL[active.agentKind]} · {PROVIDER_LABEL[active.providerKind]} · {active.model}</p>
             </div>
-            <ReticleButton as="a" href={`/dashboard/machines/${encodeURIComponent(active.id)}/terminal`} variant="primary"><SquareTerminal size={18} aria-hidden="true" /> Open terminal</ReticleButton>
+            <ReticleButton as="a" href={`/dashboard/machines/${encodeURIComponent(active.id)}/terminal`} variant="primary"><SquareTerminal size={18} aria-hidden="true" /> Open Terminal</ReticleButton>
           </div>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-[var(--ret-border)] pt-4 text-sm">
             {[["console", "Agent console", SquareTerminal], ["artifacts", "Workspace files", FolderOpen], ["logs", "Activity & logs", ScrollText], ["", "Manage workspace", ArrowRight]].map(([path, label, Icon]) => {
@@ -82,10 +82,10 @@ export function OverviewClient({ savedSetupCount }: { savedSetupCount: number })
       ) : null}
       {recent.length ? (
         <section className="overflow-hidden rounded-xl border border-[var(--ret-border)] bg-[var(--ret-bg)]" aria-labelledby="recent-workspaces-title">
-          <div className="flex items-center justify-between gap-3 border-b border-[var(--ret-border)] px-5 py-4"><h2 id="recent-workspaces-title" className="text-lg font-medium">Workspaces</h2><Link href="/dashboard/machines" className="min-h-9 content-center text-sm text-[var(--ret-purple)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">View fleet →</Link></div>
+          <div className="flex items-center justify-between gap-3 border-b border-[var(--ret-border)] px-5 py-4"><h2 id="recent-workspaces-title" className="text-lg font-medium">Workspaces</h2><Link href="/dashboard/machines" className="min-h-9 content-center text-sm text-[var(--ret-purple)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">View all</Link></div>
           <ul className="divide-y divide-[var(--ret-border)]">{recent.map((machine) => {
             const live = machines?.find((item) => item.id === machine.id)?.live;
-            const state = error ? "Status unavailable" : live ? live.ok ? live.state === "ready" ? "Running" : live.state : "Unavailable" : "Checking status…";
+            const state = error ? "Status unavailable" : live ? live.ok ? live.state === "ready" ? "Running" : live.state.charAt(0).toUpperCase() + live.state.slice(1) : "Unavailable" : "Checking status…";
             return <li key={machine.id} className="flex flex-wrap items-center gap-4 px-5 py-4"><div className="min-w-0 flex-1"><Link href={`/dashboard/machines/${encodeURIComponent(machine.id)}`} className="text-[15px] font-medium hover:text-[var(--ret-purple)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">{machine.name}</Link><p className="mt-1 text-sm text-[var(--ret-text-muted)]">{AGENT_LABEL[machine.agentKind]} · {PROVIDER_LABEL[machine.providerKind]}</p></div><span className="text-sm text-[var(--ret-text-muted)]">{state}</span><Link href={`/dashboard/machines/${encodeURIComponent(machine.id)}/terminal`} aria-label={`Open terminal for ${machine.name}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--ret-border)] px-3 text-sm hover:bg-[var(--ret-surface)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]"><SquareTerminal size={16} aria-hidden="true" />Terminal</Link></li>;
           })}</ul>
         </section>
@@ -132,7 +132,7 @@ function RecordedActivity() {
 				<p className="mt-1 text-sm leading-6 text-[var(--ret-text-muted)]">Workspace lifecycle events</p>
 			</div>
 			{error ? (
-				<p role="alert" className="px-5 py-4 text-sm text-[var(--ret-amber)]">Activity is unavailable. <button type="button" onClick={() => setRefreshKey((key) => key + 1)} className="min-h-9 underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Retry</button></p>
+				<p role="alert" className="px-5 py-4 text-sm text-[var(--ret-amber)]">Could not load recent activity. <button type="button" onClick={() => setRefreshKey((key) => key + 1)} className="min-h-9 underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Try Again</button></p>
 			) : events === null ? (
 				<DashboardLoadingState label="Loading recorded activity…" variant="table" className="p-5" />
 			) : events.length === 0 ? (

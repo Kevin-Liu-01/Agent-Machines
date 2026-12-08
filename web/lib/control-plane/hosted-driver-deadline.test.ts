@@ -75,7 +75,7 @@ describe("hosted Console run deadlines", () => {
 	it.each([true, false])("invariant_console_cannot_start_unbounded_bootstrap_when_artifacts_present_%s", async (artifactsPresent) => {
 		mocks.artifacts.mockResolvedValue(artifactsPresent);
 		const worker = { id: "worker", spec: { runtime: "claude-code", model: artifactsPresent ? "claude-opus-4-8" : "claude-sonnet-4-6" } } as WorkerResource;
-		await expect(driver(Date.now() + 260_000).bootstrap(placement, worker)).rejects.toThrow(/lifecycle controls/);
+		await expect(driver(Date.now() + 260_000).bootstrap(placement, worker)).rejects.toThrow(/Finish setup from its overview/);
 		expect(mocks.bootstrap).not.toHaveBeenCalled();
 	});
 });

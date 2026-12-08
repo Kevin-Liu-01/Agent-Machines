@@ -64,10 +64,10 @@ type Step = "welcome" | "connect" | "configure" | "boot";
 type StepHeadingLevel = 1 | 2;
 
 const STEPS: ReadonlyArray<{ id: Step; label: string; hint: string }> = [
-	{ id: "welcome", label: "Welcome", hint: "what you need" },
-	{ id: "connect", label: "Connect", hint: "compute and model accounts" },
-	{ id: "configure", label: "Configure", hint: "review and launch" },
-	{ id: "boot", label: "Workspace", hint: "launch status and next steps" },
+	{ id: "welcome", label: "Welcome", hint: "What you need" },
+	{ id: "connect", label: "Connect", hint: "Compute and model accounts" },
+	{ id: "configure", label: "Configure", hint: "Review and launch" },
+	{ id: "boot", label: "Workspace", hint: "Launch status and next steps" },
 ];
 
 /** Sentinel preset id for "start blank, no preset". */
@@ -92,10 +92,10 @@ const PROVIDERS_META: Record<
 	daytona: {
 		name: "Daytona",
 		tagline:
-			"Linux sandboxes with native terminals and private preview URLs. Stop and start retain files; running processes restart.",
+			"Linux sandboxes with native terminals and private preview URLs. Stop and start keep the filesystem. Running processes restart.",
 		keyLabel: "Daytona API key",
 		keyPlaceholder: "Daytona API key",
-		keyHint: "Create an API key at app.daytona.io. API URL and target are optional.",
+		keyHint: "Create an API key at app.daytona.io. The API URL and target are optional.",
 		secondaryFields: [
 			{ label: "API URL (optional)", placeholder: "https://app.daytona.io/api", field: "apiUrl" },
 			{ label: "Target (optional)", placeholder: "us", field: "target" },
@@ -104,26 +104,26 @@ const PROVIDERS_META: Record<
 	sprites: {
 		name: "Sprites",
 		tagline:
-			"Linux sandboxes with persistent files, automatic idle sleep, wake on use, and checkpoints.",
+			"Linux sandboxes with persistent files and checkpoints. A sprite sleeps when idle and wakes on use.",
 		keyLabel: "Sprites token",
 		keyPlaceholder: "Your Sprites API token",
-		keyHint: "Get one at sprites.dev/account",
+		keyHint: "Get a token at sprites.dev/account.",
 	},
 	e2b: {
 		name: "E2B Sandbox",
 		tagline:
-			"Linux sandboxes with pause and resume, filesystem and memory snapshots, and per-port URLs.",
+			"Linux sandboxes with pause and resume, filesystem and memory snapshots and a URL for each port.",
 		keyLabel: "E2B API key",
 		keyPlaceholder: "e2b_...",
-		keyHint: "Get one at e2b.dev/dashboard",
+		keyHint: "Get a key at e2b.dev/dashboard.",
 	},
 	vercel: {
 		name: "Vercel Sandbox",
 		tagline:
-			"Linux microVMs that save filesystem snapshots on stop. Resume the saved workspace; running processes must restart.",
+			"Linux microVMs that save a filesystem snapshot on stop. Resume restores the files. Running processes restart.",
 		keyLabel: "Vercel access token",
 		keyPlaceholder: "token…",
-		keyHint: "Use a Vercel access token with its Team ID and Project ID, or credentials already configured for your account.",
+		keyHint: "Enter a Vercel access token with its Team ID and Project ID. Credentials already saved to your account also work.",
 		secondaryFields: [
 			{ label: "Team ID", placeholder: "team_…", field: "teamId" },
 			{ label: "Project ID", placeholder: "prj_…", field: "projectId" },
@@ -140,13 +140,13 @@ const COMPARISON_ROWS: ReadonlyArray<{
 }> = [
 	{ label: "Type", daytona: "Persistent sandbox", e2b: "Pausable sandbox", sprites: "Persistent sandbox", vercel: "Persistent microVM" },
 	{ label: "Environment", daytona: "Linux", e2b: "Linux", sprites: "Linux", vercel: "Linux" },
-	{ label: "Sleep / wake", daytona: "Stop / start; files retained", e2b: "Pause / resume", sprites: "Automatic idle suspension", vercel: "Snapshot / resume" },
+	{ label: "Sleep / wake", daytona: "Stop / start keeps files", e2b: "Pause / resume", sprites: "Sleeps when idle", vercel: "Snapshot / resume" },
 	{ label: "First launch", daytona: "Includes runtime setup", e2b: "Includes runtime setup", sprites: "Includes runtime setup", vercel: "Includes runtime setup" },
 	{ label: "Storage", daytona: "Persistent disk", e2b: "Retained across pause", sprites: "Persistent filesystem", vercel: "Filesystem snapshots" },
 	{ label: "Workspace URLs", daytona: "Preview tunnels", e2b: "Per-port host", sprites: "Per-sprite URL", vercel: "Per-port URL" },
 	{ label: "Snapshots", daytona: "Not exposed", e2b: "Filesystem and memory", sprites: "Checkpoints", vercel: "Filesystem only" },
 	{ label: "Limits", daytona: "Account-dependent", e2b: "Plan-dependent", sprites: "Account-dependent", vercel: "Plan-dependent" },
-	{ label: "Credentials", daytona: "API key", e2b: "API key", sprites: "API token", vercel: "Token, team, and project" },
+	{ label: "Credentials", daytona: "API key", e2b: "API key", sprites: "API token", vercel: "Token, team and project" },
 ];
 
 const AGENT_DESC: Record<
@@ -164,9 +164,9 @@ const AGENT_DESC: Record<
 		mark: "nous",
 		tagline: "Research and ongoing tasks with saved context.",
 		bullets: [
-			"Keeps memory files in the Worker's home directory",
-			"Saves conversation history for inspection in Sessions",
-			"Recurring work starts only after you configure and enable a schedule",
+			"Keeps memory files in the Worker's home directory.",
+			"Conversation history appears in Sessions.",
+			"Recurring work starts only after you configure and enable a schedule.",
 		],
 		links: [
 			{ label: "Source", href: "https://github.com/NousResearch/hermes-agent" },
@@ -178,9 +178,9 @@ const AGENT_DESC: Record<
 		mark: "openclaw",
 		tagline: "Browser and shell tasks with saved context.",
 		bullets: [
-			"Keeps runtime state in .openclaw under the Worker's home directory",
-			"Uses browser tools when installed and configured",
-			"Runs from the Console or terminal; its optional HTTP gateway is separate",
+			"Keeps runtime state in .openclaw under the Worker's home directory.",
+			"Uses browser tools once they are installed and configured.",
+			"Runs from the Console or a terminal. Its optional HTTP gateway is separate.",
 		],
 		links: [
 			{ label: "Source", href: "https://github.com/openclaw/openclaw" },
@@ -189,11 +189,11 @@ const AGENT_DESC: Record<
 	"claude-code": {
 		name: "Claude Code",
 		mark: "claudecode",
-		tagline: "Edit, debug, and test with Claude Code.",
+		tagline: "Edit, debug and test code with Claude Code.",
 		bullets: [
-			"Uses the native Claude Code CLI in your Worker's workspace",
-			"Run tasks from the Console or work in an interactive terminal",
-			"API-key setup supports automated runs; terminal sign-in is a separate step",
+			"Uses the native Claude Code CLI in your Worker's workspace.",
+			"Run tasks from the Console or work in an interactive terminal.",
+			"API-key setup supports automated runs. Terminal sign-in is a separate step.",
 		],
 		links: [
 			{ label: "Source", href: "https://github.com/anthropics/claude-code" },
@@ -205,9 +205,9 @@ const AGENT_DESC: Record<
 		mark: "codex",
 		tagline: "Write code and run tests with Codex.",
 		bullets: [
-			"Uses the native Codex CLI in your Worker's workspace",
-			"Run tasks from the Console or work in an interactive terminal",
-			"Keeps native session history for inspection in Sessions",
+			"Uses the native Codex CLI in your Worker's workspace.",
+			"Run tasks from the Console or work in an interactive terminal.",
+			"Native session history appears in Sessions.",
 		],
 		links: [
 			{ label: "Source", href: "https://github.com/openai/codex" },
@@ -335,12 +335,12 @@ export function OnboardingFlow({ initialConfig, presets, initialPresetId, embedd
 					if (view.worker?.status?.phase) setBootPhase(view.worker.status.phase);
 				},
 			});
-			if (!completed.machineId) throw new Error("launch completed without a machine id");
+			if (!completed.machineId) throw new Error("Launch finished without a machine ID. Check Workspaces before you retry.");
 			setBootMachineId(completed.machineId);
 			setBootPhase("running");
 			setBootDone(true);
 		} catch (err) {
-			setError(err instanceof Error ? err.message : "provision failed");
+			setError(err instanceof Error ? err.message : "Launch failed. Check your keys and try again.");
 		} finally {
 			launchingRef.current = false;
 			setBusy(false);
@@ -469,7 +469,7 @@ export function OnboardingFlow({ initialConfig, presets, initialPresetId, embedd
 						) : null}
 						{step === "configure" ? (
 							<PresetStep headingLevel={headingLevel} compact presets={presets} selectedId={presetId} onPick={setPresetId} onBack={back}
-								onNext={handleStartBoot} canContinue={canProvision && !busy} continueLabel="Launch workspace"
+								onNext={handleStartBoot} canContinue={canProvision && !busy} continueLabel="Launch Workspace"
 								launchOptions={<>
 									<dl className={cn("grid grid-cols-2 gap-5 rounded-lg border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] p-5")}>
 										<div><dt className={cn("text-sm text-[var(--ret-text-muted)]")}>Runtime</dt><dd className={cn("mt-1 flex items-center gap-2 text-base font-medium")}><Logo mark={AGENT_DESC[agent].mark} size={20} />{AGENT_LABEL[agent]}</dd></div>
@@ -481,10 +481,10 @@ export function OnboardingFlow({ initialConfig, presets, initialPresetId, embedd
 											{agentUsesRouter(agent) ? <RouterSelect agentKind={agent} value={routerId} onChange={setRouterId} aiConfigured={effectiveAiConfigured} /> : null}
 											<label htmlFor="onboarding-model" className={cn("text-sm font-medium")}>Model (optional)</label>
 											<input id="onboarding-model" value={model} onChange={(event) => setModel(event.target.value)} placeholder="Runtime default" maxLength={200} aria-describedby="onboarding-model-help" className={cn("min-h-11 w-full rounded-md border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 text-base outline-none focus:border-[var(--ret-purple)]")} />
-											<p id="onboarding-model-help" className={cn("text-sm leading-relaxed text-[var(--ret-text-muted)]")}>{agentUsesRouter(agent) ? "Leave blank for a supported model on your connection. Google and custom endpoints need their exact model ID." : `Hosted ${AGENT_LABEL[agent]} requires a native ${agent === "codex" ? "OpenAI" : "Anthropic"} key and compatible model. Leave blank for its default model.`}</p>
+											<p id="onboarding-model-help" className={cn("text-sm leading-relaxed text-[var(--ret-text-muted)]")}>{agentUsesRouter(agent) ? "Leave blank to use a supported model on your connection. Google and custom endpoints need their exact model ID." : `Hosted ${AGENT_LABEL[agent]} needs a native ${agent === "codex" ? "OpenAI" : "Anthropic"} key and a compatible model. Leave blank to use its default model.`}</p>
 										</div>
 									</details>
-									<p className={cn("flex items-start gap-2 text-sm leading-relaxed text-[var(--ret-text-muted)]")}><ShieldCheck size={20} aria-hidden="true" className={cn("shrink-0")} />Launch saves your credentials and configuration before requesting a cloud workspace. These changes can remain saved if launch fails. Compute and model providers bill you directly. Stop or destroy unused workspaces from Machines.</p>
+									<p className={cn("flex items-start gap-2 text-sm leading-relaxed text-[var(--ret-text-muted)]")}><ShieldCheck size={20} aria-hidden="true" className={cn("shrink-0")} />Launch saves your keys and configuration, then asks your provider for a workspace. Saved changes stay if the launch fails. Your compute and model providers bill you directly. Stop or destroy unused machines from the Workspaces page.</p>
 								</>}
 							/>
 						) : null}
@@ -566,20 +566,20 @@ function WelcomeStep({ onNext, headingLevel = 1 }: { onNext: () => void; heading
 	return (
 		<div className={cn("space-y-7")}>
 			<div className={cn("max-w-[680px]")}>
-				<Heading data-onboarding-step-heading tabIndex={-1} className={cn("scroll-mt-20 font-semibold leading-tight tracking-tight outline-none", headingLevel === 2 ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl")}>Build your first agent setup.</Heading>
-				<p className={cn("mt-4 text-base leading-7 text-[var(--ret-text-muted)]")}>Connect your accounts, choose a starter, and open your agent’s workspace.</p>
+				<Heading data-onboarding-step-heading tabIndex={-1} className={cn("scroll-mt-20 font-semibold leading-tight tracking-tight outline-none", headingLevel === 2 ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl")}>Build your first agent setup</Heading>
+				<p className={cn("mt-4 text-base leading-7 text-[var(--ret-text-muted)]")}>Connect your accounts, choose a starting setup and open your agent’s workspace.</p>
 			</div>
 			<div className={cn("rounded-lg border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] p-5 sm:p-6")}>
-				<Subheading className={cn("text-lg font-medium")}>Bring two things</Subheading>
+				<Subheading className={cn("text-lg font-medium")}>You need two things</Subheading>
 				<ul className={cn("mt-5 grid gap-6 text-base md:grid-cols-2")}>
-					<li className={cn("flex gap-3")}><KeyRound size={20} aria-hidden="true" className={cn("mt-1 shrink-0 text-[var(--ret-text-muted)]")} /><div>A compute account<p className={cn("mt-1 text-sm leading-6 text-[var(--ret-text-muted)]")}>Daytona, E2B, Sprites, or Vercel Sandbox. This is where your agent runs.</p></div></li>
-					<li className={cn("flex gap-3")}><Brain size={20} aria-hidden="true" className={cn("mt-1 shrink-0 text-[var(--ret-text-muted)]")} /><div>A compatible model API key<p className={cn("mt-1 text-sm leading-6 text-[var(--ret-text-muted)]")}>We’ll show the keys supported by your runtime. A chat subscription is not an API key.</p></div></li>
+					<li className={cn("flex gap-3")}><KeyRound size={20} aria-hidden="true" className={cn("mt-1 shrink-0 text-[var(--ret-text-muted)]")} /><div>A compute account<p className={cn("mt-1 text-sm leading-6 text-[var(--ret-text-muted)]")}>Your agent runs on Daytona, E2B, Sprites or Vercel Sandbox.</p></div></li>
+					<li className={cn("flex gap-3")}><Brain size={20} aria-hidden="true" className={cn("mt-1 shrink-0 text-[var(--ret-text-muted)]")} /><div>A compatible model API key<p className={cn("mt-1 text-sm leading-6 text-[var(--ret-text-muted)]")}>Setup asks only for keys your runtime supports. A chat subscription is not an API key.</p></div></li>
 				</ul>
-				<p className={cn("mt-6 border-t border-[var(--ret-border)] pt-4 text-sm leading-6 text-[var(--ret-text-muted)]")}>Existing saved credentials can be reused. Nothing new is saved or provisioned by this quickstart until you choose Launch workspace. Your providers bill you directly; no credits are included.</p>
+				<p className={cn("mt-6 border-t border-[var(--ret-border)] pt-4 text-sm leading-6 text-[var(--ret-text-muted)]")}>Keys you already saved carry over. This quickstart saves nothing and creates no compute until you choose Launch Workspace. Your providers bill you directly, and no credits are included.</p>
 			</div>
 			<div className={cn("flex flex-wrap items-center justify-between gap-4")}>
-				<a href="/dashboard/components" className={cn("text-sm text-[var(--ret-text-muted)] underline-offset-4 hover:underline")}>Explore building blocks first</a>
-				<ReticleButton variant="primary" size="md" onClick={onNext}>Connect accounts <ArrowRight size={18} aria-hidden="true" /></ReticleButton>
+				<a href="/dashboard/components" className={cn("text-sm text-[var(--ret-text-muted)] underline-offset-4 hover:underline")}>Explore the building blocks first</a>
+				<ReticleButton variant="primary" size="md" onClick={onNext}>Connect Accounts <ArrowRight size={18} aria-hidden="true" /></ReticleButton>
 			</div>
 			<QuickstartGuide />
 		</div>
@@ -603,25 +603,24 @@ function AgentStep({
 			<div className={cn("grid grid-cols-2 gap-2 sm:grid-cols-4")}>
 				{(Object.keys(AGENT_DESC) as AgentKind[]).map((kind) => <button key={kind} type="button" aria-pressed={kind === value} onClick={() => onPick(kind)} className={cn("flex min-h-12 items-center justify-center gap-2 rounded-md border px-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--ret-purple)]", kind === value ? "border-[var(--ret-text)] bg-[var(--ret-surface)]" : "border-[var(--ret-border)] hover:bg-[var(--ret-surface)]")}><Logo mark={AGENT_DESC[kind].mark} size={20} />{AGENT_DESC[kind].name}</button>)}
 			</div>
-			<p className={cn("mt-3 text-sm leading-6 text-[var(--ret-text-muted)]")}>{AGENT_DESC[value].tagline} {agentUsesRouter(value) ? "Choose one supported model connection below." : `Hosted ${AGENT_LABEL[value]} requires a native ${value === "codex" ? "OpenAI" : "Anthropic"} API key.`}</p>
+			<p className={cn("mt-3 text-sm leading-6 text-[var(--ret-text-muted)]")}>{AGENT_DESC[value].tagline} {agentUsesRouter(value) ? "It needs one supported model key." : `Hosted ${AGENT_LABEL[value]} needs a native ${value === "codex" ? "OpenAI" : "Anthropic"} API key.`}</p>
 		</fieldset>
 	);
 	return (
 		<div className={cn("space-y-5")}>
 			<div>
-				<p className={cn("text-sm text-[var(--ret-text-muted)]")}>Step 1 · Runtime</p>
 				<h1 tabIndex={-1} className={cn("ret-display mt-1 scroll-mt-6 text-[30px] leading-tight outline-none")}>
 					Choose your agent runtime
 				</h1>
 				<p className={cn("mt-2 max-w-[60ch] text-base leading-relaxed text-[var(--ret-text-dim)]")}>
-					Choose one of four agent runtimes for your setup. Next, select starting instructions, compute, and model credentials.
+					Pick one of four agent runtimes. Next you choose compute, model keys and a starting setup.
 				</p>
 				<details className={cn("mt-3 text-sm text-[var(--ret-text-muted)]")}>
 					<summary className={cn("w-fit cursor-pointer outline-none hover:text-[var(--ret-text)] focus-visible:ring-2 focus-visible:ring-[var(--ret-purple)]")}>How the runtimes work</summary>
-					<p className={cn("mt-2 max-w-[65ch] leading-relaxed")}>Claude Code and Codex use their
-					native CLIs; tools and HTTP support differ by runtime. No agent HTTP
-					gateway is required to use the Console. Memory and runtime files live
-					in your Worker&rsquo;s home directory, whose path depends on the provider.
+					<p className={cn("mt-2 max-w-[65ch] leading-relaxed")}>Claude Code and Codex run their
+					native CLIs. Tools and HTTP support differ by runtime. The Console
+					works without an agent HTTP gateway. Memory and runtime files live in
+					the Worker&rsquo;s home directory, and that path depends on the provider.
 					</p>
 				</details>
 			</div>
@@ -736,13 +735,9 @@ function PresetStep({
 					Choose a template with instructions and tools, or start blank.
 				</p>
 				<p className={cn("mt-3 max-w-[65ch] text-sm leading-relaxed text-[var(--ret-text-muted)]")}>
-					Connected tools may still need credentials or setup; selection is not verification.
-					Recurring work runs only when you configure and enable a schedule.
+					Selected tools may still need credentials or setup before they work.
+					Recurring work runs only after you configure and enable a schedule.
 				</p>
-				<details className={cn("mt-3 text-sm text-[var(--ret-text-muted)]")}>
-					<summary className={cn("w-fit cursor-pointer outline-none hover:text-[var(--ret-text)] focus-visible:ring-2 focus-visible:ring-[var(--ret-purple)]")}>What a preset includes</summary>
-					<p className={cn("mt-2 max-w-[65ch] leading-relaxed")}>Edit instructions in Memory and review tools in Loadout after launch.</p>
-				</details>
 			</div>
 			{compact ? <div className={cn("rounded-lg border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] p-5")}>
 				<label htmlFor="quickstart-preset" className={cn("block text-sm font-medium")}>Starting instructions and tools</label>
@@ -750,8 +745,8 @@ function PresetStep({
 					{presets.map((preset) => <option key={preset.id} value={preset.id}>{preset.name}</option>)}
 					<option value={NO_PRESET}>Start blank</option>
 				</select>
-				<p className={cn("mt-4 text-sm leading-6 text-[var(--ret-text-muted)]")}>{selected?.description ?? "Basic instructions, with the bundled Registry catalog available when you want to add tools."}</p>
-				{selected ? <p className={cn("mt-2 text-sm text-[var(--ret-text-muted)]")}>Skills: {selected.skillIds.filter((id) => id !== "*").length} · MCP servers: {selected.mcpServerIds.filter((id) => id !== "*").length}. Selected, not verified.</p> : null}
+				<p className={cn("mt-4 text-sm leading-6 text-[var(--ret-text-muted)]")}>{selected?.description ?? "Basic instructions only. Add tools later from the bundled Registry catalog."}</p>
+				{selected ? <p className={cn("mt-2 text-sm text-[var(--ret-text-muted)]")}>Skills: {selected.skillIds.filter((id) => id !== "*").length} · MCP servers: {selected.mcpServerIds.filter((id) => id !== "*").length}</p> : null}
 			</div> : <div className={cn("grid gap-3 md:grid-cols-2")}>
 				{presets.map((preset) => {
 					const selected = preset.id === selectedId;
@@ -808,11 +803,11 @@ function PresetStep({
 						) : null}
 					</div>
 					<p className={cn("text-base leading-relaxed text-[var(--ret-text-dim)]")}>
-						No specialist preset selected. Start with basic instructions and
-						choose your own tools from the bundled Registry catalog.
+						Start with basic instructions and pick your own tools from the
+						bundled Registry catalog.
 					</p>
 					<p className={cn("mt-auto text-[14px] text-[var(--ret-text-muted)]")}>
-						No specialist tools selected
+						No tools selected
 					</p>
 				</button>
 			</div>}
@@ -840,7 +835,7 @@ function ProviderComparison({ selected }: { selected: ProviderKind }) {
 	return (
 		<details className={cn("group/comparison min-w-0 border border-[var(--ret-border)]")}>
 			<summary className={cn("flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 text-base font-medium outline-none hover:bg-[var(--ret-surface)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ret-purple)] [&::-webkit-details-marker]:hidden")}>
-				Compare provider capabilities
+				Compare providers
 				<ChevronDown size={20} aria-hidden="true" className={cn("shrink-0 text-[var(--ret-text-muted)] group-open/comparison:rotate-180")} />
 			</summary>
 			<div role="region" aria-label="Provider capability comparison" tabIndex={0} className={cn("overflow-x-auto border-t border-[var(--ret-border)] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ret-purple)]")}>
@@ -925,15 +920,13 @@ function ProviderPickStep({
 	return (
 		<div className={cn("space-y-5")}>
 			<div>
-				<p className={cn("text-sm text-[var(--ret-text-muted)]")}>Step 3 · Compute</p>
 				<h1 tabIndex={-1} className={cn("ret-display mt-1 scroll-mt-6 text-[30px] leading-tight outline-none")}>
 					Pick where it runs
 				</h1>
 				<p className={cn("mt-1 max-w-[60ch] text-base leading-relaxed text-[var(--ret-text-dim)]")}>
-					Choose the compute provider that will host your configured workspace. Connect its
-					account in the next step if needed. Storage, sleep, and recovery
-					capabilities differ by provider. The first launch also installs and
-					configures your chosen runtime.
+					Choose the provider that hosts your workspace. Storage, sleep and
+					recovery differ by provider. The first launch also installs and
+					configures your runtime.
 				</p>
 			</div>
 			<div className={cn("grid gap-3 sm:grid-cols-2")}>
@@ -1049,13 +1042,13 @@ function KeyStep({
 					Connect your accounts
 				</Heading>
 				<p className={cn("mt-1 max-w-[60ch] text-base leading-relaxed text-[var(--ret-text-dim)]")}>
-					Choose where your agent runs and how it reaches a model. Enter new keys or reuse keys on file. Your providers bill you directly for machine and model usage.
+					Choose where your agent runs and how it reaches a model. Enter new keys or keep the ones on file. Your providers bill you directly for compute and model usage.
 				</p>
 			</div>
 			{selectionOptions}
 			<div className={cn("grid items-start gap-5", connectOnly && "md:grid-cols-2")}>
 			<fieldset className={cn("min-w-0 space-y-4 rounded-lg border border-[var(--ret-border)] p-4 sm:p-5")}>
-			<legend className={cn("flex items-center gap-2 px-2 text-[18px] font-medium")}><Logo mark={providerLogoMark(provider)} size={24} /> Cloud provider</legend>
+			<legend className={cn("flex items-center gap-2 px-2 text-[18px] font-medium")}><Logo mark={providerLogoMark(provider)} size={24} /> Compute provider</legend>
 			<p className={cn("text-sm leading-relaxed text-[var(--ret-text-muted)]")}>{meta.keyHint}</p>
 			<label className={cn("flex flex-col gap-1.5")}>
 				<span className={cn("text-[14px] text-[var(--ret-text-muted)]")}>
@@ -1074,8 +1067,8 @@ function KeyStep({
 				/>
 				<span className={cn("text-[14px] text-[var(--ret-text-muted)]")}>
 					{hasKey
-						? "On file. Leave blank to keep the existing key."
-						: "Required to create the machine."}
+						? "A key is on file. Leave this blank to keep it."
+						: "You need this key to create the machine."}
 				</span>
 			</label>
 			{meta.secondaryFields?.map((f) => (
@@ -1096,10 +1089,10 @@ function KeyStep({
 			</fieldset>
 			{agentReqs.length > 0 ? (
 				<fieldset className={cn("min-w-0 space-y-4 rounded-lg border border-[var(--ret-border)] p-4 sm:p-5")}>
-					<legend className={cn("flex items-center gap-2 px-2 text-[18px] font-medium")}><KeyRound size={24} aria-hidden="true" className={cn("text-[var(--ret-purple)]")} /> AI connection · {AGENT_LABEL[agent]}</legend>
+					<legend className={cn("flex items-center gap-2 px-2 text-[18px] font-medium")}><KeyRound size={24} aria-hidden="true" className={cn("text-[var(--ret-purple)]")} /> Model key · {AGENT_LABEL[agent]}</legend>
 					{agentUsesRouter(agent) ? (
 						<>
-							<p className={cn("text-sm leading-6 text-[var(--ret-text-muted)]")}>{aiField ? "One compatible model connection is enough. Saved keys remain available for routing." : "Add at least one AI provider key below. You do not need all four."}</p>
+							<p className={cn("text-sm leading-6 text-[var(--ret-text-muted)]")}>{aiField ? "One compatible model key is enough. Saved keys stay available for routing." : "Add at least one model provider key below. You don't need all four."}</p>
 							{aiField && onAiFieldChange ? <label className={cn("flex flex-col gap-2 text-sm text-[var(--ret-text-muted)]")}>Key to add or replace
 								<select value={aiField} onChange={(event) => onAiFieldChange(event.target.value as OnboardingAiKeyField)} className={cn("min-h-11 rounded-md border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 text-base text-[var(--ret-text)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ret-purple)]")}>
 									{agentReqs.map((req) => <option key={req.field} value={req.field}>{req.label.replace(/ (API )?key.*$/, "")}</option>)}
@@ -1114,7 +1107,6 @@ function KeyStep({
 							<label key={req.field} className={cn("flex flex-col gap-1.5")}>
 								<span className={cn("text-[14px] text-[var(--ret-text-muted)]")}>
 									{req.label}
-									{req.required ? " *" : ""}
 								</span>
 								<input
 									type="password"
@@ -1129,10 +1121,10 @@ function KeyStep({
 								/>
 								<span className={cn("text-[14px] text-[var(--ret-text-muted)]")}>
 										{onFile
-										? "On file. Leave blank to keep."
+										? "A key is on file. Leave this blank to keep it."
 										: req.required
-											? "Required for automated setup."
-											: "Optional if another supported AI connection is available."}
+											? "Automated setup needs this key."
+											: "Optional when another supported model key is set."}
 									{req.signupUrl ? (
 										<>
 											{" "}
@@ -1152,8 +1144,8 @@ function KeyStep({
 					})}
 					{(agent === "claude-code" || agent === "codex") ? (
 						<p className={cn("text-[14px] text-[var(--ret-text-muted)]")}>
-							Subscription sign-in ({agent === "claude-code" ? "claude auth login" : "codex login"}) is
-							interactive. This setup requires an API key; you can sign in separately in the terminal after launch.
+							This setup needs an API key. Subscription sign-in is interactive.
+							Run {agent === "claude-code" ? "claude auth login" : "codex login"} in the terminal after launch.
 						</p>
 					) : null}
 				</fieldset>
@@ -1171,13 +1163,13 @@ function KeyStep({
 			</details>
 			{!agentCredsOk ? (
 				<p className={cn("text-[14px] text-[var(--ret-amber)]")}>
-					Add a supported AI provider key above before launching {AGENT_LABEL[agent]}.
+					Add a supported model key above to launch {AGENT_LABEL[agent]}.
 				</p>
 			) : null}
 			{provider === "vercel" && value.trim() && !substrateReady ? (
-				<p className={cn("text-[14px] text-[var(--ret-amber)]")}>A Vercel access token needs both a Team ID and a Project ID before launch.</p>
+				<p className={cn("text-[14px] text-[var(--ret-amber)]")}>A Vercel access token needs a Team ID and a Project ID before launch.</p>
 			) : null}
-			<p className={cn("flex items-start gap-2 text-sm leading-relaxed text-[var(--ret-text-muted)]")}><ShieldCheck size={18} aria-hidden="true" className={cn("mt-0.5 shrink-0")} />{connectOnly ? "New keys are sent when you choose Launch workspace, before provisioning. Blank fields preserve saved keys; key presence is not a provider validation." : "Launch saves these credentials before requesting a cloud workspace. Saved changes can remain if launch fails. Your providers bill you directly."}</p>
+			<p className={cn("flex items-start gap-2 text-sm leading-relaxed text-[var(--ret-text-muted)]")}><ShieldCheck size={18} aria-hidden="true" className={cn("mt-0.5 shrink-0")} />{connectOnly ? "New keys are saved when you choose Launch Workspace, before any compute is created. Blank fields keep saved keys. Saving a key does not check it with the provider." : "Launch saves these keys, then requests a workspace. Saved changes stay if the launch fails. Your providers bill you directly."}</p>
 			<div className={cn("flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ret-border)] pt-4")}>
 				<ReticleButton variant="ghost" size="md" onClick={onBack} disabled={busy}>
 					<ArrowLeft size={18} aria-hidden="true" /> Back
@@ -1189,9 +1181,9 @@ function KeyStep({
 					disabled={busy || !canProvision}
 				>
 					{busy ? (
-						<BrailleSpinner name="braille" label="Saving..." className={cn("text-sm")} />
+						<BrailleSpinner name="braille" label="Saving…" className={cn("text-sm")} />
 					) : (
-						<>{connectOnly ? "Continue to configuration" : "Launch workspace"} <ArrowRight size={18} aria-hidden="true" /></>
+						<>{connectOnly ? "Continue to Configuration" : "Launch Workspace"} <ArrowRight size={18} aria-hidden="true" /></>
 					)}
 				</ReticleButton>
 			</div>
@@ -1226,10 +1218,10 @@ function BootStep({
 	const isCliAgent = agent === "claude-code" || agent === "codex";
 	const machineReady = Boolean(machineId) || phase === "bootstrapping" || phase === "running" || done;
 	const steps = [
-		{ id: "create", label: "Save setup and queue launch", isDone: (phase !== null && phase !== "pending") || machineReady },
-		{ id: "machine", label: `Create ${PROVIDER_LABEL[provider]} workspace`, isDone: machineReady },
+		{ id: "create", label: "Save the setup and start the launch", isDone: (phase !== null && phase !== "pending") || machineReady },
+		{ id: "machine", label: `Create the ${PROVIDER_LABEL[provider]} machine`, isDone: machineReady },
 		{ id: "agent", label: `Prepare memory and configure ${AGENT_LABEL[agent]}`, isDone: done },
-		{ id: "ready", label: "Check runtime readiness", isDone: done },
+		{ id: "ready", label: "Confirm the runtime is ready", isDone: done },
 	];
 	return (
 		<div className={cn("space-y-5")}>
@@ -1239,23 +1231,23 @@ function BootStep({
 				</Heading>
 				<p className={cn("mt-1 max-w-[60ch] text-base leading-relaxed text-[var(--ret-text-dim)]")}>
 					{done
-						? "Launch completed. Open the Console to run your first task, then inspect your configuration and selected tools."
+						? "Launch finished. Open the Console to run your first task."
 						: isCliAgent
-							? `Creating a ${PROVIDER_LABEL[provider]} machine, preparing your memory, and configuring the native ${AGENT_LABEL[agent]} CLI. Selected tools may need additional setup.`
-							: `Creating a ${PROVIDER_LABEL[provider]} machine, preparing your memory, and connecting ${AGENT_LABEL[agent]} to your chosen AI provider. Selected tools may need additional setup.`}
+							? `Creating a ${PROVIDER_LABEL[provider]} machine, preparing memory and configuring the native ${AGENT_LABEL[agent]} CLI. Selected tools may need additional setup.`
+							: `Creating a ${PROVIDER_LABEL[provider]} machine, preparing memory and connecting ${AGENT_LABEL[agent]} to your model provider. Selected tools may need additional setup.`}
 				</p>
 			</div>
 
 			{error ? (
 				<ReticleFrame className={cn("border-[var(--ret-red)]/50 bg-[var(--ret-red)]/5 p-3")}>
 					<p role="alert" className={cn("break-words text-sm leading-relaxed text-[var(--ret-red)]")}>{error}</p>
-					<p className={cn("mt-3 text-sm leading-6 text-[var(--ret-text-muted)]")}>A failed launch can still leave saved settings or created compute. Retry keeps the same setup identity. Check Machines before starting a separate setup.</p>
+					<p className={cn("mt-3 text-sm leading-6 text-[var(--ret-text-muted)]")}>A failed launch can leave saved settings or a created machine behind. Retry reuses the same setup. Check Workspaces before you start a new one.</p>
 					<div className={cn("mt-2 flex gap-2")}>
 						<ReticleButton variant="secondary" size="sm" onClick={onRetry} disabled={busy}>
 							Retry
 						</ReticleButton>
 						<ReticleButton variant="ghost" size="sm" onClick={onBack} disabled={busy}>
-							Edit setup
+							Edit Setup
 						</ReticleButton>
 					</div>
 				</ReticleFrame>
@@ -1312,7 +1304,7 @@ function BootStep({
 				</p>
 			) : (
 				<p className={cn("text-[14px] text-[var(--ret-text-muted)]")}>
-					{busy ? <><BrailleSpinner /> Waiting for the machine to be created…</> : "No machine ID is available yet."}
+					{busy ? <><BrailleSpinner /> Creating the machine…</> : "No machine ID is available yet."}
 				</p>
 			)}
 
@@ -1326,10 +1318,10 @@ function BootStep({
 			{machineId ? <BootTranscript active={busy && !done} machineId={machineId} maxHeight={280} /> : null}
 			{done && machineId ? <div className={cn("space-y-5")}>
 				<div className={cn("flex flex-wrap gap-3")}>
-					<ReticleButton as="a" href={onboardingWorkspaceUrl(machineId)} variant="primary" size="md">Open this workspace <ArrowRight size={18} aria-hidden="true" /></ReticleButton>
-					<ReticleButton as="a" href="/dashboard/machines" variant="secondary" size="md">Manage compute</ReticleButton>
+					<ReticleButton as="a" href={onboardingWorkspaceUrl(machineId)} variant="primary" size="md">Open Workspace <ArrowRight size={18} aria-hidden="true" /></ReticleButton>
+					<ReticleButton as="a" href="/dashboard/machines" variant="secondary" size="md">Open Workspaces</ReticleButton>
 				</div>
-				<p className={cn("text-sm leading-6 text-[var(--ret-text-muted)]")}>Start with “List the files in the current directory.” Check selected tools before using them. Use Machines to stop or destroy unused compute; saved files and running-process behavior vary by provider.</p>
+				<p className={cn("text-sm leading-6 text-[var(--ret-text-muted)]")}>For a first task, try “List the files in the current directory.” Check selected tools before you use them. Stop or destroy unused machines from the Workspaces page. Providers differ in what a stop keeps.</p>
 				<QuickstartGuide />
 			</div> : null}
 		</div>
@@ -1363,7 +1355,7 @@ function RigPreview({
 				<Heading className={cn("text-xl font-medium tracking-tight")}>Your agent setup</Heading>
 				{bootPhase ? (
 					<ReticleBadge className={cn("text-[13px]")} variant={bootDone ? "success" : "warning"}>
-						{bootDone ? "ready" : bootPhase}
+						{bootDone ? "Ready" : bootPhase}
 					</ReticleBadge>
 				) : null}
 			</div>
@@ -1392,17 +1384,17 @@ function RigPreview({
 				<div className={cn("flex items-center gap-2 border-b border-[var(--ret-border)] px-4 py-2")}>
 					<PresetBrand brand={preset?.brand} size={20} />
 					<p className={cn("text-[14px] text-[var(--ret-text-muted)]")}>
-						Memory preset
+						Starting setup
 					</p>
 				</div>
 				<div className={cn("px-4 py-3")}>
 					<p className={cn("text-lg font-medium text-[var(--ret-text)]")}>
-						{preset ? preset.name : "Blank start"}
+						{preset ? preset.name : "Start blank"}
 					</p>
 					<p className={cn("mt-0.5 text-[14px] text-[var(--ret-text-dim)]")}>
 						{preset
 							? preset.description
-							: "No specialist preset selected. The bundled Registry catalog remains available."}
+							: "This setup starts with basic instructions. The bundled Registry catalog remains available."}
 					</p>
 				</div>
 			</ReticleFrame>

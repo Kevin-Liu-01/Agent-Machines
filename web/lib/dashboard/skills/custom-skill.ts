@@ -111,10 +111,10 @@ async function fetchText(url: string, maxBytes: number): Promise<string> {
 		headers: { Accept: "text/plain, text/html, text/markdown, */*" },
 		signal: AbortSignal.timeout(15_000),
 	});
-	if (!res.ok) throw new Error(`fetch failed (${res.status}) for ${url}`);
+	if (!res.ok) throw new Error(`Could not fetch ${url}. The server returned HTTP ${res.status}.`);
 	const buf = await res.arrayBuffer();
 	if (buf.byteLength > maxBytes) {
-		throw new Error(`content too large (${buf.byteLength} bytes, max ${maxBytes})`);
+		throw new Error(`The content is ${buf.byteLength} bytes. The limit is ${maxBytes} bytes.`);
 	}
 	return new TextDecoder("utf-8", { fatal: false }).decode(buf);
 }
@@ -176,15 +176,15 @@ async function fetchSkillMarkdownFromUrl(url: string): Promise<string> {
 		const items = await githubRepoAdapter.search({ query: url, limit: 5 });
 		const skill = items.find((i) => i.kind === "skill");
 		if (!skill?.homepage) {
-			throw new Error("No SKILL.md found in that GitHub repo");
+			throw new Error("That GitHub repository has no SKILL.md file.");
 		}
 		const rawSkillUrl = githubTreeToRawSkillMd(skill.homepage);
 		if (!rawSkillUrl) {
-			throw new Error("Could not resolve SKILL.md path in that repository");
+			throw new Error("Could not find the SKILL.md path in that repository.");
 		}
 		return fetchText(rawSkillUrl, MAX_SKILL_BYTES);
 	}
-	throw new Error("URL must be a direct SKILL.md link or a GitHub repository with SKILL.md files");
+	throw new Error("Use a direct SKILL.md link or a GitHub repository that contains SKILL.md files.");
 }
 
 async function absorbUrlToMarkdown(url: string): Promise<string> {
@@ -192,7 +192,7 @@ async function absorbUrlToMarkdown(url: string): Promise<string> {
 	const looksHtml = /<\/?[a-z][\s\S]*>/i.test(text.slice(0, 500));
 	const body = looksHtml ? stripHtml(text) : text.trim();
 	if (body.length < 40) {
-		throw new Error("Could not extract enough text from that URL");
+		throw new Error("Could not read enough text from that URL.");
 	}
 	return [
 		`# Absorbed reference`,
@@ -210,10 +210,10 @@ async function absorbUrlToMarkdown(url: string): Promise<string> {
 export async function resolveSkillInput(input: ResolveSkillInput): Promise<ResolvedSkill> {
 	if (input.mode === "paste") {
 		const raw = input.content?.trim();
-		if (!raw) throw new Error("Paste SKILL.md content or markdown body");
+		if (!raw) throw new Error("Paste SKILL.md content or a Markdown body.");
 		const slug = slugifySkill(input.slug ?? input.name ?? "custom-skill");
 		if (!isValidSkillSlug(slug)) {
-			throw new Error("Invalid slug — use lowercase letters, numbers, and hyphens");
+			throw new Error("Use only lowercase letters, numbers and hyphens in the slug.");
 		}
 		const parsed = parseSkillFrontmatter(raw);
 		const content = ensureSkillMarkdown(raw, {
@@ -232,12 +232,12 @@ export async function resolveSkillInput(input: ResolveSkillInput): Promise<Resol
 	}
 
 	const url = input.url?.trim();
-	if (!url) throw new Error("URL is required");
+	if (!url) throw new Error("Enter a URL.");
 
 	try {
 		new URL(url);
 	} catch {
-		throw new Error("Invalid URL");
+		throw new Error("Enter a valid URL.");
 	}
 
 	if (input.mode === "url") {
@@ -245,7 +245,7 @@ export async function resolveSkillInput(input: ResolveSkillInput): Promise<Resol
 		const parsed = parseSkillFrontmatter(markdown);
 		const slug = slugifySkill(input.slug ?? parsed.name ?? url.split("/").pop() ?? "imported");
 		if (!isValidSkillSlug(slug)) {
-			throw new Error("Could not derive a valid slug — provide one explicitly");
+			throw new Error("Could not make a slug from this URL. Enter one.");
 		}
 		const content = ensureSkillMarkdown(markdown, {
 			slug,
@@ -267,7 +267,7 @@ export async function resolveSkillInput(input: ResolveSkillInput): Promise<Resol
 	const absorbed = await absorbUrlToMarkdown(url);
 	const slug = slugifySkill(input.slug ?? new URL(url).hostname.replace(/\./g, "-"));
 	if (!isValidSkillSlug(slug)) {
-		throw new Error("Invalid slug — provide a short name");
+		throw new Error("Could not make a slug from this URL. Enter a short one.");
 	}
 	const content = ensureSkillMarkdown(absorbed, {
 		slug,

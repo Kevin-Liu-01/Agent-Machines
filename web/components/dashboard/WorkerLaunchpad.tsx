@@ -25,7 +25,7 @@ const RUNTIMES: ReadonlyArray<{
 }> = [
 	{ id: "claude-code", detail: "Anthropic's coding CLI in your configured workspace." },
 	{ id: "codex", detail: "OpenAI's coding CLI with its native configuration." },
-	{ id: "hermes", detail: "A runtime with memory files, tools, and optional schedules." },
+	{ id: "hermes", detail: "A runtime with memory files, tools and optional schedules." },
 	{ id: "openclaw", detail: "A runtime with its own tool and workspace configuration." },
 ];
 
@@ -33,10 +33,10 @@ const SANDBOXES: ReadonlyArray<{
 	id: ProviderKind;
 	detail: string;
 }> = [
-	{ id: "e2b", detail: "Fast pause and resume for focused agent work." },
-	{ id: "sprites", detail: "Persistent Linux with auto-sleep and quick wake." },
-	{ id: "vercel", detail: "Snapshot-backed Firecracker sandboxes." },
-	{ id: "daytona", detail: "Linux sandboxes with stop/start and persistent files." },
+	{ id: "e2b", detail: "Linux sandboxes with pause and resume." },
+	{ id: "sprites", detail: "Persistent Linux sandboxes that sleep when idle and wake on use." },
+	{ id: "vercel", detail: "Firecracker microVMs with filesystem snapshots. Processes restart on resume." },
+	{ id: "daytona", detail: "Linux sandboxes. Stop and start keep the filesystem." },
 ];
 
 export function WorkerLaunchpad() {
@@ -57,7 +57,7 @@ export function WorkerLaunchpad() {
 		setError(null);
 		if (!runtime || !config) return;
 		if (!config.providers[target]?.configured) {
-			setError(`Add ${PROVIDER_LABEL[target]} credentials in Settings, then click it again.`);
+			setError(`Add ${PROVIDER_LABEL[target]} credentials in Settings, then try again.`);
 			return;
 		}
 		if (credentialVerdict && !credentialVerdict.ok) {
@@ -84,14 +84,14 @@ export function WorkerLaunchpad() {
 				error?: string;
 			};
 			if (!response.ok || !body.worker?.id || !body.operation?.id) {
-				throw new Error(body.message ?? body.error ?? `Launch failed (HTTP ${response.status}).`);
+				throw new Error(body.message ?? body.error ?? `Could not launch the workspace (HTTP ${response.status}). Try again.`);
 			}
 			router.push(
 				`/dashboard/workers/${encodeURIComponent(body.worker.id)}?launch=${encodeURIComponent(body.operation.id)}`,
 			);
 			router.refresh();
 		} catch (cause) {
-			setError(cause instanceof Error ? cause.message : "Worker launch failed.");
+			setError(cause instanceof Error ? cause.message : "Could not launch the workspace. Try again.");
 			setBusy(false);
 		}
 	}
@@ -100,7 +100,6 @@ export function WorkerLaunchpad() {
 		<ReticleFrame className="overflow-hidden rounded-lg bg-[var(--ret-bg)]">
 			<div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ret-border)] px-4 py-3">
 				<h2 id="launch-workspace-title" className="flex items-center gap-2 text-lg font-medium tracking-tight"><CloudCog size={20} aria-hidden="true" className="text-[var(--ret-purple)]" />Launch a workspace</h2>
-				<span className="text-xs text-[var(--ret-text-muted)]">Your accounts. Your compute.</span>
 			</div>
 			<div className="grid gap-5 p-4 md:grid-cols-2">
 				<fieldset className="min-w-0">
@@ -131,12 +130,12 @@ export function WorkerLaunchpad() {
 				</div>
 				<button type="button" disabled={busy || !runtime || !sandbox || !config?.providers[sandbox]?.configured || !credentialVerdict?.ok} onClick={() => { if (sandbox) void launch(sandbox); }}
 					className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-[var(--ret-text)] px-4 text-sm font-medium text-[var(--ret-bg)] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40">
-					{busy ? <LoaderCircle size={16} aria-hidden="true" /> : <ArrowRight size={16} aria-hidden="true" />}{busy ? "Launching workspace…" : "Launch workspace"}
+					{busy ? <LoaderCircle size={16} aria-hidden="true" /> : <ArrowRight size={16} aria-hidden="true" />}{busy ? "Launching…" : "Launch Workspace"}
 				</button>
 			</div>
 			<div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-[var(--ret-border)] px-4 py-2 text-xs text-[var(--ret-text-muted)]">
-				<Link href="/dashboard/settings" className="min-h-8 content-center hover:underline focus-visible:outline-2">Model &amp; provider credentials</Link>
-				<Link href="/dashboard/agents" className="min-h-8 content-center hover:underline focus-visible:outline-2">Save a template-based setup first</Link>
+				<Link href="/dashboard/settings" className="min-h-8 content-center hover:underline focus-visible:outline-2">Model and provider keys</Link>
+				<Link href="/dashboard/agents" className="min-h-8 content-center hover:underline focus-visible:outline-2">Start from a template</Link>
 			</div>
 			{error ? <div role="alert" className="border-t border-[var(--ret-red)]/30 px-4 py-3 text-sm leading-6 text-[var(--ret-red)]">{error} <Link href="/dashboard/settings" className="underline focus-visible:outline-2">Open Settings</Link></div> : null}
 		</ReticleFrame>

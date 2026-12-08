@@ -11,6 +11,7 @@ import { deletionStorageWarning } from "@/lib/dashboard/deletion-warning";
 import { getProvider } from "@/lib/providers";
 import {
 	AGENT_KINDS,
+	AGENT_LABEL,
 	PROVIDER_KINDS,
 	type AgentKind,
 	type ProviderKind,
@@ -70,14 +71,14 @@ export async function PATCH(request: Request, context: Ctx): Promise<Response> {
 	const current = await controlPlane.store.getWorker(id);
 	if (!current) return Response.json({ error: "not_found" }, { status: 404 });
 	if (current.desiredState === "deleted" || current.status.phase === "deleting" || current.status.phase === "deleted") {
-		return Response.json({ error: "worker_deleted", message: "Deleted Workers cannot be reactivated by an update." }, { status: 409 });
+		return Response.json({ error: "worker_deleted", message: "This Worker is deleted. An update cannot restore it." }, { status: 409 });
 	}
 	if (isRemovedDedalusRouter(body.gatewayProfileId)) {
 		return Response.json(
 			{
 				error: "unsupported_gateway",
 				message:
-					"Dedalus providers and model gateways are retired. Choose a configured model upstream.",
+					"Dedalus providers and model gateways are retired. Choose another model route.",
 			},
 			{ status: 400 },
 		);
@@ -112,7 +113,7 @@ export async function PATCH(request: Request, context: Ctx): Promise<Response> {
 			model = initialWorkerModel(nextRuntime, endpoint, explicitModel, current.spec.model);
 			if (explicitModel && (nextRuntime === "claude-code" || nextRuntime === "codex")
 				&& model !== modelForEndpoint(explicitModel, endpoint)) {
-				throw new Error(`Choose a model supported by ${nextRuntime}.`);
+				throw new Error(`Choose a model that ${AGENT_LABEL[nextRuntime]} supports.`);
 			}
 		} catch (error) {
 			return Response.json({ error: "model_required", message: error instanceof Error ? error.message : "Choose a model for this endpoint." }, { status: 400 });

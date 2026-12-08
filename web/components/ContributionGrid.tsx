@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { Logo, type Mark } from "@/components/Logo";
-import { Activity, CalendarDays, History, MousePointerClick, Plus, X } from "@/components/ui/icons";
+import { Activity, Plus, X } from "@/components/ui/icons";
 import {
 	ServiceIcon,
 	SERVICE_LABEL,
@@ -13,7 +13,7 @@ import {
 import { ToolIcon } from "@/components/ToolIcon";
 import { HeatmapGridCell, HeatmapGridSlot, heatmapGridStyle } from "@/components/heatmap/HeatmapGridCell";
 import { cn } from "@/lib/cn";
-import { LANDING_BODY, LANDING_EYEBROW, LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, LANDING_TITLE } from "@/lib/marketing/layout";
+import { LANDING_BODY, LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, LANDING_TITLE } from "@/lib/marketing/layout";
 import {
 	generateContributionGrid,
 	type ContributionDay,
@@ -371,16 +371,14 @@ export function ContributionGrid() {
 		<section aria-labelledby="contribution-title" className={cn(LANDING_INSET, LANDING_SECTION_SPACE, "space-y-8 bg-[var(--ret-bg)]")}>
 			<header className={cn(LANDING_SPLIT, "items-end")}>
 				<div>
-					<p className={cn(LANDING_EYEBROW)}><History className={cn("h-4 w-4")} aria-hidden="true" />Sample history</p>
-					<h2 id="contribution-title" className={cn(LANDING_TITLE)}>A history you can inspect.</h2>
+					<h2 id="contribution-title" className={cn(LANDING_TITLE)}>See what your agents did each day.</h2>
 				</div>
 				<p className={cn(LANDING_BODY, "max-w-xl")}>
-					Explore six months of generated activity. This is sample data, not your Workers’ history, live uptime, or benchmark results.
+					This calendar shows six months of sample activity. Pick a day to see its events.
 				</p>
 			</header>
 			<div className={cn("flex flex-wrap items-center justify-between gap-4")}>
 				<div className={cn("flex flex-wrap items-center gap-x-4 gap-y-2 text-sm")}>
-					<span className={cn("flex items-center gap-2 font-medium text-[var(--ret-text)]")}><CalendarDays className={cn("h-4 w-4")} aria-hidden="true" />Six-month sample</span>
 					<span className={cn("tabular-nums text-[var(--ret-text-muted)]")}>{totalActive} active days</span>
 				</div>
 				{hasFilter ? (
@@ -388,17 +386,11 @@ export function ContributionGrid() {
 						type="button"
 						onClick={clearFilters}
 						className={cn("flex min-h-10 items-center gap-2 rounded-sm bg-[var(--ret-purple-glow)] px-3 py-2 text-sm text-[var(--ret-purple)] hover:bg-[var(--ret-purple)]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ret-purple)]")}
-						title="Clear filter"
 					>
-						Clear filter: {filterLabel}
+						Clear Filter: {filterLabel}
 						<X className={cn("h-4 w-4")} aria-hidden="true" />
 					</button>
-				) : (
-					<p className={cn("flex items-center gap-2 text-sm text-[var(--ret-text-muted)]")}>
-						<MousePointerClick className={cn("h-4 w-4 shrink-0")} aria-hidden="true" />
-						Choose a day, or filter the activity below.
-					</p>
-				)}
+				) : null}
 			</div>
 
 			{/* Main body: grid left, day detail right */}
@@ -485,7 +477,7 @@ export function ContributionGrid() {
 										onClick={() => setBrandFilter(null)}
 										className={cn("flex min-h-10 items-center gap-2 rounded-sm px-2 text-sm text-[var(--ret-purple)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ret-purple)]")}
 									>
-										Clear service filter <X className={cn("h-4 w-4")} aria-hidden="true" />
+										Clear Service Filter <X className={cn("h-4 w-4")} aria-hidden="true" />
 									</button>
 								) : null}
 							</div>
@@ -538,7 +530,7 @@ function DayDetail({ day }: { day: ContributionDay }) {
 			</div>
 			{day.events.length === 0 ? (
 				<p className={cn("text-base leading-7 text-[var(--ret-text-dim)]")}>
-					No activity in this sample day.
+					No activity on this day.
 				</p>
 			) : (
 				<ul className={cn("flex flex-col gap-5")}>
@@ -547,9 +539,6 @@ function DayDetail({ day }: { day: ContributionDay }) {
 					))}
 				</ul>
 			)}
-			<p className={cn("mt-auto border-t border-[var(--ret-border)]/40 pt-4 text-sm leading-6 text-[var(--ret-text-muted)]")}>
-				Hover to preview a sample day, or select one to inspect its events.
-			</p>
 		</aside>
 	);
 }

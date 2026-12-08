@@ -32,6 +32,7 @@ import {
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
+import { bootstrapPhaseLabel } from "@/components/dashboard/BootstrapPhaseBadge";
 import { DashboardPageBody } from "@/components/dashboard/DashboardPageBody";
 import { InteractiveConsole, prefetchXterm } from "@/components/dashboard/InteractiveConsole";
 import { PageHeader } from "@/components/dashboard/PageHeader";
@@ -63,6 +64,7 @@ import {
 	AGENT_LABEL,
 	PROVIDER_LABEL,
 	type AgentKind,
+	type BootstrapState,
 	type MachineSpec,
 } from "@/lib/user-config/schema";
 
@@ -129,12 +131,10 @@ type SnapshotState = {
 type AgentRuntimeProfile = {
 	kind: AgentKind;
 	label: string;
-	mode: string;
 	home: string;
 	configPath: string;
 	entrypoint: string;
 	routesThroughGateway: boolean;
-	observes: string;
 };
 
 type SurfaceTone = "good" | "warn" | "muted";
@@ -172,42 +172,34 @@ const AGENT_RUNTIME_PROFILES: Record<AgentKind, AgentRuntimeProfile> = {
 	hermes: {
 		kind: "hermes",
 		label: AGENT_LABEL.hermes,
-		mode: "memory runtime",
 		home: "~/.agent-machines",
 		configPath: "~/.agent-machines/config.yaml",
 		entrypoint: "hermes chat",
 		routesThroughGateway: true,
-		observes: "memory, cron, MCP",
 	},
 	openclaw: {
 		kind: "openclaw",
 		label: AGENT_LABEL.openclaw,
-		mode: "computer-use runtime",
 		home: "~/.openclaw",
 		configPath: "~/.openclaw/config.json",
 		entrypoint: "openclaw chat",
 		routesThroughGateway: true,
-		observes: "browser, shell, vision",
 	},
 	"claude-code": {
 		kind: "claude-code",
 		label: AGENT_LABEL["claude-code"],
-		mode: "native coding CLI",
 		home: "~/.claude",
 		configPath: "~/.claude/settings.json",
 		entrypoint: "claude",
 		routesThroughGateway: false,
-		observes: "repo, shell, edits",
 	},
 	codex: {
 		kind: "codex",
 		label: AGENT_LABEL.codex,
-		mode: "native task CLI",
 		home: "~/.codex",
 		configPath: "~/.codex/config.toml",
 		entrypoint: "codex",
 		routesThroughGateway: false,
-		observes: "tasks, sandbox, CI",
 	},
 };
 
@@ -246,19 +238,19 @@ async function waitForBootstrapReady(
 		});
 		const body = (await response.json().catch(() => ({}))) as BootstrapPollResponse;
 		if (!response.ok || body.ok === false) {
-			throw new Error(body.message ?? body.error ?? `HTTP ${response.status}`);
+			throw new Error(body.message ?? body.error ?? `Could not read the setup status. HTTP ${response.status}.`);
 		}
 		const state = body.machine?.bootstrapState;
 		if (state) {
 			onState(state);
 			if (state.phase === "succeeded") return;
 			if (state.phase === "failed") {
-				throw new Error(state.lastError ?? "bootstrap failed");
+				throw new Error(state.lastError ?? "Runtime setup failed. Rerun setup to try again.");
 			}
 		}
 		await sleep(BOOTSTRAP_POLL_MS);
 	}
-	throw new Error("bootstrap did not finish in time");
+	throw new Error("Runtime setup did not finish in time. Rerun setup to try again.");
 }
 
 export function AgentViewScreen() {
@@ -338,20 +330,20 @@ export function AgentViewScreen() {
 						next.machineRawPhase = live?.rawPhase ?? live?.state ?? "unknown";
 						next.machineError = live?.lastError ?? live?.error ?? null;
 					} else if (machineRes.status === "rejected") {
-						next.machineError = machineRes.reason instanceof Error ? machineRes.reason.message : "machine fetch failed";
+						next.machineError = machineRes.reason instanceof Error ? machineRes.reason.message : "Could not read the machine status.";
 					}
 
 					if (gatewayRes.status === "fulfilled") {
 						const gateway = gatewayRes.value;
 						if ("status" in gateway && "latencyMs" in gateway) {
 							next.gateway = gateway;
-							next.gatewayError = gateway.ok ? null : gateway.error ?? "gateway failed";
+							next.gatewayError = gateway.ok ? null : gateway.error ?? "Gateway check failed.";
 						} else {
 							next.gateway = null;
-							next.gatewayError = gateway.message ?? gateway.error ?? "gateway unavailable";
+							next.gatewayError = gateway.message ?? gateway.error ?? "Gateway unavailable.";
 						}
 					} else {
-						next.gatewayError = gatewayRes.reason instanceof Error ? gatewayRes.reason.message : "gateway fetch failed";
+						next.gatewayError = gatewayRes.reason instanceof Error ? gatewayRes.reason.message : "Could not reach the gateway.";
 					}
 
 					if (logsRes.status === "fulfilled" && logsRes.value.ok) {
@@ -374,13 +366,13 @@ export function AgentViewScreen() {
 							next.introspectionError =
 								introspectionRes.value.message ??
 								introspectionRes.value.error ??
-								"introspection failed";
+								"Could not read the agent state.";
 						}
 					} else if (introspectionRes.status === "rejected") {
 						next.introspectionError =
 							introspectionRes.reason instanceof Error
 								? introspectionRes.reason.message
-								: "introspection failed";
+								: "Could not read the agent state.";
 					}
 
 					return next;
@@ -394,7 +386,7 @@ export function AgentViewScreen() {
 	);
 
 	const collectUsage = useCallback(async () => {
-		setCollectState({ status: "running", message: "collecting now" });
+		setCollectState({ status: "running", message: "Sampling usage" });
 		try {
 			const response = await fetch("/api/dashboard/metrics/collect", {
 				method: "POST",
@@ -410,13 +402,13 @@ export function AgentViewScreen() {
 			if (!response.ok || body.ok === false) {
 				setCollectState({
 					status: "warn",
-					message: body.message ?? body.error ?? `collect failed: HTTP ${response.status}`,
+					message: body.message ?? body.error ?? `Could not sample usage. HTTP ${response.status}.`,
 				});
 				return;
 			}
 			setCollectState({
 				status: "ok",
-				message: "usage sample stored",
+				message: "Usage sampled",
 				collected: body.collected ?? 0,
 				transitions: body.transitions ?? 0,
 			});
@@ -424,7 +416,7 @@ export function AgentViewScreen() {
 		} catch (err) {
 			setCollectState({
 				status: "warn",
-				message: err instanceof Error ? err.message : "collect failed",
+				message: err instanceof Error ? err.message : "Could not sample usage.",
 			});
 		}
 	}, [loadSnapshot]);
@@ -450,12 +442,12 @@ export function AgentViewScreen() {
 				if (isActive) {
 					markLaunchStep("activate", {
 						status: "skipped",
-						detail: "already active",
+						detail: "Already the active machine",
 					});
 				} else {
 					markLaunchStep("activate", {
 						status: "running",
-						detail: "setting active machine",
+						detail: "Setting the active machine",
 					});
 					await fetchJson<MutateRouteResponse>(
 						`/api/dashboard/machines/${encodeURIComponent(machineId)}`,
@@ -467,13 +459,13 @@ export function AgentViewScreen() {
 					);
 					markLaunchStep("activate", {
 						status: "done",
-						detail: "active for this session",
+						detail: "Now the active machine",
 					});
 				}
 
 				markLaunchStep("wake", {
 					status: "running",
-					detail: "waking provider machine",
+					detail: "Waking the machine",
 				});
 				const wake = await fetchJson<WakeRouteResponse>(
 					`/api/dashboard/machines/${encodeURIComponent(machineId)}/wake`,
@@ -488,28 +480,28 @@ export function AgentViewScreen() {
 						wake.summary?.phase ??
 						wake.summary?.state ??
 						wake.summary?.rawPhase ??
-						"awake",
+						"Awake",
 				});
 
 				markLaunchStep("terminal", {
 					status: "running",
-					detail: "attaching live console",
+					detail: "Opening the console",
 				});
 				setConsoleVisible(true);
 				setConsoleNonce((value) => value + 1);
 				markLaunchStep("terminal", {
 					status: "done",
-					detail: "tmux console mounting",
+					detail: "Console open",
 				});
 
 				if (shouldBootstrap || wake.needsBootstrap) {
 					markLaunchStep("bootstrap", {
 						status: "running",
 						detail: forceBootstrap
-							? "repairing runtime"
+							? "Rerunning setup"
 							: runtimeProfile.routesThroughGateway
-								? "starting gateway"
-								: "checking runtime",
+								? "Starting the gateway"
+								: "Checking the runtime",
 					});
 					await fetchJson<MutateRouteResponse>("/api/dashboard/admin/bootstrap", {
 						method: "POST",
@@ -524,22 +516,22 @@ export function AgentViewScreen() {
 						markLaunchStep("bootstrap", {
 							status: "running",
 							detail: state.current
-								? `installing · ${state.current}`
+								? `Step: ${state.current}`
 								: state.phase === "running"
-									? "installing runtime"
-									: "queued runtime install",
+									? "Installing the runtime"
+									: "Runtime install queued",
 						});
 					});
 					markLaunchStep("bootstrap", {
 						status: "done",
-						detail: "runtime ready",
+						detail: "Runtime ready",
 					});
 				} else {
 					markLaunchStep("bootstrap", {
 						status: "skipped",
 						detail: runtimeProfile.routesThroughGateway
-							? "gateway current"
-							: "runtime current",
+							? "Gateway already set up"
+							: "Runtime already set up",
 					});
 				}
 
@@ -547,14 +539,14 @@ export function AgentViewScreen() {
 				markLaunchStep("agent", {
 					status: hasCli ? "done" : "skipped",
 					detail: launchCommand
-						? `queued ${agentLabel(machine.agentKind)}`
-						: "no interactive cli",
+						? `${agentLabel(machine.agentKind)} starts in the console`
+						: "No interactive CLI",
 				});
 
 				void loadSnapshot({ includeIntrospection: true });
 				void collectUsage();
 			} catch (err) {
-				const message = err instanceof Error ? err.message : "launch failed";
+				const message = err instanceof Error ? err.message : "Could not start the agent.";
 				setLaunchError(message);
 				setLaunchSteps((current) =>
 					current.map((step) =>
@@ -606,7 +598,7 @@ export function AgentViewScreen() {
 
 	const usageTotals = useMemo(() => usageSummary(snapshot.usage), [snapshot.usage]);
 	const agentName = machine ? AGENT_LABEL[machine.agentKind] : "Agent";
-	const state = snapshot.machineState ?? "loading";
+	const state = snapshot.machineState ?? "Unknown";
 	const gatewayOk = Boolean(snapshot.gateway?.ok);
 	const logStatus = snapshot.logs?.status ?? "live";
 
@@ -620,29 +612,31 @@ export function AgentViewScreen() {
 	const detectedAgentLabel =
 		detectedAgent && detectedAgent !== "unknown"
 			? agentLabel(detectedAgent)
-			: "unknown";
+			: "Unknown";
 	const activeModel = snapshot.gateway?.model ?? snapshot.introspection?.model ?? machine.model;
 	const routeValue = gatewayOk
 		? `${snapshot.gateway?.latencyMs ?? 0}ms`
 		: runtimeProfile.routesThroughGateway
-			? "check"
-			: "direct";
+			? "Not ready"
+			: "Not used";
 	const routeTone = gatewayOk
 		? "good"
 		: runtimeProfile.routesThroughGateway
 			? "warn"
 			: "muted";
 	const routeFootnote = gatewayOk
-		? (snapshot.gateway?.apiHost ?? "gateway ready")
+		? (snapshot.gateway?.apiHost ?? "Gateway ready")
 		: runtimeProfile.routesThroughGateway
-			? (snapshot.gatewayError ?? "not probed")
-			: `${agentDisplay} uses native CLI`;
+			? (snapshot.gatewayError ?? "Not checked yet")
+			: `${agentDisplay} does not use the gateway`;
+	const logsValue = snapshot.logs ? `${snapshot.logs.lines.length} lines` : "Unknown";
+	const logsFootnote = snapshot.logs?.message ?? `${snapshot.logs?.files.length ?? 0} files`;
 	const observabilitySurfaces: ObservabilitySurface[] = [
 		{
 			icon: <Bot size={14} />,
 			label: "Configured",
 			value: agentDisplay,
-			detail: `${runtimeProfile.mode} · ${runtimeProfile.observes}`,
+			detail: runtimeProfile.home,
 			tone: "good" as const,
 		},
 		{
@@ -657,32 +651,11 @@ export function AgentViewScreen() {
 					: "muted",
 		},
 		{
-			icon: <Wifi size={14} />,
-			label: "Gateway",
-			value: routeValue,
-			detail: routeFootnote,
-			tone: routeTone,
-		},
-		{
 			icon: <Terminal size={14} />,
 			label: "Terminal",
-			value: launchCommand ? "ready" : "manual",
+			value: launchCommand ? "Ready" : "Manual",
 			detail: launchCommand ?? runtimeProfile.entrypoint,
 			tone: launchCommand ? "good" : "muted",
-		},
-		{
-			icon: <Gauge size={14} />,
-			label: "Usage",
-			value: usageTotals.active,
-			detail: collectFootnote(collectState),
-			tone: usageTotals.hasUsage ? "good" : "muted",
-		},
-		{
-			icon: <ScrollText size={14} />,
-			label: "Logs",
-			value: snapshot.logs ? `${snapshot.logs.lines.length} lines` : "loading",
-			detail: snapshot.logs?.message ?? `${snapshot.logs?.files.length ?? 0} files`,
-			tone: logStatus === "degraded" ? "warn" : "good",
 		},
 	];
 
@@ -690,9 +663,8 @@ export function AgentViewScreen() {
 		<div className="flex flex-col">
 			<PageHeader
 				artSlug="machines"
-				kicker={`OBSERVABILITY -- ${machine.name}`}
-				title={`${agentName} runtime view`}
-				description="Inspect this Worker's runtime, memory, logs, and execution evidence."
+				title={agentName}
+				description="Start the agent and check its gateway, usage and logs on this machine."
 				right={
 					<div className="flex flex-wrap items-center gap-2">
 						<ReticleButton
@@ -775,9 +747,9 @@ export function AgentViewScreen() {
 					<SignalTile
 						icon={<Terminal size={14} />}
 						label="Logs"
-						value={snapshot.logs ? `${snapshot.logs.lines.length} lines` : "loading"}
+						value={logsValue}
 						tone={logStatus === "degraded" ? "warn" : "good"}
-						footnote={snapshot.logs?.message ?? `${snapshot.logs?.files.length ?? 0} files`}
+						footnote={logsFootnote}
 						loading={loading && !snapshot.logs}
 					/>
 				</div>
@@ -807,28 +779,10 @@ export function AgentViewScreen() {
 					onRepair={() => void startAgentSession({ forceBootstrap: true })}
 					provider={PROVIDER_LABEL[machine.providerKind]}
 					runtimeProfile={runtimeProfile}
-					runtime={snapshot.introspection?.detectedAgent ?? machine.agentKind}
 				/>
 
-				<Panel
-					title="Observability"
-					icon={<Activity size={13} />}
-					right={
-						<ReticleBadge variant={snapshot.introspection ? "success" : "default"}>
-							{snapshot.introspection ? "live" : "probing"}
-						</ReticleBadge>
-					}
-				>
+				<Panel title="Agent" icon={<Activity size={13} />}>
 					<SurfaceGrid surfaces={observabilitySurfaces} />
-					<KeyGrid
-						rows={[
-							["configured", agentDisplay],
-							["detected", detectedAgentLabel],
-							["agent home", runtimeProfile.home],
-							["model", activeModel],
-							["configure", `${base}/agents`],
-						]}
-					/>
 				</Panel>
 
 				<div className="grid gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)]">
@@ -846,26 +800,26 @@ export function AgentViewScreen() {
 								}
 							>
 								{gatewayOk
-									? "online"
+									? "Ready"
 									: runtimeProfile.routesThroughGateway
-										? "check"
-										: "optional"}
+										? "Not ready"
+										: "Not used"}
 							</ReticleBadge>
 						}
 					>
 						<div className="grid gap-3 md:grid-cols-3">
 							<Metric label="Model" value={activeModel} />
 							<Metric
-								label="Mode"
-								value={runtimeProfile.routesThroughGateway ? "gateway" : "native"}
+								label="Model route"
+								value={runtimeProfile.routesThroughGateway ? "Gateway" : "Direct"}
 							/>
 							<Metric
 								label="Models"
 								value={
 									!runtimeProfile.routesThroughGateway
-										? "direct"
+										? "—"
 										: snapshot.gateway?.modelCount == null
-										? "unknown"
+										? "Unknown"
 										: String(snapshot.gateway.modelCount)
 								}
 							/>
@@ -875,49 +829,33 @@ export function AgentViewScreen() {
 								[
 									"api host",
 									runtimeProfile.routesThroughGateway
-										? (snapshot.gateway?.apiHost ?? machine.apiUrl ?? "not set")
-										: "native cli",
+										? (snapshot.gateway?.apiHost ?? machine.apiUrl ?? "Not set")
+										: "Not used",
 								],
 								[
 									"api key",
 									runtimeProfile.routesThroughGateway
 										? machine.hasApiKey
-											? "stored"
-											: "missing"
-										: "provider key",
+											? "Saved"
+											: "Missing"
+										: "Provider key",
 								],
-								["active", isActive ? "yes" : "no"],
-								["error", runtimeProfile.routesThroughGateway ? (snapshot.gatewayError ?? "none") : "none"],
+								["active", isActive ? "Yes" : "No"],
+								["error", runtimeProfile.routesThroughGateway ? (snapshot.gatewayError ?? "None") : "None"],
 							]}
 						/>
 					</Panel>
 
-					<Panel
-						title="Runtime"
-						icon={<Bot size={13} />}
-						right={
-							<ReticleBadge variant={snapshot.introspection ? "success" : "default"}>
-								{snapshot.introspection?.detectedAgent ?? machine.agentKind}
-							</ReticleBadge>
-						}
-					>
+					<Panel title="Runtime" icon={<Bot size={13} />}>
 						<KeyGrid
 							rows={[
-								["configured", agentDisplay],
-								["detected", detectedAgentLabel],
-								["version", snapshot.introspection?.agentVersion ?? "unknown"],
+								["version", snapshot.introspection?.agentVersion ?? "Unknown"],
 								["home", runtimeProfile.home],
 								["config", snapshot.introspection?.configPath ?? runtimeProfile.configPath],
-								["sandbox", snapshot.introspection?.sandboxMode ?? "unknown"],
-								["approval", snapshot.introspection?.approvalPolicy ?? "unknown"],
-								["command", snapshot.introspectionError ? "degraded" : "available"],
+								["sandbox", snapshot.introspection?.sandboxMode ?? "Unknown"],
+								["approval", snapshot.introspection?.approvalPolicy ?? "Unknown"],
 							]}
 						/>
-						{snapshot.introspectionError ? (
-							<p className="border border-[var(--ret-amber)]/30 bg-[var(--ret-amber)]/5 px-3 py-2 font-mono text-[10px] text-[var(--ret-amber)]">
-								{snapshot.introspectionError}
-							</p>
-						) : null}
 					</Panel>
 				</div>
 
@@ -941,25 +879,15 @@ export function AgentViewScreen() {
 								["machine id", machineId],
 								["requested sizing", compactSpec(machine.spec)],
 								["provider", PROVIDER_LABEL[machine.providerKind]],
-								["bootstrap", machine.bootstrapState.phase],
-								["env profile", machine.environmentProfileId ?? "none"],
-								["gateway profile", machine.gatewayProfileId ?? "none"],
+								["setup", bootstrapPhaseLabel(machine.bootstrapState.phase)],
+								["env profile", machine.environmentProfileId ?? "None"],
+								["gateway profile", machine.gatewayProfileId ?? "None"],
 								["created", formatDate(machine.createdAt)],
 							]}
 						/>
 					</Panel>
 
-					<Panel
-						title="Usage"
-						icon={<Activity size={13} />}
-						right={
-							<ReticleBadge
-								variant={collectState.status === "warn" ? "warning" : "default"}
-							>
-								{collectState.status}
-							</ReticleBadge>
-						}
-					>
+					<Panel title="Usage" icon={<Activity size={13} />}>
 						<div className="grid gap-3 md:grid-cols-3">
 							<Metric label="CPU" value={usageTotals.cpu} />
 							<Metric label="Memory" value={usageTotals.memory} />
@@ -967,31 +895,30 @@ export function AgentViewScreen() {
 						</div>
 						<div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_280px]">
 							<div className="border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-3">
-								<ReticleLabel className="text-[9px]">Transitions</ReticleLabel>
+								<ReticleLabel className="text-[9px]">Phase changes</ReticleLabel>
 								<TransitionList transitions={snapshot.usage?.transitions ?? []} />
 							</div>
 							<div className="border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-3">
-								<ReticleLabel className="text-[9px]">Collector</ReticleLabel>
+								<ReticleLabel className="text-[9px]">Sampling</ReticleLabel>
 								<p className="mt-2 text-[12px] text-[var(--ret-text)]">
 									{collectFootnote(collectState)}
 								</p>
 								<p className="mt-2 font-mono text-[10px] text-[var(--ret-text-muted)]">
-									refreshed {formatAge(snapshot.fetchedAt)}
+									Refreshed {formatAge(snapshot.fetchedAt)}
 								</p>
 							</div>
 						</div>
 					</Panel>
 				</div>
 
-				<Panel title="Agent State" icon={<Brain size={13} />}>
+				<Panel title="Agent state" icon={<Brain size={13} />}>
 					{snapshot.introspection ? (
 						<AgentStateGrid data={snapshot.introspection} />
 					) : snapshot.introspectionError ? (
 						<div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
 							<div className="border border-[var(--ret-amber)]/30 bg-[var(--ret-amber)]/5 px-4 py-3">
-								<ReticleLabel className="text-[9px]">Command probe</ReticleLabel>
-								<p className="mt-2 text-[13px] text-[var(--ret-amber)]">
-									Runtime introspection degraded.
+								<p className="text-[13px] text-[var(--ret-amber)]">
+									Could not read the agent state on this machine.
 								</p>
 								<p className="mt-2 font-mono text-[10px] text-[var(--ret-text-muted)]">
 									{snapshot.introspectionError}
@@ -1002,7 +929,7 @@ export function AgentViewScreen() {
 									["agent", agentDisplay],
 									["model", activeModel],
 									["gateway", routeValue],
-									["logs", logStatus],
+									["logs", logStatus === "degraded" ? "Incomplete" : "OK"],
 								]}
 							/>
 						</div>
@@ -1016,12 +943,12 @@ export function AgentViewScreen() {
 				</Panel>
 
 				<Panel
-					title="Recent Logs"
+					title="Recent logs"
 					icon={<ScrollText size={13} />}
 					right={
-						<ReticleBadge variant={logStatus === "degraded" ? "warning" : "success"}>
-							{logStatus}
-						</ReticleBadge>
+						logStatus === "degraded" ? (
+							<ReticleBadge variant="warning">Incomplete</ReticleBadge>
+						) : null
 					}
 				>
 					<LogTable lines={snapshot.logs?.lines ?? []} />
@@ -1053,12 +980,11 @@ function AgentLauncherPanel({
 	onStart,
 	provider,
 	runtimeProfile,
-	runtime,
 }: {
 	agentName: string;
 	apiHost: string | null;
 	base: string;
-	bootstrapPhase: string;
+	bootstrapPhase: BootstrapState["phase"];
 	command: string | null;
 	configPath: string | null;
 	consoleAutoLaunch: boolean;
@@ -1076,17 +1002,22 @@ function AgentLauncherPanel({
 	onStart: () => void;
 	provider: string;
 	runtimeProfile: AgentRuntimeProfile;
-	runtime: string;
 }) {
-	const routeLabel = runtimeProfile.routesThroughGateway ? "gateway" : "native";
 	const routeValue = runtimeProfile.routesThroughGateway
-		? (apiHost ?? "not exposed")
-		: "native cli";
+		? (apiHost ?? "Not exposed")
+		: "Not used";
+	const launcherBadge = launching
+		? "Starting"
+		: gatewayOk
+			? "Gateway ready"
+			: runtimeProfile.routesThroughGateway
+				? bootstrapPhaseLabel(bootstrapPhase)
+				: null;
 	const runRows = [
-		{ label: "command", value: command ?? "no interactive cli", copy: command },
+		{ label: "command", value: command ?? "No interactive CLI", copy: command },
 		{ label: "terminal", value: launchTerminalHref, href: launchTerminalHref },
 		{
-			label: runtimeProfile.routesThroughGateway ? "gateway" : "path",
+			label: "gateway",
 			value: routeValue,
 			copy: runtimeProfile.routesThroughGateway ? (apiHost ?? undefined) : undefined,
 		},
@@ -1101,18 +1032,14 @@ function AgentLauncherPanel({
 
 	return (
 		<Panel
-			title="Agent Launcher"
+			title="Launch"
 			icon={<Rocket size={13} />}
 			right={
-				<ReticleBadge variant={launching ? "accent" : gatewayOk ? "success" : "default"}>
-					{launching
-						? "booting"
-						: gatewayOk
-							? "gateway ready"
-							: runtimeProfile.routesThroughGateway
-								? bootstrapPhase
-								: "cli ready"}
-				</ReticleBadge>
+				launcherBadge ? (
+					<ReticleBadge variant={launching ? "accent" : gatewayOk ? "success" : "default"}>
+						{launcherBadge}
+					</ReticleBadge>
+				) : null
 			}
 		>
 			<div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_420px]">
@@ -1146,7 +1073,7 @@ function AgentLauncherPanel({
 							disabled={launching}
 						>
 							<Power size={14} />
-							Repair boot
+							Rerun Setup
 						</ReticleButton>
 						<ReticleButton
 							as="a"
@@ -1173,7 +1100,7 @@ function AgentLauncherPanel({
 							onClick={onOpenConsole}
 						>
 							<Terminal size={14} />
-							Show console
+							Show Console
 						</ReticleButton>
 					</div>
 				</div>
@@ -1182,7 +1109,7 @@ function AgentLauncherPanel({
 					<div className="grid gap-3 border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-3">
 						<div className="grid grid-cols-3 gap-px border border-[var(--ret-border)] bg-[var(--ret-border)] font-mono text-[10px]">
 							<MiniDatum label="agent" value={agentName} />
-							<MiniDatum label={routeLabel} value={runtime} />
+							<MiniDatum label="model route" value={runtimeProfile.routesThroughGateway ? "Gateway" : "Direct"} />
 							<MiniDatum label="provider" value={provider} />
 						</div>
 						<RunSheet rows={runRows} />
@@ -1194,11 +1121,8 @@ function AgentLauncherPanel({
 				<div className="border border-[var(--ret-border)] bg-[var(--ret-bg)]">
 					<div className="flex items-center justify-between gap-3 border-b border-[var(--ret-border)] px-3 py-2">
 						<ReticleLabel className="text-[9px]">
-							{consoleAutoLaunch ? "Auto-launch console" : "Live console"}
+							{consoleAutoLaunch ? `Starting ${agentName}` : "Console"}
 						</ReticleLabel>
-						<ReticleBadge variant={consoleAutoLaunch ? "accent" : "default"}>
-							tmux
-						</ReticleBadge>
 					</div>
 					<div className="px-3 py-3">
 						<InteractiveConsole
@@ -1227,7 +1151,7 @@ function LaunchStepRow({ step }: { step: LaunchStep }) {
 				{step.detail}
 			</div>
 			<div className={cn("px-3 py-2 text-right font-mono text-[10px] uppercase tracking-[0.16em]", launchStatusClass(step.status))}>
-				{step.status}
+				{LAUNCH_STATUS_LABEL[step.status]}
 			</div>
 		</div>
 	);
@@ -1299,7 +1223,7 @@ function CopyValueButton({ value, disabled }: { value: string; disabled?: boolea
 		<button
 			type="button"
 			disabled={disabled}
-			title={copied ? "copied" : "copy"}
+			title={copied ? "Copied" : "Copy"}
 			onClick={() => {
 				void navigator.clipboard.writeText(value).then(() => {
 					setCopied(true);
@@ -1322,7 +1246,7 @@ async function readJson<T>(response: Response): Promise<T> {
 	const body = (await response.json().catch(() => ({}))) as T;
 	if (!response.ok) {
 		const maybe = body as { message?: string; error?: string };
-		throw new Error(maybe.message ?? maybe.error ?? `HTTP ${response.status}`);
+		throw new Error(maybe.message ?? maybe.error ?? `Request failed with HTTP ${response.status}.`);
 	}
 	return body;
 }
@@ -1334,7 +1258,7 @@ async function fetchJson<T extends { ok?: boolean; message?: string; error?: str
 	const response = await fetch(input, { cache: "no-store", ...init });
 	const body = (await response.json().catch(() => ({}))) as T;
 	if (!response.ok || body.ok === false) {
-		throw new Error(body.message ?? body.error ?? `HTTP ${response.status}`);
+		throw new Error(body.message ?? body.error ?? `Request failed with HTTP ${response.status}.`);
 	}
 	return body;
 }
@@ -1343,36 +1267,44 @@ function defaultLaunchSteps(): LaunchStep[] {
 	return [
 		{
 			id: "activate",
-			label: "active",
-			detail: "bind dashboard views",
+			label: "activate",
+			detail: "Make this the active machine",
 			status: "idle",
 		},
 		{
 			id: "wake",
 			label: "wake",
-			detail: "resume provider machine",
+			detail: "Wake the machine",
 			status: "idle",
 		},
 		{
 			id: "bootstrap",
-			label: "boot",
-			detail: "verify runtime files",
+			label: "setup",
+			detail: "Check the runtime files",
 			status: "idle",
 		},
 		{
 			id: "terminal",
-			label: "pty",
-			detail: "attach tmux console",
+			label: "terminal",
+			detail: "Open the console",
 			status: "idle",
 		},
 		{
 			id: "agent",
 			label: "agent",
-			detail: "launch interactive cli",
+			detail: "Start the agent CLI",
 			status: "idle",
 		},
 	];
 }
+
+const LAUNCH_STATUS_LABEL: Record<LaunchStatus, string> = {
+	idle: "Pending",
+	running: "Running",
+	done: "Done",
+	skipped: "Skipped",
+	error: "Failed",
+};
 
 function launchStatusClass(status: LaunchStatus): string {
 	if (status === "running") return "text-[var(--ret-text)]";
@@ -1411,9 +1343,9 @@ function formatResourceHours(value: number | null, unit: string, evidence: strin
 
 function collectFootnote(state: CollectState): string {
 	if (state.status === "ok") {
-		return `${state.collected} samples, ${state.transitions} transitions`;
+		return `${state.collected} samples, ${state.transitions} phase changes`;
 	}
-	return state.message ?? state.status;
+	return state.message ?? (state.status === "running" ? "Sampling usage" : "Not sampled yet");
 }
 
 function SurfaceGrid({ surfaces }: { surfaces: ObservabilitySurface[] }) {
@@ -1576,7 +1508,7 @@ function AgentStateGrid({ data }: { data: MachineIntrospection }) {
 		{
 			label: "Identity",
 			value: String(data.identity.length),
-			footnote: data.identity.map((f) => f.name).join(", ") || "none",
+			footnote: data.identity.map((f) => f.name).join(", ") || "None",
 			icon: <FileText size={14} />,
 		},
 		{
@@ -1588,7 +1520,7 @@ function AgentStateGrid({ data }: { data: MachineIntrospection }) {
 		{
 			label: "Skills",
 			value: String(data.skills.total),
-			footnote: `${data.skills.agentAuthored} agent-authored`,
+			footnote: `${data.skills.agentAuthored} written by the agent`,
 			icon: <Brain size={14} />,
 		},
 		{
@@ -1599,27 +1531,27 @@ function AgentStateGrid({ data }: { data: MachineIntrospection }) {
 		},
 		{
 			label: "Heartbeat",
-			value: data.heartbeat.enabled ? "enabled" : "off",
+			value: data.heartbeat.enabled ? "On" : "Off",
 			footnote: data.heartbeat.intervalMinutes
-				? `${data.heartbeat.intervalMinutes}m interval`
-				: "default",
+				? `Every ${data.heartbeat.intervalMinutes} min`
+				: "Default interval",
 			icon: <CheckCircle2 size={14} />,
 		},
 		{
 			label: "Channels",
 			value: String(channels),
-			footnote: data.channels.length ? `${data.channels.length} checked` : "none",
+			footnote: data.channels.length ? `${data.channels.length} checked` : "None",
 			icon: <KeyRound size={14} />,
 		},
 		{
-			label: "Vector",
-			value: data.vectorMemory.available ? "ready" : "off",
+			label: "Vector memory",
+			value: data.vectorMemory.available ? "Ready" : "Off",
 			footnote: `${data.vectorMemory.indexedFiles} files indexed`,
 			icon: <Shield size={14} />,
 		},
 		{
 			label: "Subagents",
-			value: data.subAgents.available ? String(data.subAgents.maxConcurrent) : "off",
+			value: data.subAgents.available ? String(data.subAgents.maxConcurrent) : "Off",
 			footnote: `${data.subAgents.activeCount} active`,
 			icon: <Bot size={14} />,
 		},
@@ -1656,7 +1588,7 @@ function TransitionList({
 	if (transitions.length === 0) {
 		return (
 			<p className="mt-3 text-[12px] text-[var(--ret-text-muted)]">
-				No transitions yet.
+				No phase changes yet.
 			</p>
 		);
 	}
@@ -1731,7 +1663,7 @@ function LogTable({ lines }: { lines: LogLine[] }) {
 }
 
 function formatDate(value: string | null | undefined): string {
-	if (!value) return "unknown";
+	if (!value) return "Unknown";
 	const date = new Date(value);
 	if (Number.isNaN(date.getTime())) return value;
 	return date.toLocaleString();

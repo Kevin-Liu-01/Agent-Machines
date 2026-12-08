@@ -147,7 +147,7 @@ export async function POST(request: Request, ctx: Ctx): Promise<Response> {
 		// A same-lane no-op that reported "migrated" would lie; a same-lane
 		// rebuild is a different feature.
 		return Response.json(
-			{ error: "same_substrate", message: `already on ${to}; migrate moves between substrates` },
+			{ error: "same_substrate", message: `This machine is already on ${to}. Choose another provider.` },
 			{ status: 400 },
 		);
 	}
@@ -170,13 +170,13 @@ export async function POST(request: Request, ctx: Ctx): Promise<Response> {
 	// (or another migration) interleaves writes on the same state machines.
 	if (machine.bootstrapState.phase === "running") {
 		return Response.json(
-			{ error: "operation_running", message: "A bootstrap is already running on this machine." },
+			{ error: "operation_running", message: "Setup is already running on this machine. Try again when it finishes." },
 			{ status: 409 },
 		);
 	}
 	if (machine.migrationState?.phase === "running") {
 		return Response.json(
-			{ error: "operation_running", message: "A migration of this machine is already in flight." },
+			{ error: "operation_running", message: "A move is already running on this machine. Try again when it finishes." },
 			{ status: 409 },
 		);
 	}

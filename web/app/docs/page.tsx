@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
 	title: "Documentation",
 	description:
-		"Guides and source for modular agent harnesses: runtime and compute adapters, editable setups, memory documents, tools, native terminals, and the TypeScript SDK.",
+		"Guides and source for modular agent harnesses: runtime and provider adapters, editable setups, memory documents, tools, terminals and the TypeScript SDK.",
 	path: "/docs",
 	keywords: ["Agent Machines docs", "agent setup", "provider credentials"],
 });
@@ -18,10 +18,10 @@ export default function DocsPage() {
 			page={page}
 			terminalLines={[
 				"1. inspect a template or the SDK source",
-				"2. choose runtime, model, and compute",
-				"3. edit persona, instructions, and context",
+				"2. choose runtime, model and provider",
+				"3. edit persona, instructions and context",
 				"4. configure tools and scoped service keys",
-				"5. run, inspect output, and refine your setup",
+				"5. run, read the output and refine the setup",
 			]}
 		/>
 	);

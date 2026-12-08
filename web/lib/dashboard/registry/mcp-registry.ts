@@ -161,7 +161,7 @@ async function fetchAllServers(): Promise<McpServerEntry[]> {
 			headers: { Accept: "application/json" },
 			signal: AbortSignal.timeout(8_000),
 		});
-		if (!res.ok) throw new Error(`mcp-registry ${res.status}`);
+		if (!res.ok) throw new Error(`The MCP Registry returned HTTP ${res.status}.`);
 		const body = (await res.json()) as McpRegistryResponse;
 
 		for (const raw of body.servers ?? []) {

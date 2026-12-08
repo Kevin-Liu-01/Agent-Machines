@@ -11,7 +11,6 @@ import { SkillsBrowser } from "@/components/dashboard/SkillsBrowser";
 import { McpLibrary } from "@/components/dashboard/McpLibrary";
 import { importedSkills, importedMcps } from "@/lib/dashboard/pool";
 import { listSkills } from "@/lib/dashboard/skills";
-import { SearchOutline, Package as Bookmark, Plug2, ArrowRight } from "@/components/ui/icons";
 
 export const dynamic = "force-dynamic";
 
@@ -31,16 +30,12 @@ export default async function RegistryPage({ searchParams }: { searchParams: Pro
 	return (
 		<div className="flex flex-col">
 			<PageHeader
-				kicker="Toolkit"
 				title="Toolkit"
-				description="Find an ability. Review it. Put it to work."
-				right={<Link href="/dashboard/loadout" className={cn("inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--ret-border)] px-4 text-sm font-medium transition-colors duration-150 hover:bg-[var(--ret-surface)] focus-visible:outline-2")}><Layers className={cn("size-4")} aria-hidden="true" />Your loadout<ArrowUpRight className={cn("size-4 text-[var(--ret-text-muted)]")} aria-hidden="true" /></Link>}
+				description="Find skills, MCP servers and tools to install on your Workers."
+				right={<Link href="/dashboard/loadout" className={cn("inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--ret-border)] px-4 text-sm font-medium transition-colors duration-150 hover:bg-[var(--ret-surface)] focus-visible:outline-2")}><Layers className={cn("size-4")} aria-hidden="true" />Your Loadout<ArrowUpRight className={cn("size-4 text-[var(--ret-text-muted)]")} aria-hidden="true" /></Link>}
 			/>
 			<WorkspaceTabs label="Toolkit sections" active={tab} items={TOOLKIT_TABS} />
 			{tab === "catalog" ? <>
-				<div className="mx-[var(--dashboard-gutter,20px)] mt-4 grid gap-3 rounded-lg bg-[var(--ret-bg-soft)] p-4 sm:grid-cols-3">
-					{[{ icon: SearchOutline, title: "Discover", detail: "Inspect source and requirements." }, { icon: Bookmark, title: "Save", detail: "Build your reusable tool library." }, { icon: Plug2, title: "Install", detail: "Choose a machine and review changes." }].map(({ icon: Icon, title, detail }, i) => <div key={title} className="flex items-center gap-3"><Icon size={20} className="shrink-0 text-[var(--ret-text-muted)]" aria-hidden="true" /><div className="min-w-0 flex-1"><h2 className="text-sm font-medium">{title}</h2><p className="mt-1 text-xs leading-5 text-[var(--ret-text-muted)]">{detail}</p></div>{i < 2 ? <ArrowRight size={14} className="hidden shrink-0 text-[var(--ret-text-muted)] sm:block" aria-hidden="true" /> : null}</div>)}
-				</div>
 				<RegistryBrowser key={`${initialKind}:${initialQuery}`} initialQuery={initialQuery} initialKind={initialKind} installedIds={installedIds} machines={config.machines.filter((machine) => !machine.archived).map(({ id, name }) => ({ id, name }))} activeMachineId={config.activeMachineId} />
 			</> : tab === "skills" ? <SkillsBrowser skills={skills} categories={[...new Set(skills.map(skill => skill.category))].sort()} customSkills={customSkills} /> : <DashboardPageBody><McpLibrary servers={importedMcps(config)} /></DashboardPageBody>}
 		</div>

@@ -84,7 +84,7 @@ describe("Library optional model ID (actual TSX)", () => {
 		library.changeRuntime(runtime);
 		const help = library.nodes().find((element) => element.props.id === "create-worker-model-help")?.props.children;
 		expect(help).toContain(`uses a native ${provider} key and compatible model`);
-		expect(help).toContain("router and custom-endpoint model IDs are not supported");
+		expect(help).toContain("Router and custom-endpoint model IDs are not supported");
 		expect(library.modelField().props.placeholder).toBe("Runtime default model");
 		await library.submit();
 		expect(library.submitted[0]).toMatchObject({ agentKind: runtime });

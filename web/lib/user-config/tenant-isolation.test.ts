@@ -84,7 +84,7 @@ describe("tenant deployment credential isolation", () => {
 		expect(config.providers.vercel?.allowDeploymentCredentials).not.toBe(true);
 		expect(resolveRoute(config).route).not.toContain("vercel");
 		expect(toPublicConfig(config).providers.vercel.configured).toBe(false);
-		expect(() => getProvider("vercel", config.providers)).toThrow("credentials required");
+		expect(() => getProvider("vercel", config.providers)).toThrow("needs credentials");
 	});
 	it("preserves owner OIDC access without exposing its credentials or marker", async () => {
 		vi.stubEnv("VERCEL_OIDC_TOKEN", "deployment-oidc-secret");

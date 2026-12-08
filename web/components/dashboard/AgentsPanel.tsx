@@ -61,6 +61,17 @@ const READINESS_TONE: Record<AgentReadiness, string> = {
 	blocked: "bg-[var(--ret-red)]",
 };
 
+const READINESS_LABEL: Record<AgentReadiness, string> = {
+	ready: "Ready",
+	fallback: "Fallback",
+	blocked: "Blocked",
+};
+
+const UPSTREAM_LABEL: Record<"openai" | "anthropic", string> = {
+	anthropic: "Anthropic",
+	openai: "OpenAI",
+};
+
 const READINESS_BADGE: Record<AgentReadiness, "success" | "default"> = {
 	ready: "success",
 	fallback: "default",
@@ -81,8 +92,7 @@ export function AgentsPanel({
 	return (
 		<div className="flex flex-col">
 			<PageHeader
-				kicker="AGENTS"
-				title="Agents & runtime"
+				title="Runtime"
 				description="Choose a runtime and review its credentials and system status."
 			/>
 			<DashboardPageBody className="space-y-5">
@@ -94,7 +104,7 @@ export function AgentsPanel({
 						</span>
 						<div>
 							<p className="text-xs font-medium text-[var(--ret-text-muted)]">
-								active agent · {machineName}
+								Active runtime on {machineName}
 							</p>
 							<p className="text-[15px] text-[var(--ret-text)]">
 								{active?.label ?? activeAgentKind}
@@ -105,7 +115,7 @@ export function AgentsPanel({
 						</div>
 						{active ? (
 							<ReticleBadge variant={READINESS_BADGE[active.readiness.status]}>
-								{active.readiness.status}
+								{READINESS_LABEL[active.readiness.status]}
 							</ReticleBadge>
 						) : null}
 					</div>
@@ -118,7 +128,7 @@ export function AgentsPanel({
 
 				{/* All agents grid */}
 				<section>
-					<SectionLabel icon={<Bot className="h-3.5 w-3.5" strokeWidth={1.75} />} label="Runtimes" hint="all agents · key readiness" />
+					<SectionLabel icon={<Bot className="h-3.5 w-3.5" strokeWidth={1.75} />} label="Runtimes" />
 					<div className="mt-2 grid gap-3 md:grid-cols-2">
 						{agents.map((agent) => (
 							<AgentCard key={agent.kind} agent={agent} />
@@ -129,13 +139,13 @@ export function AgentsPanel({
 
 				{/* Live system insights */}
 				<section>
-					<SectionLabel icon={<Activity className="h-3.5 w-3.5" strokeWidth={1.75} />} label="System" hint="filesystem · tracking · live" />
+					<SectionLabel icon={<Activity className="h-3.5 w-3.5" strokeWidth={1.75} />} label="System" />
 					<SystemInsights key={machineId} machineId={machineId} />
 				</section>
 
 				{/* Cursor runs (one surface among equals, not its own nav section) */}
 				<section>
-					<SectionLabel icon={<Activity className="h-3.5 w-3.5" strokeWidth={1.75} />} label="Cursor delegations" hint="~/.agent-machines/cursor-runs.jsonl" />
+					<SectionLabel icon={<Activity className="h-3.5 w-3.5" strokeWidth={1.75} />} label="Cursor runs" hint="~/.agent-machines/cursor-runs.jsonl" />
 					<div className="mt-2">
 						<CursorRunsList />
 					</div>
@@ -145,14 +155,14 @@ export function AgentsPanel({
 	);
 }
 
-function SectionLabel({ icon, label, hint }: { icon: ReactNode; label: string; hint: string }) {
+function SectionLabel({ icon, label, hint }: { icon: ReactNode; label: string; hint?: string }) {
 	return (
 		<div className="flex items-baseline justify-between gap-2 border-b border-[var(--ret-border)] pb-1.5">
 			<span className="flex items-center gap-1.5 text-xs font-medium text-[var(--ret-text-muted)]">
 				<span className="text-[var(--ret-text-dim)]">{icon}</span>
 				{label}
 			</span>
-			<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{hint}</span>
+			{hint ? <span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{hint}</span> : null}
 		</div>
 	);
 }
@@ -171,12 +181,12 @@ function AgentCard({ agent }: { agent: AgentCardData }) {
 					<span className="text-[13px] text-[var(--ret-text)]">{agent.label}</span>
 					{agent.isActive ? (
 						<span className="border border-[var(--ret-accent)]/50 px-1 text-xs font-medium text-[var(--ret-accent)]">
-							active
+							Active
 						</span>
 					) : null}
 				</div>
 				<span className="text-xs font-medium text-[var(--ret-text-muted)]">
-					{agent.nativeUpstream ? `native ${agent.nativeUpstream}` : "router"}
+					{agent.nativeUpstream ? `Needs ${UPSTREAM_LABEL[agent.nativeUpstream]}` : "Uses a router"}
 				</span>
 			</div>
 			<p className="text-[13px] leading-relaxed text-[var(--ret-text-dim)]">{agent.readiness.detail}</p>
@@ -196,7 +206,7 @@ function AgentCard({ agent }: { agent: AgentCardData }) {
 				href="/dashboard/settings"
 				className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[var(--ret-accent)] hover:underline"
 			>
-				<KeyRound className="h-3 w-3" strokeWidth={1.75} /> configure keys
+				<KeyRound className="h-3 w-3" strokeWidth={1.75} /> Configure keys
 			</Link>
 		</ReticleFrame>
 	);
@@ -210,10 +220,9 @@ function CursorCard({ hasKey }: { hasKey: boolean }) {
 					<span className={cn("h-1.5 w-1.5 rounded-full", hasKey ? "bg-[var(--ret-green)]" : "bg-[var(--ret-text-muted)]")} aria-hidden />
 					<span className="text-[13px] text-[var(--ret-text)]">Cursor bridge</span>
 				</div>
-				<span className="text-xs font-medium text-[var(--ret-text-muted)]">MCP delegation</span>
 			</div>
 			<p className="text-[13px] leading-relaxed text-[var(--ret-text-dim)]">
-				Delegate code tasks to a Cursor agent via the cursor-bridge MCP. Runs show below.
+				Hand code tasks to a Cursor agent through the cursor-bridge MCP server. Runs appear below.
 			</p>
 			<div className="mt-2 flex items-center gap-1.5">
 				{hasKey ? (
@@ -227,7 +236,7 @@ function CursorCard({ hasKey }: { hasKey: boolean }) {
 				href="/dashboard/settings"
 				className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[var(--ret-accent)] hover:underline"
 			>
-				<KeyRound className="h-3 w-3" strokeWidth={1.75} /> configure key
+				<KeyRound className="h-3 w-3" strokeWidth={1.75} /> Configure key
 			</Link>
 		</ReticleFrame>
 	);
@@ -316,8 +325,8 @@ function SystemInsights({ machineId }: { machineId: string }) {
 	if (state.offline) {
 		return (
 			<ReticleFrame className="mt-2 p-4">
-				<p role="alert" className="text-sm text-[var(--ret-text-muted)]">System status is unavailable. Check the machine or retry the read.</p>
-				<div className="mt-3 flex flex-wrap gap-2"><ReticleButton variant="secondary" onClick={() => setRetry(value => value + 1)}>Retry system status</ReticleButton><ReticleButton as="a" href={`/dashboard/machines/${encodeURIComponent(machineId)}`} variant="ghost">Manage this machine</ReticleButton></div>
+				<p role="alert" className="text-sm text-[var(--ret-text-muted)]">Could not read the system status. Check that the machine is awake and try again.</p>
+				<div className="mt-3 flex flex-wrap gap-2"><ReticleButton variant="secondary" onClick={() => setRetry(value => value + 1)}>Try Again</ReticleButton><ReticleButton as="a" href={`/dashboard/machines/${encodeURIComponent(machineId)}`} variant="ghost">Manage Machine</ReticleButton></div>
 			</ReticleFrame>
 		);
 	}
@@ -326,27 +335,27 @@ function SystemInsights({ machineId }: { machineId: string }) {
 		<div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
 			<InsightCell
 				icon={<HardDrive className="h-3.5 w-3.5" strokeWidth={1.75} />}
-				label="disk"
-				value={state.diskUsed && state.diskSize ? `${state.diskUsed} / ${state.diskSize}` : "--"}
+				label="Disk"
+				value={state.diskUsed && state.diskSize ? `${state.diskUsed} / ${state.diskSize}` : "—"}
 				sub={state.diskPct ? `${state.diskPct} used` : undefined}
 			/>
 			<InsightCell
 				icon={<FolderTree className="h-3.5 w-3.5" strokeWidth={1.75} />}
 				label="~/.agent-machines"
-				value={state.agentDirSize ?? "--"}
-				sub="agent state on disk"
+				value={state.agentDirSize ?? "—"}
+				sub="Agent state on disk"
 			/>
 			<InsightCell
 				icon={<Activity className="h-3.5 w-3.5" strokeWidth={1.75} />}
-				label="sessions"
-				value={state.sessions != null ? String(state.sessions) : "--"}
-				sub="recorded transcripts"
+				label="Sessions"
+				value={state.sessions != null ? String(state.sessions) : "—"}
+				sub="Saved transcripts"
 			/>
 			<InsightCell
 				icon={<Activity className="h-3.5 w-3.5" strokeWidth={1.75} />}
-				label="cursor runs"
-				value={state.cursorRuns != null ? String(state.cursorRuns) : "--"}
-				sub="recent delegations"
+				label="Cursor runs"
+				value={state.cursorRuns != null ? String(state.cursorRuns) : "—"}
+				sub="Recent runs"
 			/>
 		</div>
 	);

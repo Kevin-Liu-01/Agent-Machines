@@ -72,7 +72,7 @@ export function normalizeManifest(value: unknown, url: string, limit = 100): Reg
 	if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Manifest must be a JSON object.");
 	const manifest = value as Record<string, unknown>;
 	if (!Array.isArray(manifest.items)) throw new Error("Manifest must contain an items array.");
-	if (manifest.items.length > 1000) throw new Error("Manifest exceeds 1,000 items.");
+	if (manifest.items.length > 1000) throw new Error("The manifest has more than 1,000 items.");
 	const name = optionalText(manifest.name, 256) ?? "";
 	const items: RegistryItem[] = [];
 	for (const value of manifest.items) {
@@ -91,7 +91,7 @@ export function normalizeManifest(value: unknown, url: string, limit = 100): Reg
 
 export const urlManifestAdapter: RegistryAdapter = {
 	id: "url-manifest",
-	label: "URL Manifest",
+	label: "URL manifest",
 	async search(opts: RegistrySearchOptions): Promise<RegistryItem[]> {
 		if (!opts.query) return [];
 

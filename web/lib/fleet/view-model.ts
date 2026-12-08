@@ -149,23 +149,23 @@ function activityLogMessages(logLines: LogLine[]): string[] {
 }
 
 function idleTail(state: string, lastAt: string | null, providerKind: ProviderKind): string[] {
-	if (state === "sleeping") return [`sleeping — state persisted to ${machineHomeForProvider(providerKind)}`];
-	if (state === "starting") return ["placement pending…", "bootstrap in progress…"];
-	if (lastAt) return [`last activity ${formatRelativeTime(lastAt)}`];
-	return ["waiting for prompt…"];
+	if (state === "sleeping") return [`The machine is asleep and its state is saved in ${machineHomeForProvider(providerKind)}.`];
+	if (state === "starting") return ["Waiting for placement…", "Setup in progress…"];
+	if (lastAt) return [`Last activity ${formatRelativeTime(lastAt)}`];
+	return ["Waiting for a prompt…"];
 }
 
 function emptyLogLines(state: string, providerKind: ProviderKind, archived?: boolean): string[] {
-	if (archived) return ["archived — no live activity"];
-	if (state === "sleeping") return [`sleeping — state persisted to ${machineHomeForProvider(providerKind)}`];
-	return ["no logs yet"];
+	if (archived) return ["The machine is archived and has no live activity."];
+	if (state === "sleeping") return [`The machine is asleep and its state is saved in ${machineHomeForProvider(providerKind)}.`];
+	return ["No logs yet"];
 }
 
 function buildActivityLines(
 	headline: string | null,
 	logMsgs: string[],
 ): string[] {
-	const taskLine = headline ? [`task: ${headline}`] : [];
+	const taskLine = headline ? [`Task: ${headline}`] : [];
 	if (logMsgs.length === 0) return taskLine;
 	if (!headline) return logMsgs;
 	const headlineInLogs = logMsgs.some(
@@ -183,7 +183,7 @@ export function buildTerminalLines(
 
 	if (!machine.live.ok) {
 		return {
-			lines: ["probe unreachable — see status below"],
+			lines: ["Could not reach the machine. See the status below."],
 			lastActivityAt: null,
 			streamActive: false,
 		};
@@ -194,7 +194,7 @@ export function buildTerminalLines(
 		return {
 			lines:
 				logMsgs.length > 0
-					? [...logMsgs.slice(-8), "archived — no live activity"]
+					? [...logMsgs.slice(-8), "The machine is archived and has no live activity."]
 					: emptyLogLines(state, machine.providerKind, true),
 			lastActivityAt: logLines.length > 0 ? logLines[logLines.length - 1].at : null,
 			streamActive: false,
@@ -216,8 +216,8 @@ export function buildTerminalLines(
 	if (state === "starting") {
 		return {
 			lines: [
-				"container starting…",
-				"installing agent runtime…",
+				"Starting the container…",
+				"Installing the agent runtime…",
 				...buildActivityLines(headline, logMsgs),
 				...idleTail(state, lastActivityAt, machine.providerKind),
 			],

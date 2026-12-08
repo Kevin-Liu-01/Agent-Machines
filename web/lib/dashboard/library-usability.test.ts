@@ -108,7 +108,7 @@ async function memoryFixture(mode: "new" | "import") {
 	ui.flushEffects();
 	await settle();
 	root = ui.render(components.MemoryLibrary);
-	button(root, mode === "new" ? "New bundle" : "Import").props.onClick();
+	button(root, mode === "new" ? "New Bundle" : "Import").props.onClick();
 	let modal: Element;
 	function draw() {
 		root = ui.render(components.MemoryLibrary);
@@ -233,7 +233,7 @@ describe("MCP search, clear, and registry handoff", () => {
 		const ui = searchableFixture("components/dashboard/McpLibrary.tsx", "McpLibrary", { servers });
 		const tree = ui.draw();
 		const link = find(tree, (node) => node.type === "a" && String(node.props.href).includes("&q="));
-		expect(text(link).trim()).toBe("Review setup");
+		expect(text(link).trim()).toBe("Review Setup");
 		expect(link.props.href).toBe("/dashboard/registry?kind=mcp&q=Acme%20Docs%20%2F%20Search");
 		const page = ui.load("app/dashboard/registry/page.tsx", "", {
 			"@/lib/user-config/clerk": { getUserConfigForRequest: async () => ({ customLoadout: [{ id: "owned-entry" }], machines: [{ id: "owned-machine", name: "Owned" }, { id: "archived-machine", name: "Archived", archived: true }], activeMachineId: "owned-machine" }) },
@@ -257,9 +257,9 @@ describe("MCP search, clear, and registry handoff", () => {
 	it("distinguishes a search miss from an empty catalog and retains the add destination", () => {
 		const ui = searchableFixture("components/dashboard/McpLibrary.tsx", "McpLibrary", { servers });
 		expect(text(ui.search("no-such-server"))).toContain("No matching servers");
-		expect(find(ui.draw(), (node) => node.type === "a" && text(node).includes("Add MCP server")).props.href).toBe("/dashboard/registry?kind=mcp");
+		expect(find(ui.draw(), (node) => node.type === "a" && text(node).includes("Add MCP Server")).props.href).toBe("/dashboard/registry?kind=mcp");
 		const empty = searchableFixture("components/dashboard/McpLibrary.tsx", "McpLibrary", { servers: [] });
-		expect(text(empty.draw())).toContain("Connect your tools");
+		expect(text(empty.draw())).toContain("No MCP servers yet");
 	});
 });
 
@@ -280,14 +280,14 @@ describe("skill search and category controls", () => {
 		expect(cards(ui.draw())).toHaveLength(3);
 		let tree = ui.search("  REGRESSIONS  ");
 		expect(cards(tree).map((node) => node.props.skill?.slug)).toEqual(["code-review"]);
-		const chip = find(tree, (node) => node.props.label === "content (1)");
+		const chip = find(tree, (node) => node.props.label === "Content (1)");
 		chip.props.onClick();
 		tree = ui.draw();
 		expect(cards(tree)).toHaveLength(0);
 		expect(text(tree)).toContain("No skills match this search and category");
 		tree = ui.clear();
 		expect(cards(tree).map((node) => node.props.skill?.slug)).toEqual(["research-notes"]);
-		expect(find(tree, (node) => node.props.label === "content (1)").props.active).toBe(true);
+		expect(find(tree, (node) => node.props.label === "Content (1)").props.active).toBe(true);
 		const card = ui.render(ui.components.SkillCard, cards(tree)[0].props);
 		expect(card.props.href).toBe("/dashboard/skills/research-notes");
 		expect(ui.request).not.toHaveBeenCalled();
@@ -296,7 +296,7 @@ describe("skill search and category controls", () => {
 	it("searches enabled custom skills and retains the add-success refresh callback", () => {
 		const ui = searchableFixture("components/dashboard/SkillsBrowser.tsx", "SkillsBrowser", { skills, categories: ["engineering", "content"], customSkills });
 		let tree = ui.draw();
-		find(tree, (node) => node.props.label === "custom (1)").props.onClick();
+		find(tree, (node) => node.props.label === "Custom (1)").props.onClick();
 		tree = ui.search("PAUSED");
 		expect(nodes(tree).filter((node) => node.props.entry).map((node) => node.props.entry.id)).toEqual(["custom-skill:custom/runbook"]);
 		expect(nodes(tree).filter((node) => node.props.skill)).toHaveLength(0);

@@ -83,7 +83,7 @@ export function createCursorPluginsAdapter(scanResults: readonly PluginSkillEntr
 	}));
 	return {
 		id: "cursor-plugins",
-		label: "Cursor Plugins",
+		label: "Cursor plugins",
 		async search(opts): Promise<RegistryItem[]> {
 			let items = [...scanned, ...listCursorPlugins().map(toRegistryItem)];
 			if (opts.query) {

@@ -14,7 +14,6 @@ import {
 	PlugZap,
 	Route,
 	Server,
-	ShieldCheck,
 	TerminalSquare,
 	Wrench,
 	type LucideIcon,
@@ -25,8 +24,8 @@ import { Logo, type Mark } from "@/components/Logo";
 import { WorkerGearMotion } from "@/components/WorkerGearMotion";
 import { WorkerGearWheel } from "@/components/WorkerGearWheel";
 import { cn } from "@/lib/cn";
-import { LANDING_BODY, LANDING_EYEBROW, LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, LANDING_TITLE } from "@/lib/marketing/layout";
-import { COMPONENT_GEARS, CORE_CAPTION_Y, CORE_GEAR, ENGINE_GEARS, ENGINE_HEIGHT, ENGINE_WIDTH, GEAR_MODULE, gearPath, type EngineGear } from "@/lib/marketing/worker-gears";
+import { LANDING_BODY, LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, LANDING_TITLE } from "@/lib/marketing/layout";
+import { COMPONENT_GEARS, CORE_GEAR, ENGINE_GEARS, ENGINE_HEIGHT, ENGINE_WIDTH, GEAR_MODULE, gearPath, type EngineGear } from "@/lib/marketing/worker-gears";
 
 type MachineOption = { label: string } & (
 	| { mark: Mark; icon?: never }
@@ -42,7 +41,7 @@ const MACHINE_PARTS: ReadonlyArray<{
 }> = [
 	{
 		label: "Agent runtime",
-		description: "Choose how it works.",
+		description: "The agent CLI that does the work.",
 		icon: TerminalSquare,
 		gear: "runtime",
 		options: [
@@ -54,7 +53,7 @@ const MACHINE_PARTS: ReadonlyArray<{
 	},
 	{
 		label: "Sandbox provider",
-		description: "Choose where it runs.",
+		description: "The cloud machine it runs on.",
 		icon: Server,
 		gear: "sandbox",
 		options: [
@@ -65,8 +64,8 @@ const MACHINE_PARTS: ReadonlyArray<{
 		],
 	},
 	{
-		label: "Models & routing",
-		description: "Connect the intelligence.",
+		label: "Models",
+		description: "Native API keys or a router.",
 		icon: Route,
 		gear: "models",
 		options: [
@@ -77,8 +76,8 @@ const MACHINE_PARTS: ReadonlyArray<{
 		],
 	},
 	{
-		label: "Tools & skills",
-		description: "Give it the right abilities.",
+		label: "Tools and skills",
+		description: "Skills, MCP servers and CLIs it can use.",
 		icon: Wrench,
 		gear: "tools",
 		options: [
@@ -108,40 +107,25 @@ export function WorkerSystemThesis() {
 		>
 			<header data-landing-header className={cn(LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, "items-end")}>
 				<div>
-					<p className={cn(LANDING_EYEBROW)}><Cog className={cn("size-4")} aria-hidden="true" />The Worker system</p>
 					<h2 id="worker-system-heading" className={cn(LANDING_TITLE)}>
-						Keep the Worker.
+						Change the runtime or provider.
 						<br />
-						<span className={cn("text-[var(--ret-text-dim)]")}>Swap the machinery.</span>
+						<span className={cn("text-[var(--ret-text-dim)]")}>The Worker keeps its state.</span>
 					</h2>
 				</div>
 				<div>
 					<p className={cn(LANDING_BODY, "max-w-[52ch]")}>
-						Give your Worker a job. Its identity, memory, files, and schedules
-						stay with it as you change the runtime, model, tools, or cloud provider.
-					</p>
-					<p className={cn("mt-4 flex items-center gap-2 text-sm text-[var(--ret-text)]")}>
-						<ShieldCheck className={cn("size-4 shrink-0 text-[var(--ret-green)]")} aria-hidden="true" />
-						Your Worker is more than a chat session.
+						A Worker is one configured agent with its instructions, memory, files
+						and schedules. You can switch its runtime, model, tools or provider
+						without rebuilding it.
 					</p>
 				</div>
 			</header>
 
 			<figure className={cn(LANDING_INSET, "border-y border-[var(--ret-border)]/40 py-6 lg:py-8")}>
-				<div className={cn("mb-4 flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--ret-text-muted)]")}>
-					<span className={cn("flex items-center gap-2")}>
-						<Fingerprint className={cn("size-4")} aria-hidden="true" />
-						One lasting Worker
-					</span>
-					<span className={cn("flex items-center gap-2")}>
-						<Cog className={cn("size-4")} aria-hidden="true" />
-						Four replaceable layers
-					</span>
-				</div>
 
 				<WorkerGearMotion>
-					<p className={cn("mb-3 text-sm text-[var(--ret-text-muted)] lg:hidden")}>Scroll to explore the engine. Every layer connects to your Worker.</p>
-					<div role="region" aria-label="Interlocking Worker engine" tabIndex={0} className={cn("overflow-x-auto overscroll-x-contain rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ret-text)]")}>
+					<div role="region" aria-label="A Worker and the four parts you can change" tabIndex={0} className={cn("overflow-x-auto overscroll-x-contain rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ret-text)]")}>
 						<div className={cn("relative mx-auto min-w-[1000px] max-w-[1040px]")} style={{ aspectRatio: `${ENGINE_WIDTH} / ${ENGINE_HEIGHT}` }}>
 							{/* One coordinate system preserves pitch-circle contact at every width.
 							    All rotations share a clock and pause state; labels never rotate. */}
@@ -159,19 +143,19 @@ export function WorkerSystemThesis() {
 						{MACHINE_PARTS.map((part) => <MachinePartCaption key={part.gear} part={part} />)}
 					</div>
 					<p className={cn("mx-auto mt-6 max-w-[76ch] text-center text-sm leading-6 text-[var(--ret-text-muted)]")}>
-						The Worker keeps its saved state; each provider supplies its own capabilities.
-						Migration transfers files and restarts managed work—not live process memory.
+						Each provider has its own sleep and snapshot rules. Moving a Worker to
+						another provider copies its saved files, and its running processes restart.
 					</p>
 				</figcaption>
 			</figure>
 
 			<div className={cn(LANDING_INSET, "grid gap-6 py-8 md:grid-cols-3 md:gap-8")}>
-				<WorkflowStep icon={BriefcaseBusiness} title="Give it a responsibility." description="Set the job, connect its tools, and define its permissions." />
-				<WorkflowStep icon={Cog} title="Run it on your terms." description="Choose a runtime and provider without rebuilding the Worker." />
-				<WorkflowStep icon={FileCheck2} title="Come back to its work." description="Review saved files, logs, and results from the dashboard." />
+				<WorkflowStep icon={BriefcaseBusiness} title="Give it a job." description="Write its instructions and connect the tools it needs." />
+				<WorkflowStep icon={Cog} title="Pick where it runs." description="Choose a runtime and a provider. You can change either one later." />
+				<WorkflowStep icon={FileCheck2} title="Check its work." description="Open its files, logs and results from the dashboard." />
 			</div>
 			<footer className={cn(LANDING_INSET, "flex flex-col gap-3 border-t border-[var(--ret-border)]/40 py-5 sm:flex-row sm:items-center sm:justify-between")}>
-				<p className={cn("text-sm text-[var(--ret-text-dim)]")}>Start with a specialist. Make it your own.</p>
+				<p className={cn("text-sm text-[var(--ret-text-dim)]")}>Start from a Worker template and change what you need.</p>
 				<div className={cn("flex flex-wrap items-center gap-x-5 gap-y-2")}>
 					<Link href="/docs" className={cn("inline-flex min-h-11 items-center gap-2 text-sm text-[var(--ret-text-dim)] hover:text-[var(--ret-text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ret-text)]")}>
 						Read the architecture <ArrowRight className={cn("size-4")} aria-hidden="true" />
@@ -191,8 +175,7 @@ function WorkerCore() {
 			<div className={cn("absolute aspect-square -translate-x-1/2 -translate-y-1/2")} style={{ left: `${CORE_GEAR.x / ENGINE_WIDTH * 100}%`, top: `${CORE_GEAR.y / ENGINE_HEIGHT * 100}%`, width: `${288 / ENGINE_WIDTH * 100}%` }}>
 				<div className={cn("absolute inset-0 flex flex-col items-center justify-center rounded-full bg-[var(--ret-bg-soft)] text-center")}>
 					<Logo mark="am" size={32} />
-					<span className={cn("mt-2 text-xs font-medium text-[var(--ret-text-muted)] sm:mt-3")}>The durable core</span>
-					<strong className={cn("mt-1 text-3xl font-semibold leading-none tracking-tight text-[var(--ret-text)] sm:text-4xl")}>Your Worker</strong>
+					<strong className={cn("mt-2 text-3xl font-semibold leading-none tracking-tight text-[var(--ret-text)] sm:text-4xl")}>Your Worker</strong>
 					<div className={cn("mt-3 grid w-[85%] grid-cols-3 gap-x-2 gap-y-2 sm:mt-5 sm:gap-y-3")}>
 						{CORE_TRAITS.map(({ icon: Icon, label }) => (
 							<span key={label} className={cn("flex flex-col items-center gap-1.5 text-xs text-[var(--ret-text-dim)] sm:text-sm")}>
@@ -203,10 +186,6 @@ function WorkerCore() {
 					</div>
 				</div>
 			</div>
-			<p className={cn("absolute flex -translate-x-1/2 items-center justify-center gap-2 whitespace-nowrap text-sm text-[var(--ret-text-dim)]")} style={{ left: "50%", top: `${CORE_CAPTION_Y / ENGINE_HEIGHT * 100}%` }}>
-				<Fingerprint className={cn("size-4 text-[var(--ret-green)]")} aria-hidden="true" />
-				Same identity. Saved context.
-			</p>
 		</>
 	);
 }

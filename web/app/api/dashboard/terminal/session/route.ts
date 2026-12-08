@@ -72,7 +72,7 @@ export async function POST(request: Request): Promise<Response> {
 				{
 					ok: false,
 					error: "session_failed",
-					message: out.slice(0, 400) || res.stderr.slice(0, 400) || "console session failed",
+					message: out.slice(0, 400) || res.stderr.slice(0, 400) || "Could not start the console session.",
 				},
 				{ headers: { "Cache-Control": "no-store" } },
 			);
@@ -90,7 +90,7 @@ export async function POST(request: Request): Promise<Response> {
 			cursorCol: Number.isFinite(cx) ? cx : 0,
 		});
 	} catch (err) {
-		const message = err instanceof Error ? err.message : "session create failed";
+		const message = err instanceof Error ? err.message : "Could not create the console session.";
 		return Response.json(
 			{ ok: false, error: "session_failed", message },
 			{ headers: { "Cache-Control": "no-store" } },

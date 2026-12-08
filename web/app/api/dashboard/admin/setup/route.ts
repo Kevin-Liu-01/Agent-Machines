@@ -108,7 +108,7 @@ function validateCreds(input: CredsBody): {
 		if (apiKey) out.daytona = { apiKey, apiUrl: input.daytona.apiUrl?.trim() || undefined, target: input.daytona.target?.trim() || undefined };
 	}
 	if (input.dedalus) {
-		return { ok: false, error: "retired_provider", message: "This sandbox provider has been retired. Choose Daytona, E2B, Sprites, or Vercel." };
+		return { ok: false, error: "retired_provider", message: "This sandbox provider is retired. Choose Daytona, E2B, Sprites or Vercel Sandbox." };
 	}
 	if (input.e2b) {
 		const k = (input.e2b.apiKey ?? "").trim();
@@ -128,7 +128,7 @@ function validateCreds(input: CredsBody): {
 					ok: false,
 					error: "incomplete_vercel_creds",
 					message:
-						"Vercel Sandbox needs access token, team ID, and project ID (or deploy on Vercel with OIDC).",
+						"Vercel Sandbox needs an access token, team ID and project ID. Deployments on Vercel can use OIDC.",
 				};
 			}
 			out.vercel = { token, teamId, projectId };
@@ -155,7 +155,7 @@ export async function GET(): Promise<Response> {
 			},
 		});
 	} catch (err) {
-		const message = err instanceof Error ? err.message : "setup read failed";
+		const message = err instanceof Error ? err.message : "Could not read your setup. Try again.";
 		return Response.json(
 			{ error: "read_failed", message },
 			{ status: 500 },
@@ -228,7 +228,7 @@ export async function POST(request: Request): Promise<Response> {
 				{
 					error: "invalid_machine_spec",
 					message:
-						"Spec must be { vcpu: 1-16, memoryMib: 512-65536, storageGib: 5-200 }",
+						"Use 1 to 16 vCPU, 512 to 65536 MiB of memory and 5 to 200 GiB of storage.",
 				},
 				{ status: 400 },
 			);
@@ -250,7 +250,7 @@ export async function POST(request: Request): Promise<Response> {
 		const next = await setUserConfig(patch);
 		return Response.json({ config: toPublicConfig(next) });
 	} catch (err) {
-		const message = err instanceof Error ? err.message : "setup save failed";
+		const message = err instanceof Error ? err.message : "Could not save your setup. Try again.";
 		return Response.json(
 			{ error: "save_failed", message },
 			{ status: 500 },

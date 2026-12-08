@@ -106,7 +106,7 @@ export async function POST(request: Request): Promise<Response> {
 		return Response.json(
 			{
 				error: "command_too_long",
-				message: `Command exceeds ${COMMAND_MAX_LENGTH} char cap. Use a heredoc file or split it.`,
+				message: `The command is over the ${COMMAND_MAX_LENGTH} character limit. Use a heredoc file or split it.`,
 			},
 			{ status: 400 },
 		);
@@ -123,7 +123,7 @@ export async function POST(request: Request): Promise<Response> {
 				message:
 					gate.reason === "concurrent"
 						? "A previous command is still running. Wait for it to finish."
-						: `Soft cap is ${RATE_MAX_PER_WINDOW} commands per minute. Try again in ${retrySeconds}s.`,
+						: `The limit is ${RATE_MAX_PER_WINDOW} commands per minute. Try again in ${retrySeconds}s.`,
 				retryAfterMs: gate.retryAfterMs,
 			},
 			{
@@ -139,7 +139,7 @@ export async function POST(request: Request): Promise<Response> {
 		return Response.json(
 			{
 				error: "machine_offline",
-				message: "Machine is not awake. Wake it from the dashboard first.",
+				message: "The machine is not awake. Wake it and try again.",
 			},
 			{ status: 503 },
 		);

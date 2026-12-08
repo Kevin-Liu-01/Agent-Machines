@@ -66,7 +66,7 @@ export function AddSkillPanel({ customSkills, onAdded }: Props) {
 			});
 			const body = (await res.json()) as AddResult & { error?: string; phase?: string };
 			if (!res.ok || body.ok !== true) {
-				setResult({ ok: false, error: body.error ?? (!res.ok ? `HTTP ${res.status}` : "The server did not confirm the skill was saved.") });
+				setResult({ ok: false, error: body.error ?? (!res.ok ? `Could not save the skill. The server returned HTTP ${res.status}.` : "Could not confirm that the skill was saved.") });
 				return;
 			}
 			setResult({
@@ -82,7 +82,7 @@ export function AddSkillPanel({ customSkills, onAdded }: Props) {
 		} catch (err) {
 			setResult({
 				ok: false,
-				error: err instanceof Error ? err.message : "request failed",
+				error: err instanceof Error ? err.message : "Could not reach the server.",
 			});
 		} finally {
 			submittingRef.current = false;
@@ -96,7 +96,7 @@ export function AddSkillPanel({ customSkills, onAdded }: Props) {
 				<div>
 					<h2 className={cn("text-lg font-medium")}>Custom skills</h2>
 					<p className={cn("mt-1 max-w-[78ch] text-sm leading-6 text-[var(--ret-text-muted)]")}>
-						Paste instructions or import a link. Installation requires your selected machine to be running. Account metadata is saved first; pasted instructions are not stored in account settings.
+						Paste a SKILL.md or import one from a link. Installing needs your selected machine to be running. Your account stores the skill name and path. It does not store pasted instructions.
 					</p>
 				</div>
 				<div className={cn("flex flex-wrap gap-2")}>
@@ -107,7 +107,7 @@ export function AddSkillPanel({ customSkills, onAdded }: Props) {
 						onClick={(event) => { if (submittingRef.current) event.preventDefault(); }}
 						className={cn("rounded-md border border-[var(--ret-border)] px-3 py-1.5 text-sm text-[var(--ret-text-dim)] transition-colors hover:border-[var(--ret-purple)]/40 hover:text-[var(--ret-text)] aria-disabled:cursor-wait aria-disabled:opacity-50")}
 					>
-						Browse registry
+						Browse Registry
 					</Link>
 					<ReticleButton
 						variant="primary"
@@ -120,13 +120,13 @@ export function AddSkillPanel({ customSkills, onAdded }: Props) {
 							setOpen((v) => !v);
 						}}
 					>
-						{open ? "Close" : "Add skill"}
+						{open ? "Close" : "Add Skill"}
 					</ReticleButton>
 				</div>
 			</div>
 
 			{customSkills.length > 0 ? (
-				<div aria-label="Saved skill metadata" className={cn("flex flex-wrap gap-2")}>
+				<div aria-label="Saved custom skills" className={cn("flex flex-wrap gap-2")}>
 					{customSkills.map((skill) => (
 						<ReticleBadge key={skill.id}>
 							{skill.name}
@@ -224,8 +224,8 @@ export function AddSkillPanel({ customSkills, onAdded }: Props) {
 								/>
 								<p className={cn("mt-1.5 text-sm text-[var(--ret-text-muted)]")}>
 									{tab === "url"
-										? "Imports an existing SKILL.md from GitHub or a direct markdown URL."
-										: "Fetches the page, extracts text, and wraps it as a skill the agent can load on matching tasks."}
+										? "Imports a SKILL.md from a GitHub repository or a direct Markdown URL."
+										: "Fetches the page text and saves it as a skill the agent loads for matching tasks."}
 								</p>
 							</label>
 						)}
@@ -252,7 +252,7 @@ export function AddSkillPanel({ customSkills, onAdded }: Props) {
 								{pending ? (
 									<BrailleSpinner name="cascade" label="Saving and installing" className={cn("text-sm")} />
 								) : (
-									"Save and install"
+									"Save and Install"
 								)}
 							</ReticleButton>
 						</div>
@@ -262,9 +262,9 @@ export function AddSkillPanel({ customSkills, onAdded }: Props) {
 								{result.ok ? (
 									<>
 										<ReticleBadge variant={result.installOk === true ? "success" : "warning"}>
-											{result.installOk === true ? "Installed on machine" : "Metadata saved · not installed"}
+											{result.installOk === true ? "Installed on machine" : "Saved without installing"}
 										</ReticleBadge>
-										{result.installOk !== true ? <p className={cn("text-sm leading-6 text-[var(--ret-text-muted)]")}>Your input is still here. Start or select a running machine, resolve any error below, then submit again. Nothing is queued for automatic installation.</p> : null}
+										{result.installOk !== true ? <p className={cn("text-sm leading-6 text-[var(--ret-text-muted)]")}>Your input is still here. Start or select a running machine, fix any error below and submit again. Nothing is queued to install later.</p> : null}
 										{result.skill ? (
 											<p className={cn("font-mono text-sm text-[var(--ret-text-dim)]")}>
 												{result.skill.name} · {result.installOk === true ? "Installed path" : "Intended path"}: {result.skill.path}
@@ -272,7 +272,7 @@ export function AddSkillPanel({ customSkills, onAdded }: Props) {
 										) : null}
 									</>
 								) : (
-									<><p className={cn("text-sm text-[var(--ret-red)]")}>{result.error}</p><p className={cn("text-sm leading-6 text-[var(--ret-text-muted)]")}>The result could not be confirmed. Your input is still here; check the account and machine before retrying.</p></>
+									<><p className={cn("text-sm text-[var(--ret-red)]")}>{result.error}</p><p className={cn("text-sm leading-6 text-[var(--ret-text-muted)]")}>Could not confirm the result. Your input is still here. Check your account and machine, then try again.</p></>
 								)}
 								{result.installLog ? (
 									<pre className={cn("max-h-32 overflow-auto font-mono text-sm text-[var(--ret-text-muted)]")}>

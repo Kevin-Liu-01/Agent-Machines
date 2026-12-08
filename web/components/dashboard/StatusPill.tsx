@@ -22,18 +22,18 @@ const STYLE: Record<string, string> = {
 };
 
 const LABEL: Record<string, string> = {
-	running: "running",
-	starting: "starting",
-	wake_pending: "waking",
-	placement_pending: "placing",
-	accepted: "accepted",
-	sleep_pending: "sleeping",
-	sleeping: "sleeping",
-	failed: "failed",
-	destroyed: "destroyed",
-	destroying: "destroying",
-	loading: "...",
-	unknown: "unknown",
+	running: "Running",
+	starting: "Starting",
+	wake_pending: "Waking",
+	placement_pending: "Placing",
+	accepted: "Accepted",
+	sleep_pending: "Sleeping",
+	sleeping: "Sleeping",
+	failed: "Failed",
+	destroyed: "Destroyed",
+	destroying: "Destroying",
+	loading: "…",
+	unknown: "Unknown",
 };
 
 const ACTIVE = new Set(["running", "starting", "wake_pending", "placement_pending", "accepted"]);

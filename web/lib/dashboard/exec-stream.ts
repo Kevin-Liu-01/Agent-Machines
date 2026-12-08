@@ -89,7 +89,7 @@ async function waitForReady(
 		if (probe.stdout.trim() === "ok") return;
 		await sleep(150);
 	}
-	throw new Error("exec stream session failed to start on machine");
+	throw new Error("The command session did not start on the machine.");
 }
 
 async function readLogDelta(
@@ -104,7 +104,7 @@ dd if=${logPath} bs=1 skip=${offset} count=${READ_CHUNK_BYTES} 2>/dev/null | bas
 `.trim();
 	const result = await provider.exec(machineId, readCmd, { timeoutMs: 12_000 });
 	if (result.exitCode !== 0) {
-		throw new Error(result.stderr || "failed to read command output");
+		throw new Error(result.stderr || "Could not read the command output.");
 	}
 	// Provider exec responses are text. Base64 preserves partial UTF-8 sequences
 	// across byte-sized reads, and offsets must count source bytes, not decoded text.
@@ -231,7 +231,7 @@ async function* pollLogTailStream(
 
 		await sleep(pollMs);
 	}
-	throw new Error(`exec stream timed out after ${timeoutMs}ms`);
+	throw new Error(`The command timed out after ${timeoutMs} ms.`);
 }
 
 /** Tail a file on the machine until idle or max duration. */

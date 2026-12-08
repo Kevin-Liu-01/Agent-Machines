@@ -120,13 +120,13 @@ export function SubstrateMoveMenu({
 					message?: string;
 					error?: string;
 				};
-				throw new Error(body.message ?? body.error ?? `HTTP ${response.status}`);
+				throw new Error(body.message ?? body.error ?? `Could not start the move. The server returned HTTP ${response.status}.`);
 			}
 			setOpen(false);
 			setTarget(null);
 			onScheduled?.();
 		} catch (err) {
-			setError(err instanceof Error ? err.message : "migrate failed");
+			setError(err instanceof Error ? err.message : "Could not start the move. Try again.");
 		} finally {
 			setPending(false);
 		}
@@ -144,21 +144,21 @@ export function SubstrateMoveMenu({
 				)}
 				title={
 					migrating
-						? "a migration is already running"
-						: "move this machine's load to another sandbox substrate"
+						? "A move is already running."
+						: "Move this machine to another provider."
 				}
 			>
 				{migrating ? <BrailleSpinner name="braille" className="text-[10px]" /> : null}
-				<span>{migrating ? "moving…" : "move"}</span>
+				<span>{migrating ? "Moving…" : "Move"}</span>
 			</button>
 			{open ? (
 				<div className="absolute right-0 z-30 mt-1 w-80 max-w-[calc(100vw-24px)] border border-[var(--ret-border)] bg-[var(--ret-bg)] shadow-lg">
 					<p className="border-b border-[var(--ret-border)] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ret-text-muted)]">
-						Move to substrate
+						Move to another provider
 					</p>
 					{!info ? (
 						<p className="px-3 py-3 font-mono text-[10px] text-[var(--ret-text-muted)]">
-							loading lanes…
+							Loading providers…
 						</p>
 					) : target === null ? (
 						<ul>
@@ -173,7 +173,7 @@ export function SubstrateMoveMenu({
 									>
 										<span>{PROVIDER_LABEL[lane.substrate]}</span>
 										<span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--ret-text-muted)]">
-											credentialed
+											Credentials saved
 										</span>
 									</button>
 								</li>
@@ -182,17 +182,17 @@ export function SubstrateMoveMenu({
 								<li
 									key={lane.substrate}
 									className="flex items-baseline justify-between gap-2 border-b border-[var(--ret-border)] px-3 py-2 text-[12px] text-[var(--ret-text-dim)] opacity-70"
-									title={`needs ${lane.missing.join(", ")}`}
+									title={`Needs ${lane.missing.join(", ")}`}
 								>
 									<span>{PROVIDER_LABEL[lane.substrate]}</span>
 									<span className="min-w-0 truncate font-mono text-[9px] text-[var(--ret-text-muted)]">
-										needs {lane.missing.join(", ")}
+										Needs {lane.missing.join(", ")}
 									</span>
 								</li>
 							))}
 							{info.lanes.length === 0 && info.skipped.length === 0 ? (
 								<li className="px-3 py-2 font-mono text-[10px] text-[var(--ret-text-muted)]">
-									no other lanes
+									No other providers available.
 								</li>
 							) : null}
 						</ul>
@@ -203,21 +203,21 @@ export function SubstrateMoveMenu({
 							</p>
 							<div className="mt-2 max-h-44 space-y-2 overflow-y-auto border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] p-2">
 								<ContractList
-									label="moves"
+									label="Copied"
 									items={info.contract.moves}
 								/>
-								<ContractList label="re-derived" items={info.contract.rederived} />
+								<ContractList label="Recreated" items={info.contract.rederived} />
 								<ContractList
-									label="lost"
+									label="Lost"
 									items={mode === "live" ? info.contract.liveLost : info.contract.lost}
 								/>
 								{info.contract.notes.length > 0 ? (
-									<ContractList label="notes" items={info.contract.notes} />
+									<ContractList label="Notes" items={info.contract.notes} />
 								) : null}
 							</div>
 							<div className="mt-2 space-y-1">
 								<p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ret-text-muted)]">
-									continuity
+									Method
 								</p>
 								<label className="flex items-start gap-2 font-mono text-[10px] text-[var(--ret-text)]">
 									<input
@@ -226,7 +226,7 @@ export function SubstrateMoveMenu({
 										checked={mode === "live"}
 										onChange={() => setMode("live")}
 									/>
-									<span>live (recommended) — drain managed runs, then ship a stable final delta</span>
+									<span>Live (recommended). Waits for managed runs to finish, then copies the final changes.</span>
 								</label>
 								<label className="flex items-start gap-2 font-mono text-[10px] text-[var(--ret-text)]">
 									<input
@@ -235,12 +235,12 @@ export function SubstrateMoveMenu({
 										checked={mode === "copy"}
 										onChange={() => setMode("copy")}
 									/>
-									<span>copy — one online snapshot without a run drain</span>
+									<span>Copy. Takes one snapshot without waiting for runs to finish.</span>
 								</label>
 							</div>
 							<div className="mt-2 space-y-1">
 								<p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ret-text-muted)]">
-									old sandbox
+									Old sandbox
 								</p>
 								{(["destroy", "park", "keep"] as const).map((option) => {
 									const parkUnsupported = option === "park" && !info.canParkSource;
@@ -253,7 +253,7 @@ export function SubstrateMoveMenu({
 											)}
 											title={
 												parkUnsupported
-													? `park is not supported on ${PROVIDER_LABEL[info.current]}`
+													? `Pause is unavailable on ${PROVIDER_LABEL[info.current]}.`
 													: undefined
 											}
 										>
@@ -264,7 +264,7 @@ export function SubstrateMoveMenu({
 												disabled={parkUnsupported}
 												onChange={() => setSource(option)}
 											/>
-											{option}
+											{SOURCE_OPTION_LABEL[option]}
 											{option === "destroy" ? " (default)" : ""}
 										</label>
 									);
@@ -285,7 +285,7 @@ export function SubstrateMoveMenu({
 									disabled={pending}
 									className="px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)] hover:bg-[var(--ret-surface)]"
 								>
-									back
+									Back
 								</button>
 								<button
 									type="button"
@@ -294,7 +294,7 @@ export function SubstrateMoveMenu({
 									className="inline-flex items-center gap-1 border border-[var(--ret-purple)]/40 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-purple)] hover:bg-[var(--ret-purple)]/10"
 								>
 									{pending ? <BrailleSpinner name="braille" className="text-[10px]" /> : null}
-									move
+									Move
 								</button>
 							</div>
 						</div>
@@ -304,6 +304,12 @@ export function SubstrateMoveMenu({
 		</div>
 	);
 }
+
+const SOURCE_OPTION_LABEL: Record<"destroy" | "park" | "keep", string> = {
+	destroy: "Destroy",
+	park: "Pause",
+	keep: "Keep running",
+};
 
 function ContractList({ label, items }: { label: string; items: string[] }) {
 	return (

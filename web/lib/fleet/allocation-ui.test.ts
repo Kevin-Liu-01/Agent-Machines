@@ -54,7 +54,7 @@ describe("actual allocation presentation", () => {
 		const current = { ...machine, providerKind };
 		for (const logs of [[], [{ at: "2026-09-09T07:00:00Z", message: "Completed a task", level: "info" as const, source: "worker" }]]) {
 			const result = viewModel.buildTerminalLines(current, logs, null);
-			expect(result.lines).toContain(`sleeping — state persisted to ${home}`);
+			expect(result.lines).toContain(`The machine is asleep and its state is saved in ${home}.`);
 			expect(result.streamActive).toBe(false);
 		}
 	});
@@ -83,7 +83,7 @@ describe("actual allocation presentation", () => {
 	it("labels creation sizing as requested and explains E2B's template-defined allocation", () => {
 		const panel = load("components/dashboard/AgentMachineInfo.tsx").MachineInfoPanel({ provider: "e2b", spec: machine.spec, configured: true });
 		expect(elements(panel).find((node) => node.type === "dl")?.props["aria-label"]).toBe("Requested sizing");
-		expect(text(panel).replace(/\s+/g, " ")).toContain("E2B allocation is defined by its template");
+		expect(text(panel).replace(/\s+/g, " ")).toContain("The E2B template sets the allocation");
 		expect(text(panel).replace(/\s+/g, " ")).toContain("Sizing requests do not resize the sandbox");
 	});
 

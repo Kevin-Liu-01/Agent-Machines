@@ -47,11 +47,11 @@ describe("SDK and routing explanation (actual rendered components)", () => {
 			expect(html).toContain(`aria-labelledby="${id}"`);
 			expect(html).toMatch(new RegExp(`<h2\\b[^>]*id="${id}"[^>]*>[^<]+</h2>`));
 		}
-		expect(html).toMatch(/<a\b[^>]*href="\/docs"[^>]*>Read the SDK docs/);
-		expect(html).toMatch(/<a\b[^>]*href="\/dashboard"[^>]*>Try the dashboard/);
+		expect(html).toMatch(/<a\b[^>]*href="\/docs"[^>]*>Read the SDK Docs/);
+		expect(html).toMatch(/<a\b[^>]*href="\/dashboard"[^>]*>Open the Dashboard/);
 		expect(html).toContain('aria-label="SDK setup steps"');
 		expect(html).toMatch(/<ol\b/);
-		for (const label of ["Install the SDK", "Connect your accounts", "Configure the route", "Run, inspect, and clean up"]) {
+		for (const label of ["Install the SDK", "Set your API keys", "Pick the providers", "Run the agent and clean up"]) {
 			expect(html).toMatch(new RegExp(`<h3\\b[^>]*>${label}</h3>`));
 		}
 		expect(textContent(html)).toContain(`${HARNESS_CAPABILITIES.length} runtimes`);
@@ -74,10 +74,10 @@ describe("SDK and routing explanation (actual rendered components)", () => {
 		const html = renderToStaticMarkup(React.createElement(MuxDiagram, {}));
 		const caption = textContent(html.match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/)![1]);
 		expect(caption).toMatch(/routing illustration/i);
-		expect(caption).toMatch(/examples, not live status/i);
-		expect(caption).toMatch(/configuration, capabilities, and provider health/i);
-		expect(caption).toMatch(/key presence, not vendor credential validity/i);
-		expect(textContent(html)).toContain("Retry routing-safe creation failures.");
+		expect(caption).toMatch(/shown here are examples/i);
+		expect(caption).toMatch(/what each one supports and how each one is doing/i);
+		expect(caption).toMatch(/confirms that a key is saved\. It does not test the key with the vendor/i);
+		expect(textContent(html)).toContain("When a launch fails in a way that is safe to retry, it tries the next provider.");
 	});
 
 	it("copies the same install command and TypeScript example that the page displays", () => {
@@ -118,10 +118,10 @@ describe("SDK and routing explanation (actual rendered components)", () => {
 		expect(SDK_EXAMPLE).toContain('agent: "claude-code"');
 		expect(SDK_EXAMPLE).toContain('sandbox: "auto"');
 		expect(SDK_EXAMPLE).toContain('worker.run("List the files in the current directory.")');
-		expect(textContent(example)).toContain("An illustration, not an active workspace");
-		expect(textContent(example)).toContain("destroys its temporary sandbox");
+		expect(textContent(example)).toContain("The Worker that setup.ts creates.");
+		expect(textContent(example)).toContain("destroys its sandbox and files");
 		expect(textContent(example)).not.toMatch(/Sprites|Vercel|verified result|live status/i);
-		expect(textContent(html)).toContain("creates paid compute and makes a paid model call");
+		expect(textContent(html)).toContain("starts a paid sandbox and makes a paid model call");
 		for (const variable of ["DAYTONA_API_KEY", "ANTHROPIC_API_KEY", "E2B_API_KEY"]) expect(textContent(example)).toContain(variable);
 		expect(example).not.toMatch(/<button\b|aria-live=/);
 	});
@@ -214,7 +214,7 @@ describe("copy feedback lifecycle (actual TSX, no real clipboard)", () => {
 		(copy.button().props.onClick as () => void)();
 		await settleClipboard(); copy.render();
 		expect(copy.button().props.disabled).toBe(false);
-		expect(copy.status().props.children).toMatch(/Select the code to copy it manually/);
+		expect(copy.status().props.children).toMatch(/Select it and copy it yourself/);
 		(copy.button().props.onClick as () => void)();
 		await settleClipboard(); copy.render();
 		expect(copy.writeText).toHaveBeenCalledTimes(2);

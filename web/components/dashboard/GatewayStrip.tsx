@@ -14,7 +14,7 @@ export function GatewayStrip({ data, className }: Props) {
 		return (
 			<BrailleSpinner
 				name="orbit"
-				label="gateway"
+				label="Loading gateway status"
 				className={cn(
 					"inline-flex text-[11px] text-[var(--ret-text-muted)]",
 					className,
@@ -42,7 +42,7 @@ export function GatewayStrip({ data, className }: Props) {
 				Gateway
 			</span>
 			<span className="text-[var(--ret-text-muted)]">
-				{ok ? `${data.latencyMs} ms` : "offline"}
+				{ok ? `${data.latencyMs} ms` : "Offline"}
 			</span>
 		</div>
 	);

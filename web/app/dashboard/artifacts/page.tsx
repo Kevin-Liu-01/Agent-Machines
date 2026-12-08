@@ -9,5 +9,5 @@ export const dynamic = "force-dynamic";
 export default async function DashboardArtifactsRedirect() {
 	const id = await resolveActiveMachineId();
 	if (id) redirect(`/dashboard/machines/${id}/artifacts`);
-	return <MachineRequired title="Artifacts" description="Preview, download, and manage the files produced on your selected machine." />;
+	return <MachineRequired title="Artifacts" description="Preview, download and delete the files on your selected machine." />;
 }

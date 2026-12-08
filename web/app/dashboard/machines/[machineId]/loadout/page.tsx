@@ -32,8 +32,7 @@ export default async function MachineLoadoutPage({
 	return (
 		<div className="flex flex-col">
 			<PageHeader
-				kicker="LOADOUT"
-				title="This machine's loadout"
+				title="Loadout"
 				description="Review this Worker’s memory and tools. Add abilities from the Registry."
 			/>
 			<MachineRouterCard />
@@ -42,21 +41,21 @@ export default async function MachineLoadoutPage({
 				<ReticleFrame>
 					<div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ret-border)] px-5 py-4">
 						<div>
-							<ReticleLabel>worker</ReticleLabel>
+							<ReticleLabel>Worker</ReticleLabel>
 							<p className="mt-1 text-[14px] text-[var(--ret-text)]">{worker.name}</p>
 						</div>
 						<div className="flex items-center gap-2">
 							<ReticleBadge variant={worker.source === "default" ? "default" : "accent"}>
-								{worker.source}
+								{worker.source === "default" ? "Default" : "Custom"}
 							</ReticleBadge>
 							<span className="font-mono text-[11px] text-[var(--ret-text-muted)]">
-								{AGENT_LABEL[worker.agentKind]} . {worker.model}
+								{AGENT_LABEL[worker.agentKind]} · {worker.model}
 							</span>
 						</div>
 					</div>
 					<div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
 						<div className="min-w-0">
-							<ReticleLabel>memory</ReticleLabel>
+							<ReticleLabel>Memory</ReticleLabel>
 							<p className="mt-1 text-[13px] text-[var(--ret-text)]">{memory.name}</p>
 							<p className="mt-0.5 line-clamp-2 text-[11px] text-[var(--ret-text-dim)]">
 								{memory.description || "No description."}
@@ -66,14 +65,14 @@ export default async function MachineLoadoutPage({
 							href={`/dashboard/memory/${memory.id}`}
 							className="border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 py-1.5 font-mono text-[11px] text-[var(--ret-text-dim)] transition-colors hover:border-[var(--ret-purple)]/40 hover:text-[var(--ret-text)]"
 						>
-							Edit memory →
+							Edit Memory
 						</Link>
 					</div>
 				</ReticleFrame>
 
-				<AbilityList title={`Skills . ${abilities.skills.length}`} items={abilities.skills} emptyHref />
-				<AbilityList title={`MCP servers . ${abilities.mcps.length}`} items={abilities.mcps} emptyHref />
-				<AbilityList title={`Built-in tools . ${abilities.tools.length}`} items={abilities.tools} />
+				<AbilityList title={`Skills · ${abilities.skills.length}`} items={abilities.skills} emptyHref />
+				<AbilityList title={`MCP servers · ${abilities.mcps.length}`} items={abilities.mcps} emptyHref />
+				<AbilityList title={`Built-in tools · ${abilities.tools.length}`} items={abilities.tools} />
 			</div>
 		</div>
 	);
@@ -97,10 +96,10 @@ function AbilityList({
 			</div>
 			{items.length === 0 ? (
 				<div className="px-5 py-6 text-center text-[12px] text-[var(--ret-text-muted)]">
-					Nothing selected.{" "}
+					Nothing selected yet.{" "}
 					{emptyHref ? (
 						<Link href="/dashboard/registry" className="text-[var(--ret-purple)] hover:underline">
-							Import from the Registry
+							Add from the Registry
 						</Link>
 					) : null}
 				</div>

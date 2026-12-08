@@ -10,7 +10,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
 	title: "Terms of Service",
 	description:
-		"Terms for using Agent Machines, the persistent agent worker control plane for runtimes, sandbox providers, model paths, and loadouts.",
+		"Terms for using the Agent Machines site, dashboard, CLI and hosted workflows.",
 	path: "/terms",
 	keywords: ["Agent Machines terms", "agent worker terms", "AI agent infrastructure terms"],
 });
@@ -19,7 +19,7 @@ export default function TermsPage() {
 	return (
 		<PublicDocPage
 			kicker="TERMS"
-			title="Terms of Service."
+			title="Terms of Service"
 			description="These terms cover the public site, dashboard, CLI, and hosted Agent Machines workflows. The short version: bring keys you are allowed to use, do not abuse the machine, and understand which providers actually run each layer."
 			badge={`effective ${LEGAL_EFFECTIVE_DATE}`}
 			aside={

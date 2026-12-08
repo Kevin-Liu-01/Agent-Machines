@@ -12,10 +12,10 @@ const SUBSTRATE_MARKS: Record<(typeof SUBSTRATE_CAPABILITIES)[number]["kind"], M
 	e2b: "e2b", sprites: "sprites", vercel: "vercel", daytona: "daytona", dedalus: "retired",
 };
 const ROUTER_CHECKS: ReadonlyArray<{ icon: LucideIcon; title: string; body: string }> = [
-	{ icon: KeyRound, title: "Credential presence", body: "Consider configured provider lanes." },
-	{ icon: Network, title: "Workload compatibility", body: "Match the capabilities the job needs." },
-	{ icon: ShieldCheck, title: "Provider health", body: "Account for recent routing outcomes." },
-	{ icon: GitFork, title: "Eligible backups", body: "Retry routing-safe creation failures." },
+	{ icon: KeyRound, title: "API key", body: "The router only tries providers with a saved key." },
+	{ icon: Network, title: "Job needs", body: "It skips providers that lack a feature the job needs." },
+	{ icon: ShieldCheck, title: "Provider health", body: "Providers that failed to connect recently move down the list." },
+	{ icon: GitFork, title: "Backups", body: "When a launch fails in a way that is safe to retry, it tries the next provider." },
 ];
 
 /** A routing explanation, not live telemetry or a promise that every lane is eligible. */
@@ -23,7 +23,7 @@ export function MuxDiagram({ className }: { className?: string }) {
 	return (
 		<figure className={cn("m-0", className)}>
 			<div className={cn("grid gap-7 lg:grid-cols-[minmax(0,1fr)_32px_minmax(0,1.1fr)_32px_minmax(0,1fr)] lg:gap-0")}>
-				<Plane title="Agent runtimes" detail="How the Worker does the job" icon={Braces}>
+				<Plane title="Agent runtimes" icon={Braces}>
 					{HARNESS_CAPABILITIES.map((runtime) => (
 						<MachineNode key={runtime.kind} mark={HARNESS_MARKS[runtime.kind]} label={runtime.label} detail={upstreamLabel(runtime.requiredUpstream)} />
 					))}
@@ -36,30 +36,29 @@ export function MuxDiagram({ className }: { className?: string }) {
 							<li key={title} className={cn("flex flex-col items-center gap-2 text-center")}><Icon size={26} className={cn("text-[var(--ret-text-secondary)]")} aria-hidden="true" /><p className={cn("max-w-[16ch] text-sm font-medium leading-relaxed text-[var(--ret-text)]")}>{title}</p></li>
 						))}
 					</ul>
-					<p className={cn("mt-7 border-t border-[var(--ret-border)]/40 pt-4 text-center text-sm text-[var(--ret-text-dim)]")}>The Worker stays yours.</p>
 				</div>
 				<RouteRail outgoing />
-				<Plane title="Sandbox providers" detail="Where the Worker runs" icon={TerminalSquare}>
+				<Plane title="Sandbox providers" icon={TerminalSquare}>
 					{SUBSTRATE_CAPABILITIES.map((provider, index) => (
 						<MachineNode key={provider.kind} mark={SUBSTRATE_MARKS[provider.kind]} label={provider.label} detail={ptyLabel(provider.pty)} badge={index === 0 ? "Primary" : "Backup"} />
 					))}
 				</Plane>
 			</div>
 			<figcaption className={cn("mt-6 border-t border-[var(--ret-border)]/40 pt-4 text-sm leading-relaxed text-[var(--ret-text-dim)]")}>
-				<div className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-2")}><span className={cn("flex items-center gap-2 font-medium text-[var(--ret-text-secondary)]")}><Route size={17} aria-hidden="true" />Routing illustration</span><p>Primary and backup lanes are examples, not live status.</p></div>
+				<div className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-2")}><span className={cn("flex items-center gap-2 font-medium text-[var(--ret-text-secondary)]")}><Route size={17} aria-hidden="true" />Routing illustration</span><p>The primary and backup shown here are examples.</p></div>
 				<details className={cn("group mt-3")}>
 					<summary className={cn("w-fit cursor-pointer rounded-sm py-2 text-sm font-medium text-[var(--ret-text-secondary)] hover:text-[var(--ret-text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ret-text)]")}>How placement works</summary>
-					<div className={cn("pt-3")}><p className={cn("max-w-[90ch]")}>Actual placement depends on configuration, capabilities, and provider health. Preflight checks key presence, not vendor credential validity.</p><ul className={cn("mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4")}>{ROUTER_CHECKS.map(({ icon: Icon, title, body }) => <li key={title}><p className={cn("flex items-center gap-2 font-medium text-[var(--ret-text-secondary)]")}><Icon size={18} aria-hidden="true" />{title}</p><p className={cn("mt-1")}>{body}</p></li>)}</ul></div>
+					<div className={cn("pt-3")}><p className={cn("max-w-[90ch]")}>The router picks from the providers you set up, what each one supports and how each one is doing. The check before launch confirms that a key is saved. It does not test the key with the vendor.</p><ul className={cn("mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4")}>{ROUTER_CHECKS.map(({ icon: Icon, title, body }) => <li key={title}><p className={cn("flex items-center gap-2 font-medium text-[var(--ret-text-secondary)]")}><Icon size={18} aria-hidden="true" />{title}</p><p className={cn("mt-1")}>{body}</p></li>)}</ul></div>
 				</details>
 			</figcaption>
 		</figure>
 	);
 }
 
-function Plane({ title, detail, icon: Icon, children }: { title: string; detail: string; icon: LucideIcon; children: ReactNode }) {
+function Plane({ title, icon: Icon, children }: { title: string; icon: LucideIcon; children: ReactNode }) {
 	return (
 		<section className={cn("flex min-w-0 flex-col")}>
-			<div className={cn("min-h-[76px] pb-5")}><h3 className={cn("flex items-center gap-2.5 text-lg font-semibold text-[var(--ret-text)]")}><Icon size={21} aria-hidden="true" />{title}</h3><p className={cn("mt-1.5 text-sm text-[var(--ret-text-dim)]")}>{detail}</p></div>
+			<div className={cn("min-h-[76px] pb-5")}><h3 className={cn("flex items-center gap-2.5 text-lg font-semibold text-[var(--ret-text)]")}><Icon size={21} aria-hidden="true" />{title}</h3></div>
 			<ul className={cn("grid flex-1 auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-1")}>{children}</ul>
 		</section>
 	);
@@ -88,7 +87,7 @@ function RouteRail({ outgoing = false }: { outgoing?: boolean }) {
 function upstreamLabel(upstream: "anthropic" | "openai" | "any") {
 	if (upstream === "anthropic") return "Anthropic models";
 	if (upstream === "openai") return "OpenAI models";
-	return "Compatible model routes";
+	return "Any model gateway";
 }
 
 function ptyLabel(pty: "native" | "tmux" | "none") {

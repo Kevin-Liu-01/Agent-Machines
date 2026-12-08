@@ -36,7 +36,7 @@ export function DashboardErrorState({
 				<span className="grid size-12 place-items-center rounded-lg bg-[var(--ret-bg-soft)] text-[var(--ret-amber)]"><TriangleAlert className="size-6" aria-hidden="true" /></span>
 				<h2 className={cn("ret-display text-2xl text-[var(--ret-text)]")}>Couldn’t load {scope}</h2>
 				<p className={cn("max-w-[52ch] text-base leading-7 text-[var(--ret-text-dim)]")}>
-					Try loading this view again, or return to the fleet overview.
+					Try again or go back to the overview.
 				</p>
 				{error.digest ? (
 					<p className={cn("max-w-full break-all font-mono text-xs text-[var(--ret-text-muted)]")}>
@@ -51,10 +51,10 @@ export function DashboardErrorState({
 				<div className="flex flex-wrap items-center justify-center gap-2">
 					<ReticleButton onClick={reset} variant="primary" size="sm">
 						<RefreshCcw className="size-4" aria-hidden="true" />
-						Try again
+						Try Again
 					</ReticleButton>
 					<ReticleButton as="a" href="/dashboard" variant="secondary" size="sm">
-						Back to overview
+						Back to Overview
 					</ReticleButton>
 				</div>
 			</div>

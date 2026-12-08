@@ -583,7 +583,7 @@ describe("source disposition (post-commit, never silent)", () => {
 		const report = migrationStateOf("old-1")?.report;
 		expect(migrationStateOf("old-1")?.phase).toBe("succeeded");
 		expect(report?.source.action).toBe("kept");
-		expect(report?.source.error).toContain("park is not supported");
+		expect(report?.source.error).toContain("Pausing is not supported");
 	});
 
 	it("keep leaves the old sandbox AND the old record unarchived", async () => {

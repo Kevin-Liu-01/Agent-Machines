@@ -59,7 +59,7 @@ describe("configuration-backed workspace onboarding", () => {
 
 	it("makes saved-configuration evidence explicit and uses working setup destinations", () => {
 		const html = renderToStaticMarkup(React.createElement(DashboardConfigProvider, { config: config(), children: React.createElement(OverviewGettingStarted) }));
-		expect(html).toContain("Credentials are not connection-tested here");
+		expect(html).toContain("Saved keys are not tested here");
 		expect(html).toContain("0 of 4 complete");
 		expect(html).toContain('href="/dashboard/settings"');
 		expect(html).toContain('href="#launch-worker"');

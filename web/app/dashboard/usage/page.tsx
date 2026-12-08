@@ -9,7 +9,7 @@ export default async function UsagePage({ searchParams }: { searchParams: Promis
 	const { tab } = await searchParams;
 	if (tab !== "benchmarks") return <UsagePanel />;
 	return <div>
-		<PageHeader kicker="Insights" title="Insights" description="Compare compute, inspect the evidence, and choose where to run." />
+		<PageHeader title="Insights" description="Compare provider performance, capabilities and reference pricing." />
 		<WorkspaceTabs label="Insights sections" active="benchmarks" items={INSIGHT_TABS} />
 		<BenchmarksClient embedded />
 	</div>;

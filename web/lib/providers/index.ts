@@ -39,7 +39,7 @@ export function getProvider(
 			return createHostedDaytonaProvider(creds);
 		}
 		case "dedalus": {
-			throw new MachineProviderError("dedalus", "not_supported", "This sandbox provider has been retired. Create a new Worker on Daytona, E2B, Sprites, or Vercel; existing machine records have not been moved or deleted.");
+			throw new MachineProviderError("dedalus", "not_supported", "This sandbox provider is retired. Create a new Worker on Daytona, E2B, Sprites or Vercel. Existing machine records were not moved or deleted.");
 		}
 		case "e2b": {
 			const creds = credentials.e2b;
@@ -47,7 +47,7 @@ export function getProvider(
 				throw new MachineProviderError(
 					"e2b",
 					"missing_credentials",
-					"No E2B API key on file. Add one via /dashboard/setup or get one at e2b.dev/dashboard.",
+					"No E2B API key on file. Add one in /dashboard/setup or get one at e2b.dev/dashboard.",
 				);
 			}
 			return new E2BProvider(creds);
@@ -58,7 +58,7 @@ export function getProvider(
 				throw new MachineProviderError(
 					"sprites",
 					"missing_credentials",
-					"No Sprites token on file. Add one via /dashboard/setup or get one at sprites.dev/account.",
+					"No Sprites token on file. Add one in /dashboard/setup or get one at sprites.dev/account.",
 				);
 			}
 			return new SpritesProvider(creds);
@@ -72,7 +72,7 @@ export function getProvider(
 				throw new MachineProviderError(
 					"vercel",
 					"missing_credentials",
-					"No Vercel Sandbox credentials on file. Add your token, team ID, and project ID via /dashboard/setup.",
+					"No Vercel Sandbox credentials on file. Add your token, team ID and project ID in /dashboard/setup.",
 				);
 			}
 		}

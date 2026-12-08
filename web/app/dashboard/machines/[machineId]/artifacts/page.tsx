@@ -7,9 +7,8 @@ export default function MachineArtifactsPage() {
 	return (
 		<div className="flex flex-col">
 			<PageHeader
-				kicker="ARTIFACTS"
-				title="Persistent files"
-				description="Preview, download, and manage this machine’s files."
+				title="Artifacts"
+				description="Preview, download and manage the files on this machine."
 			/>
 			<ArtifactsPanel />
 		</div>

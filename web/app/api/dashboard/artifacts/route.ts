@@ -74,7 +74,7 @@ export async function POST(request: Request): Promise<Response> {
 		return Response.json(
 			{
 				error: "too_large",
-				message: `Artifact exceeds ${MAX_BYTES} byte cap (got ${file.size}). The execution-API write surface caps at 8 MiB per call; chunked upload lands in a follow-up.`,
+				message: `This file is ${file.size} bytes. The upload limit is ${MAX_BYTES} bytes.`,
 			},
 			{ status: 413 },
 		);

@@ -60,7 +60,6 @@ type MenuEntry = {
 type MenuGroup = {
 	id: MenuId;
 	label: string;
-	eyebrow: string;
 	title: string;
 	body: string;
 	cta: string;
@@ -125,33 +124,30 @@ const MENU_GROUPS: ReadonlyArray<MenuGroup> = [
 	{
 		id: "product",
 		label: "Product",
-		eyebrow: "./PERSISTENCE",
-		title: "A control plane for agent workers.",
+		title: "Each agent gets a cloud machine that keeps its files.",
 		body:
-			"Pair runtime, provider, model path, loadout, logs, usage, cron, and artifacts from one account.",
-		cta: "Why persistence",
+			"Pick the agent, provider, model and tools. Then check logs, usage, schedules and saved files from one account.",
+		cta: "Read About Persistent Machines",
 		ctaHref: "/product/persistent-machines",
 		entries: PRODUCT_ENTRIES,
 	},
 	{
 		id: "agents",
 		label: "Workers",
-		eyebrow: "./WORKERS",
-		title: `${AGENT_TEMPLATES.length} workers. Four agent runtimes.`,
+		title: `Start from one of ${AGENT_TEMPLATES.length} Worker templates.`,
 		body:
-			"Choose a useful specialist or assemble one. The Worker keeps its identity, responsibility, memory, schedules, files, and evidence while the machinery changes.",
-		cta: "Browse workers",
+			"Each template uses one of four agents. A Worker keeps its memory, schedules and files when you change its agent or provider.",
+		cta: "Browse Templates",
 		ctaHref: "/agents",
 		entries: AGENT_ENTRIES,
 	},
 	{
 		id: "resources",
 		label: "Resources",
-		eyebrow: "./RESOURCES",
-		title: "Docs, API notes, and operator playbooks.",
+		title: "Learn how to set up and run Workers.",
 		body:
-			"Read the setup path, inspect the dashboard API shape, and follow notes from real agent-fleet work.",
-		cta: "Read the blog",
+			"The docs cover setup and the API. The blog has notes from running real agent fleets.",
+		cta: "Read the Blog",
 		ctaHref: "/blog",
 		entries: RESOURCE_ENTRIES,
 	},
@@ -215,10 +211,10 @@ export function PublicNavbar({
 							href="/sign-in"
 							className="ret-nav-trigger inline-flex h-8 items-center px-2.5 text-[12px] font-medium text-[var(--ret-text-dim)] hover:text-[var(--ret-text)]"
 						>
-							Sign in
+							Sign In
 						</Link>
 						<ReticleButton as="a" href="/sign-in" variant="primary" size="sm" className="h-8 px-3 text-[12px]">
-							Start for free
+							Sign Up
 						</ReticleButton>
 					</div>
 
@@ -255,8 +251,8 @@ function MobileMenu() {
 			))}
 			<Link href="/pricing" className="ret-pressable flex min-h-12 items-center rounded-[var(--ret-card-radius)] border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-4 text-[14px] font-semibold text-[var(--ret-text)]">Pricing</Link>
 			<div className="grid grid-cols-2 gap-2 pt-1">
-				<Link href="/sign-in" className="ret-pressable inline-flex min-h-12 items-center justify-center rounded-[var(--ret-card-radius)] border border-[var(--ret-border)] text-[14px] font-semibold text-[var(--ret-text)]">Sign in</Link>
-				<Link href="/sign-in" className="ret-pressable inline-flex min-h-12 items-center justify-center rounded-[var(--ret-card-radius)] bg-[var(--ret-accent)] px-4 text-[14px] font-semibold text-[var(--ret-bg)]">Start free</Link>
+				<Link href="/sign-in" className="ret-pressable inline-flex min-h-12 items-center justify-center rounded-[var(--ret-card-radius)] border border-[var(--ret-border)] text-[14px] font-semibold text-[var(--ret-text)]">Sign In</Link>
+				<Link href="/sign-in" className="ret-pressable inline-flex min-h-12 items-center justify-center rounded-[var(--ret-card-radius)] bg-[var(--ret-accent)] px-4 text-[14px] font-semibold text-[var(--ret-bg)]">Sign Up</Link>
 			</div>
 		</div>
 	);
@@ -280,16 +276,12 @@ function MegaMenu({
 				<div className="group/menu relative overflow-hidden border-t border-[var(--ret-border)] bg-[var(--ret-bg-soft)] p-5 lg:border-l lg:border-t-0">
 					<DropdownCircuitBackground />
 					<div className="relative z-10 flex h-full flex-col">
-						<p className="font-mono text-[12px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
-							{group.eyebrow}
-						</p>
-						<h2 className="ret-display mt-6 max-w-[14ch] text-[20px] leading-tight text-[var(--ret-text)]">
+						<h2 className="ret-display max-w-[16ch] text-[20px] leading-tight text-[var(--ret-text)]">
 							{group.title}
 						</h2>
 						<p className="mt-4 max-w-[30ch] text-[13px] leading-relaxed text-[var(--ret-text-dim)]">
 							{group.body}
 						</p>
-						<MenuFacts group={group} />
 						<Link
 							href={group.ctaHref}
 							className="ret-pressable mt-auto inline-flex min-h-9 items-center justify-center gap-2 rounded-[var(--ret-card-radius)] border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 text-[13px] font-semibold text-[var(--ret-text)] hover:border-[var(--ret-border-hover)] hover:bg-[var(--ret-surface-hover)]"
@@ -304,7 +296,7 @@ function MegaMenu({
 							className="ret-pressable mt-3 inline-flex min-h-8 items-center gap-2 rounded-[var(--ret-card-radius)] text-[11px] text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]"
 						>
 							<SquareTerminal className="h-3.5 w-3.5" />
-							<span>source visible</span>
+							<span>View source on GitHub</span>
 						</a>
 					</div>
 				</div>
@@ -313,34 +305,6 @@ function MegaMenu({
 	);
 }
 
-function MenuFacts({ group }: { group: MenuGroup }) {
-	const facts =
-		group.id === "agents"
-			? [
-				{ label: "agent", value: "runtime" },
-				{ label: "worker", value: "preset" },
-				{ label: "machine", value: "sandbox" },
-			]
-			: [
-				{ label: "runtime", value: "4 lanes" },
-				{ label: "provider", value: "4 lanes" },
-				{ label: "state", value: "saved" },
-			];
-
-	return (
-		<div className="mt-5 grid grid-cols-3 border border-[var(--ret-border)] bg-[var(--ret-bg)] font-mono text-[10px] text-[var(--ret-text-muted)]">
-			{facts.map((fact, index) => (
-				<div
-					key={fact.label}
-					className={cn(index < facts.length - 1 && "border-r border-[var(--ret-border)]", "p-2")}
-				>
-					<p className="text-[var(--ret-text)]">{fact.label}</p>
-					<p className="mt-1">{fact.value}</p>
-				</div>
-			))}
-		</div>
-	);
-}
 
 function DropdownCircuitBackground() {
 	return (

@@ -45,7 +45,7 @@ export async function POST(request: Request, ctx: Ctx): Promise<Response> {
 			ok,
 			message: ok
 				? `Installed "${bundle.name}" into ${machine.agentKind} on ${machine.name}.`
-				: res.stderr.slice(0, 300) || "install did not confirm",
+				: res.stderr.slice(0, 300) || "The machine did not confirm the install. Try again.",
 		});
 	} catch (err) {
 		return Response.json(

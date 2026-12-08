@@ -51,7 +51,7 @@ export async function POST(request: Request): Promise<Response> {
 
 	if (!(await isMachineRunning(machineId))) {
 		return Response.json(
-			{ error: "machine_offline", message: "Machine is not awake." },
+			{ error: "machine_offline", message: "The machine is not awake. Wake it and try again." },
 			{ status: 503 },
 		);
 	}

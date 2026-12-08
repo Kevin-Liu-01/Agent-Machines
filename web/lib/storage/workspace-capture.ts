@@ -29,7 +29,7 @@ const sha = (body) => crypto.createHash("sha256").update(body).digest("hex");
 const safeName = (name) => name.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 120) || "artifact";
 const limits = { maxFiles: 1000, maxFileBytes: 4 * 1024 * 1024, maxTotalBytes: 32 * 1024 * 1024, maxDepth: 12, maxDurationMs: 5000, ...input.limits };
 const started = Date.now();
-const budget = () => { if (Date.now() - started > limits.maxDurationMs) fail("Artifact scan reached its time limit; collection is incomplete."); };
+const budget = () => { if (Date.now() - started > limits.maxDurationMs) fail("Artifact scan reached its time limit. Collection is incomplete."); };
 const skippedNames = new Set(["node_modules", "vendor", "venv", "__pycache__", "dist", "build", "coverage", "target"]);
 const excluded = (name) => name.startsWith(".") || skippedNames.has(name) || /(?:secret|credential|password|private[-_]?key|access[-_]?token|api[-_]?key)/i.test(name) || /\.(?:pem|key|p12|pfx|keystore)$/i.test(name);
 const directoryFlags = fs.constants.O_RDONLY | fs.constants.O_DIRECTORY | fs.constants.O_NOFOLLOW;
@@ -53,7 +53,7 @@ function assertLinkedDirectory(parent, name, fd) {
   const current = directoryAt(parent, name);
   try {
     const a = fs.fstatSync(current), b = fs.fstatSync(fd);
-    if (a.dev !== b.dev || a.ino !== b.ino) fail("An artifact directory changed during capture; collection is incomplete.");
+    if (a.dev !== b.dev || a.ino !== b.ino) fail("An artifact directory changed during capture. Collection is incomplete.");
   } finally { fs.closeSync(current); }
 }
 function readRegular(parent, name, byteLimit = limits.maxFileBytes) {
@@ -114,13 +114,13 @@ function scan(homeFd, includeBodies) {
           if (total > limits.maxTotalBytes) fail("Artifact scan reached its total-byte limit.");
           files[file] = { sha256: sha(body), bytes: body.length, ...(includeBodies ? { body } : {}) };
         }
-      } catch (error) { if (error.captureSafe) throw error; warning("Some workspace files could not be read safely; collection is incomplete."); }
+      } catch (error) { if (error.captureSafe) throw error; warning("Some workspace files could not be read safely. Collection is incomplete."); }
     }
   }
   for (const name of ["agent-machines", "work"]) {
     let rootFd;
     try { rootFd = directoryAt(homeFd, name); walk(rootFd, path.join(input.home, name), 0); }
-    catch (error) { if (error.code !== "ENOENT") warning(error.captureSafe ? error.message : "Workspace scanning failed; collection is incomplete."); }
+    catch (error) { if (error.code !== "ENOENT") warning(error.captureSafe ? error.message : "Workspace scanning failed. Collection is incomplete."); }
     finally { if (rootFd !== undefined) fs.closeSync(rootFd); }
   }
   return { files, complete: warnings.length === 0 };
@@ -130,7 +130,7 @@ function mime(name) {
 }
 const held = [];
 try {
-  if (process.platform !== "linux") fail("Safe artifact capture requires Linux directory-descriptor support; collection was skipped.");
+  if (process.platform !== "linux") fail("Safe artifact capture needs Linux directory-descriptor support. Collection was skipped.");
   if (!path.isAbsolute(input.home) || !/^[a-f0-9]{32}$/.test(input.id)) fail("Invalid workspace capture scope.");
   const homeFd = openRoot(input.home); held.push(homeFd);
   const appFd = directoryAt(homeFd, ".agent-machines", true); held.push(appFd);
@@ -147,7 +147,7 @@ try {
     if (!baseline) fail("The pre-run artifact baseline could not be read safely.");
     const before = JSON.parse(baseline.toString("utf8"));
     const current = scan(homeFd, true);
-    if (!before.complete) warning("The pre-run scan was incomplete; only previously observed files can be attributed safely.");
+    if (!before.complete) warning("The pre-run scan was incomplete. Only files seen before the run can be attributed safely.");
     for (const [sourcePath, info] of Object.entries(current.files)) {
       budget();
       if (before.files[sourcePath]?.sha256 === info.sha256 || (!before.complete && !before.files[sourcePath])) continue;
@@ -182,7 +182,7 @@ try {
     process.stdout.write(JSON.stringify({ ok: true, artifacts, warnings }));
   }
 } catch (error) {
-  warning(error.captureSafe ? error.message : "Artifact collection failed; no paid work was retried.");
+  warning(error.captureSafe ? error.message : "Artifact collection failed. Paid work was not retried.");
   process.stdout.write(JSON.stringify({ ok: false, artifacts, warnings }));
 } finally { for (const fd of held.reverse()) fs.closeSync(fd); }
 `;
@@ -201,14 +201,14 @@ export function workspaceCaptureCommand(input: CaptureInput): string {
 
 async function invoke(provider: MachineProvider, machine: MachineRef, input: CaptureInput, executionDeadlineMs?: number): Promise<WorkspaceCaptureResult & { ok: boolean }> {
 	const remaining = executionDeadlineMs === undefined ? 15_000 : Math.min(15_000, executionDeadlineMs - Date.now() - 5_000);
-	if (!Number.isFinite(remaining) || remaining < 1500) return { ok: false, artifacts: [], warnings: ["Artifact collection skipped because the request execution deadline was exhausted."] };
+	if (!Number.isFinite(remaining) || remaining < 1500) return { ok: false, artifacts: [], warnings: ["Artifact collection was skipped because the request reached its execution deadline."] };
 	try {
 		const result = await provider.exec(machine.id, workspaceCaptureCommand({ ...input, limits: { maxDurationMs: Math.min(5000, remaining - 1000) } }), { timeoutMs: remaining });
 		if (result.exitCode !== 0) throw new Error("Artifact collection process failed.");
 		const parsed = JSON.parse(result.stdout) as WorkspaceCaptureResult & { ok: boolean };
 		if (!Array.isArray(parsed.artifacts) || !Array.isArray(parsed.warnings)) throw new Error("Artifact collection returned an invalid response.");
 		return parsed;
-	} catch { return { ok: false, artifacts: [], warnings: ["Artifact collection failed; no paid work was retried."] }; }
+	} catch { return { ok: false, artifacts: [], warnings: ["Artifact collection failed. Paid work was not retried."] }; }
 }
 
 export async function beginWorkspaceCapture(provider: MachineProvider, machine: MachineRef, options: { runKey: string; executionDeadlineMs?: number }): Promise<WorkspaceCapture> {

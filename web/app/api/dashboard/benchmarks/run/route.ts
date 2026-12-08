@@ -85,7 +85,7 @@ export async function POST(request: Request): Promise<Response> {
 				ok: false,
 				error: "no_credentials",
 				message:
-					"None of the requested providers have credentials on file. Add keys in /dashboard/setup or run `npm run benchmark` with env vars.",
+					"None of the selected providers has a key on file. Add keys at /dashboard/setup or run `npm run benchmark` with the keys in environment variables.",
 				skipped,
 			},
 			{ status: 400 },

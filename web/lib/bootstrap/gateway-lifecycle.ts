@@ -196,7 +196,7 @@ export async function waitForGatewayUrl(
 
 		await sleep(2_000);
 	}
-	throw new Error(`Gateway URL not ready after ${maxAttempts} attempts: ${modelsUrl}`);
+	throw new Error(`The gateway did not answer after ${maxAttempts} attempts at ${modelsUrl}.`);
 }
 
 /** Probe the gateway over the provider `exec` primitive (curl localhost on the

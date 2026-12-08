@@ -90,7 +90,7 @@ function mountSettings() {
 			render();
 		},
 		async save() {
-			const button = elements(tree).find((node) => text(node).trim() === "Save settings" && typeof node.props.onClick === "function")!;
+			const button = elements(tree).find((node) => text(node).trim() === "Save Settings" && typeof node.props.onClick === "function")!;
 			(button.props.onClick as () => void)();
 			for (let i = 0; i < 10; i++) await Promise.resolve();
 			render();

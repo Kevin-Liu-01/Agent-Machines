@@ -51,8 +51,8 @@ type MachinesPayload = {
 
 const GROUP_LABEL: Record<Group, string> = {
 	surfaces: "On this machine",
-	navigate: "Navigate",
-	machines: "Go to machine",
+	navigate: "Pages",
+	machines: "Machines",
 	actions: "Actions",
 };
 
@@ -351,7 +351,7 @@ export function CommandPalette({ className, compact = false }: Props = {}) {
 		next.focus({ preventScroll: true });
 	}, []);
 
-	const triggerLabel = "Search machines & actions";
+	const triggerLabel = "Search machines, pages and actions";
 
 	return (
 		<>
@@ -402,12 +402,12 @@ export function CommandPalette({ className, compact = false }: Props = {}) {
 										}}
 										onKeyDown={onInputKeyDown}
 										role="combobox"
-										aria-label="Search machines, pages, and actions"
+										aria-label="Search machines, pages and actions"
 										aria-expanded="true"
 										aria-controls={resultsId}
 										aria-autocomplete="list"
 										aria-activedescendant={visible[selected] ? `${resultsId}-${selected}` : undefined}
-										placeholder="Search machines, pages, actions…"
+										placeholder="Search machines, pages and actions…"
 										className={cn("min-h-9 min-w-0 flex-1 bg-transparent text-base text-[var(--ret-text)] outline-none placeholder:text-[var(--ret-text-muted)]")}
 										autoComplete="off"
 										spellCheck={false}

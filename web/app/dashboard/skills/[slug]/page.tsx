@@ -28,13 +28,12 @@ export default async function SkillDetailPage({
 		<div className="flex flex-col">
 			<PageHeader
 				artSlug="skills"
-				kicker={`Skill · ${skill.category}`}
 				title={skill.slug}
 				description={skill.description}
 				right={
 					<ReticleButton as="a" href="/dashboard/skills" variant="ghost" size="sm">
 						<ArrowLeft className="size-4" aria-hidden="true" />
-						<span className="ml-1.5">All skills</span>
+						<span className="ml-1.5">All Skills</span>
 					</ReticleButton>
 				}
 			/>
@@ -45,13 +44,13 @@ export default async function SkillDetailPage({
 					</ReactMarkdown>
 				</article>
 				<aside className="flex flex-col gap-4">
-					<MetaBlock title="metadata">
-						<MetaRow label="version" value={skill.version || "--"} />
-						<MetaRow label="bytes" value={`${skill.bytes}`} />
-						<MetaRow label="category" value={skill.category} />
+					<MetaBlock title="Details">
+						<MetaRow label="Version" value={skill.version || "—"} />
+						<MetaRow label="Bytes" value={`${skill.bytes}`} />
+						<MetaRow label="Category" value={skill.category} />
 					</MetaBlock>
 					{skill.tags.length > 0 ? (
-						<MetaBlock title="tags">
+						<MetaBlock title="Tags">
 							<div className="flex flex-wrap gap-1.5">
 								{skill.tags.map((t) => (
 									<span
@@ -65,7 +64,7 @@ export default async function SkillDetailPage({
 						</MetaBlock>
 					) : null}
 					{skill.related.length > 0 ? (
-						<MetaBlock title="related skills">
+						<MetaBlock title="Related skills">
 							<ul className="flex flex-col gap-1">
 								{skill.related.map((slug) => (
 									<li key={slug}>

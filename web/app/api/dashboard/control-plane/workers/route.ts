@@ -25,6 +25,7 @@ import {
 	DEFAULT_MACHINE_SPEC,
 	DEFAULT_MEMORY_BUNDLE_ID,
 	PROVIDER_KINDS,
+	PROVIDER_LABEL,
 	type AgentKind,
 	type MachineSpec,
 	type ProviderKind,
@@ -83,7 +84,7 @@ export async function POST(request: Request): Promise<Response> {
 			{
 				error: "unsupported_gateway",
 				message:
-					"This model gateway is retired; choose Vercel AI Gateway, OpenRouter, or a supported native endpoint.",
+					"This model gateway is retired. Choose Vercel AI Gateway, OpenRouter or a supported native endpoint.",
 			},
 			{ status: 400 },
 		);
@@ -105,7 +106,7 @@ export async function POST(request: Request): Promise<Response> {
 		return Response.json(
 			{
 				error: "missing_provider_credentials",
-				message: `Add ${body.sandbox} credentials in Settings before launching. Missing: ${primaryMissing.missing.join(", ")}`,
+				message: `Add ${PROVIDER_LABEL[body.sandbox]} credentials in Settings before you launch. Missing: ${primaryMissing.missing.join(", ")}`,
 			},
 			{ status: 400 },
 		);
@@ -181,7 +182,7 @@ export async function POST(request: Request): Promise<Response> {
 			{ status: 202 },
 		);
 	} catch (error) {
-		const message = error instanceof Error ? error.message : "worker launch failed";
+		const message = error instanceof Error ? error.message : "Could not launch the Worker. Try again.";
 		console.error(`[control-plane/workers] launch failed for ${worker.id}:`, message);
 		return Response.json(
 			{ error: "launch_failed", message, workerId: worker.id },

@@ -48,7 +48,7 @@ describe("custom dashboard chrome", () => {
 		expect(disclosure.props.open).toBeUndefined();
 		expect((disclosure as Element & { key: string }).key).toBe("/dashboard/skills");
 		const html = renderToStaticMarkup(tree);
-		expect(html).toContain("Navigate");
+		expect(html).toContain(">Toolkit</span>");
 		expect(html).toContain("max-h-[65dvh]");
 		expect(html.match(/href=/g)).toHaveLength(8);
 		expect(html.match(/aria-current=\"page\"/g)).toHaveLength(1);

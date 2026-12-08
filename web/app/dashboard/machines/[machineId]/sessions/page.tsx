@@ -7,9 +7,8 @@ export default function MachineSessionsPage() {
 	return (
 		<div className="flex flex-col">
 			<PageHeader
-				kicker="SESSIONS · NATIVE HISTORY"
 				title="Conversation history"
-				description="Review saved conversations. Updates every 30 seconds."
+				description="The runtime saves these conversations on this machine. The list refreshes every 30 seconds."
 			/>
 			<SessionsList />
 		</div>

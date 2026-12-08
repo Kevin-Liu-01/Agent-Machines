@@ -10,7 +10,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
 	title: "Privacy Policy",
 	description:
-		"Privacy policy for Agent Machines, including account data, provider keys, machine data, artifacts, and third-party services.",
+		"How Agent Machines handles account data, provider keys, machine data, artifacts and third-party services.",
 	path: "/privacy",
 	keywords: ["Agent Machines privacy", "agent machine data", "provider keys"],
 });
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
 	return (
 		<PublicDocPage
 			kicker="PRIVACY"
-			title="Privacy Policy."
+			title="Privacy Policy"
 			description="This page explains what Agent Machines stores, where it lives, and which third-party services may process it. Durable machines preserve files, so delete anything you do not want retained."
 			badge={`effective ${LEGAL_EFFECTIVE_DATE}`}
 			aside={
@@ -59,15 +59,16 @@ export default function PrivacyPage() {
 				<DocSection title="where data lives">
 					<p>
 						Clerk stores auth data and private metadata. Vercel hosts the web
-						app. Your selected sandbox provider—Daytona, E2B, Sprites, or Vercel—hosts
-						your Worker compute and workspace files. Cloudflare may
+						app. The sandbox provider you choose hosts your Worker compute and
+						workspace files. That provider is Daytona, E2B, Sprites or Vercel.
+						Cloudflare may
 						carry preview tunnel traffic. Cursor processes delegated code tasks
 						only when you configure CURSOR_API_KEY and call cursor-bridge.
 					</p>
 					<p>
 						Inside the machine, ~/.agent-machines stores all agent
-						state -- runtime data, app data, skills, sessions, crons, and
-						config. /home/machine/agent-machines stores the git checkout
+						state. That includes runtime data, app data, skills, sessions,
+						crons and config. /home/machine/agent-machines stores the git checkout
 						used for reloads.
 					</p>
 				</DocSection>

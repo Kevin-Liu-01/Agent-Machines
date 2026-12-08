@@ -144,7 +144,7 @@ export async function GET(request: Request): Promise<Response> {
 				error:
 					result.reason instanceof Error
 						? result.reason.message
-						: "adapter failed",
+						: "Search failed for this source.",
 			});
 		}
 	}

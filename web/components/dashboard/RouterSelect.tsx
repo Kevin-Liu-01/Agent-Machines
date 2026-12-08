@@ -47,7 +47,7 @@ export function RouterSelect({
 			>
 				{ok
 					? `Uses your ${nativeUpstreamLabel(native)} key.`
-					: `Needs native ${native === "openai" ? "OpenAI" : "Anthropic"} key. Add one in Settings, or pick Hermes/OpenClaw.`}
+					: `Needs a native ${native === "openai" ? "OpenAI" : "Anthropic"} key. Add one in Settings, or choose Hermes or OpenClaw.`}
 			</p>
 		);
 	}
@@ -71,14 +71,14 @@ export function RouterSelect({
 						onChange={onChange}
 						options={ROUTER_PRESETS.map((p) => ({
 							value: p.id,
-							label: `${p.label}${aiConfigured[p.source] ? "" : " — needs key"}`,
+							label: `${p.label}${aiConfigured[p.source] ? "" : " (needs a key)"}`,
 						}))}
 					/>
 				)}
 			</label>
 			{!aiConfigured[ROUTER_PRESETS.find((p) => p.id === value)?.source ?? ""] ? (
 				<span className={cn("text-sm leading-relaxed text-[var(--ret-amber)]")}>
-					This router has no key. Add one in Settings. Bootstrap can use fallbacks.
+					This router has no key. Add one in Settings. Runtime setup can fall back to another saved key.
 				</span>
 			) : null}
 		</div>

@@ -51,7 +51,7 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 			<div className="flex items-baseline justify-between border-b border-[var(--ret-border)] px-4 py-3">
 				<ReticleLabel>Sandbox router</ReticleLabel>
 				<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
-					{route.length > 0 ? route.join(" -> ") : "no credentialed lane"}
+					{route.length > 0 ? route.join(" → ") : "No provider has credentials"}
 				</span>
 			</div>
 
@@ -64,7 +64,7 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 					</span>
 					{harness.heavyInstall ? (
 						<span className="ml-auto font-mono text-[10px] text-[var(--ret-text-muted)]">
-							pre-bake recommended
+							Prebuilt template recommended
 						</span>
 					) : null}
 				</div>
@@ -94,18 +94,18 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 												: "border-[var(--ret-border)] text-[var(--ret-text-muted)]",
 										)}
 									>
-										{isPrimary ? "primary" : "backup"}
+										{isPrimary ? "Primary" : "Backup"}
 									</span>
 								</div>
 								<div className="mt-1 font-mono text-[10px] text-[var(--ret-text-muted)]">
-									pty {cap.pty} . {cap.persistence} .{" "}
-									{cap.streamingExec ? "streaming" : "batch exec"}
+									PTY {cap.pty} · {cap.persistence} ·{" "}
+									{cap.streamingExec ? "Streaming exec" : "Batch exec"}
 								</div>
 							</div>
 							<span className="text-right font-mono text-[10px] text-[var(--ret-text-muted)]">
 								{cap.measured.execMs === null
-									? "not measured"
-									: `exec ${cap.measured.execMs}ms`}
+									? "Not measured"
+									: `Exec ${cap.measured.execMs} ms`}
 							</span>
 						</div>
 					);
@@ -115,7 +115,7 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 			{skipped.length > 0 ? (
 				<div className="border-t border-[var(--ret-border)] px-4 py-3">
 					<div className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
-						skipped
+						Skipped
 					</div>
 					<ul className="mt-2 grid gap-1.5">
 						{skipped.map((entry) => (
@@ -129,7 +129,7 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 									)?.label ?? entry.substrate}
 								</span>
 								<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
-									needs {entry.missing.join(", ")}
+									Needs {entry.missing.join(", ")}
 								</span>
 							</li>
 						))}
@@ -139,7 +139,7 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 
 			{backups.length === 0 && route.length > 0 ? (
 				<div className="border-t border-[var(--ret-border)] px-4 py-2.5 font-mono text-[10px] text-[var(--ret-text-muted)]">
-					no backup lane -- a failed placement has nowhere to fail over
+					No backup provider. A failed placement cannot fail over.
 				</div>
 			) : null}
 		</div>

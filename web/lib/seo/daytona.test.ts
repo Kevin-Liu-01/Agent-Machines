@@ -22,8 +22,8 @@ describe("active provider claims for visible FAQ and crawlers", () => {
 		for (const value of [JSON.stringify(SITE), JSON.stringify(FAQ), JSON.stringify(graph)]) {
 			expect(value).not.toMatch(/Dedalus|\/home\/machine/);
 		}
-		expect(providerAnswer).toContain("retains files but restarts processes");
-		expect(providerAnswer).toContain("Historical benchmark results do not establish Daytona performance");
+		expect(providerAnswer).toContain("keeps its files and restarts its processes");
+		expect(providerAnswer).toContain("Older benchmark results were measured on other providers, so they do not describe Daytona.");
 	});
 
 	it("keeps the served crawler guide on the active roster without borrowing retired proof", () => {

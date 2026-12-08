@@ -54,7 +54,7 @@ describe("page feedback primitives", () => {
 	});
 	it("allows retry alongside a safe navigation action without hiding either", () => {
 		const html = renderToStaticMarkup(React.createElement(EmptyState, { title: "Unavailable", description: "Try loading again.", onRetry: vi.fn(), action: { label: "Open fleet", href: "/dashboard/machines" } }));
-		expect(html).toContain("Try again");
+		expect(html).toContain("Try Again");
 		expect(html).toContain("Open fleet");
 	});
 });
@@ -121,19 +121,19 @@ describe("machine page request states", () => {
 	it("renders an unavailable state for failed usage and lets Retry recover to a genuine empty history", async () => {
 		const page = machinePage(); await page.settle(); await page.settle();
 		expect(page.text()).toContain("Usage data is unavailable");
-		expect(page.text()).not.toContain("No status changes recorded");
+		expect(page.text()).not.toContain("No status changes in this period");
 		expect(page.nodes().some((node) => node.type?.name === "UsageChartRow")).toBe(false);
 		page.respond(async () => reply({ ok: true, transitions: [] }));
-		page.nodes().find((node) => words(node).trim() === "Retry usage" && node.props.onClick)!.props.onClick();
+		page.nodes().find((node) => words(node).trim() === "Try Again" && node.props.onClick)!.props.onClick();
 		page.render();
 		expect(page.text()).toContain("Loading allocation and activity");
 		await page.settle();
 		expect(page.text()).not.toContain("Usage data is unavailable");
-		expect(page.text()).toContain("No status changes recorded for this period");
+		expect(page.text()).toContain("No status changes in this period");
 	});
 	it("does not leave the status loading forever when the machine returns 404", async () => {
 		const page = machinePage({ statusCode: 404 }); await page.settle();
-		expect(page.text()).toContain("This machine is no longer available");
+		expect(page.text()).toContain("This machine no longer exists");
 		expect(page.nodes().find((node) => node.type === "stub-MachineActions")?.props.state).toBe("unknown");
 	});
 	it("keeps date-range controls usable after a failed request", async () => {
@@ -148,7 +148,7 @@ describe("machine page request states", () => {
 	it("keeps an older date-range response from replacing a newer request", async () => {
 		const page = machinePage(); await page.settle(); await page.settle();
 		page.respond(async () => reply({ ok: true, transitions: [] }));
-		page.nodes().find((node) => words(node).trim() === "Retry usage" && node.props.onClick)!.props.onClick(); page.render(); await page.settle();
+		page.nodes().find((node) => words(node).trim() === "Try Again" && node.props.onClick)!.props.onClick(); page.render(); await page.settle();
 		const old = pending<ReturnType<typeof reply>>();
 		page.respond(() => old.promise);
 		const range = () => page.nodes().find((node) => node.type === "stub-TimeRangeSelector")!;

@@ -1,4 +1,4 @@
-import { Expand, Fingerprint } from "@/components/ui/icons";
+import { Expand } from "@/components/ui/icons";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
@@ -7,7 +7,7 @@ import { BearingIcon } from "@/components/marketing/MechanicalDetails";
 import { PublicIcon } from "@/components/marketing/PublicIcon";
 import { ServiceIcon, type ServiceSlug } from "@/components/ServiceIcon";
 import { cn } from "@/lib/cn";
-import { LANDING_BODY, LANDING_EYEBROW, LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, LANDING_TITLE } from "@/lib/marketing/layout";
+import { LANDING_BODY, LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, LANDING_TITLE } from "@/lib/marketing/layout";
 import type { PublicIconName } from "@/lib/marketing/public-site";
 
 const PROVIDERS = [
@@ -37,14 +37,14 @@ const SETUP_SCREENS: readonly ProductScreen[] = [
 	{
 		src: "/screenshots/dashboard-worker-configure.png",
 		label: "Worker configuration",
-		caption: "A specialist, an agent, and a place to run.",
-		alt: "Worker configuration dialog with a name, runtime, and specialist recipe",
+		caption: "Name the Worker and pick its runtime and template.",
+		alt: "Worker configuration dialog with a name, runtime and specialist recipe",
 		icon: "bot",
 	},
 	{
 		src: "/screenshots/dashboard-provider-routing.png",
 		label: "Provider routing",
-		caption: "Primary and backup providers. This older capture includes retired Dedalus; current providers appear below.",
+		caption: "Pick a primary provider and backups. This older capture still shows Dedalus, which is retired.",
 		alt: "Earlier provider-routing screen with primary and backup choices, including the now-retired Dedalus provider",
 		icon: "route",
 	},
@@ -54,7 +54,7 @@ const AGENT_SCREENS: readonly ProductScreen[] = [
 	{
 		src: "/screenshots/dashboard-conversation-claude.png",
 		label: "Claude Code on Sprites",
-		caption: "Conversation, terminal, and logs in one workspace.",
+		caption: "The chat, terminal and logs sit in one workspace.",
 		alt: "Claude Code answering a question inside an Agent Machines Worker console on Sprites",
 		runtime: "claudecode",
 		provider: "sprites",
@@ -62,7 +62,7 @@ const AGENT_SCREENS: readonly ProductScreen[] = [
 	{
 		src: "/screenshots/dashboard-conversation-openclaw.png",
 		label: "OpenClaw on E2B",
-		caption: "The selected model and stored context, in the session.",
+		caption: "The session shows the selected model and the saved context.",
 		alt: "OpenClaw answering a question about its runtime and persistent state inside an E2B Worker",
 		runtime: "openclaw",
 		provider: "e2b",
@@ -70,14 +70,14 @@ const AGENT_SCREENS: readonly ProductScreen[] = [
 	{
 		src: "/screenshots/console-hermes.png",
 		label: "Hermes console",
-		caption: "The native agent, inside your browser.",
+		caption: "Hermes runs its own CLI in your browser.",
 		alt: "Hermes running in the Agent Machines browser console",
 		runtime: "nous",
 	},
 	{
 		src: "/screenshots/console-codex.png",
 		label: "Codex CLI console",
-		caption: "Your project and terminal, attached to the Worker.",
+		caption: "Codex works in the Worker's project and terminal.",
 		alt: "Codex CLI running in the Agent Machines browser terminal",
 		runtime: "codex",
 	},
@@ -86,7 +86,7 @@ const AGENT_SCREENS: readonly ProductScreen[] = [
 const FLEET_SCREEN: ProductScreen = {
 	src: "/screenshots/dashboard-live-fleet.png",
 	label: "Fleet overview",
-	caption: "Providers, models, health, and controls—with sessions, logs, and artifacts one step away.",
+	caption: "Each machine shows its provider, model, health and controls. Sessions, logs and artifacts are one click away.",
 	alt: "Agent Machines fleet showing Codex and Claude Code Workers and their machine controls",
 	icon: "layers",
 };
@@ -103,13 +103,12 @@ export function ProductShowcase() {
 		<section id="product-showcase" aria-labelledby="product-showcase-heading" className={cn(LANDING_INSET, LANDING_SECTION_SPACE, "bg-[var(--ret-bg)]")}>
 			<header data-landing-header className={cn(LANDING_SPLIT, "items-end border-b border-[var(--ret-border)]/25 pb-8")}>
 				<div>
-					<p className={cn(LANDING_EYEBROW)}><PublicIcon name="layers" className={cn("size-4")} />Inside the product</p>
 					<h2 id="product-showcase-heading" className={cn(LANDING_TITLE, "max-w-[20ch]")}>
-						Configure. Run. Inspect.
+						Set up an agent, run it and check its work.
 					</h2>
 				</div>
 				<div>
-					<p className={cn(LANDING_BODY, "max-w-[48ch]")}>Follow a Worker from its first configuration to the sessions, files, and activity you can inspect.</p>
+					<p className={cn(LANDING_BODY, "max-w-[48ch]")}>These screenshots follow one Worker from setup to its sessions, files and activity.</p>
 					<nav aria-label="Product walkthrough" className={cn("flex flex-wrap gap-x-6 gap-y-2")}>
 						{STAGES.map((stage) => (
 							<a
@@ -123,7 +122,7 @@ export function ProductShowcase() {
 						))}
 					</nav>
 					<p className={cn("mt-2 max-w-[48ch] text-sm leading-6 text-[var(--ret-text-muted)]")}>
-						Recorded product views, not live status. Versions may differ.
+						Some screenshots come from earlier versions of the app.
 					</p>
 				</div>
 			</header>
@@ -156,10 +155,6 @@ export function ProductShowcase() {
 						))}
 					</ul>
 				</div>
-				<p className={cn("flex items-start gap-2 text-sm leading-6 text-[var(--ret-text-muted)]")}>
-					<Fingerprint className={cn("mt-0.5 h-5 w-5 shrink-0")} aria-hidden="true" />
-					Migration moves saved state—not running processes or RAM.
-				</p>
 			</footer>
 		</section>
 	);

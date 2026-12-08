@@ -1,4 +1,4 @@
-import { HARNESS_SUMMARY, HARNESS_TOOLS_ANSWER, PRODUCT } from "@/lib/platform/harness";
+import { HARNESS, HARNESS_TOOLS_ANSWER, PRODUCT } from "@/lib/platform/harness";
 
 /**
  * Single source of truth for site-level SEO/GEO/AEO data. Used by
@@ -19,13 +19,13 @@ export const SITE = {
 	wordmark: "agent-machines",
 	url: "https://www.agent-machines.dev",
 	description:
-		"Open-source building blocks for agent harnesses. Configure runtimes, tools, memory, and compute; run real agent CLIs in your browser; inspect and extend the source.",
+		"Agent Machines is a set of open-source building blocks for agent harnesses. Pick an agent and a cloud machine, add tools and memory, then run its CLI in your browser.",
 	longDescription:
-		`${PRODUCT.summary} Choose Hermes, OpenClaw, Claude Code, or Codex, then choose Daytona, E2B, Sprites.dev, or Vercel Sandbox. Route model paths through Vercel AI Gateway, OpenRouter, native keys, or a compatible endpoint where the runtime supports it. ${HARNESS_SUMMARY}.`,
+		`${PRODUCT.summary} The machine can come from Daytona, E2B, Sprites or Vercel Sandbox. Models connect through Vercel AI Gateway, OpenRouter, native keys or a compatible endpoint, depending on the agent. The catalog lists ${HARNESS.skillCount} skills and ${HARNESS.mcpServerCount} MCP servers.`,
 	tagline: PRODUCT.tagline,
 	ogImage: "/opengraph-image?v=5",
 	ogImageAlt:
-		"Agent Machines: open-source building blocks for agent harnesses",
+		"An agent, a sandbox and a model route combine into one Agent Machines Worker.",
 	aiSummary: PRODUCT.summary,
 	twitterHandle: "@kevin_liu_01",
 	authorName: "Kevin Liu",
@@ -74,19 +74,6 @@ export const SITE = {
 		"Vercel Sandbox agent",
 		"Daytona agent",
 	],
-	capabilities: [
-		"Harness-agnostic agent runtime switchboard",
-		"Sandbox-agnostic provider switchboard",
-		"Model path and gateway profile routing",
-		"Persistent worker provisioning",
-		"Declarative lifecycle reconciliation and operation journal",
-		"Application-level live migration between sandbox providers",
-		"Browser terminal and command surface",
-		"Loadout registry for skills, MCP servers, CLIs, plugins, and services",
-		"Memory bundles and worker presets",
-		"Logs, usage, cron, sessions, artifacts, and fleet observability",
-		"TypeScript SDK and REST API",
-	],
 } as const;
 
 export const LEGAL_EFFECTIVE_DATE = "May 8, 2026";
@@ -105,38 +92,38 @@ export type FaqEntry = {
 
 export const FAQ: ReadonlyArray<FaqEntry> = [
 	{
-		question: "Can I run multiple agents for different jobs?",
+		question: "Can I run several agents for different jobs?",
 		answer:
-			"Yes. Save starting configurations for coding, research, browser tasks, and other workflows. Each preset suggests a runtime, instructions, and selected abilities. Connect credentials and install the tools you need before running it. One dashboard shows your machines, terminals, files, logs, and usage.",
+			"Yes. Start each one from a template for coding, research, browser work or another job. A template suggests an agent, instructions and tools. Connect your keys and install the tools before you run it. One dashboard shows every machine with its terminal, files, logs and usage.",
 	},
 	{
 		question: "What is Agent Machines?",
 		answer: PRODUCT.summary,
 	},
 	{
-		question: "How is this different from a regular chatbot?",
+		question: "How is this different from a chatbot?",
 		answer:
-			"A regular chatbot mostly returns messages. Agent Machines gives the agent a machine record, runtime root, terminal, filesystem, logs, usage, cron schedules, sessions, artifacts, and installable tools. State lives with the worker instead of disappearing after one request.",
+			"A chatbot mostly answers messages. Agent Machines gives each agent its own machine with a terminal, files, logs, schedules, sessions and tools you install. The agent's state stays on that machine between requests.",
 	},
 	{
 		question: "Which agents can I run?",
 		answer:
-			"Claude Code, Codex, Hermes, and OpenClaw have runtime adapters. You can use the actual native CLI in a browser terminal or use managed execution. Native tools, model paths, and session formats vary by runtime; selecting a runtime does not install every integration in the catalog.",
+			"Claude Code, Codex, Hermes and OpenClaw. You can use each agent's own CLI in a browser terminal or send it prompts from the dashboard. Tools, model options and session formats differ by agent. Picking an agent does not install every tool in the catalog.",
 	},
 	{
 		question: "Which providers can host the machine?",
 		answer:
-			"Daytona, E2B Sandbox, Sprites.dev, and Vercel Sandbox. Daytona stop/start retains files but restarts processes; E2B supports pause/resume; Sprites manages idle suspension; Vercel resumes from filesystem snapshots. Each provider exposes only the lifecycle and terminal operations it supports. Historical benchmark results do not establish Daytona performance.",
+			"Daytona, E2B, Sprites and Vercel Sandbox. When you stop and start a Daytona machine, it keeps its files and restarts its processes. E2B can pause and resume a machine. Sprites suspends idle machines on its own. Vercel resumes from filesystem snapshots. Each provider offers only the lifecycle and terminal actions it supports. Older benchmark results were measured on other providers, so they do not describe Daytona.",
 	},
 	{
 		question: "How is this different from a sandbox like E2B or Daytona?",
 		answer:
-			"Those supply compute. Agent Machines adds runtime setup, editable instructions and memory, tool configuration, terminals, files, and logs. You can reuse and modify the open-source adapters instead of rebuilding this layer. Provider-specific features such as pause, snapshots, and preview URLs remain available only where supported.",
+			"Those services supply the machine. Agent Machines adds the agent setup, editable instructions and memory, tool settings, terminals, files and logs. You can reuse and change the open-source adapters, so you do not have to build this layer yourself. Pause, snapshots and preview URLs work only where the provider supports them.",
 	},
 	{
 		question: "How do I get my own machine today?",
 		answer:
-			"Sign in and add provider and model credentials in Settings. Open Starter setups, preview a preset, and save it. Review its configuration and provision a machine when ready; saving a setup alone does not launch compute. Quick launch on the overview creates a machine directly. Compute and inference use your connected accounts.",
+			"Sign in and add your provider and model keys in Settings. Open Studio, pick a template and save it. Saving a setup does not start a machine, so launch one when the setup looks right. You can also launch a workspace from the Overview page. Compute and model calls bill to your own accounts.",
 	},
 	{
 		question: "What tools and skills can I add?",
@@ -145,30 +132,30 @@ export const FAQ: ReadonlyArray<FaqEntry> = [
 	{
 		question: "Is Cursor required?",
 		answer:
-			"No. Cursor is optional delegation for code edits through cursor-bridge and @cursor/sdk. Without CURSOR_API_KEY, the rest of the machine still runs: chat, files, browser automation, closed-loop tools, skills, cron, memory, dashboard polling, artifacts, and provider lifecycle controls.",
+			"No. Cursor is optional. It lets the agent hand code edits to Cursor through cursor-bridge and @cursor/sdk. Without CURSOR_API_KEY, the rest of the machine still runs, including chat, files, browser automation, skills, schedules, memory, saved files and provider controls.",
 	},
 	{
 		question: "What is ~/.agent-machines?",
 		answer:
-			"~/.agent-machines holds Worker configuration, canonical memory, skills, schedules, logs, chats, and artifacts. Native runtimes also keep their own state directories. The ~ prefix means the sandbox user's home: /home/daytona, /home/user, /home/sprite, or /vercel/sandbox. Knowledge updates use ~/.agent-machines/knowledge-source, separate from the Worker's project at ~/agent-machines.",
+			"~/.agent-machines is the folder that holds the Worker's settings, memory, skills, schedules, logs, chats and saved files. Each agent also keeps its own state folder. The ~ stands for the sandbox user's home folder, which is /home/daytona, /home/user, /home/sprite or /vercel/sandbox. Knowledge updates go to ~/.agent-machines/knowledge-source, which is separate from the Worker's project at ~/agent-machines.",
 	},
 	{
-		question: "What inference providers are supported?",
+		question: "Which model providers can I use?",
 		answer:
-			"Compatibility depends on both runtime and interface. The hosted dashboard uses native Anthropic for Claude Code and native OpenAI for Codex; Hermes and OpenClaw expose supported router or native-compatible paths. The direct mux SDK has a separate upstream map: Claude Code and Codex support native keys, OpenRouter, and Vercel AI Gateway; Hermes uses native Anthropic or OpenAI. An arbitrary endpoint is not guaranteed to work with every runtime.",
+			"It depends on the agent and on how you run it. In the hosted dashboard, Claude Code needs Anthropic and Codex needs OpenAI. Hermes and OpenClaw try Vercel AI Gateway first and OpenRouter second, and they can also use a native key. The direct mux SDK has its own map. There, Claude Code and Codex accept native keys, OpenRouter or Vercel AI Gateway. Hermes uses Anthropic or OpenAI directly. A custom endpoint may not work with every agent.",
 	},
 	{
 		question: "What happens when a machine sleeps?",
 		answer:
-			"The behavior is provider-specific. Daytona stop/start retains files but restarts processes. E2B supports pause/resume. Sprites manages idle suspension rather than manual sleep. Vercel uses filesystem snapshots with bounded sessions. Moving files between providers does not migrate live process memory or guarantee that a native conversation can resume unchanged.",
+			"It depends on the provider. Daytona keeps files through a stop and start and restarts processes. E2B can pause and resume. Sprites suspends idle machines on its own, and you cannot put one to sleep by hand. Vercel uses filesystem snapshots, and its sessions have a time limit. Moving files to another provider does not move process memory, and a native conversation may not resume as it was.",
 	},
 	{
 		question: "Can I share or customize a setup?",
-		answer: "You can fork the MIT-licensed source, reuse direct SDK configuration files, bring your own skills, and export memory documents as Markdown. Full executable setup import/export, a public marketplace, and a copy-into-app component installer are not available yet. The shadcn analogy describes the source-first design principle, not an existing shadcn integration.",
+		answer: "You can fork the MIT-licensed source, reuse SDK config files, bring your own skills and export memory as Markdown. Importing or exporting a full runnable setup is not available yet. There is also no public marketplace and no installer that copies components into the app. The shadcn comparison describes how the source is meant to be used. Agent Machines does not integrate with shadcn.",
 	},
 	{
 		question: "Where does my data live?",
 		answer:
-			"Provider credentials and model keys are stored privately for your account. Worker configuration and history also use the hosted data store; workspace files and runtime state live in the selected sandbox user's home, including ~/.agent-machines. The public client receives redacted credential and machine status.",
+			"Agent Machines stores your provider and model keys privately for your account, along with Worker settings and history. Workspace files and agent state live on the sandbox in the user's home folder, including ~/.agent-machines. Your browser only receives redacted key and machine status.",
 	},
 ];

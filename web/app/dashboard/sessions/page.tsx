@@ -9,5 +9,5 @@ export const dynamic = "force-dynamic";
 export default async function DashboardSessionsRedirect() {
 	const id = await resolveActiveMachineId();
 	if (id) redirect(`/dashboard/machines/${id}/sessions`);
-	return <MachineRequired title="Sessions" description="Review saved runtime conversations in one workspace." />;
+	return <MachineRequired title="Sessions" description="Review saved runtime conversations on your selected machine." />;
 }

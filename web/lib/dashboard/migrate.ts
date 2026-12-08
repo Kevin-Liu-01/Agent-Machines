@@ -255,7 +255,7 @@ export async function runMachineMigration(args: RunMigrationArgs): Promise<Migra
 		if (machine.providerKind === args.to) {
 			throw new MigrationError(
 				"validate",
-				`already on ${args.to}; migrate moves between substrates`,
+				`This machine is already on ${args.to}. Choose another provider.`,
 			);
 		}
 		if (args.mode === "live" && !args.moveState) {
@@ -274,7 +274,7 @@ export async function runMachineMigration(args: RunMigrationArgs): Promise<Migra
 			const missing = skipped.find((entry) => entry.substrate === args.to);
 			throw new MigrationError(
 				"validate",
-				`missing credentials for ${args.to}: ${missing?.missing.join(", ") ?? "unknown"}`,
+				`No ${args.to} credentials on file. Missing: ${missing?.missing.join(", ") ?? "unknown"}`,
 			);
 		}
 		const sourceProvider = getProvider(machine.providerKind, config.providers);
@@ -285,14 +285,14 @@ export async function runMachineMigration(args: RunMigrationArgs): Promise<Migra
 			// extension or a claim that an already-deleted sandbox is recoverable.
 			const sourceState = await sourceProvider.state(machine.id);
 			if (sourceState.state === "destroyed" || sourceState.state === "destroying") {
-				throw new MigrationError("validate", "The source E2B sandbox has been deleted. Its lost filesystem cannot be recovered by wake or migration.");
+				throw new MigrationError("validate", "The source E2B sandbox was deleted. Its files cannot be recovered by waking or moving it.");
 			}
 			if (sourceState.lifecycle?.onTimeout !== "pause") {
 				const remainingMs = sourceState.endAt ? Date.parse(sourceState.endAt) - Date.now() : Number.NaN;
 				if (sourceState.lifecycle?.onTimeout !== "kill" || sourceState.state !== "ready" || !Number.isFinite(remainingMs) || remainingMs < 15 * 60_000) {
-					throw new MigrationError("validate", "This legacy E2B sandbox does not have a verified, non-destructive timeout policy and at least 15 minutes of remaining running time. Pause it now to preserve its state; explicitly wake it and re-check its lifetime before migrating. No target was created.");
+					throw new MigrationError("validate", "This legacy E2B sandbox does not have a verified, non-destructive timeout policy and at least 15 minutes of remaining run time. Pause it now to keep its state. Then wake it and check its remaining time before you move it. No target was created.");
 				}
-				sourceLifetimeWarning = `The source E2B sandbox retained a legacy kill-on-timeout policy with deadline ${sourceState.endAt}. This migration did not change or extend that policy; a kept source still needs explicit pause before its deadline.`;
+				sourceLifetimeWarning = `The source E2B sandbox keeps its legacy kill-on-timeout policy with deadline ${sourceState.endAt}. This move did not change or extend that policy. If you keep the source, pause it before that deadline.`;
 			}
 		}
 		sourceForDrain = sourceHandle(sourceProvider, machine.id);
@@ -745,7 +745,7 @@ export async function runMachineMigration(args: RunMigrationArgs): Promise<Migra
 			} catch (err) {
 				report.source = {
 					action: "kept",
-					error: `destroy failed; sandbox ${machine.id} on ${machine.providerKind} is orphaned: ${
+					error: `Could not destroy sandbox ${machine.id} on ${machine.providerKind}. It is orphaned. Error: ${
 						err instanceof Error ? err.message : String(err)
 					}`,
 				};
@@ -768,7 +768,7 @@ export async function runMachineMigration(args: RunMigrationArgs): Promise<Migra
 				} catch (err) {
 					report.source = {
 						action: "kept",
-						error: `park failed; sandbox ${machine.id} on ${machine.providerKind} is still running: ${
+						error: `Could not pause sandbox ${machine.id} on ${machine.providerKind}. It is still running. Error: ${
 							err instanceof Error ? err.message : String(err)
 						}`,
 					};
@@ -776,7 +776,7 @@ export async function runMachineMigration(args: RunMigrationArgs): Promise<Migra
 			} else {
 				report.source = {
 					action: "kept",
-					error: `park is not supported on ${machine.providerKind}; the source sandbox is still running`,
+					error: `Pausing is not supported on ${machine.providerKind}. The source sandbox is still running.`,
 				};
 			}
 		} else {
@@ -785,10 +785,10 @@ export async function runMachineMigration(args: RunMigrationArgs): Promise<Migra
 		if (drainStarted && !gateReleased && report.source.action !== "destroyed") {
 			report.source.error = [
 				report.source.error,
-				`live-migration gate could not be re-opened; its worker-side expiry will recover the source${gateReleaseError ? `: ${gateReleaseError}` : ""}`,
+				`The source could not be reopened for runs. Its worker-side expiry will reopen it.${gateReleaseError ? ` Error: ${gateReleaseError}` : ""}`,
 			]
 				.filter(Boolean)
-				.join("; ");
+				.join(" ");
 		}
 
 		state.phase = "succeeded";
@@ -811,7 +811,7 @@ export async function runMachineMigration(args: RunMigrationArgs): Promise<Migra
 			try {
 				await cancelMigrationDrain(sourceForDrain, liveBaseline.migrationId);
 			} catch (recoveryErr) {
-				message += `; source gate recovery failed and its worker-side expiry must recover it: ${
+				message += ` The source could not be reopened for runs. Its worker-side expiry must reopen it. Error: ${
 					recoveryErr instanceof Error ? recoveryErr.message : String(recoveryErr)
 				}`;
 			}

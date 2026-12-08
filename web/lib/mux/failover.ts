@@ -276,7 +276,7 @@ export async function provisionWithFailover<T extends ProvisionedMachine>(input:
 			error: new MachineProviderError(
 				input.primary,
 				"missing_credentials",
-				`No substrate is credentialed for this request. ${describeAttempts(
+				`No provider has credentials for this request. ${describeAttempts(
 					attempts,
 				)}`,
 			),
@@ -360,7 +360,7 @@ export async function provisionWithFailover<T extends ProvisionedMachine>(input:
 		error: new MachineProviderError(
 			lastError?.providerKind ?? input.primary,
 			kind,
-			`All ${input.route.length} credentialed substrate(s) failed: ${describeAttempts(
+			`${input.route.length === 1 ? "The only provider" : `All ${input.route.length} providers`} with credentials failed. Attempts: ${describeAttempts(
 				attempts,
 			)}`,
 		),

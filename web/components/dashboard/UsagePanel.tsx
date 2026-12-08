@@ -103,9 +103,8 @@ export function UsagePanel() {
 	return (
 		<div className="flex flex-col">
 			<PageHeader
-				kicker="Insights"
 				title="Insights"
-				description="Sampled machine allocation and compute estimates. Not a provider bill."
+				description="Sampled machine allocation and estimated compute cost for your fleet."
 				right={
 					<><TimeRangeSelector
 						options={RANGE_OPTIONS_USAGE}
@@ -120,10 +119,10 @@ export function UsagePanel() {
 				{error ? (
 					<ReticleFrame className={cn("rounded-lg p-6")}>
 						<div role="alert"><h2 className={cn("text-lg font-semibold")}>{METRICS_AVAILABILITY_COPY[error].title}</h2><p className={cn("mt-2 max-w-2xl text-sm leading-6 text-[var(--ret-text-dim)]")}>{METRICS_AVAILABILITY_COPY[error].description}</p></div>
-						<div className="mt-4 flex flex-wrap items-center gap-3"><ReticleButton variant="secondary" size="sm" onClick={() => setRefresh(value => value + 1)}>Retry usage</ReticleButton><Link href="/dashboard/usage?tab=benchmarks" className="inline-flex min-h-10 items-center gap-2 text-sm text-[var(--ret-text-dim)] hover:underline focus-visible:outline-2">Compare providers instead<ArrowRight size={16} aria-hidden="true" /></Link></div>
+						<div className="mt-4 flex flex-wrap items-center gap-3"><ReticleButton variant="secondary" size="sm" onClick={() => setRefresh(value => value + 1)}>Try Again</ReticleButton><Link href="/dashboard/usage?tab=benchmarks" className="inline-flex min-h-10 items-center gap-2 text-sm text-[var(--ret-text-dim)] hover:underline focus-visible:outline-2">Compare providers<ArrowRight size={16} aria-hidden="true" /></Link></div>
 					</ReticleFrame>
 				) : null}
-				{error ? <section aria-label="What usage measures" className="grid gap-3 sm:grid-cols-3">{[{ icon: Cpu, title: "Compute", unit: "vCPU × time", detail: "Sampled processor allocation." }, { icon: MemoryStick, title: "Memory", unit: "GiB × time", detail: "Sampled memory allocation." }, { icon: HardDrive, title: "Storage", unit: "GiB × time", detail: "Reported disk allocation over time." }].map(({ icon: Icon, title, unit, detail }) => <div key={title} className="rounded-lg border border-[var(--ret-border)] p-4"><div className="flex items-center gap-2 text-sm font-medium"><Icon size={18} aria-hidden="true" />{title}</div><p className="my-4 text-xl tracking-tight text-[var(--ret-text-muted)]">{unit}</p><p className="text-xs leading-5 text-[var(--ret-text-muted)]">{detail} No measurement is assumed when data is unavailable.</p></div>)}</section> : null}
+				{error ? <section aria-label="What usage measures" className="grid gap-3 sm:grid-cols-3">{[{ icon: Cpu, title: "Compute", unit: "vCPU × time", detail: "Sampled processor allocation." }, { icon: MemoryStick, title: "Memory", unit: "GiB × time", detail: "Sampled memory allocation." }, { icon: HardDrive, title: "Storage", unit: "GiB × time", detail: "Reported disk allocation over time." }].map(({ icon: Icon, title, unit, detail }) => <div key={title} className="rounded-lg border border-[var(--ret-border)] p-4"><div className="flex items-center gap-2 text-sm font-medium"><Icon size={18} aria-hidden="true" />{title}</div><p className="my-4 text-xl tracking-tight text-[var(--ret-text-muted)]">{unit}</p><p className="text-xs leading-5 text-[var(--ret-text-muted)]">{detail}</p></div>)}</section> : null}
 
 				{!error ? <>
 				<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -165,20 +164,20 @@ export function UsagePanel() {
 					<summary className="cursor-pointer font-medium text-[var(--ret-text)]">How these estimates are calculated</summary>
 					<p>
 						{data?.costStatus === "unknown"
-							? "Compute cost is unknown: these records do not yet contain enough compatible usage and pricing evidence. Unknown does not mean free."
-							: "Compute estimates cover only intervals between nearby ready observations with unchanged recorded allocation—not the entire selected period."}
+							? "These records do not have enough usage and pricing data to estimate compute cost. Unknown does not mean free."
+							: "Compute estimates cover only intervals between nearby ready observations with unchanged recorded allocation."}
 					</p>
 					{data ? <p>
 						{data.costCoverage.sampleCount.toLocaleString()} observations · {fmtActiveTime(data.costCoverage.observedSeconds)} of sampled machine time · {data.costCoverage.pricedMachines}/{data.costCoverage.observedMachines} observed machines priced.
-						{data.costCoverage.truncated ? " Only the latest 1,000 observations are included; earlier data is not priced." : ""}
-						{data.costStatus === "partial" ? " The amount shown is a known subtotal, not a fleet total." : ""}
+						{data.costCoverage.truncated ? " Only the latest 1,000 observations are included. Earlier data is not priced." : ""}
+						{data.costStatus === "partial" ? " The amount shown covers only the priced machines." : ""}
 					</p> : null}
 					<p>
 						Uses <a className="underline underline-offset-2" href="https://e2b.dev/pricing" target="_blank" rel="noreferrer">E2B list prices</a> where allocation is recorded.
-						{" "}<a className="underline underline-offset-2" href="https://vercel.com/docs/sandbox/pricing" target="_blank" rel="noreferrer">Vercel</a> and <a className="underline underline-offset-2" href="https://fly.io/sprites/" target="_blank" rel="noreferrer">Sprites</a> require billing meters these observations do not provide; other unpriced providers remain unknown.
-						{" "}Excludes models, tools, storage, network, creation fees, subscriptions, taxes, credits, and discounts. Check your provider invoices for actual charges.
+						{" "}<a className="underline underline-offset-2" href="https://vercel.com/docs/sandbox/pricing" target="_blank" rel="noreferrer">Vercel</a> and <a className="underline underline-offset-2" href="https://fly.io/sprites/" target="_blank" rel="noreferrer">Sprites</a> need billing meters these observations do not include. Other unpriced providers show as unknown.
+						{" "}Estimates exclude models, tools, storage, network, creation fees, subscriptions, taxes, credits and discounts. Your provider invoices show what you were charged.
 					</p>
-					<p className="text-[var(--ret-text-muted)]">Historical charts use approximate sampling-based allocation rollups, not active resource consumption. They are not used to calculate these cost estimates.</p>
+					<p className="text-[var(--ret-text-muted)]">The charts below show approximate allocation from periodic samples. Cost estimates do not use them.</p>
 				</details>
 
 				<ReticleFrame>
@@ -229,7 +228,7 @@ export function UsagePanel() {
 						<div className="space-y-3 px-5 py-8 text-center">
 							<p className="text-base font-medium">No machine usage data for this period.</p>
 							<p className="text-sm text-[var(--ret-text-muted)]">Choose a wider date range, or open a machine to start working.</p>
-							<ReticleButton as="a" href="/dashboard/machines" variant="secondary" size="sm">Open your fleet</ReticleButton>
+							<ReticleButton as="a" href="/dashboard/machines" variant="secondary" size="sm">Open Your Fleet</ReticleButton>
 						</div>
 					) : (
 						<div className="overflow-x-auto" role="region" aria-label="Per-machine usage" tabIndex={0}>

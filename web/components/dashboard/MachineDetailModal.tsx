@@ -85,7 +85,7 @@ export function MachineDetailModal({
 		<div
 			role="dialog"
 			aria-modal="true"
-			aria-label={`${machine.name} detail`}
+			aria-label={`${machine.name} details`}
 			className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/55 px-4 py-[6dvh] backdrop-blur-sm"
 			onMouseDown={onClose}
 		>
@@ -101,7 +101,7 @@ export function MachineDetailModal({
 								{machine.name}
 								{active ? (
 									<span className="ml-2 border border-[var(--ret-purple)]/45 bg-[var(--ret-purple-glow)] px-1 text-[8px] uppercase tracking-[0.2em] text-[var(--ret-purple)]">
-										active
+										Active
 									</span>
 								) : null}
 							</p>
@@ -121,7 +121,7 @@ export function MachineDetailModal({
 							variant="primary"
 							size="sm"
 						>
-							Open machine <ArrowUpRight size={13} />
+							Open Machine <ArrowUpRight size={13} />
 						</ReticleButton>
 						<button
 							type="button"

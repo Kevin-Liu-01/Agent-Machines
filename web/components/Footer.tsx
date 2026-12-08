@@ -79,13 +79,6 @@ export function Footer({ separated = false }: { separated?: boolean }) {
 					<div className={cn(LANDING_INSET, "flex min-h-[220px] flex-col justify-between border-b border-[var(--ret-border)] py-8 md:border-b-0 md:border-r")}>
 						<div>
 							<BrandMark size={30} gap="tight" withLabel={false} />
-							<p className="mt-5 max-w-[24ch] text-[24px] font-semibold leading-[1.05] text-[var(--ret-text)]">
-								Run workers. Inspect everything.
-							</p>
-							<p className={cn("mt-4 max-w-[34ch] text-sm leading-6 text-[var(--ret-text-dim)]")}>
-								Run the runtime. Read logs. Track usage.
-								Keep tools and artifacts visible.
-							</p>
 						</div>
 						<a
 							href="https://kevin-liu.tech"
@@ -113,7 +106,7 @@ export function Footer({ separated = false }: { separated?: boolean }) {
 					))}
 				</div>
 				<div className="grid border-t border-[var(--ret-border)] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-					<StackBlock label="Substrates">
+					<StackBlock label="Providers">
 						{SUBSTRATES.map((item) => (
 							<FooterBadge key={item.label} label={item.label} mark={item.mark} />
 						))}
@@ -132,7 +125,7 @@ export function Footer({ separated = false }: { separated?: boolean }) {
 				</div>
 				<div className={cn(LANDING_INSET, "flex flex-col gap-3 border-t border-[var(--ret-border)] py-5 text-sm text-[var(--ret-text-muted)] md:flex-row md:items-center md:justify-between")}>
 					<span>Copyright 2026 Agent Machines</span>
-					<span>MIT · Reticle / Sigil UI</span>
+					<span>MIT License</span>
 				</div>
 				<div className="relative overflow-hidden border-t border-[var(--ret-border)] px-5 pb-12 pt-9 md:pb-14">
 					<div

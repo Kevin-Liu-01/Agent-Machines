@@ -47,7 +47,7 @@ describe("onboarding wording and unchanged picker values (actual TSX)", () => {
 		const copy = text(tree).replace(/\s+/g, " ");
 		expect(copy).toContain("four agent runtimes");
 		expect(copy).toContain("native CLIs");
-		expect(copy).toContain("No agent HTTP gateway is required");
+		expect(copy).toContain("works without an agent HTTP gateway");
 		expect(copy).toContain("path depends on the provider");
 		expect(copy).toContain("configure and enable a schedule");
 		expect(copy).not.toMatch(/Both run|\/home\/machine|same OpenAI-compatible API|instant recall|wake the VM on tick|ddls cookbook/i);
@@ -61,8 +61,8 @@ describe("onboarding wording and unchanged picker values (actual TSX)", () => {
 		expect(picked).toEqual(["coding-agent", "__none__"]);
 		const copy = text(tree).replace(/\s+/g, " ");
 		expect(copy).toContain("Skills: 2 · MCP servers: 1");
-		expect(copy).toContain("Connected tools may still need credentials or setup");
-		expect(copy).toContain("No specialist preset selected");
+		expect(copy).toContain("Selected tools may still need credentials or setup");
+		expect(copy).toContain("Start with basic instructions");
 		expect(copy).toContain("bundled Registry catalog");
 		expect(copy).not.toContain("library starts empty");
 		const preview = wizard.RigPreview({ agent: "hermes", provider: "e2b", preset: null, bootPhase: null, bootDone: false });
@@ -82,7 +82,7 @@ describe("onboarding wording and unchanged picker values (actual TSX)", () => {
 		expect(copy).toContain("first launch also installs");
 		expect(copy).toContain("Filesystem only");
 		expect(copy).toContain("Launch time and limits vary");
-		expect(copy).toContain("Stop / start; files retained");
+		expect(copy).toContain("Stop / start keeps files");
 		const providerRows = elements(comparison).filter((node) => node.type === "tr");
 		const typeRow = providerRows.find((node) => text(node).startsWith("Type"));
 		expect(text(typeRow)).toContain("Persistent sandbox");

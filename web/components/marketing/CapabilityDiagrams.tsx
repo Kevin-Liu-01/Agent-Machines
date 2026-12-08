@@ -22,7 +22,7 @@ function Surface({ id, label, children }: { id: string; label: string; children:
 		<figure data-capability-diagram={id} aria-label={label} className={cn("@container relative flex min-h-[340px] min-w-0 flex-col justify-center px-4 py-5 sm:px-6")}
 			style={{ backgroundImage: "radial-gradient(color-mix(in srgb, var(--ret-border) 40%, transparent) 0.6px, transparent 0.6px)", backgroundSize: "20px 20px" }}>
 			<figcaption className={cn("mb-6 flex items-center gap-2 text-[13px] leading-5 text-[var(--ret-text-muted)]")}>
-				<span aria-hidden="true" className={cn("h-1.5 w-1.5 bg-[var(--ret-border)]")} /> Illustration · Not live data
+				<span aria-hidden="true" className={cn("h-1.5 w-1.5 bg-[var(--ret-border)]")} /> Illustration
 			</figcaption>
 			<div className={cn("my-auto min-w-0")}>{children}</div>
 		</figure>
@@ -45,7 +45,7 @@ function ComposeDiagram() {
 		{ label: "Sandbox", name: "E2B", mark: "e2b" },
 	];
 	return (
-		<Surface id="compose" label="Worker recipe assembly example">
+		<Surface id="compose" label="Example of a saved Worker template">
 			<div className={cn("grid grid-cols-3 gap-2")}>
 				{parts.map((part) => <div key={part.label} className={cn("flex min-w-0 flex-col items-center gap-2 bg-[var(--ret-bg)] py-3 text-center")}>
 					<p className={cn("flex min-h-10 items-center text-[13px] leading-5 text-[var(--ret-text-muted)]")}>{part.label}</p>
@@ -58,7 +58,7 @@ function ComposeDiagram() {
 				<div aria-hidden="true" className={cn("absolute -bottom-3 left-3 right-3 h-8 border border-[var(--ret-purple)]/20 bg-[var(--ret-bg)]")} />
 				<div aria-hidden="true" className={cn("absolute -bottom-1.5 left-1.5 right-1.5 h-8 border border-[var(--ret-purple)]/25 bg-[var(--ret-bg)]")} />
 				<div className={cn("relative border border-[var(--ret-purple)]/35 bg-[var(--ret-bg)] p-4")}>
-					<div className={cn("flex items-center gap-3")}><Fingerprint size={32} aria-hidden="true" className={cn("shrink-0 text-[var(--ret-purple)]")} /><div><p className={cn("text-[13px] text-[var(--ret-text-muted)]")}>Saved recipe</p><p className={cn("text-lg font-medium")}>Research Worker</p></div></div>
+					<div className={cn("flex items-center gap-3")}><Fingerprint size={32} aria-hidden="true" className={cn("shrink-0 text-[var(--ret-purple)]")} /><div><p className={cn("text-[13px] text-[var(--ret-text-muted)]")}>Saved template</p><p className={cn("text-lg font-medium")}>Research Worker</p></div></div>
 					<div className={cn("mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-[var(--ret-border)]/40 pt-3 text-sm text-[var(--ret-text-dim)]")}><span>Memory</span><span>Tools</span><span>Schedule</span></div>
 				</div>
 			</div>
@@ -68,7 +68,7 @@ function ComposeDiagram() {
 
 function OperateDiagram() {
 	return (
-		<Surface id="operate" label="Lifecycle loop and operation journal example">
+		<Surface id="operate" label="Example of the pause and resume loop and its operation history">
 			<div className={cn("relative grid grid-cols-2 gap-8 py-12")}>
 				<Wiring viewBox="0 0 300 180" className={cn("absolute inset-0 h-full")} paths={["M75 68V22H225V40", "M220 34L225 41L230 34", "M225 112V158H75V140", "M70 146L75 139L80 146"]} />
 				<p className={cn("absolute left-1/2 top-1 -translate-x-1/2 bg-[var(--ret-bg)] px-3 text-[13px] text-[var(--ret-text-muted)]")}>Pause</p>
@@ -76,9 +76,9 @@ function OperateDiagram() {
 				<div className={cn("relative mx-auto flex min-w-0 flex-col items-center gap-2 bg-[var(--ret-bg)] px-4 py-4")}><Clock size={28} aria-hidden="true" className={cn("text-[var(--ret-text-muted)]")} /><p className={cn("text-lg font-medium")}>Paused</p></div>
 				<p className={cn("absolute bottom-1 left-1/2 -translate-x-1/2 bg-[var(--ret-bg)] px-3 text-[13px] text-[var(--ret-text-muted)]")}>Resume</p>
 			</div>
-			<p className={cn("mt-1 text-center text-[13px] text-[var(--ret-text-muted)]")}>Where the provider supports it</p>
+			<p className={cn("mt-1 text-center text-[13px] text-[var(--ret-text-muted)]")}>Pause and resume depend on the provider.</p>
 			<div className={cn("mt-5 border-t border-[var(--ret-border)]/40 pt-4")}>
-				<p className={cn("flex items-center gap-2 text-sm font-medium")}><ScrollText size={20} aria-hidden="true" className={cn("text-[var(--ret-purple)]")} /> Operation journal</p>
+				<p className={cn("flex items-center gap-2 text-sm font-medium")}><ScrollText size={20} aria-hidden="true" className={cn("text-[var(--ret-purple)]")} /> Operations</p>
 				<ol className={cn("mt-3 grid grid-cols-3 border-t border-[var(--ret-border)]/60 text-[13px] text-[var(--ret-text-dim)]")}>
 					{["Requested", "Progress", "Result"].map((label) => <li key={label} className={cn("relative pt-3")}><span aria-hidden="true" className={cn("absolute -top-1 left-0 h-2 w-2 border border-[var(--ret-purple)]/50 bg-[var(--ret-bg)]")} />{label}</li>)}
 				</ol>
@@ -89,7 +89,7 @@ function OperateDiagram() {
 
 function WorkDiagram() {
 	return (
-		<Surface id="work" label="Terminal session and resulting artifact example">
+		<Surface id="work" label="Example of a terminal session and the file it saved">
 			<div className={cn("border border-[var(--ret-border)]/45 bg-[var(--ret-bg)]")}>
 				<div className={cn("flex items-center gap-2 border-b border-[var(--ret-border)]/30 px-4 py-3 text-sm")}><SquareTerminal size={20} aria-hidden="true" className={cn("text-[var(--ret-purple)]")} />Worker terminal</div>
 				<div className={cn("space-y-2 px-4 py-4 font-mono text-sm leading-6")}><p><span aria-hidden="true" className={cn("text-[var(--ret-purple)]")}>$ </span>codex</p><p className={cn("text-[var(--ret-text-dim)]")}>Summarize the notes.<br />Save a report.md file.</p></div>
@@ -101,7 +101,7 @@ function WorkDiagram() {
 					<FileText size={24} aria-hidden="true" className={cn("text-[var(--ret-purple)]")} /><p className={cn("mt-2 break-all font-mono text-sm")}>report.md</p><p className={cn("mt-1 text-[13px] text-[var(--ret-text-muted)]")}>Artifact</p><div aria-hidden="true" className={cn("mt-3 space-y-1.5")}><div className={cn("h-px w-full bg-[var(--ret-border)]/40")} /><div className={cn("h-px w-3/4 bg-[var(--ret-border)]/40")} /></div>
 				</div>
 			</div>
-			<p className={cn("mt-4 flex items-center gap-2 text-[13px] text-[var(--ret-text-muted)]")}><Fingerprint size={16} aria-hidden="true" />Same Worker · linked context and outputs</p>
+			<p className={cn("mt-4 flex items-center gap-2 text-[13px] text-[var(--ret-text-muted)]")}><Fingerprint size={16} aria-hidden="true" />The session and the file stay with this Worker.</p>
 		</Surface>
 	);
 }
@@ -109,7 +109,7 @@ function WorkDiagram() {
 function ExtendDiagram() {
 	const services: ReadonlyArray<{ slug: ServiceSlug; label: string }> = [{ slug: "github", label: "GitHub" }, { slug: "slack", label: "Slack" }, { slug: "playwright", label: "Playwright" }];
 	return (
-		<Surface id="extend" label="Loadout assembly and connected service example">
+		<Surface id="extend" label="Example of a Worker loadout and its connected services">
 			<div className={cn("grid grid-cols-2 gap-5 text-sm")}>
 				<div className={cn("flex flex-col items-center gap-2 bg-[var(--ret-bg)] py-3")}><FileCheck2 size={24} aria-hidden="true" className={cn("text-[var(--ret-text-muted)]")} /><p className={cn("font-mono")}>SKILL.md</p></div>
 				<div className={cn("flex flex-col items-center gap-2 bg-[var(--ret-bg)] py-3")}><Database size={24} aria-hidden="true" className={cn("text-[var(--ret-text-muted)]")} /><p>Memory</p></div>
@@ -120,7 +120,7 @@ function ExtendDiagram() {
 			<div className={cn("grid grid-cols-3 gap-2")}>
 				{services.map((service) => <div key={service.slug} className={cn("flex min-w-0 flex-col items-center gap-3 bg-[var(--ret-bg)] py-3")}><ServiceIcon slug={service.slug} size={28} /><p className={cn("text-center text-[13px] font-medium")}>{service.label}</p></div>)}
 			</div>
-			<p className={cn("mt-4 text-[13px] leading-5 text-[var(--ret-text-muted)]")}>Connections require configuration and their own credentials.</p>
+			<p className={cn("mt-4 text-[13px] leading-5 text-[var(--ret-text-muted)]")}>Each connection needs its own setup and credentials.</p>
 		</Surface>
 	);
 }
@@ -132,7 +132,7 @@ function ObserveDiagram() {
 		{ name: "Review", agent: "Claude Code", mark: "claudecode", provider: "Vercel", providerMark: "vercel", state: "Stopped" },
 	];
 	return (
-		<Surface id="observe" label="Fleet topology and example Worker states">
+		<Surface id="observe" label="Example of a fleet and its Worker states">
 			<div className={cn("grid grid-cols-3 gap-2 text-center text-[13px]")}>
 				{[{ label: "Dashboard", Icon: LayoutDashboard }, { label: "SDK", Icon: Code2 }, { label: "CLI", Icon: SquareTerminal }].map(({ label, Icon }) => <div key={label} className={cn("flex flex-col items-center gap-2 bg-[var(--ret-bg)] py-2")}><Icon size={22} aria-hidden="true" className={cn("text-[var(--ret-text-muted)]")} />{label}</div>)}
 			</div>
@@ -147,25 +147,24 @@ function ObserveDiagram() {
 					</tr>)}</tbody>
 				</table>
 			</div>
-			<p className={cn("mt-3 text-[13px] text-[var(--ret-text-muted)]")}>Recorded activity. Unknown usage stays unknown.</p>
 		</Surface>
 	);
 }
 
 function ProtectDiagram() {
 	return (
-		<Surface id="protect" label="Credential visibility and persistence boundary example">
+		<Surface id="protect" label="Example of where saved keys and files live">
 			<div className={cn("border border-dashed border-[var(--ret-purple)]/40 bg-[var(--ret-bg)] p-4")}>
-				<p className={cn("flex items-center gap-2 text-[13px] font-medium text-[var(--ret-purple)]")}><LockKeyhole size={18} aria-hidden="true" />Account boundary</p>
+				<p className={cn("flex items-center gap-2 text-[13px] font-medium text-[var(--ret-purple)]")}><LockKeyhole size={18} aria-hidden="true" />Your account</p>
 				<div className={cn("mt-4 grid grid-cols-[minmax(0,1fr)_28px_minmax(0,1fr)] items-center gap-2")}>
-					<div><KeyRound size={24} aria-hidden="true" className={cn("mb-2 text-[var(--ret-text-muted)]")} /><p className={cn("text-sm font-medium")}>Saved credentials</p><p className={cn("mt-1 text-[13px] text-[var(--ret-text-muted)]")}>Server-side</p></div>
+					<div><KeyRound size={24} aria-hidden="true" className={cn("mb-2 text-[var(--ret-text-muted)]")} /><p className={cn("text-sm font-medium")}>Saved keys</p><p className={cn("mt-1 text-[13px] text-[var(--ret-text-muted)]")}>On the server</p></div>
 					<Wiring viewBox="0 0 28 30" className={cn("h-8")} paths={["M0 15H26", "M20 9L26 15L20 21"]} />
 					<div><LayoutDashboard size={24} aria-hidden="true" className={cn("mb-2 text-[var(--ret-text-muted)]")} /><p className={cn("text-sm font-medium")}>Settings</p><p className={cn("mt-1 flex items-center gap-1 text-[13px] text-[var(--ret-text-dim)]")}><Check size={14} aria-hidden="true" />Configured</p></div>
 				</div>
-				<p className={cn("mt-4 border-t border-[var(--ret-border)]/30 pt-3 text-[13px] leading-5 text-[var(--ret-text-muted)]")}>Presence, not secret values, is returned to settings.</p>
+				<p className={cn("mt-4 border-t border-[var(--ret-border)]/30 pt-3 text-[13px] leading-5 text-[var(--ret-text-muted)]")}>Settings shows that a key is saved. It never shows the key.</p>
 			</div>
-			<div className={cn("mt-5 flex items-start gap-3 border border-dashed border-[var(--ret-border)]/40 px-3 py-3 text-[var(--ret-text-muted)]")}><MemoryStick size={22} aria-hidden="true" className={cn("shrink-0")} /><p className={cn("text-sm")}>Process memory <span className={cn("block text-[13px]")}>Pause behavior is provider-dependent</span></p></div>
-			<div className={cn("mt-2 flex items-center gap-3 border-b-4 border-[var(--ret-purple)]/35 bg-[var(--ret-bg)] px-3 py-4")}><Database size={28} aria-hidden="true" className={cn("shrink-0 text-[var(--ret-purple)]")} /><div><p className={cn("text-base font-medium")}>Persistent files</p><p className={cn("mt-1 text-[13px] leading-5 text-[var(--ret-text-muted)]")}>Memory · sessions · outputs</p></div></div>
+			<div className={cn("mt-5 flex items-start gap-3 border border-dashed border-[var(--ret-border)]/40 px-3 py-3 text-[var(--ret-text-muted)]")}><MemoryStick size={22} aria-hidden="true" className={cn("shrink-0")} /><p className={cn("text-sm")}>Process memory <span className={cn("block text-[13px]")}>Depends on the provider</span></p></div>
+			<div className={cn("mt-2 flex items-center gap-3 border-b-4 border-[var(--ret-purple)]/35 bg-[var(--ret-bg)] px-3 py-4")}><Database size={28} aria-hidden="true" className={cn("shrink-0 text-[var(--ret-purple)]")} /><div><p className={cn("text-base font-medium")}>Persistent files</p><p className={cn("mt-1 text-[13px] leading-5 text-[var(--ret-text-muted)]")}>Memory, sessions and outputs</p></div></div>
 		</Surface>
 	);
 }

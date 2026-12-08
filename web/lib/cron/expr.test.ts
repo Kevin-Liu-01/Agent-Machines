@@ -109,9 +109,9 @@ describe("cronIsDueSince", () => {
 
 describe("describeSchedule", () => {
 	it("labels common shapes", () => {
-		expect(describeSchedule("*/5 * * * *")).toBe("every 5 min");
-		expect(describeSchedule("0 * * * *")).toBe("hourly");
-		expect(describeSchedule("0 9 * * *")).toBe("daily at 09:00 UTC");
-		expect(describeSchedule("every 15m")).toBe("every 15 min");
+		expect(describeSchedule("*/5 * * * *")).toBe("Every 5 min");
+		expect(describeSchedule("0 * * * *")).toBe("Hourly");
+		expect(describeSchedule("0 9 * * *")).toBe("Daily at 09:00 UTC");
+		expect(describeSchedule("every 15m")).toBe("Every 15 min");
 	});
 });

@@ -13,7 +13,7 @@ import { LANDING_INSET, LANDING_SECTION_SPACE } from "@/lib/marketing/layout";
 import { cn } from "@/lib/cn";
 
 type PublicDocPageProps = {
-	kicker: string;
+	kicker?: string;
 	title: string;
 	description: string;
 	badge?: string;
@@ -51,15 +51,15 @@ export function DocSection({
 	title,
 	children,
 }: {
-	title: string;
+	title?: string;
 	children: ReactNode;
 }) {
 	return (
 		<section className="grid gap-4 border-t border-[var(--ret-border)]/40 bg-[var(--ret-bg)] py-7 md:grid-cols-[180px_minmax(0,1fr)] md:gap-8">
 			<div>
-				<h2 className="text-base font-medium text-[var(--ret-text-muted)]">
+				{title ? <h2 className="text-base font-medium text-[var(--ret-text-muted)]">
 					{title}
-				</h2>
+				</h2> : null}
 			</div>
 			<div className="min-w-0 space-y-4 text-base leading-7 text-[var(--ret-text-dim)]">
 				{children}

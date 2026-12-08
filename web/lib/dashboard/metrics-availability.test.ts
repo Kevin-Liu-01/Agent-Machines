@@ -59,8 +59,8 @@ function mount(file: string, exportName: string, fetch: (url: string, options: R
 
 const settle = () => new Promise<void>(resolve => setImmediate(resolve));
 const SURFACES = [
-	{ label: "Usage", file: "components/dashboard/UsagePanel.tsx", exportName: "UsagePanel", retry: "Retry usage", empty: "No machine usage data for this period.", success: { ok: true, resources: { cpu: { totalVcpuSeconds: null, buckets: [], evidence: "no_intervals" }, memory: { totalGibSeconds: null, buckets: [], evidence: "no_intervals" }, storage: { totalGibHours: null, buckets: [], evidence: "no_intervals" } }, machineBreakdown: [] } },
-	{ label: "Route outcomes", file: "components/dashboard/RouteOutcomesPanel.tsx", exportName: "RouteOutcomesPanel", retry: "Retry route outcomes", empty: "No traced runs in this window.", success: { ok: true, report: { totalRuns: 0, routes: [], gaps: [] } } },
+	{ label: "Usage", file: "components/dashboard/UsagePanel.tsx", exportName: "UsagePanel", retry: "Try Again", empty: "No machine usage data for this period.", success: { ok: true, resources: { cpu: { totalVcpuSeconds: null, buckets: [], evidence: "no_intervals" }, memory: { totalGibSeconds: null, buckets: [], evidence: "no_intervals" }, storage: { totalGibHours: null, buckets: [], evidence: "no_intervals" } }, machineBreakdown: [] } },
+	{ label: "Route outcomes", file: "components/dashboard/RouteOutcomesPanel.tsx", exportName: "RouteOutcomesPanel", retry: "Try Again", empty: "No traced runs in this window.", success: { ok: true, report: { totalRuns: 0, routes: [], gaps: [] } } },
 ] as const;
 
 describe.each(SURFACES)("$label storage availability", surface => {

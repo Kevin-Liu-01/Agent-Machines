@@ -170,7 +170,7 @@ describe("one-shot terminal machine ownership", () => {
 	it("invariant_diagnostics_stop_after_the_owning_machine_is_left", async () => {
 		const panel = mountTerminal();
 		try {
-			await panel.flush(); panel.click("run all"); await panel.flush(); expect(panel.requests).toHaveLength(1);
+			await panel.flush(); panel.click("Run All"); await panel.flush(); expect(panel.requests).toHaveLength(1);
 			panel.switch("second"); await panel.flush(); panel.requests[0].respond(); panel.requests[0].event("done", { exitCode: 0 }); panel.requests[0].end(); await panel.flush();
 			expect(panel.requests).toHaveLength(1);
 		} finally { panel.unmount(); }

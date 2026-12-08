@@ -49,7 +49,7 @@ const DAYTONA_PROFILE: ProviderProfile = {
 		memoryPerGibHour: { value: null, unit: "$/GiB-hr", basis: "unknown" },
 		storagePerGibHour: { value: null, unit: "$/GiB-hr", basis: "unknown" },
 		scaleToZero: false,
-		note: "No benchmark pricing model supplied. Check current provider pricing; retained storage can remain billable after stopping compute.",
+		note: "No benchmark pricing model was supplied. Check current provider pricing. Retained storage can stay billable after compute stops.",
 	},
 	defaultSpec: null,
 	referenceMetrics: {},
@@ -71,7 +71,7 @@ export function loadSeedSnapshot(): BenchmarkSnapshot {
 	return {
 		...SEED,
 		profiles: seedProfiles(),
-		methodology: "Requested resource shape is held constant; actual allocation and lifecycle support vary by provider. Reference values retain their original citations and dates. Daytona has no borrowed reference or demo timings. Live runs measure control-plane wall-clock latency and on-worker CPU / disk probes.",
+		methodology: "Every run requests the same resource shape. Allocation and lifecycle support vary by provider. Reference values keep their original citations and dates. Daytona has no borrowed reference or demo timings. Live runs measure control-plane wall-clock latency and CPU and disk probes on the machine.",
 		latest: SEED.latest ?? null,
 		history: SEED.history ?? [],
 	};

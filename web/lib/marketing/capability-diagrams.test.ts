@@ -18,19 +18,19 @@ describe("capability diagrams (actual rendered section)", () => {
 		expect(diagrams.map((figure) => figure[1])).toEqual(CAPABILITY_GROUPS.map((group) => group.id));
 		for (const [html] of diagrams) {
 			expect(html).toMatch(/<figcaption\b/);
-			expect(text(html)).toContain("Illustration · Not live data");
+			expect(text(html)).toContain("Illustration");
 			expect(html).not.toMatch(/<text\b|<foreignObject\b|<button\b|<input\b|<a\b|aria-live=/);
 		}
 	});
 
 	it("invariant_diagram_relationships_are_named_in_html_and_connectors_are_decorative", () => {
 		const required: Record<string, string[]> = {
-			compose: ["Agent", "Model connection", "Sandbox", "Research Worker", "Memory", "Tools", "Schedule"],
-			operate: ["Run", "Pause", "Resume", "Operation journal", "Requested", "Progress", "Result", "provider supports"],
-			work: ["Worker terminal", "codex", "report.md", "Saved session", "Artifact", "Same Worker"],
-			extend: ["SKILL.md", "Memory", "Worker loadout", "GitHub", "Slack", "Playwright", "require configuration"],
+			compose: ["Agent", "Model connection", "Sandbox", "Saved template", "Research Worker", "Memory", "Tools", "Schedule"],
+			operate: ["Run", "Pause", "Resume", "Operations", "Requested", "Progress", "Result", "depend on the provider"],
+			work: ["Worker terminal", "codex", "report.md", "Saved session", "Artifact", "stay with this Worker"],
+			extend: ["SKILL.md", "Memory", "Worker loadout", "GitHub", "Slack", "Playwright", "its own setup and credentials"],
 			observe: ["Dashboard", "SDK", "CLI", "Worker", "Agent / provider", "State", "Research", "Build", "Review"],
-			protect: ["Account boundary", "Saved credentials", "Settings", "Presence, not secret values", "Persistent files", "Process memory", "provider-dependent"],
+			protect: ["Your account", "Saved keys", "Settings", "never shows the key", "Persistent files", "Process memory", "Depends on the provider"],
 		};
 		const diagrams = figures(render());
 		expect(diagrams).toHaveLength(6);
@@ -55,14 +55,14 @@ describe("capability diagrams (actual rendered section)", () => {
 			expect(links[index]).toContain(`data-capability="${capability.dashboardId}"`);
 			expect(text(links[index])).toContain(capability.title);
 			expect(text(links[index])).toContain(capability.description);
-			expect(text(links[index])).toContain(capability.meta);
+			if (capability.meta) expect(text(links[index])).toContain(capability.meta);
 			expect(links[index]).not.toMatch(/<button\b|<input\b|<summary\b|<select\b/);
 		});
 	});
 
 	it("invariant_section_headers_and_diagram_columns_share_the_landing_rails", () => {
 		const html = render();
-		expect(text(html)).toContain("Build a Worker. Run a fleet.");
+		expect(text(html)).toContain("Build Workers and run them from one dashboard.");
 		expect(html).toContain(LANDING_TITLE);
 		for (const group of CAPABILITY_GROUPS) {
 			const section = html.match(new RegExp(`<section\\b[^>]*aria-labelledby="capability-${group.id}"[^>]*>[\\s\\S]*?</section>`))![0];

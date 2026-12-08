@@ -59,16 +59,15 @@ function activityHarness() {
 
 describe("aligned landing examples", () => {
 	it.each([
-		[FleetDemo, "A workspace for each specialist.", "Sample fleet"],
-		[ContributionGrid, "A history you can inspect.", "Sample history"],
-	] as const)("uses the shared section rails and heading scale in %s", (Component, title, eyebrow) => {
+		[FleetDemo, "Each agent runs on its own machine."],
+		[ContributionGrid, "See what your agents did each day."],
+	] as const)("uses the shared section rails and heading scale in %s", (Component, title) => {
 		const html = renderToStaticMarkup(React.createElement(Component));
 		expect(html).toContain(layout.LANDING_INSET);
 		expect(html).toContain(layout.LANDING_SECTION_SPACE);
 		expect(html).toContain(layout.LANDING_TITLE);
 		expect(html).toContain("items-end");
 		expect(html).toContain(title);
-		expect(html).toContain(eyebrow);
 	});
 
 	it("retains all four documented runtime cards, sample output, links, and non-live mode", () => {
@@ -83,7 +82,7 @@ describe("aligned landing examples", () => {
 			expect(node.props.card.lines).toHaveLength(7);
 		}
 		const html = renderToStaticMarkup(React.createElement(FleetDemo));
-		expect(html).toContain("not live Workers or provider benchmarks");
+		expect(html).toContain("These cards show sample output and uptime.");
 		expect(html).toContain("grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4");
 		expect(html.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(4);
 		expect(html).toContain("focus-visible:outline-offset-4");
@@ -128,7 +127,7 @@ describe("aligned landing examples", () => {
 		expect(byType(harness.components.PartnerSwatch).some((node) => node.props.active)).toBe(false);
 		partner().props.onClick(); tree = harness.render();
 		byType(harness.components.BrandChip)[0].props.onClick(); tree = harness.render();
-		nodes(tree).find((node) => node.props.title === "Clear filter")!.props.onClick(); tree = harness.render();
+		nodes(tree).find((node) => node.type === "button" && [node.props.children].flat().includes("Clear Filter: "))!.props.onClick(); tree = harness.render();
 		expect(byType(harness.components.PartnerSwatch).some((node) => node.props.active)).toBe(false);
 		expect(byType(harness.components.BrandChip).some((node) => node.props.active)).toBe(false);
 	});
@@ -154,7 +153,7 @@ describe("aligned landing examples", () => {
 
 	it("labels generated history honestly and keeps filter/detail text readable", () => {
 		const html = renderToStaticMarkup(React.createElement(ContributionGrid));
-		expect(html).toContain("This is sample data, not your Workers’ history, live uptime, or benchmark results.");
+		expect(html).toContain("This calendar shows six months of sample activity.");
 		expect(html).toContain('aria-label="Selected sample day"');
 		expect(html).toContain("Agents and platforms");
 		expect(html).toContain("Services and tools");

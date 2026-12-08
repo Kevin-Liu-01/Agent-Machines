@@ -53,8 +53,8 @@ describe("manual pause controls", () => {
 		expect(action(tree, "sleep")).toBeUndefined();
 		expect(text(tree)).toContain("Manual pause is unavailable");
 		if (providerKind === "sprites") {
-			expect(text(tree)).toContain("automatic idle suspension");
-			expect(text(tree)).toContain("active work or traffic can keep it running");
+			expect(text(tree)).toContain("suspends idle machines automatically");
+			expect(text(tree)).toContain("Active work or traffic can keep it running");
 		} else expect(text(tree)).toContain("does not stop compute");
 	});
 

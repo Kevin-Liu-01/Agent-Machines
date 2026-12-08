@@ -4,11 +4,11 @@ export type MetricsUnavailableReason = "config_missing" | "unavailable";
 export const METRICS_AVAILABILITY_COPY = {
 	config_missing: {
 		title: "Usage storage is not configured",
-		description: "Ask the deployment administrator to configure Supabase metrics storage and apply the database migrations, then retry. This is a deployment prerequisite, not a machine setting. No usage measurements are available from this request.",
+		description: "Ask the deployment administrator to configure Supabase metrics storage and apply the database migrations. Then try again.",
 	},
 	unavailable: {
 		title: "Usage data is unavailable",
-		description: "The metrics service could not complete this request. Retry in a moment. If it continues, ask the deployment administrator to check metrics storage. This does not mean your usage is zero.",
+		description: "The metrics service could not complete this request. Try again in a moment. If it keeps failing, ask the deployment administrator to check metrics storage. This does not mean your usage is zero.",
 	},
 } as const;
 

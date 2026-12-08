@@ -138,7 +138,7 @@ describe("benchmark comparison controls (actual TSX)", () => {
 		expect(page.all().find((node) => node.type === "stub-BenchmarkComparisonBars")!.props.comparison.id).toBe("execP95Ms");
 		for (const profile of seed.profiles) { page.button(`Compare ${profile.label}`)!.props.onClick(); page.render(); }
 		expect(page.text()).toContain("Choose a provider to compare");
-		page.button("Show all providers")!.props.onClick(); page.render();
+		page.button("Show All Providers")!.props.onClick(); page.render();
 		expect(page.all().find((node) => node.type === "stub-BenchmarkComparisonBars")!.props.comparison.cells).toHaveLength(seed.profiles.length);
 		expect(page.fetch).not.toHaveBeenCalled();
 	});
@@ -147,32 +147,32 @@ describe("benchmark comparison controls (actual TSX)", () => {
 describe("benchmark request controls (mocked network only)", () => {
 	it("keeps loading distinct and allows retry after a failed GET", async () => {
 		const pending = deferred<Reply>(); const page = mount("BenchmarksClient", { load: () => pending.promise });
-		expect(page.text()).toContain("Loading benchmark results"); expect(page.button("Run benchmark")!.props.disabled).toBe(true);
-		pending.resolve(response({}, 503)); await page.settle(); expect(page.text()).toContain("could not be loaded"); expect(page.text()).not.toContain("No measured run is available");
-		page.respondLoad(async () => response(seed)); page.button("Try again")!.props.onClick(); await page.settle();
+		expect(page.text()).toContain("Loading benchmark results"); expect(page.button("Run Benchmark")!.props.disabled).toBe(true);
+		pending.resolve(response({}, 503)); await page.settle(); expect(page.text()).toContain("did not load"); expect(page.text()).not.toContain("No measured run is available");
+		page.respondLoad(async () => response(seed)); page.button("Try Again")!.props.onClick(); await page.settle();
 		expect(page.text()).toContain("Published reference dataset"); expect(page.text()).toContain("Routing insights are not available"); expect(page.text()).not.toContain("0 run traces");
 	});
 	it("retains previous results after refresh errors instead of showing fake empty results", async () => {
 		const page = mount(); await page.settle(); page.respondLoad(async () => response({}, 500));
 		page.button("Refresh benchmark results")!.props.onClick(); await page.settle();
-		expect(page.text()).toContain("The previous dataset is still shown below."); expect(page.text()).toContain("Published reference dataset"); expect(page.button("Run benchmark")!.props.disabled).toBe(true);
+		expect(page.text()).toContain("The previous dataset is still shown below."); expect(page.text()).toContain("Published reference dataset"); expect(page.button("Run Benchmark")!.props.disabled).toBe(true);
 	});
 	it("cancelling paid confirmation sends no POST", async () => {
 		const page = mount("BenchmarksClient", { confirm: false }); await page.settle();
-		page.button("Run benchmark")!.props.onClick(); await page.settle();
+		page.button("Run Benchmark")!.props.onClick(); await page.settle();
 		expect(page.confirm).toHaveBeenCalledOnce(); expect(page.confirm.mock.calls[0][0]).toContain("provider credits"); expect(page.fetch.mock.calls.some((call) => call[1]?.method === "POST")).toBe(false);
 	});
 	it("serializes run clicks and labels unpersisted demo results correctly", async () => {
 		const page = mount(); await page.settle(); const pending = deferred<Reply>(); page.respondPost(() => pending.promise);
-		const click = page.button("Try demo data")!.props.onClick; click(); click(); page.render();
+		const click = page.button("Try Demo Data")!.props.onClick; click(); click(); page.render();
 		expect(page.fetch.mock.calls.filter((call) => call[1]?.method === "POST")).toHaveLength(1); expect(page.confirm).not.toHaveBeenCalled(); expect(page.button("Preparing…")!.props.disabled).toBe(true);
 		pending.resolve(response({ ok: true, run: synthesizeDemoRun(), stored: 0 })); await page.settle();
-		expect(page.text()).toContain("Synthetic demo results are ready. No provider credits were used."); expect(page.text()).toContain("this session only"); expect(page.text()).toContain("Synthetic results · not measurements");
+		expect(page.text()).toContain("Synthetic demo results are ready. No provider credits were used."); expect(page.text()).toContain("this session only"); expect(page.text()).toContain("Synthetic demo results");
 	});
 	it("blocks stale refresh callbacks during a run but refreshes internally after persistence", async () => {
 		const page = mount(); await page.settle(); const pending = deferred<Reply>(); page.respondPost(() => pending.promise);
 		const refresh = page.button("Refresh benchmark results")!.props.onClick;
-		page.button("Try demo data")!.props.onClick(); refresh(); refresh(); page.render();
+		page.button("Try Demo Data")!.props.onClick(); refresh(); refresh(); page.render();
 		expect(page.fetch.mock.calls.filter((call) => call[0] === "/api/dashboard/benchmarks")).toHaveLength(1);
 		const run = synthesizeDemoRun(); page.respondLoad(async () => response({ ...seed, latest: run }));
 		pending.resolve(response({ ok: true, run, stored: 1 })); await page.settle();
@@ -181,14 +181,14 @@ describe("benchmark request controls (mocked network only)", () => {
 	});
 	it("blocks a stale run callback while a refresh is pending", async () => {
 		const page = mount(); await page.settle(); const pending = deferred<Reply>(); page.respondLoad(() => pending.promise);
-		const run = page.button("Run benchmark")!.props.onClick;
+		const run = page.button("Run Benchmark")!.props.onClick;
 		page.button("Refresh benchmark results")!.props.onClick(); run(); page.render();
 		expect(page.confirm).not.toHaveBeenCalled(); expect(page.fetch.mock.calls.some((call) => call[1]?.method === "POST")).toBe(false);
 		pending.resolve(response(seed)); await page.settle();
 	});
 	it("does not claim completion when a success response lacks a verified run", async () => {
-		const page = mount(); await page.settle(); page.respondPost(async () => response({ ok: true })); page.button("Try demo data")!.props.onClick(); await page.settle();
-		expect(page.text()).toContain("response could not be confirmed"); expect(page.text()).not.toContain("results are ready"); expect(page.text()).toContain("Published reference dataset");
+		const page = mount(); await page.settle(); page.respondPost(async () => response({ ok: true })); page.button("Try Demo Data")!.props.onClick(); await page.settle();
+		expect(page.text()).toContain("Could not confirm the demo results"); expect(page.text()).not.toContain("results are ready"); expect(page.text()).toContain("Published reference dataset");
 		expect(isCompletedRun(synthesizeDemoRun(), "live")).toBe(false);
 	});
 	it("reports partial paid runs without implying every provider or probe succeeded", async () => {
@@ -196,22 +196,22 @@ describe("benchmark request controls (mocked network only)", () => {
 		const demo = synthesizeDemoRun();
 		const run = { ...demo, source: "measured", providers: demo.providers.map((provider, index) => ({ ...provider, source: "measured", ok: index !== 0 })) };
 		page.respondPost(async () => response({ ok: true, run, stored: 0, skipped: [{ provider: "daytona" }] }));
-		page.button("Run benchmark")!.props.onClick(); await page.settle();
-		expect(page.text()).toContain("completion does not mean every probe succeeded");
-		expect(page.text()).toContain("1 provider result(s) contain failed or unsupported probes");
-		expect(page.text()).toContain("1 provider(s) were skipped");
+		page.button("Run Benchmark")!.props.onClick(); await page.settle();
+		expect(page.text()).toContain("Some probes can still fail");
+		expect(page.text()).toContain("1 provider has failed or unsupported probes");
+		expect(page.text()).toContain("1 provider was skipped");
 		expect(page.text()).toContain("Recorded benchmark run");
 	});
 	it("retains the prior dataset and warns about unknown paid outcomes after a lost response", async () => {
 		const page = mount(); await page.settle();
 		page.respondPost(async () => { throw new Error("fixture response lost"); });
-		page.button("Run benchmark")!.props.onClick(); await page.settle();
+		page.button("Run Benchmark")!.props.onClick(); await page.settle();
 		expect(page.text()).toContain("may still have created resources or incurred charges");
 		expect(page.text()).toContain("Published reference dataset");
 	});
 	it("history changes only the inspected dataset and never sends a run request", async () => {
 		const history = synthesizeDemoRun(); const page = mount("BenchmarksClient", { load: async () => response({ ...seed, history: [history] }) }); await page.settle();
 		page.all().find((node) => node.props.id === "benchmark-dataset")!.props.onChange({ target: { value: history.runId } }); page.render();
-		expect(page.text()).toContain("Synthetic results · not measurements"); expect(page.fetch.mock.calls.some((call) => call[1]?.method === "POST")).toBe(false);
+		expect(page.text()).toContain("Synthetic demo results"); expect(page.fetch.mock.calls.some((call) => call[1]?.method === "POST")).toBe(false);
 	});
 });

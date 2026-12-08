@@ -29,6 +29,12 @@ const SOURCE_BADGE: Record<MemoryBundleSource, "accent" | "success" | "default">
 	imported: "default",
 };
 
+const SOURCE_LABEL: Record<MemoryBundleSource, string> = {
+	default: "Default",
+	custom: "Custom",
+	imported: "Imported",
+};
+
 export function MemoryLibrary() {
 	const router = useRouter();
 	const [bundles, setBundles] = useState<BundleSummary[] | null>(null);
@@ -44,7 +50,7 @@ export function MemoryLibrary() {
 		try {
 			const r = await fetch("/api/dashboard/memory", { cache: "no-store" });
 			const body = (await r.json()) as { ok?: boolean; bundles?: BundleSummary[]; error?: string };
-			if (!r.ok || !body.ok || !Array.isArray(body.bundles)) throw new Error(body.error ?? "Could not load memory bundles. Please try again.");
+			if (!r.ok || !body.ok || !Array.isArray(body.bundles)) throw new Error(body.error ?? "Could not load memory bundles.");
 			setBundles(body.bundles);
 		} catch (err) {
 			setError(err instanceof Error ? err.message : "load_failed");
@@ -122,13 +128,13 @@ export function MemoryLibrary() {
 						<Download className="h-3.5 w-3.5" strokeWidth={1.75} /> Import
 					</ReticleButton>
 					<ReticleButton variant="primary" size="sm" onClick={() => { setError(null); setMode("new"); }}>
-						<Plus className="h-3.5 w-3.5" strokeWidth={1.75} /> New bundle
+						<Plus className="h-3.5 w-3.5" strokeWidth={1.75} /> New Bundle
 					</ReticleButton>
 				</div>
 			</div>
 
 			{error && mode === "none" ? (
-				<div role="alert" className="flex items-center justify-between gap-4 rounded-md border border-[var(--ret-red)]/30 p-4 text-sm text-[var(--ret-red)]">{error}<button type="button" onClick={() => void load()} className="underline underline-offset-4">Try again</button></div>
+				<div role="alert" className="flex items-center justify-between gap-4 rounded-md border border-[var(--ret-red)]/30 p-4 text-sm text-[var(--ret-red)]">{error}<button type="button" onClick={() => void load()} className="underline underline-offset-4">Try Again</button></div>
 			) : null}
 
 			<div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -140,7 +146,7 @@ export function MemoryLibrary() {
 									<Brain className="h-4 w-4 shrink-0 text-[var(--ret-text-dim)]" strokeWidth={1.75} />
 									<span className="truncate text-base font-medium text-[var(--ret-text)]">{b.name}</span>
 								</div>
-								<ReticleBadge variant={SOURCE_BADGE[b.source]}>{b.source}</ReticleBadge>
+								<ReticleBadge variant={SOURCE_BADGE[b.source]}>{SOURCE_LABEL[b.source] ?? b.source}</ReticleBadge>
 							</div>
 							<p className="line-clamp-3 min-h-[3em] text-sm leading-6 text-[var(--ret-text-dim)]">
 								{b.description || "No description."}
@@ -155,13 +161,13 @@ export function MemoryLibrary() {
 				))}
 			</div>
 
-			{!error && !bundles.some(b => `${b.name} ${b.description}`.toLowerCase().includes(query.trim().toLowerCase())) ? <div role="status" className="rounded-lg border border-dashed border-[var(--ret-border)] p-8 text-center"><Brain className="mx-auto mb-3 size-7 text-[var(--ret-text-muted)]" aria-hidden="true" /><h2 className="text-lg font-medium">{query.trim() ? "No matching memory bundles" : "Give your agent reusable context"}</h2><p className="mt-2 text-sm text-[var(--ret-text-dim)]">{query.trim() ? "Try another name or clear your search." : "Save instructions once, then use them across your setups."}</p><div className="mt-4 flex flex-wrap justify-center gap-2">{query.trim() ? <ReticleButton variant="secondary" onClick={() => setQuery("")}>Clear search</ReticleButton> : <><ReticleButton variant="primary" onClick={() => { setError(null); setMode("new"); }}>Create a memory bundle</ReticleButton><ReticleButton variant="ghost" onClick={() => { setError(null); setMode("import"); }}>Import instructions</ReticleButton></>}</div></div> : null}
+			{!error && !bundles.some(b => `${b.name} ${b.description}`.toLowerCase().includes(query.trim().toLowerCase())) ? <div role="status" className="rounded-lg border border-dashed border-[var(--ret-border)] p-8 text-center"><Brain className="mx-auto mb-3 size-7 text-[var(--ret-text-muted)]" aria-hidden="true" /><h2 className="text-lg font-medium">{query.trim() ? "No matching memory bundles" : "No memory bundles yet"}</h2><p className="mt-2 text-sm text-[var(--ret-text-dim)]">{query.trim() ? "Try another name or clear your search." : "A memory bundle saves instructions you can reuse across your setups."}</p><div className="mt-4 flex flex-wrap justify-center gap-2">{query.trim() ? <ReticleButton variant="secondary" onClick={() => setQuery("")}>Clear Search</ReticleButton> : <><ReticleButton variant="primary" onClick={() => { setError(null); setMode("new"); }}>Create a Memory Bundle</ReticleButton><ReticleButton variant="ghost" onClick={() => { setError(null); setMode("import"); }}>Import Instructions</ReticleButton></>}</div></div> : null}
 
 			{mode === "new" ? (
 				<NameModal
 					title="New memory bundle"
 					error={error}
-					placeholder="bundle name (e.g. code-review memory)"
+					placeholder="Code review memory"
 					busy={busy}
 					onCancel={() => setMode("none")}
 					onSubmit={(name) => void createBundle(name)}
@@ -213,10 +219,10 @@ function NameModal({
 			/>
 			<div className="mt-3 flex items-center gap-2">
 				<ReticleButton variant="primary" size="sm" disabled={!name.trim() || busy} onClick={() => onSubmit(name.trim())}>
-					{busy ? "creating…" : "Create"}
+					{busy ? "Creating…" : "Create"}
 				</ReticleButton>
 				<button type="button" disabled={busy} onClick={onCancel} className="font-mono text-[13px] text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]">
-					cancel
+					Cancel
 				</button>
 			</div>
 		</DashboardDialog>
@@ -240,25 +246,25 @@ function ImportModal({
 		<DashboardDialog title="Import instructions" onClose={onCancel} busy={busy}>
 			{error ? <p role="alert" className="text-sm text-[var(--ret-red)]">{error}</p> : null}
 			<p className="mb-3 text-[13px] text-[var(--ret-text-dim)]">
-				Paste a CLAUDE.md, AGENTS.md, .cursor rules, or any system prompt. It becomes a new bundle you can refine.
+				Paste a CLAUDE.md, AGENTS.md, .cursor rules or any system prompt. It becomes a new bundle you can edit.
 			</p>
 			<label htmlFor="import-name" className="block text-sm font-medium">Name (optional)</label>
-			<input id="import-name" className={cn(inputCls, "mb-2")} placeholder="bundle name (optional)" value={name} onChange={(e) => setName(e.target.value)} />
+			<input id="import-name" className={cn(inputCls, "mb-2")} placeholder="Bundle name" value={name} onChange={(e) => setName(e.target.value)} />
 			<label htmlFor="import-text" className="block text-sm font-medium">Instructions</label>
 			<textarea
 				id="import-text"
 				className={cn(inputCls, "min-h-[200px] resize-y leading-relaxed")}
-				placeholder="paste your existing setup here…"
+				placeholder="Paste your instructions here…"
 				value={text}
 				autoFocus
 				onChange={(e) => setText(e.target.value)}
 			/>
 			<div className="mt-3 flex items-center gap-2">
 				<ReticleButton variant="primary" size="sm" disabled={!text.trim() || busy} onClick={() => onSubmit(name.trim(), text)}>
-					{busy ? "importing…" : "Import"}
+					{busy ? "Importing…" : "Import"}
 				</ReticleButton>
 				<button type="button" disabled={busy} onClick={onCancel} className="font-mono text-[13px] text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]">
-					cancel
+					Cancel
 				</button>
 			</div>
 		</DashboardDialog>

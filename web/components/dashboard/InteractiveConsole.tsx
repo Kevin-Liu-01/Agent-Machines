@@ -34,6 +34,13 @@ import {
 
 type Status = "connecting" | "ready" | "offline" | "error";
 
+const STATUS_LABEL: Record<Status, string> = {
+	connecting: "Connecting",
+	ready: "Connected",
+	offline: "Offline",
+	error: "Error",
+};
+
 type SessionPayload = {
 	ok?: boolean;
 	snapshot?: string;
@@ -449,8 +456,8 @@ export function InteractiveConsole({
 				if (!alive) return;
 				setFailureKind("session");
 				setDetail(
-					"Your dashboard session expired, so the terminal stream was refused (HTTP 401). " +
-						"The machine itself is likely still running. Sign in again to reattach.",
+					"Your dashboard session expired. The machine is probably still running. " +
+						"Sign in again to reconnect.",
 				);
 				return;
 			}
@@ -462,8 +469,8 @@ export function InteractiveConsole({
 				if (probe.status === 404) {
 					setFailureKind("expired");
 					setDetail(
-						"This machine no longer exists -- it was destroyed or removed. " +
-							"Provision a new machine to continue.",
+						"This machine no longer exists. It was destroyed or removed. " +
+							"Create a new machine to continue.",
 					);
 					return;
 				}
@@ -480,9 +487,9 @@ export function InteractiveConsole({
 				) {
 					setFailureKind("expired");
 					setDetail(
-						`This machine's sandbox has expired or been destroyed${
-							liveError ? ` (provider: ${liveError})` : ""
-						}. Provision a new machine to continue.`,
+						`This machine's sandbox expired or was destroyed. Create a new machine to continue.${
+							liveError ? `\nProvider message: ${liveError}` : ""
+						}`,
 					);
 				}
 			} catch {
@@ -536,7 +543,7 @@ export function InteractiveConsole({
 			const payload = (await created.json().catch(() => ({}))) as SessionPayload;
 			if (!created.ok || payload.ok === false) {
 				setStatus(payload.error === "machine_offline" || created.status === 503 ? "offline" : "error");
-				setDetail(payload.message ?? payload.error ?? `HTTP ${created.status}`);
+				setDetail(payload.message ?? payload.error ?? `Could not open the console. The server returned HTTP ${created.status}.`);
 				void diagnose(created.status);
 				return null;
 			}
@@ -555,8 +562,8 @@ export function InteractiveConsole({
 						setStatus(r.status === 503 ? "offline" : "error");
 						setDetail(
 							r.status === 503
-								? "Machine is not awake."
-								: `Terminal stream failed with HTTP ${r.status}.`,
+								? "The machine is not awake. Wake it and try again."
+								: `The console stream failed with HTTP ${r.status}. Restart the console to reconnect.`,
 						);
 						if (r.status !== 503) void diagnose(r.status);
 						return;
@@ -586,12 +593,12 @@ export function InteractiveConsole({
 								};
 								if (ev === "offline") {
 									setStatus("offline");
-									setDetail(o.message ?? "Machine is not awake.");
+									setDetail(o.message ?? "The machine is not awake. Wake it and try again.");
 									return;
 								}
 								if (ev === "error") {
 									setStatus("error");
-									setDetail(o.message ?? "Terminal stream failed.");
+									setDetail(o.message ?? "The console stream failed. Restart the console to reconnect.");
 									return;
 								}
 								if (ev === "output" && o.data) {
@@ -1171,11 +1178,11 @@ export function InteractiveConsole({
 	}, [machineId, agentKind, retryNonce, recordTerminalAck, preferDirect]);
 
 	return (
-		<div className="flex flex-col gap-2">
+		<div className="flex flex-col gap-2" data-transport={transport}>
 			<div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
 				<div className="flex min-w-0 flex-wrap items-center gap-2">
 					<ReticleBadge variant={status === "ready" ? "accent" : "default"}>
-						{status === "ready" ? "live PTY" : status}
+						{STATUS_LABEL[status]}
 					</ReticleBadge>
 					{latency ? (
 						<ReticleBadge
@@ -1186,18 +1193,9 @@ export function InteractiveConsole({
 							}
 							className="font-mono text-[9px] uppercase tracking-[0.14em]"
 						>
-							tmux {Math.round(latency.lastMs)}ms · p95 {Math.round(latency.p95Ms)}ms · n={latency.count}
+							Latency {Math.round(latency.lastMs)} ms · p95 {Math.round(latency.p95Ms)} ms
 						</ReticleBadge>
 					) : null}
-					<span className="min-w-0 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
-						{transport === "direct"
-							? "tmux console · direct websocket / worker pty"
-							: transport === "socket"
-								? "tmux console · pinned websocket / native pty"
-							: transport === "http"
-								? "tmux console · http fallback"
-								: "tmux console · negotiating fast path"}
-					</span>
 				</div>
 				<div className="flex w-full items-center gap-2 sm:w-auto">
 					{isCliAgent(agentKind) ? (
@@ -1208,8 +1206,8 @@ export function InteractiveConsole({
 							title={`Start the ${agentLabel(agentKind)} CLI in this console`}
 							className="min-h-10 w-full border border-[var(--ret-purple)]/40 bg-[var(--ret-purple-glow)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ret-purple)] transition-colors hover:border-[var(--ret-purple)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
 						>
-							<span className="sm:hidden">launch CLI</span>
-							<span className="hidden sm:inline">launch {agentLabel(agentKind)} CLI</span>
+							<span className="sm:hidden">Launch CLI</span>
+							<span className="hidden sm:inline">Launch {agentLabel(agentKind)} CLI</span>
 						</button>
 					) : null}
 					{status === "connecting" ? (
@@ -1233,7 +1231,7 @@ export function InteractiveConsole({
 							<div className="flex flex-col items-center gap-2 text-center">
 								<BrailleSpinner name="scan" className="text-[var(--ret-purple)]" />
 								<p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ret-text-dim)]">
-									attaching tmux console...
+									Connecting to the console
 								</p>
 							</div>
 						) : (
@@ -1260,12 +1258,12 @@ export function InteractiveConsole({
 								<div className="flex items-center justify-between gap-3">
 									<p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ret-amber)]">
 										{failureKind === "expired"
-											? "instance expired"
+											? "Machine expired"
 											: failureKind === "session"
-												? "session expired"
+												? "Session expired"
 												: status === "offline"
-													? "machine offline"
-													: "console error"}
+													? "Machine offline"
+													: "Console error"}
 									</p>
 									{detail ? (
 										<button
@@ -1274,10 +1272,10 @@ export function InteractiveConsole({
 											className="shrink-0 font-mono text-[9px] uppercase tracking-[0.18em] text-white/45 transition-colors hover:text-white"
 										>
 											{detailCopy === "copied"
-												? "copied!"
+												? "Copied"
 												: detailCopy === "failed"
-													? "copy failed"
-													: "copy"}
+													? "Copy Failed"
+													: "Copy"}
 										</button>
 									) : null}
 								</div>
@@ -1320,7 +1318,7 @@ export function InteractiveConsole({
 										onClick={() => window.location.reload()}
 										className="self-start border border-[var(--ret-amber)]/40 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ret-amber)] transition-colors hover:border-[var(--ret-amber)]"
 									>
-										sign in again
+										Sign In Again
 									</button>
 								) : failureKind !== "expired" ? (
 									<button
@@ -1332,7 +1330,7 @@ export function InteractiveConsole({
 										}}
 										className="self-start border border-white/20 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70 transition-colors hover:border-white/50 hover:text-white"
 									>
-										restart console
+										Restart Console
 									</button>
 								) : null}
 							</div>
@@ -1343,7 +1341,7 @@ export function InteractiveConsole({
 
 			{showFooter ? (
 				<p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-[var(--ret-text-muted)]">
-					type to interact · run the agent CLI and talk to it · ctrl-c / arrows / tab supported
+					Ctrl+C, arrow keys and Tab work in this console.
 				</p>
 			) : null}
 		</div>

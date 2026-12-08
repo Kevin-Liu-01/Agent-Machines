@@ -59,7 +59,7 @@ export async function POST(request: Request): Promise<Response> {
 		return Response.json(
 			{
 				error: "unsupported_gateway",
-				message: "Dedalus providers and model gateways are retired. Choose a configured model upstream.",
+				message: "Dedalus providers and model gateways are retired. Choose another model route.",
 			},
 			{ status: 400 },
 		);

@@ -9,5 +9,5 @@ export const dynamic = "force-dynamic";
 export default async function DashboardTerminalRedirect() {
 	const id = await resolveActiveMachineId();
 	if (id) redirect(`/dashboard/machines/${id}/terminal`);
-	return <MachineRequired title="Terminal" description="Use the actual agent CLI or run a shell command on your selected machine." />;
+	return <MachineRequired title="Terminal" description="Use the agent CLI or run a shell command on your selected machine." />;
 }

@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, Braces, FileCode2, GitFork, KeyRound, Radio, Route, TerminalSquare, type LucideIcon } from "@/components/ui/icons";
+import { ArrowRight, Braces, FileCode2, KeyRound, Radio, Route, TerminalSquare, type LucideIcon } from "@/components/ui/icons";
 
 import { CopyCodeButton } from "@/components/CopyCodeButton";
 import { Logo } from "@/components/Logo";
 import { MuxDiagram } from "@/components/MuxDiagram";
 import { BearingIcon } from "@/components/marketing/MechanicalDetails";
 import { cn } from "@/lib/cn";
-import { LANDING_BODY, LANDING_EYEBROW, LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, LANDING_TITLE } from "@/lib/marketing/layout";
+import { LANDING_BODY, LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, LANDING_TITLE } from "@/lib/marketing/layout";
 import { highlightTypeScript } from "@/lib/marketing/sdk-syntax.server";
 import syntax from "@/lib/marketing/sdk-syntax.module.css";
 
@@ -44,17 +44,11 @@ try {
   await worker.destroy(); // Deletes this sandbox and its files.
 }`;
 
-const FEATURES: ReadonlyArray<{ icon: LucideIcon; title: string }> = [
-	{ icon: Braces, title: "Inspectable TypeScript interfaces" },
-	{ icon: GitFork, title: "Explicit runtime and compute choices" },
-	{ icon: Radio, title: "Stream events and check completion" },
-];
-
 const PIPELINE: ReadonlyArray<{ icon: LucideIcon; title: string; code: string }> = [
 	{ icon: TerminalSquare, title: "Install the SDK", code: INSTALL_CODE },
-	{ icon: KeyRound, title: "Connect your accounts", code: "DAYTONA_API_KEY + ANTHROPIC_API_KEY" },
-	{ icon: Route, title: "Configure the route", code: "Daytona → optional E2B backup" },
-	{ icon: Radio, title: "Run, inspect, and clean up", code: "run.result() → worker.destroy()" },
+	{ icon: KeyRound, title: "Set your API keys", code: "DAYTONA_API_KEY + ANTHROPIC_API_KEY" },
+	{ icon: Route, title: "Pick the providers", code: 'primary: "daytona", backups: ["e2b"]' },
+	{ icon: Radio, title: "Run the agent and clean up", code: "await run.result(); await worker.destroy();" },
 ];
 
 const ACTION = cn(
@@ -73,19 +67,15 @@ export function StatsRow() {
 			<section aria-labelledby="sdk-heading" className={cn(LANDING_INSET, LANDING_SECTION_SPACE)}>
 				<header className={cn(LANDING_SPLIT, "mb-8 items-end")}>
 				<div className={cn("min-w-0")}>
-					<div className={cn(LANDING_EYEBROW)}>
-						<Logo mark="typescript" size={20} />
-						TypeScript SDK
-					</div>
 					<h2 id="sdk-heading" className={cn(LANDING_TITLE, "max-w-[20ch]")}>
-						Create the Worker in code.
+						Create a Worker from TypeScript.
 					</h2>
 				</div>
 				<div>
-					<p className={cn(LANDING_BODY, "max-w-[48ch]")}>Choose a runtime, configure its compute route, and inspect the result. Start with this small example, then adapt the source to your harness.</p>
+					<p className={cn(LANDING_BODY, "max-w-[48ch]")}>Pick an agent and a provider, send a prompt and read the streamed output. This example runs Claude Code on Daytona.</p>
 					<div className={cn("mt-4 flex flex-wrap gap-2")}>
-						<Link href="/docs" className={cn(ACTION, "border border-[var(--ret-border)]/60 text-[var(--ret-text)]")}>Read the SDK docs <ArrowRight size={16} aria-hidden="true" /></Link>
-						<Link href="/dashboard" className={cn(ACTION, "text-[var(--ret-text-dim)]")}>Try the dashboard <ArrowRight size={16} aria-hidden="true" /></Link>
+						<Link href="/docs" className={cn(ACTION, "border border-[var(--ret-border)]/60 text-[var(--ret-text)]")}>Read the SDK Docs <ArrowRight size={16} aria-hidden="true" /></Link>
+						<Link href="/dashboard" className={cn(ACTION, "text-[var(--ret-text-dim)]")}>Open the Dashboard <ArrowRight size={16} aria-hidden="true" /></Link>
 					</div>
 				</div>
 				</header>
@@ -93,19 +83,15 @@ export function StatsRow() {
 					<CodePanel />
 					<WorkerExample />
 				</div>
-				<ul className={cn("mt-6 grid gap-4 sm:grid-cols-3")}>
-					{FEATURES.map(({ icon: Icon, title }) => <li key={title} className={cn("flex items-center gap-3 text-base text-[var(--ret-text-dim)]")}><Icon size={22} className={cn("shrink-0 text-[var(--ret-text)]")} aria-hidden="true" />{title}</li>)}
-				</ul>
 			</section>
 
 			<section aria-labelledby="routing-heading" className={cn(LANDING_INSET, LANDING_SECTION_SPACE, "border-t border-[var(--ret-border)]/40")}>
 				<header className={cn(LANDING_SPLIT, "mb-8 items-end")}>
 					<div className={cn("min-w-0")}>
-						<p className={cn(LANDING_EYEBROW)}><Route size={18} aria-hidden="true" /> Runtime and infrastructure</p>
-						<h2 id="routing-heading" className={cn(LANDING_TITLE)}>Two planes. One route.</h2>
+						<h2 id="routing-heading" className={cn(LANDING_TITLE)}>Pick the agent and the provider separately.</h2>
 					</div>
 					<div className={cn("min-w-0")}>
-						<p className={cn(LANDING_BODY, "max-w-[48ch]")}>Choose the runtime and compute independently. Provider capabilities and credentials determine which routes are eligible.</p>
+						<p className={cn(LANDING_BODY, "max-w-[48ch]")}>The router only tries providers that have a key. It skips providers that lack what the job needs and tries a backup when a launch fails.</p>
 						<p className={cn("mt-4 text-sm text-[var(--ret-text-dim)]")}><span className={cn("font-semibold text-[var(--ret-text)]")}>4 runtimes</span> <span aria-hidden="true">×</span> <span className={cn("font-semibold text-[var(--ret-text)]")}>4 providers</span></p>
 					</div>
 				</header>
@@ -122,7 +108,7 @@ export function StatsRow() {
 							</div>
 							<h3 className={cn("text-lg font-semibold text-[var(--ret-text)]")}>{title}</h3>
 							<code className={cn("mt-4 block break-words rounded-md bg-[var(--ret-bg-soft)] px-3 py-2.5 font-mono text-sm leading-relaxed text-[var(--ret-text-secondary)]")}>{code}</code>
-							<span aria-hidden="true" className={cn("absolute bottom-0 right-0 text-xl tabular-nums text-[var(--ret-text)]/20")}>{String(index + 1).padStart(2, "0")}</span>
+							
 						</li>
 					))}
 				</ol>
@@ -134,14 +120,14 @@ export function StatsRow() {
 function WorkerExample() {
 	return (
 		<figure className={cn(EXAMPLE_PANEL, "m-0 bg-[var(--ret-bg-soft)]")}>
-			<figcaption className={cn(EXAMPLE_HEADER)}><span className={cn("flex items-center gap-2 text-sm font-medium text-[var(--ret-text)]")}><Braces size={18} aria-hidden="true" />Example configuration</span><p className={cn("text-sm leading-6 text-[var(--ret-text-dim)]")}>The setup described in <code className={cn("font-mono")}>setup.ts</code>. An illustration, not an active workspace.</p></figcaption>
+			<figcaption className={cn(EXAMPLE_HEADER)}><span className={cn("flex items-center gap-2 text-sm font-medium text-[var(--ret-text)]")}><Braces size={18} aria-hidden="true" />Example configuration</span><p className={cn("text-sm leading-6 text-[var(--ret-text-dim)]")}>The Worker that <code className={cn("font-mono")}>setup.ts</code> creates.</p></figcaption>
 			<div className={cn("flex min-w-0 flex-col justify-center px-5 py-8 md:px-6")}>
-				<div className={cn("flex min-w-0 items-center gap-4")}><Logo mark="am" size={44} /><div className={cn("min-w-0")}><p className={cn("text-sm text-[var(--ret-text-dim)]")}>Agent setup</p><h3 className={cn("mt-1 break-words text-3xl font-semibold tracking-tight")}>workspace-check</h3></div></div>
+				<div className={cn("flex min-w-0 items-center gap-4")}><Logo mark="am" size={44} /><div className={cn("min-w-0")}><p className={cn("text-sm text-[var(--ret-text-dim)]")}>Worker name</p><h3 className={cn("mt-1 break-words text-3xl font-semibold tracking-tight")}>workspace-check</h3></div></div>
 				<dl className={cn("mt-8 space-y-6")}>
 					<div><dt className={cn("mb-2 text-sm text-[var(--ret-text-dim)]")}>Agent runtime</dt><dd className={cn("flex items-center gap-3 text-lg font-medium")}><Logo mark="claudecode" size={25} />Claude Code</dd></div>
-					<div><dt className={cn("mb-2 text-sm text-[var(--ret-text-dim)]")}>Configured compute order</dt><dd className={cn("space-y-3")}><p className={cn("flex items-center gap-3 text-lg font-medium")}><Logo mark="daytona" size={25} />Daytona primary</p><p className={cn("flex items-center gap-3 text-base text-[var(--ret-text-dim)]")}><Logo mark="e2b" size={25} />E2B backup, when its key is set</p><p className={cn("text-sm leading-6 text-[var(--ret-text-dim)]")}>Only these configured lanes are considered. Ineligible lanes are skipped; only routing-safe creation failures can try the backup.</p></dd></div>
-					<div><dt className={cn("mb-2 text-sm text-[var(--ret-text-dim)]")}>Before you run it</dt><dd className={cn("space-y-2 text-sm leading-6 text-[var(--ret-text-dim)]")}><p>Use a Node ESM TypeScript project. Install the SDK and the provider packages shown beside the example.</p><p>Set <code className={cn("font-mono")}>DAYTONA_API_KEY</code> and <code className={cn("font-mono")}>ANTHROPIC_API_KEY</code>. Add <code className={cn("font-mono")}>E2B_API_KEY</code> to enable the backup.</p></dd></div>
-					<div><dt className={cn("mb-2 text-sm text-[var(--ret-text-dim)]")}>Lifecycle</dt><dd className={cn("text-sm leading-6 text-[var(--ret-text-dim)]")}>The example destroys its temporary sandbox after the task, including its files. For persistent work, choose a lifecycle policy instead. If the process stops before cleanup, check the provider account for remaining compute.</dd></div>
+					<div><dt className={cn("mb-2 text-sm text-[var(--ret-text-dim)]")}>Provider order</dt><dd className={cn("space-y-3")}><p className={cn("flex items-center gap-3 text-lg font-medium")}><Logo mark="daytona" size={25} />Daytona primary</p><p className={cn("flex items-center gap-3 text-base text-[var(--ret-text-dim)]")}><Logo mark="e2b" size={25} />E2B backup, when its key is set</p><p className={cn("text-sm leading-6 text-[var(--ret-text-dim)]")}>The SDK only uses these two providers. It tries E2B only when creating the Daytona sandbox fails in a way that is safe to retry.</p></dd></div>
+					<div><dt className={cn("mb-2 text-sm text-[var(--ret-text-dim)]")}>Before you run it</dt><dd className={cn("space-y-2 text-sm leading-6 text-[var(--ret-text-dim)]")}><p>Use a Node TypeScript project with ES modules. Install the packages with the npm command above the code.</p><p>Set <code className={cn("font-mono")}>DAYTONA_API_KEY</code> and <code className={cn("font-mono")}>ANTHROPIC_API_KEY</code>. Add <code className={cn("font-mono")}>E2B_API_KEY</code> to enable the backup.</p></dd></div>
+					<div><dt className={cn("mb-2 text-sm text-[var(--ret-text-dim)]")}>Lifecycle</dt><dd className={cn("text-sm leading-6 text-[var(--ret-text-dim)]")}>The example destroys its sandbox and files when the task ends. To keep the machine, set a lifecycle policy instead. If the script stops before cleanup, check your provider account for a sandbox that is still running.</dd></div>
 				</dl>
 			</div>
 			<div className={cn(EXAMPLE_FOOTER)}><TerminalSquare size={24} className={cn("shrink-0 text-[var(--ret-text-dim)]")} aria-hidden="true" /><div><p className={cn("text-sm text-[var(--ret-text-dim)]")}>Task</p><p className={cn("mt-1 text-lg font-medium")}>List the files in the current directory.</p></div><ArrowRight size={20} className={cn("ml-auto shrink-0 text-[var(--ret-text-muted)]")} aria-hidden="true" /></div>
@@ -168,7 +154,7 @@ function CodePanel() {
 					<code className={cn(syntax.code, "block")}>{highlightTypeScript(SDK_EXAMPLE)}</code>
 				</span>
 			</pre>
-			<p className={cn(EXAMPLE_FOOTER, "text-sm leading-6 text-[var(--ret-text-dim)]")}><KeyRound size={18} className={cn("shrink-0")} aria-hidden="true" />Running this example creates paid compute and makes a paid model call on your accounts. Cleanup deletes the sandbox and its files.</p>
+			<p className={cn(EXAMPLE_FOOTER, "text-sm leading-6 text-[var(--ret-text-dim)]")}><KeyRound size={18} className={cn("shrink-0")} aria-hidden="true" />Running this example starts a paid sandbox and makes a paid model call on your accounts.</p>
 		</div>
 	);
 }

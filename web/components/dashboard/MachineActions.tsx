@@ -75,6 +75,16 @@ type Props = {
 	onChange?: () => void | Promise<unknown>;
 };
 
+const ACTION_FAILURE: Record<Action, string> = {
+	wake: "Could not wake the machine.",
+	sleep: "Could not put the machine to sleep.",
+	active: "Could not make this the active machine.",
+	archive: "Could not archive the machine.",
+	unarchive: "Could not restore the machine.",
+	destroy: "Could not destroy the machine.",
+	forceRemove: "Could not remove the machine.",
+};
+
 export function MachineActions({
 	machineId,
 	providerKind,
@@ -101,7 +111,7 @@ export function MachineActions({
 						error?: string;
 					};
 					throw new Error(
-						body.message ?? body.error ?? `HTTP ${response.status}`,
+						body.message ?? body.error ?? `${ACTION_FAILURE[action]} The server returned HTTP ${response.status}.`,
 					);
 				}
 				if (action === "wake" || action === "sleep" || action === "destroy") {
@@ -114,7 +124,7 @@ export function MachineActions({
 				}
 				await onChange?.();
 			} catch (err) {
-				setError(err instanceof Error ? err.message : `${action} failed`);
+				setError(err instanceof Error ? err.message : `${ACTION_FAILURE[action]} Try again.`);
 			} finally {
 				setPending(null);
 			}
@@ -123,7 +133,7 @@ export function MachineActions({
 	);
 
 	const onDestroy = useCallback((): void => {
-		if (!window.confirm(deletionConfirmation("Hard-destroy this machine on the provider? This cannot be undone.", providerKind))) return;
+		if (!window.confirm(deletionConfirmation("Destroy this machine on the provider? This cannot be undone.", providerKind))) return;
 		void run("destroy");
 	}, [run, providerKind]);
 
@@ -229,7 +239,7 @@ export function MachineActions({
 			{state === "ready" && capabilities?.canSleep === false ? (
 				<p className="basis-full text-right text-sm leading-6 text-[var(--ret-text-muted)]">
 					{providerKind === "sprites"
-						? "Sprites manages automatic idle suspension; active work or traffic can keep it running. Manual pause is unavailable."
+						? "Sprites suspends idle machines automatically. Active work or traffic can keep it running. Manual pause is unavailable."
 						: "Manual pause is unavailable on this provider. This page does not stop compute."}
 				</p>
 			) : null}

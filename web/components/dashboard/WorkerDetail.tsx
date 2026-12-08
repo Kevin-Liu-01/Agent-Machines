@@ -47,6 +47,23 @@ type OperationView = {
 	finishedAt: string | null;
 };
 
+const LOAD_ERRORS: Record<string, string> = {
+	not_found: "This setup may have been deleted.",
+	unauthorized: "Sign in again, then retry.",
+};
+
+const OPERATION_TYPE_LABEL: Record<OperationView["payload"]["type"], string> = {
+	reconcile: "Sync",
+	run: "Run",
+};
+
+const OPERATION_STATUS_LABEL: Record<OperationView["status"], string> = {
+	queued: "Queued",
+	running: "Running",
+	succeeded: "Succeeded",
+	failed: "Failed",
+};
+
 const fieldCls = cn(
 	"w-full border border-[var(--ret-border)] bg-[var(--ret-bg)] px-2.5 py-1.5",
 	"font-mono text-[12px] text-[var(--ret-text)] placeholder:text-[var(--ret-text-muted)]",
@@ -86,7 +103,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 				fetch(`/api/dashboard/workers/${encodeURIComponent(workerId)}`, { cache: "no-store" }).then((r) => r.json()),
 				fetch("/api/dashboard/memory", { cache: "no-store" }).then((r) => r.json()),
 			]);
-			if (!w?.ok || !w.worker) throw new Error(w?.error ?? "not_found");
+			if (!w?.ok || !w.worker) throw new Error(LOAD_ERRORS[w?.error as string] ?? "Try again.");
 			setWorker(w.worker as Worker);
 			setManagedWorker((w.managedWorker as ManagedWorkerView | null) ?? null);
 			setOperations(
@@ -96,7 +113,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 			);
 			setBundles(((m?.bundles as BundleOpt[]) ?? []).map((b) => ({ id: b.id, name: b.name })));
 		} catch (err) {
-			setError(err instanceof Error ? err.message : "load_failed");
+			setError(err instanceof Error ? err.message : "Try again.");
 		}
 	}, [workerId]);
 
@@ -113,7 +130,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 				error?: string;
 			};
 			if (!response.ok || !body.operation) {
-				throw new Error(body.message ?? body.error ?? "Operation status unavailable.");
+				throw new Error(body.message ?? body.error ?? "Could not check the operation status. Refresh to see the latest state.");
 			}
 			setManagedWorker(body.worker ?? null);
 			setOperations((current) => [
@@ -122,11 +139,11 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 			]);
 			if (body.operation.status === "succeeded") return body.operation;
 			if (body.operation.status === "failed") {
-				throw new Error(body.operation.error ?? "Operation failed.");
+				throw new Error(body.operation.error ?? "The operation failed. Retry it from Operations below.");
 			}
 			await new Promise((resolve) => setTimeout(resolve, 800));
 		}
-		throw new Error("Operation is still running. It remains safe to close this page.");
+		throw new Error("The operation is still running. You can close this page.");
 	}, []);
 
 	useEffect(() => {
@@ -138,7 +155,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 		let cancelled = false;
 		let timer: ReturnType<typeof setTimeout> | null = null;
 		setDeploying(true);
-		setDeployMsg("Intent accepted · provisioning sandbox");
+		setDeployMsg("Launch accepted. Creating the machine…");
 
 		const poll = async () => {
 			try {
@@ -151,7 +168,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 					worker?: { status?: { phase?: string; lastError?: string | null } };
 					machineId?: string | null;
 				};
-				if (!response.ok || !body.operation) throw new Error("Could not read launch operation.");
+				if (!response.ok || !body.operation) throw new Error("Could not read the launch status. Refresh to check it.");
 				if (cancelled) return;
 				if (body.operation.status === "succeeded" && body.machineId) {
 					router.replace(
@@ -162,17 +179,17 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 				if (body.operation.status === "failed") {
 					setDeploying(false);
 					setDeployMsg(
-						body.operation.error ?? body.worker?.status?.lastError ?? "Worker launch failed.",
+						body.operation.error ?? body.worker?.status?.lastError ?? "Launch failed. Check your keys and try again.",
 					);
 					return;
 				}
 				const phase = body.worker?.status?.phase ?? body.operation.status ?? "queued";
-				setDeployMsg(`Intent accepted · ${phase}`);
+				setDeployMsg(`Launch accepted. Status: ${phase}`);
 				timer = setTimeout(poll, 700);
 			} catch (cause) {
 				if (cancelled) return;
 				setDeploying(false);
-				setDeployMsg(cause instanceof Error ? cause.message : "Launch status unavailable.");
+				setDeployMsg(cause instanceof Error ? cause.message : "Could not read the launch status. Refresh to check it.");
 			}
 		};
 		void poll();
@@ -207,20 +224,20 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 				error?: string;
 			};
 			if (!response.ok || !body.ok) {
-				throw new Error(body.message ?? body.error ?? "Worker update failed.");
+				throw new Error(body.message ?? body.error ?? "Could not save this setup. Try again.");
 			}
 			if (body.worker) setWorker(body.worker);
 			if (body.operation) {
-				setSaveMsg("Update accepted · reconciling sandbox");
+				setSaveMsg("Saved. Applying changes to the machine…");
 				await waitForOperation(body.operation.id);
-				setSaveMsg("Saved · sandbox reconciled");
+				setSaveMsg("Saved and applied to the machine.");
 			} else {
-				setSaveMsg("Draft saved");
+				setSaveMsg("Draft saved.");
 			}
 			await load();
 			return true;
 		} catch (cause) {
-			setSaveMsg(cause instanceof Error ? cause.message : "Worker update failed.");
+			setSaveMsg(cause instanceof Error ? cause.message : "Could not save this setup. Try again.");
 			return false;
 		} finally {
 			setSaving(false);
@@ -241,14 +258,14 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 				error?: string;
 			};
 			if (!response.ok || !body.operation) {
-				throw new Error(body.message ?? body.error ?? "Retry was rejected.");
+				throw new Error(body.message ?? body.error ?? "The retry did not start. Try again.");
 			}
-			setSaveMsg("Retry accepted · recovery consumer active");
+			setSaveMsg("Retrying…");
 			await waitForOperation(body.operation.id);
-			setSaveMsg("Recovery succeeded");
+			setSaveMsg("Retry succeeded.");
 			await load();
 		} catch (cause) {
-			setSaveMsg(cause instanceof Error ? cause.message : "Retry failed.");
+			setSaveMsg(cause instanceof Error ? cause.message : "Retry failed. Try again.");
 		} finally {
 			setRetrying(null);
 		}
@@ -257,7 +274,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 	const remove = useCallback(async () => {
 		const deployedProvider = managedWorker?.status.placement?.sandbox
 			?? config?.machines.find((machine) => machine.id === worker?.lastMachineId)?.providerKind;
-		if (!window.confirm(deletionConfirmation(`Delete ${worker?.name ?? "this Worker"} and its deployed sandbox?`, deployedProvider))) return;
+		if (!window.confirm(deletionConfirmation(`Delete ${worker?.name ?? "this Worker"} and its machine?`, deployedProvider))) return;
 		setDeleting(true);
 		setSaveMsg(null);
 		try {
@@ -271,13 +288,13 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 				error?: string;
 			};
 			if (!response.ok || !body.ok) {
-				throw new Error(body.message ?? body.error ?? "Worker deletion failed.");
+				throw new Error(body.message ?? body.error ?? "Could not delete this setup. Try again.");
 			}
 			if (body.operation) await waitForOperation(body.operation.id);
 			router.push("/dashboard/workers");
 			router.refresh();
 		} catch (cause) {
-			setSaveMsg(cause instanceof Error ? cause.message : "Worker deletion failed.");
+			setSaveMsg(cause instanceof Error ? cause.message : "Could not delete this setup. Try again.");
 			setDeleting(false);
 		}
 	}, [router, waitForOperation, worker?.name, worker?.lastMachineId, workerId, managedWorker?.status.placement?.sandbox, config?.machines]);
@@ -301,7 +318,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 				operation?: { id?: string };
 			};
 			if (!r.ok || !body.ok || !body.operation?.id) {
-				throw new Error(body.message ?? body.error ?? `Deploy failed (HTTP ${r.status}).`);
+				throw new Error(body.message ?? body.error ?? `Could not start the launch (HTTP ${r.status}). Try again.`);
 			}
 			accepted = true;
 			setDeployMsg(body.message ?? "Launch accepted. Preparing your workspace…");
@@ -309,7 +326,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 				`/dashboard/workers/${encodeURIComponent(workerId)}?launch=${encodeURIComponent(body.operation.id)}`,
 			);
 		} catch (err) {
-			setDeployMsg(err instanceof Error ? err.message : "deploy_failed");
+			setDeployMsg(err instanceof Error ? err.message : "Could not start the launch. Try again.");
 		} finally {
 			if (!accepted) setDeploying(false);
 		}
@@ -317,7 +334,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 
 	if (error) {
 		return (
-			<EmptyState title="Could not load this setup" description={error} onRetry={() => void load()} action={{ label: "Back to agent setups", href: "/dashboard/workers" }} />
+			<EmptyState title="Could not load this setup" description={error} onRetry={() => void load()} action={{ label: "Back to Agent Setups", href: "/dashboard/workers" }} />
 		);
 	}
 	if (!worker) {
@@ -342,15 +359,15 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 						style={{ fontFamily: "var(--font-display-serif)" }}
 					/>
 					<ReticleBadge variant={worker.lastMachineId ? "success" : "default"}>
-						{worker.lastMachineId ? "deployed" : "draft"}
+						{worker.lastMachineId ? "Deployed" : "Draft"}
 					</ReticleBadge>
 				</div>
 				<div className="flex items-center gap-2">
 					<ReticleButton variant="ghost" size="sm" onClick={() => void remove()} disabled={deleting || saving || deploying}>
-						<Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} /> {deleting ? "deleting…" : "Delete"}
+						<Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} /> {deleting ? "Deleting…" : "Delete"}
 					</ReticleButton>
 					<ReticleButton variant="primary" size="sm" onClick={() => void save()} disabled={saving || deleting || deploying}>
-						{saving ? "reconciling…" : "Save"}
+						{saving ? "Saving…" : "Save"}
 					</ReticleButton>
 				</div>
 			</div>
@@ -363,12 +380,12 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 			<div className="space-y-5 px-5 py-5">
 				<div className={cn("flex flex-wrap gap-x-5 gap-y-2 border-b border-[var(--ret-border)] pb-3 text-[14px]")}>
 					<Link href="/dashboard/components" className={cn("min-h-9 content-center text-[var(--ret-purple)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ret-purple)]")}>Inspect building blocks</Link>
-					<Link href="/dashboard/settings" className={cn("min-h-9 content-center text-[var(--ret-text-dim)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ret-purple)]")}>Model &amp; compute credentials</Link>
-					<Link href={`/dashboard/memory/${encodeURIComponent(worker.memoryBundleId)}`} className={cn("min-h-9 content-center text-[var(--ret-text-dim)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ret-purple)]")}>Edit memory &amp; selected tools</Link>
+					<Link href="/dashboard/settings" className={cn("min-h-9 content-center text-[var(--ret-text-dim)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ret-purple)]")}>Model and compute keys</Link>
+					<Link href={`/dashboard/memory/${encodeURIComponent(worker.memoryBundleId)}`} className={cn("min-h-9 content-center text-[var(--ret-text-dim)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ret-purple)]")}>Edit memory and selected tools</Link>
 				</div>
 				{/* Config */}
 				<section className="space-y-3">
-					<SectionLabel label="Configuration" hint="runtime · model · router · memory" />
+					<SectionLabel label="Configuration" />
 					<div className="grid gap-3 md:grid-cols-2">
 						<Field label="Runtime">
 							<ReticleSelect
@@ -381,7 +398,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 						<Field label="Model">
 							<input className={fieldCls} value={worker.model} onChange={(e) => setWorker({ ...worker, model: e.target.value })} />
 						</Field>
-						<Field label="Model provider">
+						<Field label="Model route">
 							<RouterSelect
 								agentKind={worker.agentKind}
 								value={worker.gatewayProfileId}
@@ -416,7 +433,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 					<Field label="Role prompt (optional)">
 						<textarea
 							className={cn(fieldCls, "min-h-[90px] resize-y leading-relaxed")}
-							placeholder="Extra instructions layered on top of this setup's memory bundle…"
+							placeholder="Extra instructions added to this setup's Memory bundle…"
 							value={worker.rolePrompt ?? ""}
 							onChange={(e) => setWorker({ ...worker, rolePrompt: e.target.value })}
 						/>
@@ -425,8 +442,8 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 
 				{/* Deploy */}
 				<section className="space-y-3">
-					<SectionLabel label="Launch on compute" hint="provision a workspace with this configuration" />
-					<p className={cn("text-[14px] leading-relaxed text-[var(--ret-text-dim)]")}>Save &amp; deploy creates compute on your provider account. Your providers bill you directly.</p>
+					<SectionLabel label="Launch on compute" />
+					<p className={cn("text-[14px] leading-relaxed text-[var(--ret-text-dim)]")}>Save and Launch creates compute on your provider account. Your providers bill you directly.</p>
 					<ReticleFrame className="flex flex-wrap items-center gap-2 p-3">
 						<Server className="h-4 w-4 text-[var(--ret-text-dim)]" strokeWidth={1.75} />
 						<ReticleSelect
@@ -434,24 +451,24 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 							className="w-44"
 							value={provider}
 							onChange={(v) => setProvider(v as ProviderKind)}
-							options={PROVIDER_KINDS.map((p) => ({ value: p, label: `${PROVIDER_LABEL[p]}${config?.providers[p]?.configured ? "" : " — key required"}` }))}
+							options={PROVIDER_KINDS.map((p) => ({ value: p, label: `${PROVIDER_LABEL[p]}${config?.providers[p]?.configured ? "" : " (key required)"}` }))}
 						/>
 						<ReticleButton variant="primary" size="sm" disabled={deploying || saving || deleting || !providerReady || !credentialVerdict?.ok} onClick={() => void deploy()}>
-							<Rocket className="h-3.5 w-3.5" strokeWidth={1.75} /> {deploying ? "deploying…" : "Save & deploy"}
+							<Rocket className="h-3.5 w-3.5" strokeWidth={1.75} /> {deploying ? "Launching…" : "Save and Launch"}
 						</ReticleButton>
 						{worker.lastMachineId ? (
 							<Link
 								href={`/dashboard/machines/${encodeURIComponent(worker.lastMachineId)}`}
 								className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ret-accent)] hover:underline"
 							>
-								open machine →
+								Open machine
 							</Link>
 						) : null}
 					</ReticleFrame>
 					{!providerReady || (credentialVerdict && !credentialVerdict.ok) ? (
 						<p className="text-[12px] text-[var(--ret-amber)]">
 							{!providerReady ? `Add ${PROVIDER_LABEL[provider]} credentials to launch this setup.` : credentialVerdict && !credentialVerdict.ok ? credentialVerdict.message : ""}{" "}
-							<Link href="/dashboard/settings" className="underline underline-offset-2">Open settings</Link>
+							<Link href="/dashboard/settings" className="underline underline-offset-2">Open Settings</Link>
 						</p>
 					) : null}
 					{deployMsg ? (
@@ -461,13 +478,13 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 
 				{/* Durable operation journal */}
 				<section className="space-y-3">
-					<SectionLabel label="Operations" hint="durable lifecycle journal · safe retry" />
+					<SectionLabel label="Operations" />
 					<ReticleFrame className="overflow-hidden">
 						<div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ret-border)] px-3 py-2.5">
 							<div className="font-mono text-[10px] text-[var(--ret-text-dim)]">
 								{managedWorker
 									? `${managedWorker.status.phase} · generation ${managedWorker.status.observedGeneration}/${managedWorker.generation}`
-									: "No sandbox lifecycle has been submitted yet."}
+									: "This setup has not been launched yet."}
 							</div>
 							{managedWorker?.status.lastError ? (
 								<span className="max-w-full truncate font-mono text-[10px] text-[var(--ret-red)]">
@@ -481,9 +498,9 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 							<div className="divide-y divide-[var(--ret-border)]">
 								{operations.slice(0, 8).map((operation) => (
 									<div key={operation.id} className="flex flex-wrap items-center gap-2 px-3 py-2.5">
-										<ReticleBadge variant={operationVariant(operation.status)}>{operation.status}</ReticleBadge>
+										<ReticleBadge variant={operationVariant(operation.status)}>{OPERATION_STATUS_LABEL[operation.status] ?? operation.status}</ReticleBadge>
 										<span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ret-text-dim)]">
-											{operation.payload.type}
+											{OPERATION_TYPE_LABEL[operation.payload.type] ?? operation.payload.type}
 										</span>
 										<span className="min-w-0 flex-1 truncate font-mono text-[9px] text-[var(--ret-text-muted)]">
 											{operation.error ?? `${operation.id.slice(0, 8)} · attempt ${operation.attempts}`}
@@ -495,7 +512,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 												disabled={retrying !== null}
 												onClick={() => void retry(operation.id)}
 											>
-												<RefreshCcw className={cn("h-3 w-3", retrying === operation.id && "animate-spin")} /> retry
+												<RefreshCcw className={cn("h-3 w-3", retrying === operation.id && "animate-spin")} /> Retry
 											</ReticleButton>
 										) : null}
 									</div>
@@ -516,11 +533,10 @@ function operationVariant(status: OperationView["status"]): "default" | "accent"
 	return "default";
 }
 
-function SectionLabel({ label, hint }: { label: string; hint: string }) {
+function SectionLabel({ label }: { label: string }) {
 	return (
 		<div className="flex items-baseline justify-between gap-2 border-b border-[var(--ret-border)] pb-1.5">
 			<span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--ret-text-muted)]">{label}</span>
-			<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{hint}</span>
 		</div>
 	);
 }

@@ -30,10 +30,10 @@ export function MigrationPhaseBadge({
 	const target = state.targetSubstrate ? PROVIDER_LABEL[state.targetSubstrate] : "?";
 	const label =
 		state.phase === "running"
-			? `move · ${state.step ?? "…"}`
+			? `Move: ${state.step ?? "starting"}`
 			: state.phase === "succeeded"
-				? `moved to ${target}`
-				: "move failed";
+				? `Moved to ${target}`
+				: "Move failed";
 
 	return (
 		<span
@@ -44,7 +44,7 @@ export function MigrationPhaseBadge({
 			)}
 			title={
 				state.lastError ??
-				(state.step ? `step: ${state.step} -> ${target}` : `-> ${target}`)
+				(state.step ? `Step: ${state.step}. Target: ${target}` : `Target: ${target}`)
 			}
 		>
 			<span

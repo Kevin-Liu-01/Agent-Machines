@@ -55,10 +55,10 @@ export function CopyCodeButton({ text, label = "Copy code" }: { text: string; la
 			)}
 		>
 			<Icon size={15} strokeWidth={1.75} aria-hidden="true" />
-			<span>{state === "copied" ? "Copied" : state === "copying" ? "Copying…" : state === "error" ? "Try again" : "Copy"}</span>
+			<span>{state === "copied" ? "Copied" : state === "copying" ? "Copying…" : state === "error" ? "Try Again" : "Copy"}</span>
 			</button>
 			<span role="status" aria-live="polite" aria-atomic="true" className={cn(state === "error" ? "max-w-60 text-right text-xs leading-relaxed text-[var(--ret-text-dim)]" : "sr-only")}>
-				{state === "copied" ? `${label}: copied to clipboard.` : state === "error" ? "Copy unavailable. Select the code to copy it manually." : ""}
+				{state === "copied" ? `${label}: copied to clipboard.` : state === "error" ? "Could not copy the code. Select it and copy it yourself." : ""}
 			</span>
 		</div>
 	);

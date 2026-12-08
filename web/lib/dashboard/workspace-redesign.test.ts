@@ -65,7 +65,7 @@ describe("consolidated workspaces", () => {
 		expect(text(tree)).toContain("No files have been created.");
 		expect(nodes(tree).filter(node => node.props["aria-selected"]).map(text)).toEqual(["Files"]);
 		expect(onCreate).not.toHaveBeenCalled();
-		nodes(tree).find(node => node.type === "button" && text(node) === "Create a workspace")!.props.onClick();
+		nodes(tree).find(node => node.type === "button" && text(node) === "Create a Workspace")!.props.onClick();
 		expect(onCreate).toHaveBeenCalledOnce();
 		expect(app.fetch).not.toHaveBeenCalled();
 	});
@@ -78,7 +78,7 @@ describe("consolidated workspaces", () => {
 			tree = app.render();
 			expect(text(tree)).toContain(starter.prompt);
 			expect(text(tree)).toContain("Nothing runs from this preview.");
-			nodes(tree).find(node => node.type === "button" && text(node) === "Use this schedule")!.props.onClick();
+			nodes(tree).find(node => node.type === "button" && text(node) === "Use This Schedule")!.props.onClick();
 			expect(onSelect).toHaveBeenLastCalledWith({ name: starter.name, schedule: starter.schedule, prompt: starter.prompt });
 			expect(isValidSchedule(starter.schedule)).toBe(true);
 		}
@@ -87,6 +87,6 @@ describe("consolidated workspaces", () => {
 	it("schedule preview without a machine leads to Workspaces instead of presenting a save button", () => {
 		const tree = mount("ScheduleStarters").render();
 		expect(nodes(tree).find(node => node.type === "a")?.props.href).toBe("/dashboard/machines");
-		expect(nodes(tree).some(node => node.type === "button" && text(node) === "Use this schedule")).toBe(false);
+		expect(nodes(tree).some(node => node.type === "button" && text(node) === "Use This Schedule")).toBe(false);
 	});
 });

@@ -91,7 +91,7 @@ export async function PATCH(request: Request, ctx: Ctx): Promise<Response> {
 		return Response.json(
 			{
 				error: "unsupported_gateway",
-				message: "Dedalus providers and model gateways are retired. Choose a configured model upstream.",
+				message: "Dedalus providers and model gateways are retired. Choose another model route.",
 			},
 			{ status: 400 },
 		);
@@ -182,8 +182,8 @@ export async function PATCH(request: Request, ctx: Ctx): Promise<Response> {
 			operation: accepted.operation,
 			statusUrl: `/api/dashboard/control-plane/operations/${accepted.operation.id}`,
 			message: alreadyReconciled
-				? "Worker desired state was already reconciled."
-				: "Worker update accepted. Runtime configuration is reconciling.",
+				? "The machine already matches this setup."
+				: "Update accepted. The machine is applying the new configuration.",
 		},
 		{ status: alreadyReconciled ? 200 : 202 },
 	);
@@ -226,7 +226,7 @@ export async function DELETE(_req: Request, ctx: Ctx): Promise<Response> {
 			ok: true,
 			operation: accepted.operation,
 			statusUrl: `/api/dashboard/control-plane/operations/${accepted.operation.id}`,
-			message: "Worker deletion accepted. The sandbox will be destroyed before the template is removed.",
+			message: "Deletion accepted. The machine is destroyed first, then the setup is removed.",
 			storageWarning: deletionStorageWarning(managed?.status?.placement?.sandbox
 				?? config.machines.find((machine) => machine.id === worker?.lastMachineId)?.providerKind),
 		},

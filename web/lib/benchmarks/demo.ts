@@ -60,7 +60,7 @@ export function synthesizeDemoRun(
 		provider,
 		source: "demo",
 		ok: Boolean(DEMO_PROFILES[provider]),
-		error: DEMO_PROFILES[provider] ? null : "No demo or reference timings supplied. Run a live benchmark for measured results.",
+		error: DEMO_PROFILES[provider] ? null : "No demo or reference timings were supplied. Run a live benchmark to measure this provider.",
 		spec,
 		machineId: `demo-${provider}`,
 		startedAt: now,

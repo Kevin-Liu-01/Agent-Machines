@@ -38,15 +38,15 @@ type Props = {
 	defaults: WizardDefaults;
 };
 
-type StepDef = { id: SetupStep; label: string; hint: string; icon: IconComponent };
+type StepDef = { id: SetupStep; label: string; icon: IconComponent };
 
 const STEPS: ReadonlyArray<StepDef> = [
-	{ id: "api-key", label: "Credentials", hint: "Connect accounts", icon: KeyRound },
-	{ id: "agent", label: "Runtime", hint: "Choose a runtime", icon: Bot },
-	{ id: "provider", label: "Compute", hint: "Choose a provider", icon: Server },
-	{ id: "spec", label: "Resources", hint: "Size and model", icon: SlidersHorizontal },
-	{ id: "review", label: "Review", hint: "Confirm details", icon: ListChecks },
-	{ id: "provisioned", label: "Ready", hint: "Open your workspace", icon: CheckCircle2 },
+	{ id: "api-key", label: "Credentials", icon: KeyRound },
+	{ id: "agent", label: "Runtime", icon: Bot },
+	{ id: "provider", label: "Compute", icon: Server },
+	{ id: "spec", label: "Resources", icon: SlidersHorizontal },
+	{ id: "review", label: "Review", icon: ListChecks },
+	{ id: "provisioned", label: "Ready", icon: CheckCircle2 },
 ];
 
 const AGENTS_DESC: Record<
@@ -56,25 +56,25 @@ const AGENTS_DESC: Record<
 	hermes: {
 		name: "Hermes",
 		tagline:
-			"Nous Research's agent, with memory, tools, and recurring work in a persistent workspace.",
+			"Nous Research's agent with memory files, tools and schedules in a persistent workspace.",
 		logo: "nous",
 	},
 	openclaw: {
 		name: "OpenClaw",
 		tagline:
-			"A computer-use agent with a browser, shell, files, and visual tools on one machine.",
+			"A computer-use agent with a browser, shell, files and visual tools on one machine.",
 		logo: "openclaw",
 	},
 	"claude-code": {
 		name: "Claude Code",
 		tagline:
-			"Anthropic's coding agent for understanding repositories, editing files, and using development tools.",
+			"Anthropic's coding agent. It reads repositories, edits files and runs development tools.",
 		logo: "claudecode",
 	},
 	codex: {
 		name: "Codex",
 		tagline:
-			"OpenAI's coding agent for working with a project's files, commands, and development workflow.",
+			"OpenAI's coding agent. It works with a project's files and commands.",
 		logo: "codex",
 	},
 };
@@ -86,7 +86,7 @@ const PROVIDERS_DESC: Record<
 	daytona: {
 		name: "Daytona",
 		tagline:
-			"Linux sandboxes with native terminals and private previews. Stop/start keeps the filesystem, not running processes.",
+			"Linux sandboxes with native terminals and private previews. Stop and start keep the filesystem. Running processes restart.",
 		ready: true,
 		keyHint: "Daytona API key",
 	},
@@ -94,21 +94,21 @@ const PROVIDERS_DESC: Record<
 	sprites: {
 		name: "Sprites",
 		tagline:
-			"Persistent Linux sandboxes with automatic idle sleep, wake on use, and checkpoints. Runs on Fly.io infrastructure.",
+			"Persistent Linux sandboxes that sleep when idle, wake on use and keep checkpoints. Sprites runs on Fly.io.",
 		ready: true,
 		keyHint: "sprites-token",
 	},
 	e2b: {
 		name: "E2B Sandbox",
 		tagline:
-			"Linux sandboxes with pause and resume, snapshots, and public preview URLs.",
+			"Linux sandboxes with pause and resume, snapshots and public preview URLs.",
 		ready: true,
 		keyHint: "e2b_...",
 	},
 	vercel: {
 		name: "Vercel Sandbox",
 		tagline:
-			"Linux microVMs with filesystem snapshots on stop and per-port preview URLs. Resume restores files; processes restart.",
+			"Linux microVMs with filesystem snapshots on stop and a preview URL for each port. Resume restores files. Processes restart.",
 		ready: true,
 		keyHint: "vercel token",
 	},
@@ -158,13 +158,13 @@ export function SetupWizard({ initialConfig, defaults }: Props) {
 					message?: string;
 				};
 				if (!response.ok) {
-					setError(body.message ?? `setup failed (HTTP ${response.status})`);
+					setError(body.message ?? `Could not save the setup (HTTP ${response.status}). Try again.`);
 					return false;
 				}
 				if (body.config) setConfig(body.config);
 				return true;
 			} catch (err) {
-				setError(err instanceof Error ? err.message : "network error");
+				setError(err instanceof Error ? err.message : "Could not reach the server. Check your connection and try again.");
 				return false;
 			} finally {
 				setBusy(false);
@@ -202,11 +202,11 @@ export function SetupWizard({ initialConfig, defaults }: Props) {
 				error?: string;
 			};
 			if (!response.ok) {
-				setError(body.message ?? `provision failed (HTTP ${response.status})`);
+				setError(body.message ?? `Could not start the launch (HTTP ${response.status}). Try again.`);
 				return;
 			}
 			if (!body.operation?.id) {
-				setError("provision failed: missing lifecycle operation");
+				setError("The server did not start a launch. Try again.");
 				return;
 			}
 			await waitForControlPlaneOperation(body.operation.id);
@@ -219,7 +219,7 @@ export function SetupWizard({ initialConfig, defaults }: Props) {
 			}
 			router.refresh();
 		} catch (err) {
-			setError(err instanceof Error ? err.message : "network error");
+			setError(err instanceof Error ? err.message : "Could not reach the server. Check your connection and try again.");
 		} finally {
 			setBusy(false);
 		}
@@ -359,9 +359,6 @@ function StepRail({
 								<p className={cn("text-sm font-semibold leading-6 text-[var(--ret-text)]")}>
 									{step.label}
 								</p>
-								<p className={cn("text-sm leading-5 text-[var(--ret-text-muted)]")}>
-									{step.hint}
-								</p>
 							</div>
 						</button>
 					</li>
@@ -495,9 +492,9 @@ function CredentialsStep({
 	return (
 		<StepShell
 			title="Connect your accounts"
-			description="Compute credentials are used when you launch; model keys power the agent. Save and continue stores these keys without creating compute. Leave a field blank to keep its existing value."
+			description="Compute keys are used at launch. Model keys connect the agent to its model. Save and Continue stores these keys without creating compute. Leave a field blank to keep its saved value."
 		>
-			<h3 className={cn("flex items-center gap-2 text-lg font-semibold text-[var(--ret-text)]")}><Server className={cn("h-5 w-5 text-[var(--ret-text-muted)]")} aria-hidden="true" />Sandbox providers</h3>
+			<h3 className={cn("flex items-center gap-2 text-lg font-semibold text-[var(--ret-text)]")}><Server className={cn("h-5 w-5 text-[var(--ret-text-muted)]")} aria-hidden="true" />Compute providers</h3>
 			<div className={cn("grid gap-x-6 gap-y-5 lg:grid-cols-2")}>
 				<KeyField
 					label="Daytona API key"
@@ -506,10 +503,10 @@ function CredentialsStep({
 					onChange={(v) => setState((s) => ({ ...s, daytona: v }))}
 					hint={
 						daytonaOnFile
-							? "On file. Leave blank to keep."
+							? "A key is on file. Leave blank to keep it."
 							: hasOwnerDaytonaKey
-								? "Owner default exists. Leave blank to inherit."
-								: "Required for the Daytona provider."
+								? "An owner default key exists. Leave blank to use it."
+								: "Daytona needs this key."
 					}
 				/>
 				<KeyField
@@ -534,7 +531,7 @@ function CredentialsStep({
 					value={state.e2b}
 					onChange={(v) => setState((s) => ({ ...s, e2b: v }))}
 					hint={
-						e2bOnFile ? "On file. Leave blank to keep." : "Get one at e2b.dev/dashboard."
+						e2bOnFile ? "A key is on file. Leave blank to keep it." : "Get one at e2b.dev/dashboard."
 					}
 				/>
 				<KeyField
@@ -543,7 +540,7 @@ function CredentialsStep({
 					value={state.sprites}
 					onChange={(v) => setState((s) => ({ ...s, sprites: v }))}
 					hint={
-						spritesOnFile ? "On file. Leave blank to keep." : "Get one at sprites.dev/account."
+						spritesOnFile ? "A token is on file. Leave blank to keep it." : "Get one at sprites.dev/account."
 					}
 				/>
 				<KeyField
@@ -553,8 +550,8 @@ function CredentialsStep({
 					onChange={(v) => setState((s) => ({ ...s, vercelToken: v }))}
 					hint={
 						vercelOnFile
-							? "On file. Leave blank to keep."
-							: "Personal access token — or deploy on Vercel for OIDC."
+							? "A token is on file. Leave blank to keep it."
+							: "Use a personal access token. Deployments on Vercel can use OIDC."
 					}
 				/>
 				<KeyField
@@ -563,7 +560,7 @@ function CredentialsStep({
 					placeholder="team_..."
 					value={state.vercelTeamId}
 					onChange={(v) => setState((s) => ({ ...s, vercelTeamId: v }))}
-					hint="Team settings → copy team ID. Required with token for local dev."
+					hint="Copy it from Vercel team settings. Local development needs it with the token."
 				/>
 				<KeyField
 					label="Vercel project ID"
@@ -571,7 +568,7 @@ function CredentialsStep({
 					placeholder="prj_..."
 					value={state.vercelProjectId}
 					onChange={(v) => setState((s) => ({ ...s, vercelProjectId: v }))}
-					hint="Project settings → copy project ID."
+					hint="Copy it from Vercel project settings."
 				/>
 			</div>
 
@@ -587,7 +584,7 @@ function CredentialsStep({
 					onChange={(v) => setState((s) => ({ ...s, vercelAiGateway: v }))}
 					hint={
 						vercelAiGatewayOnFile
-							? "On file. Leave blank to keep."
+							? "A key is on file. Leave blank to keep it."
 							: "Preferred for Hermes and OpenClaw."
 					}
 				/>
@@ -598,7 +595,7 @@ function CredentialsStep({
 					onChange={(v) => setState((s) => ({ ...s, openrouter: v }))}
 					hint={
 						openrouterOnFile
-							? "On file. Leave blank to keep."
+							? "A key is on file. Leave blank to keep it."
 							: "Fallback for Hermes and OpenClaw."
 					}
 				/>
@@ -609,8 +606,8 @@ function CredentialsStep({
 					onChange={(v) => setState((s) => ({ ...s, anthropic: v }))}
 					hint={
 						anthropicOnFile
-							? "On file. Leave blank to keep."
-							: "For Claude Code, or Hermes/OpenClaw via Anthropic."
+							? "A key is on file. Leave blank to keep it."
+							: "Claude Code uses this key. Hermes and OpenClaw can too."
 					}
 				/>
 				<KeyField
@@ -620,8 +617,8 @@ function CredentialsStep({
 					onChange={(v) => setState((s) => ({ ...s, openai: v }))}
 					hint={
 						openaiOnFile
-							? "On file. Leave blank to keep."
-							: "For Codex CLI, or Hermes/OpenClaw via OpenAI."
+							? "A key is on file. Leave blank to keep it."
+							: "Codex uses this key. Hermes and OpenClaw can too."
 					}
 				/>
 			</div>
@@ -633,8 +630,8 @@ function CredentialsStep({
 				onChange={(v) => setState((s) => ({ ...s, cursor: v }))}
 				hint={
 					cursorOnFile
-						? "On file. Leave blank to keep."
-						: "Optional. Enables cursor-bridge MCP for code work."
+						? "A key is on file. Leave blank to keep it."
+						: "Enables the cursor-bridge MCP server."
 				}
 			/>
 			<div className={cn("flex flex-wrap items-center justify-end gap-2")}>
@@ -644,7 +641,7 @@ function CredentialsStep({
 					onClick={() => onSave({}, undefined, undefined)}
 					disabled={busy || !anyConfigured}
 				>
-					Use saved keys
+					Use Saved Keys
 				</ReticleButton>
 				<ReticleButton
 					variant="primary"
@@ -655,7 +652,7 @@ function CredentialsStep({
 						return onSave(creds, cursor, aiKeys);
 					}}
 				>
-					{busy ? "Saving..." : "Save and continue"}
+					{busy ? "Saving…" : "Save and Continue"}
 					<ArrowRight className={cn("h-4 w-4")} aria-hidden="true" />
 				</ReticleButton>
 			</div>
@@ -737,7 +734,7 @@ function AgentStep({
 	return (
 		<StepShell
 			title="Choose your agent runtime"
-			description="Choose the runtime for this setup. You can inspect and change its configuration from the workspace controls."
+			description="Choose the runtime for this setup. You can change its configuration later from the workspace."
 		>
 			<div className={cn("grid gap-4 md:grid-cols-2")}>
 				{AGENT_KINDS.map((kind) => {
@@ -771,9 +768,6 @@ function AgentStep({
 							<p className={cn("text-base leading-relaxed text-[var(--ret-text-dim)]")}>
 								{meta.tagline}
 							</p>
-							<span className={cn("text-sm text-[var(--ret-text-muted)] leading-6")}>
-								Runtime: {kind}
-							</span>
 						</button>
 					);
 				})}
@@ -796,7 +790,7 @@ function ProviderStep({
 	return (
 		<StepShell
 			title="Choose where it runs"
-			description="Each provider has different pause, persistence, and preview capabilities. A saved key means one is on file—not that the provider has validated it."
+			description="Providers differ in pause, persistence and preview support. Saving a key does not check it with the provider."
 		>
 			<div className={cn("grid gap-4 md:grid-cols-2")}>
 				{PROVIDER_KINDS.map((kind) => {
@@ -831,15 +825,12 @@ function ProviderStep({
 									<span className={cn(CHOICE_TAG, "text-[var(--ret-amber)]")}>Unavailable</span>
 								) : selected ? (
 									<span className={cn(CHOICE_TAG, "bg-[var(--ret-purple-glow)] text-[var(--ret-purple)]")}><Check className={cn("h-3.5 w-3.5")} aria-hidden="true" />Selected</span>
-								) : (
-									<span className={cn(CHOICE_TAG, "text-[var(--ret-text-muted)]")}>Available</span>
-								)}
+								) : null}
 							</div>
 							<p className={cn("text-base leading-relaxed text-[var(--ret-text-dim)]")}>
 								{meta.tagline}
 							</p>
 							<div className={cn("flex items-center justify-between gap-2 text-sm text-[var(--ret-text-muted)] leading-6")}>
-								<span>Provider: {kind}</span>
 								<span
 									className={cn(
 										"px-1.5 py-px",
@@ -884,7 +875,7 @@ function SpecStep({
 	return (
 		<StepShell
 			title="Choose resources and model"
-			description="These are requested resources. Provider limits and actual allocation can differ; check the workspace's allocation after launch."
+			description="These are requested resources. Your provider's limits decide the final allocation. Check the workspace after launch."
 		>
 			<div className={cn("grid gap-5 sm:grid-cols-2 xl:grid-cols-4")}>
 				<NumField
@@ -893,7 +884,7 @@ function SpecStep({
 					onChange={setVcpu}
 					min={1}
 					max={16}
-					hint={`default ${defaults.vcpu ?? DEFAULT_MACHINE_SPEC.vcpu}`}
+					hint={`Default: ${defaults.vcpu ?? DEFAULT_MACHINE_SPEC.vcpu}`}
 				/>
 				<NumField
 					label="Memory (MiB)"
@@ -902,7 +893,7 @@ function SpecStep({
 					min={512}
 					max={65_536}
 					step={512}
-					hint={`default ${defaults.memoryMib ?? DEFAULT_MACHINE_SPEC.memoryMib}`}
+					hint={`Default: ${defaults.memoryMib ?? DEFAULT_MACHINE_SPEC.memoryMib}`}
 				/>
 				<NumField
 					label="Storage (GiB)"
@@ -910,13 +901,13 @@ function SpecStep({
 					onChange={setStorage}
 					min={5}
 					max={200}
-					hint={`default ${defaults.storageGib ?? DEFAULT_MACHINE_SPEC.storageGib}`}
+					hint={`Default: ${defaults.storageGib ?? DEFAULT_MACHINE_SPEC.storageGib}`}
 				/>
 				<TextField
 					label="Model ID"
 					value={chosenModel}
 					onChange={setChosenModel}
-					hint={`default ${defaultModel}`}
+					hint={`Default: ${defaultModel}`}
 				/>
 			</div>
 			<div className={cn("flex justify-end")}>
@@ -931,7 +922,7 @@ function SpecStep({
 						)
 					}
 				>
-					{busy ? "Saving..." : "Save and review"}
+					{busy ? "Saving…" : "Save and Review"}
 					<ArrowRight className={cn("h-4 w-4")} aria-hidden="true" />
 				</ReticleButton>
 			</div>
@@ -1023,24 +1014,24 @@ function ReviewStep({
 	return (
 		<StepShell
 			title="Review your agent setup"
-			description="Launching creates a sandbox on your provider account, saves the machine, and prepares the selected runtime. Provider charges may apply."
+			description="Launching creates a sandbox on your provider account, saves the machine and prepares the selected runtime. Provider charges may apply."
 		>
 			<dl className={cn("grid gap-x-6 gap-y-1 sm:grid-cols-2")}>
-				<Row label="Runtime" value={config.draftAgentKind} />
-				<Row label="Compute provider" value={providerKind} />
+				<Row label="Runtime" value={AGENTS_DESC[config.draftAgentKind].name} />
+				<Row label="Compute provider" value={PROVIDERS_DESC[providerKind].name} />
 				<Row
 					label="Requested resources"
 					value={`${config.draftSpec.vcpu} vCPU · ${memGib} GiB RAM · ${config.draftSpec.storageGib} GiB disk`}
 				/>
 				<Row label="Model" value={config.draftModel} />
 				<Row
-					label={`${providerKind} key`}
-					value={providerHasKey ? "on file" : "missing"}
+					label={`${PROVIDERS_DESC[providerKind].name} key`}
+					value={providerHasKey ? "On file" : "Missing"}
 					tone={providerHasKey ? "ok" : "warn"}
 				/>
 				<Row
 					label="Cursor key"
-					value={config.hasCursorKey ? "on file" : "not provided"}
+					value={config.hasCursorKey ? "On file" : "Not provided"}
 					tone="muted"
 				/>
 				<Row
@@ -1062,10 +1053,10 @@ function ReviewStep({
 				>
 					<Rocket className={cn("h-4 w-4")} aria-hidden="true" />
 					{busy
-						? "Provisioning + bootstrapping..."
+						? "Launching…"
 						: providerHasKey
-							? "Provision + bootstrap"
-							: `No ${providerKind} key on file`}
+							? "Launch Workspace"
+							: `No ${PROVIDERS_DESC[providerKind].name} Key on File`}
 				</ReticleButton>
 			</div>
 		</StepShell>
@@ -1113,7 +1104,7 @@ function ProvisionedStep({
 		return (
 			<StepShell
 				title="No active workspace"
-				description="Your saved setup is still here, but no active machine is linked to it. Configure a workspace or choose an existing one from your fleet."
+				description="Your saved setup is still here. No active machine is linked to it. Configure a workspace or pick one in Workspaces."
 			>
 				<dl className={cn("grid gap-x-6 gap-y-1 sm:grid-cols-2")}>
 					<Row label="Saved agent" value={AGENTS_DESC[config.draftAgentKind].name} />
@@ -1122,10 +1113,10 @@ function ProvisionedStep({
 				<div className={cn("flex flex-wrap justify-end gap-2")}>
 					<ReticleButton variant="secondary" size="sm" onClick={onMachines}>
 						<Server className={cn("h-4 w-4")} aria-hidden="true" />
-						Open machines
+						Open Workspaces
 					</ReticleButton>
 					<ReticleButton variant="primary" size="sm" onClick={onConfigure}>
-						Configure workspace
+						Configure Workspace
 						<ArrowRight className={cn("h-4 w-4")} aria-hidden="true" />
 					</ReticleButton>
 				</div>
@@ -1135,7 +1126,7 @@ function ProvisionedStep({
 	return (
 		<StepShell
 			title="Your workspace is ready"
-			description="The launch operation completed. Open chat to start working, or inspect the machine in your fleet."
+			description="Launch finished. Open chat to start working, or check the machine in Workspaces."
 		>
 			<div className={cn("space-y-3")}>
 				<dl className={cn("grid gap-x-6 gap-y-1 sm:grid-cols-2")}>
@@ -1149,16 +1140,16 @@ function ProvisionedStep({
 					<Row label="Total machines" value={String(config.machines.length)} />
 				</dl>
 			<p className={cn("border border-dashed border-[var(--ret-border)] bg-[var(--ret-surface)] p-3 text-sm text-[var(--ret-text-dim)] leading-6")}>
-				Runtime status and recovery controls are available on the machine.
-				If the agent needs attention, inspect its status before starting work.
+				The machine page shows runtime status and recovery controls.
+				Check them if the agent needs attention.
 			</p>
 				<div className={cn("flex flex-wrap justify-end gap-2")}>
 					<ReticleButton variant="secondary" size="sm" onClick={onMachines}>
 						<Server className={cn("h-4 w-4")} aria-hidden="true" />
-						Open machines
+						Open Workspaces
 					</ReticleButton>
 					<ReticleButton variant="primary" size="sm" onClick={onChat}>
-						Open chat
+						Open Chat
 						<ArrowRight className={cn("h-4 w-4")} aria-hidden="true" />
 					</ReticleButton>
 				</div>

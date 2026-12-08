@@ -56,17 +56,17 @@ export function LogsTail() {
 				if (!response.ok) {
 					const body = await response.json().catch(() => null);
 					const detail = body?.message ?? body?.error;
-					if (!stopped) setError(typeof detail === "string" && /\s/.test(detail) ? detail : "Logs couldn’t be loaded. Try again.");
+					if (!stopped) setError(typeof detail === "string" && /\s/.test(detail) ? detail : "The server returned an error. Try again.");
 					return;
 				}
 				const body = (await response.json()) as LiveDataEnvelope<LogsPayload>;
-				if (!body || typeof body.ok !== "boolean" || (body.ok ? !body.data || !Array.isArray(body.data.lines) || !Array.isArray(body.data.files) : typeof body.reason !== "string")) throw new Error("The log response was incomplete. Please try again.");
+				if (!body || typeof body.ok !== "boolean" || (body.ok ? !body.data || !Array.isArray(body.data.lines) || !Array.isArray(body.data.files) : typeof body.reason !== "string")) throw new Error("The log response was incomplete. Try again.");
 				if (!stopped) {
 					setEnvelope(body);
 					setError(null);
 				}
 			} catch {
-				if (!stopped) setError("Logs couldn’t be loaded. Check your connection and try again.");
+				if (!stopped) setError("Check your connection and try again.");
 			} finally {
 				pending = false;
 			}
@@ -109,19 +109,19 @@ export function LogsTail() {
 	if (!envelope.ok) {
 		const titles: Record<string, string> = {
 			machine_offline: "Machine is asleep",
-			config_missing: "Dashboard not configured",
-			exec_failed: "Couldn't read the log files",
+			config_missing: "Setup is not finished",
+			exec_failed: "Could not read the log files",
 		};
 		return (
 			<EmptyState
 				title={titles[envelope.reason] ?? "Unavailable"}
 				description={envelope.message}
-				hint="# tail expected at\n~/.agent-machines/logs/*.log"
+				hint="Logs are read from\n~/.agent-machines/logs/*.log"
 				onRetry={envelope.reason === "config_missing" ? undefined : () => setRetry(value => value + 1)}
 				action={
 					envelope.reason === "config_missing"
 						? { label: "Open Quickstart", href: "/dashboard/setup" }
-						: { label: machineId ? "Manage this machine" : "Manage machines", href: machineId ? `/dashboard/machines/${encodeURIComponent(machineId)}` : "/dashboard/machines" }
+						: { label: machineId ? "Manage Machine" : "Manage Machines", href: machineId ? `/dashboard/machines/${encodeURIComponent(machineId)}` : "/dashboard/machines" }
 				}
 			/>
 		);
@@ -133,13 +133,13 @@ export function LogsTail() {
 		<div className="flex flex-col gap-5 px-[var(--dashboard-gutter,20px)] py-8">
 			<div className="flex flex-wrap items-center gap-x-6 gap-y-2">
 				<div className="font-mono text-[13px] text-[var(--ret-text-dim)]">
-					<span className="text-[var(--ret-text-muted)]">files</span>{" "}
+					<span className="text-[var(--ret-text-muted)]">Files</span>{" "}
 					{files.length}
-					<span className="ml-3 text-[var(--ret-text-muted)]">tail</span>{" "}
+					<span className="ml-3 text-[var(--ret-text-muted)]">Tail</span>{" "}
 					{tailLines}
-					<span className="ml-3 text-[var(--ret-text-muted)]">lines</span>{" "}
+					<span className="ml-3 text-[var(--ret-text-muted)]">Lines</span>{" "}
 					{lines.length}
-					<span className="ml-3 text-[var(--ret-text-muted)]">status</span>{" "}
+					<span className="ml-3 text-[var(--ret-text-muted)]">Status</span>{" "}
 					<span
 						className={cn(
 							status === "degraded"
@@ -147,12 +147,12 @@ export function LogsTail() {
 								: "text-[var(--ret-green)]",
 						)}
 					>
-						{status ?? "live"}
+						{status === "degraded" ? "Incomplete" : "Complete"}
 					</span>
 				</div>
 				<div className="ml-auto flex items-center gap-2">
 					<span className="text-xs font-medium text-[var(--ret-text-muted)]">
-						refreshed {formatAge(envelope.fetchedAt)}
+						Refreshed {formatAge(envelope.fetchedAt)}
 					</span>
 					<ReticleButton
 						aria-pressed={follow}
@@ -179,7 +179,7 @@ export function LogsTail() {
 				{lines.length === 0 ? (
 				<div className="px-5 py-6 font-sans text-[var(--ret-text-muted)]">
 					<p>{status === "degraded" ? "No readable log lines were returned." : "No log lines yet."}</p>
-					<ReticleButton as="a" href={machineId ? `/dashboard/machines/${encodeURIComponent(machineId)}/console` : "/dashboard/console"} variant="secondary" className="mt-3">Open agent console</ReticleButton>
+					<ReticleButton as="a" href={machineId ? `/dashboard/machines/${encodeURIComponent(machineId)}/console` : "/dashboard/console"} variant="secondary" className="mt-3">Open Agent Console</ReticleButton>
 				</div>
 				) : (
 					<table className="w-full border-collapse">
@@ -212,10 +212,10 @@ export function LogsTail() {
 
 			{files.length > 0 ? (
 				<div className="font-mono text-[13px] text-[var(--ret-text-muted)]">
-					<span>files: </span>
+					<span>Files: </span>
 					{files.map((file, idx) => (
 						<span key={file.path}>
-							{idx > 0 ? "." : null}
+							{idx > 0 ? " · " : null}
 							<span className="text-[var(--ret-text-dim)]">{file.path}</span>{" "}
 							<span>({formatBytes(file.bytes)})</span>
 						</span>

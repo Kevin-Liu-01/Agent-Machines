@@ -146,7 +146,7 @@ describe("Worker gear shared motion lifecycle", () => {
 		const html = renderToStaticMarkup(React.createElement(WorkerGearMotion, { children: gears }));
 		expect(html).toContain('data-gear-motion="paused"');
 		expect(html).toContain('aria-label="Engine fixture"');
-		expect(html).toMatch(/<label\b[^>]*>[\s\S]*<input\b[^>]*type="checkbox"[^>]*checked=""[\s\S]*Animate engine[\s\S]*<\/label>/);
+		expect(html).toMatch(/<label\b[^>]*>[\s\S]*<input\b[^>]*type="checkbox"[^>]*checked=""[\s\S]*Animate gears[\s\S]*<\/label>/);
 		expect(html.match(/data-worker-gear=/g)).toHaveLength(2);
 	});
 

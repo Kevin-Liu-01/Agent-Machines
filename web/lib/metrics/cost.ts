@@ -26,10 +26,10 @@ export function estimateCost(
 	usage: { cpuVcpuSeconds: number; memoryGibSeconds: number },
 ): CostEstimate {
 	if (![usage.cpuVcpuSeconds, usage.memoryGibSeconds].every((n) => Number.isFinite(n) && n >= 0)) {
-		return { known: false, totalMillicents: null, note: "Resource-time evidence is missing or invalid." };
+		return { known: false, totalMillicents: null, note: "Resource-time samples are missing or invalid." };
 	}
 	if (provider === "sprites") {
-		return { known: false, totalMillicents: null, note: "Sprites bills actual CPU and RAM usage; allocation samples are not its billing meter." };
+		return { known: false, totalMillicents: null, note: "Sprites bills for measured CPU and RAM use. Allocation samples cannot price it." };
 	}
 	if (provider === "vercel") {
 		return { known: false, totalMillicents: null, note: "Vercel cost requires regional pricing and active CPU usage, which these samples do not record." };
@@ -41,7 +41,7 @@ export function estimateCost(
 	const memoryMillicents = memoryUnits / 3600 * rate.memoryHourUsd * MILLICENTS_PER_USD;
 	return {
 		known: true, cpuMillicents, memoryMillicents, totalMillicents: cpuMillicents + memoryMillicents,
-		note: "E2B list-price estimate for sampled allocation. Not a provider invoice.",
+		note: "Estimated from E2B list prices for sampled allocation.",
 	};
 }
 

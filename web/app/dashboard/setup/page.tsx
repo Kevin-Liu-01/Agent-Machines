@@ -18,15 +18,12 @@ export default async function SetupPage() {
 	const { route, skipped } = resolveRoute(config);
 	return (
 		<div className={cn("flex min-w-0 flex-col")}>
-			<PageHeader
-				kicker="Setup"
-				title="Quickstart"
-			/>
+			<PageHeader title="Quickstart" />
 			<DashboardPageBody>
 				<OnboardingFlow embedded initialConfig={toPublicConfig(config)} presets={listPresets()} />
 				<details className={cn("max-w-[1040px] rounded-lg border border-[var(--ret-border)] bg-[var(--ret-bg-soft)]")}>
 					<summary className={cn("cursor-pointer px-6 py-5 text-base font-medium outline-none focus-visible:ring-2 focus-visible:ring-[var(--ret-purple)]")}>Advanced setup and routing</summary>
-					<p className={cn("border-t border-[var(--ret-border)] px-6 pt-5 text-sm leading-6 text-[var(--ret-text-muted)]")}>Continue the saved step-by-step configuration to set requested resources and account defaults. These steps save as you go; creating compute remains a separate action.</p>
+					<p className={cn("border-t border-[var(--ret-border)] px-6 pt-5 text-sm leading-6 text-[var(--ret-text-muted)]")}>The step-by-step setup sets requested resources and account defaults. Each step saves as you go. Creating compute is a separate action.</p>
 					<SetupWizard
 						initialConfig={toPublicConfig(config)}
 						defaults={{

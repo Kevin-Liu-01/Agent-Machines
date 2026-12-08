@@ -14,15 +14,15 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
 	title: "Agent templates",
 	description:
-		"Inspect configurable agent starting setups: runtime suggestions, role prompts, memory, and selected skills. Make one yours before choosing where to run it.",
+		"Each agent template sets a runtime, a role prompt, memory and selected skills. Edit one, then choose where it runs.",
 	path: "/agents",
 	keywords: ["agent templates", "worker templates", "Hermes agent", "OpenClaw agent"],
 });
 
 const TEMPLATE_METRICS = [
-	{ label: "Starting setups", value: String(AGENT_TEMPLATES.length), detail: "role prompts and selected abilities" },
-	{ label: "Runtimes", value: "4", detail: "Hermes, OpenClaw, Claude Code, Codex" },
-	{ label: "Compute adapters", value: "4", detail: "capabilities and resource limits differ" },
+	{ label: "Templates", value: String(AGENT_TEMPLATES.length), detail: "Role prompts and selected skills" },
+	{ label: "Runtimes", value: "4", detail: "Claude Code, Codex, Hermes and OpenClaw" },
+	{ label: "Providers", value: "4", detail: "Features and resource limits differ" },
 ];
 
 export default function AgentsPage() {
@@ -30,24 +30,21 @@ export default function AgentsPage() {
 		<MarketingShell>
 			<main id="top">
 				<MarketingHero
-					kicker="Agents"
-					title="Start with a setup. Make it yours."
-					description="Choose a role, inspect its instructions, and connect your tools. These are editable starting configurations, not finished applications. Model and compute accounts are required to run one."
-					badges={["research", "coding", "browser", "data"]}
-					icon="bot"
+					title="Agent templates"
+					description="Each template is a starting setup you can edit. Pick a role, read its instructions and connect your tools. Running one needs your own model and compute accounts."
 					actions={
 						<>
 							<ReticleButton as="a" href="/dashboard/agents?preset=coding-agent" size="lg" className="rounded-[var(--ret-card-radius)]">
-								Customize a coding setup
+								Customize Coding Agent
 							</ReticleButton>
 							<ReticleButton as="a" href="/components" variant="secondary" size="lg" className="rounded-[var(--ret-card-radius)]">
-								Explore the components
+								Browse Building Blocks
 							</ReticleButton>
 						</>
 					}
 					aside={
 						<TerminalPanel
-							title="configuration illustration"
+							title="Example setup"
 							lines={[
 								"template → role prompt + selected entries",
 								"you choose → runtime + model + compute",
@@ -60,7 +57,7 @@ export default function AgentsPage() {
 					}
 				/>
 				<ReticleSpacer />
-				<SectionBand label="Templates" title="Choose the job.">
+				<SectionBand title="All templates">
 					<div className="mb-5">
 						<MetricGrid metrics={TEMPLATE_METRICS} />
 					</div>

@@ -1417,7 +1417,7 @@ export async function getDedalusEnvForUser(): Promise<{
 	const machine = activeMachine(config);
 	if (!machine) {
 		throw new Error(
-			"No machine selected. Provision one via /dashboard/setup or pick one in /dashboard/machines.",
+			"No machine selected. Launch one from Quickstart or choose one in Workspaces.",
 		);
 	}
 	return getDedalusEnvForMachine(machine);
@@ -1436,17 +1436,17 @@ export async function getGatewayEnvForUser(): Promise<{
 	const machine = activeMachine(config);
 	if (!machine) {
 		throw new Error(
-			"No machine selected. Pick one in /dashboard/machines or provision via /dashboard/setup.",
+			"No machine selected. Choose one in Workspaces or launch one from Quickstart.",
 		);
 	}
 	if (!machine.apiUrl) {
 		throw new Error(
-			`Machine ${machine.id} has no gateway URL on file yet -- finish bootstrap first.`,
+			`Machine ${machine.id} has no gateway URL yet. Finish runtime setup first.`,
 		);
 	}
 	if (!machine.apiKey) {
 		throw new Error(
-			`Machine ${machine.id} has no gateway bearer on file. Save one via /dashboard/machines.`,
+			`Machine ${machine.id} has no gateway token on file. Add one in Workspaces.`,
 		);
 	}
 	return {

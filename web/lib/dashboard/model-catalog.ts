@@ -28,14 +28,13 @@ export const MODEL_CATALOG: readonly ModelOption[] = [
 		id: "anthropic/claude-opus-4-8",
 		label: "Opus 4.8",
 		group: "anthropic",
-		hint: "default · deepest reasoning",
+		hint: "Default",
 		mark: "anthropic",
 	},
 	{
 		id: "anthropic/claude-opus-4-8-fast",
 		label: "Opus 4.8 Fast",
 		group: "anthropic",
-		hint: "faster",
 		mark: "anthropic",
 	},
 	{
@@ -54,7 +53,6 @@ export const MODEL_CATALOG: readonly ModelOption[] = [
 		id: "anthropic/claude-sonnet-4-6",
 		label: "Sonnet 4.6",
 		group: "anthropic",
-		hint: "balanced",
 		mark: "anthropic",
 	},
 	{
@@ -67,7 +65,7 @@ export const MODEL_CATALOG: readonly ModelOption[] = [
 		id: "anthropic/claude-haiku-4-5",
 		label: "Haiku 4.5",
 		group: "anthropic",
-		hint: "fast",
+		hint: "Fast",
 		mark: "anthropic",
 	},
 	{
@@ -86,7 +84,7 @@ export const MODEL_CATALOG: readonly ModelOption[] = [
 		id: "openai/o4-mini",
 		label: "o4-mini",
 		group: "openai",
-		hint: "reasoning · efficient",
+		hint: "Reasoning model",
 		mark: "openai",
 	},
 	{
@@ -104,7 +102,7 @@ export const MODEL_CATALOG: readonly ModelOption[] = [
 		id: "google/gemini-2.5-flash",
 		label: "Gemini 2.5 Flash",
 		group: "google",
-		hint: "fast",
+		hint: "Fast",
 	},
 	{
 		id: "meta-llama/llama-4-maverick",

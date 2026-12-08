@@ -95,7 +95,7 @@ export function ConversationList({
 							type="text"
 							value={search}
 							onChange={(e) => setSearch(e.target.value)}
-							placeholder={view === "sessions" ? "Search sessions..." : "Filter loadout..."}
+							placeholder={view === "sessions" ? "Search sessions" : "Filter loadout"}
 							className={cn(
 								"min-w-0 flex-1 border border-[var(--ret-border)] bg-[var(--ret-bg)]",
 								"px-2 py-1 font-mono text-[11px] text-[var(--ret-text)]",
@@ -104,7 +104,7 @@ export function ConversationList({
 							)}
 						/>
 						{view === "sessions" ? (
-							<ReticleButton variant="primary" size="sm" onClick={onNew} disabled={!machineOk}>
+							<ReticleButton variant="primary" size="sm" onClick={onNew} disabled={!machineOk} aria-label="New session">
 								+
 							</ReticleButton>
 						) : null}
@@ -130,7 +130,7 @@ export function ConversationList({
 					<CronManager machineId={machineId} machineOk={machineOk} />
 				) : (
 					<div>
-						<p className="border-b border-[var(--ret-border)] p-3 text-xs text-[var(--ret-text-muted)]">Selected in this Worker's memory. Installation and credentials have not been verified here; test an ability in the Console before relying on it.</p>
+						<p className="border-b border-[var(--ret-border)] p-3 text-xs text-[var(--ret-text-muted)]">These abilities are selected in this Worker's memory. Their installation and credentials are not checked here. Test an ability in the console before you rely on it.</p>
 						<LoadoutView items={loadoutItems} search={search} />
 					</div>
 				)}
@@ -186,7 +186,7 @@ function SessionsView({
 	if (!machineOk) {
 		return (
 			<div className="p-3">
-				<BrailleSpinner name="orbit" label="connecting" className="text-[10px] text-[var(--ret-text-muted)]" />
+				<BrailleSpinner name="orbit" label="Connecting" className="text-[10px] text-[var(--ret-text-muted)]" />
 			</div>
 		);
 	}
@@ -194,7 +194,7 @@ function SessionsView({
 	if (filtered.length === 0) {
 		return (
 			<div className="p-3 font-mono text-[11px] text-[var(--ret-text-muted)]">
-				{search ? "No matching sessions" : "No past sessions"}
+				{search ? "No matching sessions." : "No saved sessions yet."}
 			</div>
 		);
 	}
@@ -383,7 +383,7 @@ function SessionCard({
 				{/* Meta row */}
 				<div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
 					<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">
-						{conversation.turnCount} msg
+						{conversation.turnCount} {conversation.turnCount === 1 ? "message" : "messages"}
 					</span>
 					<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">
 						{timeAgo(conversation.updatedAt)}
@@ -395,7 +395,7 @@ function SessionCard({
 					) : null}
 					{streaming ? (
 						<span className="font-mono text-[8px] uppercase tracking-[0.15em] text-[var(--ret-green)]">
-							running
+							Running
 						</span>
 					) : null}
 				</div>
@@ -407,11 +407,11 @@ function SessionCard({
 					type="button"
 					onClick={(e) => {
 						e.stopPropagation();
-						if (window.confirm("Delete this session?")) onDelete(conversation.id);
+						if (window.confirm("Delete this session and its messages?")) onDelete(conversation.id);
 					}}
 					className="border border-[var(--ret-border)] bg-[var(--ret-bg)] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.15em] text-[var(--ret-text-muted)] hover:border-[var(--ret-red)]/50 hover:text-[var(--ret-red)]"
 				>
-					del
+					Delete
 				</button>
 			</div>
 		</div>
@@ -461,7 +461,7 @@ function LoadoutView({
 	if (filtered.length === 0) {
 		return (
 			<div className="p-3 font-mono text-[11px] text-[var(--ret-text-muted)]">
-				{search ? "No matching items" : "No loadout data"}
+				{search ? "No matching items." : "No loadout items yet."}
 			</div>
 		);
 	}
@@ -510,7 +510,7 @@ function AgentIntrospectionView({
 	const fetchIntrospection = useCallback(async () => {
 		if (!machineOk) return;
 		if (!machineId) {
-			setError("Machine not selected");
+			setError("No machine selected.");
 			return;
 		}
 		setLoading(true);
@@ -529,10 +529,10 @@ function AgentIntrospectionView({
 			if (body.data) {
 				setData(body.data);
 			} else {
-				setError(body.error ?? body.message ?? "command failed");
+				setError(body.error ?? body.message ?? "Could not read the agent state.");
 			}
 		} catch (err) {
-			setError(err instanceof Error ? err.message : "fetch failed");
+			setError(err instanceof Error ? err.message : "Could not read the agent state. Try again.");
 		} finally {
 			setLoading(false);
 		}
@@ -543,7 +543,7 @@ function AgentIntrospectionView({
 	if (!machineOk) {
 		return (
 			<div className="p-3 font-mono text-[11px] text-[var(--ret-text-muted)]">
-				Machine offline
+				The machine is offline.
 			</div>
 		);
 	}
@@ -551,7 +551,7 @@ function AgentIntrospectionView({
 	if (loading && !data) {
 		return (
 			<div className="p-3">
-				<BrailleSpinner name="orbit" label="reading agent state" className="text-[10px] text-[var(--ret-text-muted)]" />
+				<BrailleSpinner name="orbit" label="Reading agent state" className="text-[10px] text-[var(--ret-text-muted)]" />
 			</div>
 		);
 	}
@@ -565,7 +565,7 @@ function AgentIntrospectionView({
 					onClick={() => void fetchIntrospection()}
 					className="mt-2 font-mono text-[10px] text-[var(--ret-purple)] underline"
 				>
-					retry
+					Try Again
 				</button>
 			</div>
 		);
@@ -665,9 +665,9 @@ function AgentIntrospectionView({
 			{/* Curator (Hermes) */}
 			{data.curator.available ? (
 				<>
-					<SectionHeader label="Skill Curator" />
+					<SectionHeader label="Skill curator" />
 					<div className="px-3 py-2">
-						<MetaRow label="Last run" value={data.curator.lastRun ?? "never"} />
+						<MetaRow label="Last run" value={data.curator.lastRun ?? "Never"} />
 					</div>
 				</>
 			) : null}
@@ -679,13 +679,13 @@ function AgentIntrospectionView({
 					<div className="px-3 py-2">
 						{data.gepa.available ? (
 							<div className="flex flex-col gap-1.5">
-								<MetaRow label="Status" value="installed" good />
-								<MetaRow label="Last run" value={data.gepa.lastRun ?? "never"} />
+								<MetaRow label="Status" value="Installed" good />
+								<MetaRow label="Last run" value={data.gepa.lastRun ?? "Never"} />
 								<MetaRow label="Optimized" value={String(data.gepa.optimizedSkills)} />
 							</div>
 						) : (
 							<p className="text-[9px] text-[var(--ret-text-muted)]">
-								Not installed. NousResearch/hermes-agent-self-evolution
+								Not installed. Source: NousResearch/hermes-agent-self-evolution
 							</p>
 						)}
 					</div>
@@ -697,8 +697,8 @@ function AgentIntrospectionView({
 				<>
 					<SectionHeader label="Heartbeat" />
 					<div className="px-3 py-2">
-						<MetaRow label="Interval" value={data.heartbeat.intervalMinutes ? `${data.heartbeat.intervalMinutes}m` : "default"} />
-						<MetaRow label="Checklist" value={data.heartbeat.hasChecklist ? "HEARTBEAT.md present" : "none"} />
+						<MetaRow label="Interval" value={data.heartbeat.intervalMinutes ? `${data.heartbeat.intervalMinutes}m` : "Default"} />
+						<MetaRow label="Checklist" value={data.heartbeat.hasChecklist ? "HEARTBEAT.md found" : "None"} />
 					</div>
 				</>
 			) : null}
@@ -706,7 +706,7 @@ function AgentIntrospectionView({
 			{/* Vector memory (OpenClaw) */}
 			{data.vectorMemory.available ? (
 				<>
-					<SectionHeader label="Vector Memory" />
+					<SectionHeader label="Vector memory" />
 					<div className="px-3 py-2">
 						<MetaRow label="Indexed files" value={String(data.vectorMemory.indexedFiles)} />
 						{data.vectorMemory.embeddingProvider ? (
@@ -768,10 +768,10 @@ function AgentIntrospectionView({
 				<div className="px-3 py-2">
 					<p className="text-[9px] text-[var(--ret-text-muted)]">
 						{data.detectedAgent === "hermes"
-							? "Create with: hermes profile create <name>"
+							? "No profiles yet. Create one with hermes profile create <name>."
 							: data.detectedAgent === "codex"
-								? "Define in: [profiles.NAME] in config.toml"
-								: "No profiles detected"}
+								? "No profiles yet. Add a [profiles.NAME] table to config.toml."
+								: "No profiles found."}
 					</p>
 				</div>
 			)}
@@ -783,7 +783,7 @@ function AgentIntrospectionView({
 					<div className="px-3 py-2">
 						<MetaRow label="Total" value={String(data.sessions.totalSessions)} />
 						{data.sessions.totalTranscripts > 0 ? (
-							<MetaRow label="FTS5 index" value="active" good />
+							<MetaRow label="Search index" value="Active" good />
 						) : null}
 					</div>
 				</>
@@ -797,7 +797,7 @@ function AgentIntrospectionView({
 					disabled={loading}
 					className="font-mono text-[9px] text-[var(--ret-text-muted)] hover:text-[var(--ret-purple)]"
 				>
-					{loading ? "refreshing..." : "↻ refresh"}
+					{loading ? "Refreshing…" : "↻ Refresh"}
 				</button>
 			</div>
 		</div>
@@ -892,8 +892,8 @@ function ProfileCard({ profile }: { profile: AgentProfile }) {
 			) : null}
 			{profile.sandboxMode ? (
 				<p className="mt-0.5 font-mono text-[8px] text-[var(--ret-text-muted)]">
-					sandbox: {profile.sandboxMode}
-					{profile.approvalPolicy ? ` · approval: ${profile.approvalPolicy}` : ""}
+					Sandbox: {profile.sandboxMode}
+					{profile.approvalPolicy ? ` · Approval: ${profile.approvalPolicy}` : ""}
 				</p>
 			) : null}
 			{profile.soulPreview ? (
@@ -912,7 +912,7 @@ function ProfileCard({ profile }: { profile: AgentProfile }) {
 
 function timeAgo(iso: string): string {
 	const then = new Date(iso).getTime();
-	if (Number.isNaN(then)) return "--";
+	if (Number.isNaN(then)) return "—";
 	const seconds = Math.max(0, Math.floor((Date.now() - then) / 1000));
 	if (seconds < 60) return `${seconds}s ago`;
 	const minutes = Math.floor(seconds / 60);

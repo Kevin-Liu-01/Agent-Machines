@@ -232,7 +232,7 @@ describe("Registry discovery controls (actual TSX)", () => {
 		{ url: "https://github.com.example.invalid/fixture/repository", source: "url-manifest" },
 	])("invariant_URL_preview_classifies_by_host_and_does_not_save ($url)", async ({ url, source }) => {
 		const ui = mount({ initialKind: "skill" }); await ui.settle();
-		ui.click("From URL"); ui.change("Repository or manifest URL", ` ${url} `); ui.click("Preview source"); await ui.settle();
+		ui.click("From URL"); ui.change("Repository or manifest URL", ` ${url} `); ui.click("Preview Source"); await ui.settle();
 		const params = new URL(ui.fetch.mock.calls.at(-1)![0], "https://fixture.invalid").searchParams;
 		expect(params.get("q")).toBe(url); expect(params.get("source")).toBe(source); expect(params.has("kind")).toBe(false);
 		expect(ui.button("All items").props["aria-pressed"]).toBe(true);
@@ -246,7 +246,7 @@ describe("Registry discovery controls (actual TSX)", () => {
 		"https://github.com/fixture/repository.git?tab=readme-ov-file#readme",
 	])("invariant_GitHub_repository_preview_normalizes_transport_suffix_and_page_state (%s)", async (url) => {
 		const ui = mount(); await ui.settle();
-		ui.click("From URL"); ui.change("Repository or manifest URL", url); ui.click("Preview source"); await ui.settle();
+		ui.click("From URL"); ui.change("Repository or manifest URL", url); ui.click("Preview Source"); await ui.settle();
 		const params = new URL(ui.fetch.mock.calls.at(-1)![0], "https://fixture.invalid").searchParams;
 		expect(params.get("q")).toBe("https://github.com/fixture/repository");
 		expect(params.get("source")).toBe("github-repo"); expect(params.has("kind")).toBe(false);
@@ -259,7 +259,7 @@ describe("Registry discovery controls (actual TSX)", () => {
 		"https://github.com/fixture/repository/blob/main/README.md",
 	])("invariant_GitHub_subpage_preview_is_rejected_with_repository_root_guidance (%s)", async (url) => {
 		const ui = mount(); await ui.settle();
-		ui.click("From URL"); ui.change("Repository or manifest URL", url); ui.click("Preview source"); await ui.settle();
+		ui.click("From URL"); ui.change("Repository or manifest URL", url); ui.click("Preview Source"); await ui.settle();
 		expect(ui.fetch).toHaveBeenCalledOnce(); expect(ui.field("Repository or manifest URL").props.value).toBe(url);
 		const error = ui.all().find((node) => node.props.role === "alert");
 		expect(error).toBeDefined(); expect(text(error)).toMatch(/repository root|root repository|owner\/repo|owner\/repository/i);
@@ -268,7 +268,7 @@ describe("Registry discovery controls (actual TSX)", () => {
 
 	it.each(["", "not a URL", "http://github.com/fixture/repository", "javascript:alert(1)"])("invariant_invalid_URL_preview_%s_never_fetches_or_closes_the_input", async (value) => {
 		const ui = mount(); await ui.settle();
-		ui.click("From URL"); ui.change("Repository or manifest URL", value); ui.click("Preview source"); await ui.settle();
+		ui.click("From URL"); ui.change("Repository or manifest URL", value); ui.click("Preview Source"); await ui.settle();
 		expect(ui.fetch).toHaveBeenCalledOnce();
 		expect(ui.field("Repository or manifest URL").props.value).toBe(value);
 		expect(ui.all().some((node) => node.props.role === "alert")).toBe(true);
@@ -279,7 +279,7 @@ describe("Registry discovery controls (actual TSX)", () => {
 		const ui = mount({ search: async () => response({ error: "Fixture search unavailable" }, 503) }); await ui.settle();
 		expect(ui.all().some((node) => node.props.role === "alert")).toBe(true);
 		ui.respond("search", async () => response({ items: fixtures, sources: healthy }));
-		ui.click("Try again"); await ui.settle();
+		ui.click("Try Again"); await ui.settle();
 		expect(ui.ids()).toEqual(["alpha", "middle", "zeta"]); expect(ui.fetch).toHaveBeenCalledTimes(2); ui.unmount();
 	});
 
@@ -294,13 +294,13 @@ describe("Registry discovery controls (actual TSX)", () => {
 		const ui = mount({ items: [], sources: [{ id: "npm", label: "npm", ok: false, count: 0, error: "Fixture source unavailable" }] }); await ui.settle();
 		expect(ui.ids()).toEqual([]); expect(ui.copy()).toMatch(/unavailable|failed|could not/i);
 		expect(ui.copy()).not.toMatch(/no matching items|no results found/i);
-		expect(ui.button("Retry search")).toBeDefined(); ui.unmount();
+		expect(ui.button("Retry Search")).toBeDefined(); ui.unmount();
 	});
 
 	it("invariant_clear_filters_resets_the_query_source_kind_saved_filter_and_sort", async () => {
 		const ui = mount({ initialQuery: "fixture", initialKind: "skill" }); await ui.settle();
 		ui.change("Filter registry source", "npm"); await ui.settle();
-		ui.click("Saved in these results"); ui.change("Sort registry items", "name"); ui.click("Clear filters"); await ui.settle();
+		ui.click("Saved in these results"); ui.change("Sort registry items", "name"); ui.click("Clear Filters"); await ui.settle();
 		expect(ui.field("Search registry").props.value).toBe(""); expect(ui.field("Filter registry source").props.value).toBe("all");
 		expect(ui.button("All items").props["aria-pressed"]).toBe(true); expect(ui.button("Saved in these results").props["aria-pressed"]).toBe(false);
 		expect(ui.field("Sort registry items").props.value).toBe("relevance"); expect(ui.ids()).toEqual(["alpha", "middle", "zeta"]);
@@ -331,16 +331,16 @@ describe("Registry library and Worker actions (actual TSX)", () => {
 			return response(init!.method === "DELETE" ? { ok: true } : saved);
 		};
 		ui.respond("add", send); ui.respond("remove", send);
-		ui.clickCard("alpha", "Save to library");
-		ui.clickCard(secondAction === "remove" ? "middle" : "zeta", secondAction === "remove" ? "Remove from library" : "Save to library");
+		ui.clickCard("alpha", "Save to Library");
+		ui.clickCard(secondAction === "remove" ? "middle" : "zeta", secondAction === "remove" ? "Remove from Library" : "Save to Library");
 		await ui.settle();
 		expect(dispatchedWrites).toBe(1); expect(activeWrites).toBe(1);
 		expect(ui.cardCopy(secondAction === "remove" ? "middle" : "zeta")).toMatch(secondAction === "remove" ? /removing/i : /saving/i);
 		firstWrite.resolve(); await ui.settle();
 		expect(dispatchedWrites).toBe(2); expect(maximumActiveWrites).toBe(1); expect(activeWrites).toBe(0);
 		expect(persisted).toEqual(secondAction === "remove" ? ["alpha"] : ["alpha", "zeta"]);
-		expect(ui.cardButton("alpha", "Remove from library")).toBeDefined();
-		expect(ui.cardButton(secondAction === "remove" ? "middle" : "zeta", secondAction === "remove" ? "Save to library" : "Remove from library")).toBeDefined();
+		expect(ui.cardButton("alpha", "Remove from Library")).toBeDefined();
+		expect(ui.cardButton(secondAction === "remove" ? "middle" : "zeta", secondAction === "remove" ? "Save to Library" : "Remove from Library")).toBeDefined();
 		expect(ui.fetch.mock.calls.filter(([, init]) => init?.method).map(([, init]) => init!.method)).toEqual(["POST", secondAction === "remove" ? "DELETE" : "POST"]); ui.unmount();
 	});
 
@@ -358,15 +358,15 @@ describe("Registry library and Worker actions (actual TSX)", () => {
 			persisted.push(JSON.parse(init!.body!).item.id);
 			return response(saved);
 		});
-		ui.clickCard("alpha", "Save to library"); ui.clickCard("zeta", "Save to library"); await ui.settle();
+		ui.clickCard("alpha", "Save to Library"); ui.clickCard("zeta", "Save to Library"); await ui.settle();
 		expect(dispatchedWrites).toBe(1);
 		firstWrite.resolve(); await ui.settle();
 		expect(dispatchedWrites).toBe(2); expect(persisted).toEqual(["zeta"]);
-		expect(ui.cardButton("alpha", "Save to library").props.disabled).not.toBe(true);
+		expect(ui.cardButton("alpha", "Save to Library").props.disabled).not.toBe(true);
 		expect(nodes(ui.card("alpha").tree).some((node) => node.props.role === "alert")).toBe(true);
-		expect(ui.cardButton("zeta", "Remove from library").props.disabled).not.toBe(true);
-		ui.clickCard("alpha", "Save to library"); await ui.settle();
-		expect(persisted).toEqual(["zeta", "alpha"]); expect(ui.cardButton("alpha", "Remove from library")).toBeDefined(); ui.unmount();
+		expect(ui.cardButton("zeta", "Remove from Library").props.disabled).not.toBe(true);
+		ui.clickCard("alpha", "Save to Library"); await ui.settle();
+		expect(persisted).toEqual(["zeta", "alpha"]); expect(ui.cardButton("alpha", "Remove from Library")).toBeDefined(); ui.unmount();
 	});
 
 	it("invariant_installation_keeps_its_card_visible_and_blocks_same_tick_search_and_filter_changes", async () => {
@@ -380,8 +380,8 @@ describe("Registry library and Worker actions (actual TSX)", () => {
 		const sort = ui.field("Sort registry items").props.onChange;
 		const target = ui.all().find((node) => node.props.id === "registry-worker")!.props.onChange;
 		const preview = ui.button("From URL").props.onClick;
-		const clear = ui.button("Clear filters").props.onClick;
-		ui.cardButton("alpha", "Run on selected Worker").props.onClick();
+		const clear = ui.button("Clear Filters").props.onClick;
+		ui.cardButton("alpha", "Run on Selected Worker").props.onClick();
 		search({ target: { value: "different" } }); source({ target: { value: "npm" } }); kind(); savedFilter();
 		sort({ target: { value: "name" } }); target({ target: { value: "worker-2" } }); preview(); clear(); ui.render(); await ui.settle();
 		expect(ui.fetch).toHaveBeenCalledTimes(2); expect(ui.timers.size).toBe(0);
@@ -402,44 +402,44 @@ describe("Registry library and Worker actions (actual TSX)", () => {
 		const pendingSearch = deferred<ResponseStub>();
 		const ui = mount({ items: [item({ installed: true })], installedIds: ["alpha"] }); await ui.settle();
 		ui.respond("remove", () => pendingRemoval.promise);
-		ui.clickCard("alpha", "Remove from library");
+		ui.clickCard("alpha", "Remove from Library");
 		ui.respond("search", () => pendingSearch.promise); ui.change("Search registry", "reload"); ui.advance(350);
 		pendingRemoval.resolve(response({ ok: true })); await ui.settle();
 		pendingSearch.resolve(response({ items: [item({ installed: true })], sources: healthy })); await ui.settle();
-		expect(ui.cardButton("alpha", "Save to library")).toBeDefined();
+		expect(ui.cardButton("alpha", "Save to Library")).toBeDefined();
 		ui.click("Saved in these results"); expect(ui.ids()).toEqual([]); ui.unmount();
 	});
 
 	it("invariant_saving_changes_library_membership_without_running_a_command", async () => {
 		const ui = mount(); await ui.settle();
-		ui.clickCard("alpha", "Save to library"); await ui.settle();
+		ui.clickCard("alpha", "Save to Library"); await ui.settle();
 		const [url, init] = ui.fetch.mock.calls.at(-1)!;
 		expect(url).toBe("/api/dashboard/registry/add"); expect(init?.method).toBe("POST");
 		expect(JSON.parse(init!.body!)).toMatchObject({ item: { id: "alpha" }, install: false, machineId: null });
-		expect(ui.cardButton("alpha", "Remove from library")).toBeDefined();
+		expect(ui.cardButton("alpha", "Remove from Library")).toBeDefined();
 		expect(ui.cardCopy("alpha")).toContain("No command was run");
 		expect(ui.cardCopy("alpha")).not.toMatch(/command succeeded|installed on/i);
 		ui.click("Saved in these results"); expect(ui.ids()).toEqual(["alpha", "middle"]); ui.unmount();
 	});
 
 	it.each([
-		{ action: "save", label: "Save to library", pending: /saving/i, installed: false },
-		{ action: "remove", label: "Remove from library", pending: /removing/i, installed: true },
-		{ action: "install", label: "Run on selected Worker", pending: /installing/i, installed: false },
+		{ action: "save", label: "Save to Library", pending: /saving/i, installed: false },
+		{ action: "remove", label: "Remove from Library", pending: /removing/i, installed: true },
+		{ action: "install", label: "Run on Selected Worker", pending: /installing/i, installed: false },
 	])("invariant_action_is_single_flight_and_locks_competing_card_actions ($action)", async ({ action, label, pending: pendingLabel, installed }) => {
 		const pending = deferred<ResponseStub>();
 		const ui = mount({ items: [item({ installed })] }); await ui.settle();
 		ui.respond(action === "remove" ? "remove" : "add", () => pending.promise);
 		const start = ui.cardButton("alpha", label).props.onClick;
-		const other = ui.cardButton("alpha", action === "install" ? "Save to library" : "Run on selected Worker").props.onClick;
+		const other = ui.cardButton("alpha", action === "install" ? "Save to Library" : "Run on Selected Worker").props.onClick;
 		start(); start(); other(); ui.render(); await ui.settle();
 		expect(ui.fetch).toHaveBeenCalledTimes(2);
 		expect(ui.cardCopy("alpha")).toMatch(pendingLabel);
 		expect(nodes(ui.card("alpha").tree).filter((node) => node.type === "button").every((node) => node.props.disabled)).toBe(true);
 		pending.resolve(response(action === "remove" ? { ok: true } : action === "install" ? { ...saved, status: "command_succeeded", installOk: true, machineId: "worker-1", installLog: "Fixture command completed. Runtime access not verified." } : saved));
 		await ui.settle();
-		expect(ui.cardButton("alpha", action === "remove" ? "Save to library" : "Remove from library").props.disabled).not.toBe(true);
-		expect(ui.cardButton("alpha", "Run on selected Worker").props.disabled).not.toBe(true); ui.unmount();
+		expect(ui.cardButton("alpha", action === "remove" ? "Save to Library" : "Remove from Library").props.disabled).not.toBe(true);
+		expect(ui.cardButton("alpha", "Run on Selected Worker").props.disabled).not.toBe(true); ui.unmount();
 	});
 
 	it.each(["http", "network", "malformed"])("invariant_a_%s_save_failure_does_not_claim_library_membership", async (failure) => {
@@ -448,8 +448,8 @@ describe("Registry library and Worker actions (actual TSX)", () => {
 			if (failure === "network") throw new Error("Fixture save response lost");
 			return failure === "http" ? response({ error: "Fixture save rejected" }, 503) : response({ ok: true });
 		});
-		ui.clickCard("alpha", "Save to library"); await ui.settle();
-		expect(ui.cardButton("alpha", "Save to library").props.disabled).not.toBe(true);
+		ui.clickCard("alpha", "Save to Library"); await ui.settle();
+		expect(ui.cardButton("alpha", "Save to Library").props.disabled).not.toBe(true);
 		expect(nodes(ui.card("alpha").tree).some((node) => node.props.role === "alert")).toBe(true);
 		ui.click("Saved in these results"); expect(ui.ids()).toEqual([]); ui.unmount();
 	});
@@ -457,12 +457,12 @@ describe("Registry library and Worker actions (actual TSX)", () => {
 	it("invariant_rejected_removal_preserves_membership_and_successful_removal_only_sends_the_item_id", async () => {
 		const ui = mount({ items: [item({ installed: true })] }); await ui.settle();
 		ui.respond("remove", async () => response({ error: "Fixture removal rejected" }, 503));
-		ui.clickCard("alpha", "Remove from library"); await ui.settle();
-		expect(ui.cardButton("alpha", "Remove from library")).toBeDefined(); expect(ui.cardCopy("alpha")).toContain("Fixture removal rejected");
-		ui.respond("remove", async () => response({ ok: true })); ui.clickCard("alpha", "Remove from library"); await ui.settle();
+		ui.clickCard("alpha", "Remove from Library"); await ui.settle();
+		expect(ui.cardButton("alpha", "Remove from Library")).toBeDefined(); expect(ui.cardCopy("alpha")).toContain("Fixture removal rejected");
+		ui.respond("remove", async () => response({ ok: true })); ui.clickCard("alpha", "Remove from Library"); await ui.settle();
 		const [url, init] = ui.fetch.mock.calls.at(-1)!;
 		expect(url).toBe("/api/dashboard/registry/remove"); expect(init?.method).toBe("DELETE"); expect(JSON.parse(init!.body!)).toEqual({ itemId: "alpha" });
-		expect(ui.cardButton("alpha", "Save to library")).toBeDefined(); ui.unmount();
+		expect(ui.cardButton("alpha", "Save to Library")).toBeDefined(); ui.unmount();
 	});
 
 	it.each([
@@ -471,24 +471,24 @@ describe("Registry library and Worker actions (actual TSX)", () => {
 		{ name: "archived", activeMachineId: "worker-1", machines: [{ id: "worker-1", name: "Fixture Worker", archived: true }] },
 	])("invariant_unavailable_target_cannot_run_a_command_even_if_its_disabled_callback_is_invoked ($name)", async (options) => {
 		const ui = mount({ ...options, items: [item()] }); await ui.settle();
-		expect(ui.cardButton("alpha", "Run on selected Worker").props.disabled).toBe(true);
-		ui.clickCard("alpha", "Run on selected Worker"); await ui.settle(); expect(ui.fetch).toHaveBeenCalledOnce();
-		expect(ui.cardButton("alpha", "Save to library").props.disabled).not.toBe(true); ui.unmount();
+		expect(ui.cardButton("alpha", "Run on Selected Worker").props.disabled).toBe(true);
+		ui.clickCard("alpha", "Run on Selected Worker"); await ui.settle(); expect(ui.fetch).toHaveBeenCalledOnce();
+		expect(ui.cardButton("alpha", "Save to Library").props.disabled).not.toBe(true); ui.unmount();
 	});
 
 	it("invariant_a_previously_selected_worker_that_disappears_is_not_a_valid_install_target", async () => {
 		const ui = mount({ items: [item()] }); await ui.settle();
-		expect(ui.cardButton("alpha", "Run on selected Worker").props.disabled).not.toBe(true);
-		ui.setProps({ machines: [] }); expect(ui.cardButton("alpha", "Run on selected Worker").props.disabled).toBe(true);
+		expect(ui.cardButton("alpha", "Run on Selected Worker").props.disabled).not.toBe(true);
+		ui.setProps({ machines: [] }); expect(ui.cardButton("alpha", "Run on Selected Worker").props.disabled).toBe(true);
 		await expect(ui.card("alpha").element.props.onAdd(item(), true)).rejects.toThrow(/Worker|target/i);
 		expect(ui.fetch).toHaveBeenCalledOnce(); ui.unmount();
 	});
 
 	it.each(["mcp", "plugin", "provider", "source"] as const)("invariant_%s_entries_never_expose_a_shell_command_action", async (kind) => {
 		const ui = mount({ items: [item({ kind })] }); await ui.settle();
-		expect(nodes(ui.card("alpha").tree).some((node) => node.type === "button" && text(node).includes("Run on selected Worker"))).toBe(false);
+		expect(nodes(ui.card("alpha").tree).some((node) => node.type === "button" && text(node).includes("Run on Selected Worker"))).toBe(false);
 		expect(ui.cardCopy("alpha")).toMatch(/setup|library entry only/i);
-		expect(ui.cardButton("alpha", "Save to library")).toBeDefined(); ui.unmount();
+		expect(ui.cardButton("alpha", "Save to Library")).toBeDefined(); ui.unmount();
 	});
 
 	it.each([
@@ -502,9 +502,9 @@ describe("Registry library and Worker actions (actual TSX)", () => {
 		ui.respond("add", async () => response({ ...saved, status, installOk, machineId: "worker-1", installLog: log }));
 		expect(nodes(ui.card("alpha").tree).some((node) => node.type === "summary" && text(node).trim() === "Review install command")).toBe(true);
 		expect(ui.cardCopy("alpha")).toContain("echo fixture-only");
-		ui.clickCard("alpha", "Run on selected Worker"); await ui.settle();
+		ui.clickCard("alpha", "Run on Selected Worker"); await ui.settle();
 		expect(JSON.parse(ui.fetch.mock.calls.at(-1)![1]!.body!)).toMatchObject({ install: true, machineId: "worker-1" });
-		expect(ui.cardButton("alpha", "Remove from library")).toBeDefined();
+		expect(ui.cardButton("alpha", "Remove from Library")).toBeDefined();
 		expect(ui.cardCopy("alpha")).toMatch(expected); expect(ui.cardCopy("alpha")).toContain(log);
 		expect(ui.cardCopy("alpha")).toContain("Fixture Worker");
 		expect(ui.cardCopy("alpha")).not.toMatch(/runtime connected|installed and verified/i); ui.unmount();

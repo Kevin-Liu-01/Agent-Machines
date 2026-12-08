@@ -11,7 +11,7 @@ export function formatBytes(bytes: number): string {
 }
 
 export function formatAge(iso: string | null): string {
-	if (!iso) return "--";
+	if (!iso) return "—";
 	const ts = Date.parse(iso);
 	if (Number.isNaN(ts)) return iso;
 	const seconds = Math.max(0, Math.round((Date.now() - ts) / 1000));
@@ -25,7 +25,7 @@ export function formatAge(iso: string | null): string {
 }
 
 export function formatDuration(ms: number | null | undefined): string {
-	if (ms == null) return "--";
+	if (ms == null) return "—";
 	if (ms < 1000) return `${ms} ms`;
 	const seconds = ms / 1000;
 	if (seconds < 60) return `${seconds.toFixed(1)} s`;

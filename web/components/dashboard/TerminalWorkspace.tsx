@@ -9,8 +9,8 @@ import { cn } from "@/lib/cn";
 type Mode = "interactive" | "oneshot";
 
 const TABS: ReadonlyArray<{ id: Mode; label: string; hint: string }> = [
-	{ id: "interactive", label: "interactive", hint: "live PTY — talk to the agent" },
-	{ id: "oneshot", label: "one-shot", hint: "fire single commands" },
+	{ id: "interactive", label: "Interactive", hint: "Live terminal session with the agent" },
+	{ id: "oneshot", label: "One-shot", hint: "Run single commands" },
 ];
 
 export function TerminalWorkspace() {

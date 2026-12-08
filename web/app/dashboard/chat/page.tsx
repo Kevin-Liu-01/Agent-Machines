@@ -13,5 +13,5 @@ export const dynamic = "force-dynamic";
 export default async function DashboardChatRedirect() {
 	const id = await resolveActiveMachineId();
 	if (id) redirect(`/dashboard/machines/${id}/console`);
-	return <MachineRequired title="Console" description="Chat, review work, and manage the tools attached to one machine." />;
+	return <MachineRequired title="Console" description="Chat, review work and manage the tools on one machine." />;
 }

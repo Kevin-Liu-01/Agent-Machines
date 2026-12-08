@@ -7,7 +7,7 @@ import {
 
 export const runtime = "edge";
 export const alt =
-	"Agent Machines routes an agent runtime, sandbox, and model path into one persistent worker";
+	"An agent, a sandbox and a model route combine into one Agent Machines Worker.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -181,7 +181,7 @@ function RoutingDiagram() {
 							letterSpacing: -0.7,
 						}}
 					>
-						Persistent worker
+						Worker
 					</div>
 					<div
 						style={{
@@ -191,7 +191,7 @@ function RoutingDiagram() {
 							marginTop: 10,
 						}}
 					>
-						Memory · tools · cron · logs
+						Memory, tools, cron and logs
 					</div>
 				</div>
 				<Mark markSize={68} />
@@ -265,7 +265,7 @@ export default function OpengraphImage() {
 						marginTop: 19,
 					}}
 				>
-					Open-source harness building blocks. Real runtimes. Your tools. Your compute.
+					Run Claude Code, Codex, Hermes or OpenClaw on your own cloud machine.
 				</div>
 			</div>
 

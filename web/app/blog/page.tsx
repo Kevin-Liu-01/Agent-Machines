@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
 	title: "Blog",
 	description:
-		"Agent Machines engineering notes about persistent agents, runtime routing, sandbox routing, usage tracking, loadouts, and fleet operations.",
+		"The Agent Machines blog will cover agent runtimes, providers and running many agents. No posts are published yet.",
 	path: "/blog",
 	keywords: ["agent engineering", "persistent agents", "AI infrastructure blog"],
 });
@@ -13,16 +13,5 @@ export const metadata = buildPageMetadata({
 export default function BlogPage() {
 	const page = resourcePageBySlug("blog");
 	if (!page) throw new Error("Missing blog resource page data");
-	return (
-		<ResourcePageContent
-			page={page}
-			terminalLines={[
-				"post: persistent workers",
-				"post: provider lane matrix",
-				"post: logs and usage tracking",
-				"post: research agent loadouts",
-				"status: publishing backlog",
-			]}
-		/>
-	);
+	return <ResourcePageContent page={page} />;
 }

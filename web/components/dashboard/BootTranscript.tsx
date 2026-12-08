@@ -78,7 +78,6 @@ export function BootTranscript({
 			source: "controlplane",
 			level: "info",
 			message: "transcript started",
-			hint: machineId ? "SSE bootstrap stream" : "polling controlplane every 3.5s",
 		});
 	}
 
@@ -103,7 +102,7 @@ export function BootTranscript({
 				const r = await fetch(url, { cache: "no-store" });
 				if (!r.ok) {
 					if (r.status === 404 || r.status === 401) return; // not provisioned yet
-					throw new Error(`machine HTTP ${r.status}`);
+					throw new Error(`Could not read the machine status. The server returned HTTP ${r.status}.`);
 				}
 				const m = (await r.json()) as MachineSummary;
 				if (stopped) return;
@@ -164,7 +163,7 @@ export function BootTranscript({
 				setError(null);
 			} catch (err) {
 				if (!stopped) {
-					setError(err instanceof Error ? err.message : "poll failed");
+					setError(err instanceof Error ? err.message : "Could not read the machine status.");
 				}
 			}
 		}
@@ -236,7 +235,7 @@ export function BootTranscript({
 		});
 
 		source.onerror = () => {
-			setError("bootstrap stream disconnected — falling back to log poll");
+			setError("The setup stream disconnected. Showing polled logs instead.");
 		};
 
 		return () => {
@@ -303,24 +302,24 @@ export function BootTranscript({
 		<section className="border border-[var(--ret-border)] bg-[var(--ret-bg)]">
 			<header className="flex items-center justify-between gap-2 border-b border-[var(--ret-border)] px-3 py-2">
 				<div className="flex items-center gap-2">
-					<ReticleLabel>BOOT TRANSCRIPT</ReticleLabel>
+					<ReticleLabel>Setup log</ReticleLabel>
 					{active ? (
 						<span className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
 							<BrailleSpinner className="text-[var(--ret-purple)]" />
-							live
+							Live
 						</span>
 					) : (
-						<ReticleBadge variant="success">paused</ReticleBadge>
+						<ReticleBadge variant="success">Stopped</ReticleBadge>
 					)}
 				</div>
 				<div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
 					{counts.error > 0 ? (
-						<span className="text-[var(--ret-red)]">! {counts.error} error</span>
+						<span className="text-[var(--ret-red)]">! {counts.error} {counts.error === 1 ? "error" : "errors"}</span>
 					) : null}
 					{counts.warn > 0 ? (
-						<span className="text-[var(--ret-amber)]">{counts.warn} warn</span>
+						<span className="text-[var(--ret-amber)]">{counts.warn} {counts.warn === 1 ? "warning" : "warnings"}</span>
 					) : null}
-					<span>{entries.length} lines</span>
+					<span>{entries.length} {entries.length === 1 ? "line" : "lines"}</span>
 				</div>
 			</header>
 			<div
@@ -330,7 +329,7 @@ export function BootTranscript({
 			>
 				{entries.length === 0 ? (
 					<p className="py-3 text-center text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-						waiting for first event
+						Waiting for the first event
 					</p>
 				) : (
 					<ul className="flex flex-col gap-0.5">
@@ -386,7 +385,7 @@ function TranscriptRow({ entry }: { entry: Entry }) {
 				{entry.message}
 				{entry.hint ? (
 					<span className="ml-1.5 text-[10px] text-[var(--ret-text-muted)]">
-						-- {entry.hint}
+						· {entry.hint}
 					</span>
 				) : null}
 			</p>

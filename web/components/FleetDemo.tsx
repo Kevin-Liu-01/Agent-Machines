@@ -3,9 +3,8 @@
 import { AGENTS } from "@/lib/agents";
 import { agentMetaForKind, fleetHue, fleetTools } from "@/lib/fleet/agent-styling";
 import { FleetStreamCard } from "@/components/fleet/FleetStreamCard";
-import { Layers } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
-import { LANDING_BODY, LANDING_EYEBROW, LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, LANDING_TITLE } from "@/lib/marketing/layout";
+import { LANDING_BODY, LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, LANDING_TITLE } from "@/lib/marketing/layout";
 import type { FleetStreamCardModel } from "@/lib/fleet/view-model";
 import type { AgentKind } from "@/lib/user-config/schema";
 import { DEFAULT_MODEL } from "@/lib/user-config/schema";
@@ -116,11 +115,10 @@ export function FleetDemo() {
 		<section aria-labelledby="fleet-demo-title" className={cn(LANDING_INSET, LANDING_SECTION_SPACE, "space-y-8")}>
 			<header className={cn(LANDING_SPLIT, "items-end")}>
 				<div>
-					<p className={cn(LANDING_EYEBROW)}><Layers className={cn("h-4 w-4")} aria-hidden="true" />Sample fleet</p>
-					<h2 id="fleet-demo-title" className={cn(LANDING_TITLE)}>A workspace for each specialist.</h2>
+					<h2 id="fleet-demo-title" className={cn(LANDING_TITLE)}>Each agent runs on its own machine.</h2>
 				</div>
 				<p className={cn(LANDING_BODY, "max-w-xl")}>
-					Illustrative activity and uptime, not live Workers or provider benchmarks. Open a card for the runtime’s documentation.
+					These cards show sample output and uptime. Open one to read that runtime’s documentation.
 				</p>
 			</header>
 			<div className={cn("grid w-full grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4 [&>a]:min-w-0 [&>a]:focus-visible:outline-2 [&>a]:focus-visible:outline-offset-4 [&>a]:focus-visible:outline-[var(--ret-purple)]")}>

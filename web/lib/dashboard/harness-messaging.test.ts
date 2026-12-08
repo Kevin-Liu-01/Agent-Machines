@@ -78,10 +78,10 @@ describe("inspectable agent setup messaging", () => {
 	it("makes a template an editable configuration and a saved setup distinct from compute", () => {
 		const presets = listPresets();
 		const html = renderToStaticMarkup(React.createElement(WorkersLibrary, { presets, initialPresetId: presets[0].id }));
-		expect(html).toContain("Templates supply instructions and selected tools, not finished work");
+		expect(html).toContain("A template supplies starting instructions and selected tools");
 		expect(html).toContain("Your saved setups");
 		expect(html).toContain("Save an agent setup");
-		expect(html).toContain("Save setup");
+		expect(html).toContain("Save Setup");
 		expect(html).not.toMatch(/durable specialist|tested role|Take a Worker off the shelf/);
 	});
 
@@ -96,7 +96,7 @@ describe("inspectable agent setup messaging", () => {
 		const fixture = launchFixture(true);
 		let tree = fixture.render();
 		expect(content(tree)).toContain("Your providers bill you directly");
-		expect(fixture.button(tree, "Launch workspace").props.disabled).toBe(true);
+		expect(fixture.button(tree, "Launch Workspace").props.disabled).toBe(true);
 		expect(fixture.button(tree, "E2B Sandbox").props.disabled).toBe(true);
 		fixture.button(tree, "Claude Code").props.onClick();
 		tree = fixture.render();
@@ -105,8 +105,8 @@ describe("inspectable agent setup messaging", () => {
 		fixture.button(tree, "E2B Sandbox").props.onClick();
 		expect(fixture.request).not.toHaveBeenCalled();
 		tree = fixture.render();
-		expect(fixture.button(tree, "Launch workspace").props.disabled).toBe(false);
-		fixture.button(tree, "Launch workspace").props.onClick();
+		expect(fixture.button(tree, "Launch Workspace").props.disabled).toBe(false);
+		fixture.button(tree, "Launch Workspace").props.onClick();
 		await vi.waitFor(() => expect(fixture.push).toHaveBeenCalledWith("/dashboard/workers/fixture-worker?launch=fixture-operation"));
 		expect(fixture.request).toHaveBeenCalledOnce();
 		expect(fixture.request).toHaveBeenCalledWith("/api/dashboard/control-plane/workers", expect.objectContaining({
@@ -122,6 +122,6 @@ describe("inspectable agent setup messaging", () => {
 		const tree = fixture.render();
 		expect(content(tree)).toContain(`Add ${PROVIDER_LABEL.e2b} credentials in Settings`);
 		expect(fixture.request).not.toHaveBeenCalled();
-		expect(fixture.button(tree, "Launch workspace").props.disabled).toBe(true);
+		expect(fixture.button(tree, "Launch Workspace").props.disabled).toBe(true);
 	});
 });

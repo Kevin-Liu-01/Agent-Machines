@@ -24,6 +24,6 @@ export function BenchmarkComparisonBars({ comparison }: { comparison: MetricComp
 				</div>;
 			})}
 		</div>
-		<p className={cn("mt-6 border-t border-[var(--ret-border)]/30 pt-4 text-xs leading-5 text-[var(--ret-text-muted)]")}>Reference figures are published claims, not results from this run. Missing values do not mean zero.</p>
+		<p className={cn("mt-6 border-t border-[var(--ret-border)]/30 pt-4 text-xs leading-5 text-[var(--ret-text-muted)]")}>Reference figures come from each provider's published claims. A blank value means no figure was published.</p>
 	</figure>;
 }

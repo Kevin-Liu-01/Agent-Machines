@@ -32,15 +32,15 @@ type Draft = {
 const EMPTY_DRAFT: Draft = { name: "", schedule: "0 9 * * *", prompt: "" };
 
 const SCHEDULE_PRESETS = [
-	{ label: "every 15m", value: "*/15 * * * *" },
-	{ label: "hourly", value: "0 * * * *" },
-	{ label: "daily 09:00", value: "0 9 * * *" },
-	{ label: "weekly Mon", value: "0 9 * * mon" },
+	{ label: "Every 15m", value: "*/15 * * * *" },
+	{ label: "Hourly", value: "0 * * * *" },
+	{ label: "Daily 09:00", value: "0 9 * * *" },
+	{ label: "Weekly Mon", value: "0 9 * * mon" },
 ];
 
 async function requireCronMutation(response: Response): Promise<void> {
 	const body = await response.json().catch(() => ({}));
-	if (!response.ok || !body.ok) throw new Error(body.message ?? body.error ?? `Cron update failed (HTTP ${response.status}).`);
+	if (!response.ok || !body.ok) throw new Error(body.message ?? body.error ?? `Could not update the schedule. The server returned HTTP ${response.status}.`);
 }
 
 export function CronManager({ machineId, machineOk: _machineOk }: Props) {
@@ -58,7 +58,7 @@ export function CronManager({ machineId, machineOk: _machineOk }: Props) {
 		try {
 			const r = await fetch("/api/dashboard/crons", { cache: "no-store" });
 			const body = (await r.json()) as { ok?: boolean; crons?: CronEntry[]; error?: string };
-			if (!r.ok || !body.ok) throw new Error(body.error ?? `HTTP ${r.status}`);
+			if (!r.ok || !body.ok) throw new Error(body.error ?? `Could not load schedules. The server returned HTTP ${r.status}.`);
 			setCrons(body.crons ?? []);
 		} catch (err) {
 			setError(err instanceof Error ? err.message : "load_failed");
@@ -112,7 +112,7 @@ export function CronManager({ machineId, machineOk: _machineOk }: Props) {
 			setEditing(null);
 			await load();
 		} catch (failure) {
-			setError(failure instanceof Error ? failure.message : "Cron update failed.");
+			setError(failure instanceof Error ? failure.message : "Could not update the schedule. Try again.");
 		} finally {
 			setBusyId(null);
 		}
@@ -128,14 +128,14 @@ export function CronManager({ machineId, machineOk: _machineOk }: Props) {
 			}));
 			await load();
 		} catch (failure) {
-			setError(failure instanceof Error ? failure.message : "Cron update failed.");
+			setError(failure instanceof Error ? failure.message : "Could not update the schedule. Try again.");
 		} finally {
 			setBusyId(null);
 		}
 	};
 
 	const remove = async (cron: CronEntry) => {
-		if (!window.confirm(`Delete cron "${cron.name}"?`)) return;
+		if (!window.confirm(`Delete the schedule "${cron.name}"?`)) return;
 		setBusyId(cron.id);
 		try {
 			await requireCronMutation(await fetch(`/api/dashboard/crons/${encodeURIComponent(cron.id)}`, {
@@ -143,14 +143,14 @@ export function CronManager({ machineId, machineOk: _machineOk }: Props) {
 			}));
 			await load();
 		} catch (failure) {
-			setError(failure instanceof Error ? failure.message : "Cron deletion failed.");
+			setError(failure instanceof Error ? failure.message : "Could not delete the schedule. Try again.");
 		} finally {
 			setBusyId(null);
 		}
 	};
 
 	const runNow = async (cron: CronEntry) => {
-		if (!window.confirm(`Run "${cron.name}" now? This executes its prompt on the selected machine and may incur provider and model charges.`)) return;
+		if (!window.confirm(`Run "${cron.name}" now? Its prompt runs on the selected machine and can incur provider and model charges.`)) return;
 		setBusyId(cron.id);
 		setRunOut(null);
 		try {
@@ -172,7 +172,7 @@ export function CronManager({ machineId, machineOk: _machineOk }: Props) {
 					body.summary ||
 					body.message ||
 					body.error ||
-					"(no output)",
+					"No output.",
 			});
 			await load();
 		} catch (err) {
@@ -185,7 +185,7 @@ export function CronManager({ machineId, machineOk: _machineOk }: Props) {
 	if (loading) {
 		return (
 			<div className="p-3">
-				<BrailleSpinner name="orbit" label="loading crons" className="text-sm text-[var(--ret-text-muted)]" />
+				<BrailleSpinner name="orbit" label="Loading schedules…" className="text-sm text-[var(--ret-text-muted)]" />
 			</div>
 		);
 	}
@@ -202,7 +202,7 @@ export function CronManager({ machineId, machineOk: _machineOk }: Props) {
 					onClick={startCreate}
 					disabled={!machineId || editing === "new" || Boolean(busyId)}
 				>
-					<Plus className="size-4" aria-hidden="true" /> New schedule
+					<Plus className="size-4" aria-hidden="true" /> New Schedule
 				</ReticleButton>
 			</div>
 
@@ -210,7 +210,7 @@ export function CronManager({ machineId, machineOk: _machineOk }: Props) {
 				<div className="border-b border-[var(--ret-border)] px-3 py-2">
 					<p className="text-sm text-[var(--ret-red)]">{error}</p>
 					<button type="button" onClick={() => void load()} className="mt-1 text-sm text-[var(--ret-accent)] underline">
-						retry
+						Reload Schedules
 					</button>
 				</div>
 			) : null}
@@ -230,7 +230,7 @@ export function CronManager({ machineId, machineOk: _machineOk }: Props) {
 				<div className="p-3">
 					<p className="text-sm text-[var(--ret-text-muted)]">No schedules for this machine.</p>
 					<p className="mt-1 text-sm leading-relaxed text-[var(--ret-text-dim)]">
-						Create a recurring prompt. Saving enables scheduled execution and may incur provider and model charges. All schedules use UTC; the machine must be available to run.
+						Create a recurring prompt. Saved schedules run automatically and can incur provider and model charges. Times use UTC, and the machine must be available to run.
 					</p>
 				</div>
 			) : null}
@@ -294,7 +294,7 @@ function CronForm({
 					id="schedule-name"
 					maxLength={120}
 					className={inputCls}
-					placeholder="name (e.g. nightly-digest)"
+					placeholder="nightly-digest"
 					value={draft.name}
 					onChange={(e) => setDraft({ ...draft, name: e.target.value })}
 				/>
@@ -304,7 +304,7 @@ function CronForm({
 						id="schedule-expression"
 						aria-invalid={!scheduleValid}
 						className={cn(inputCls, !scheduleValid && draft.schedule ? "border-[var(--ret-red)]/60" : "")}
-						placeholder="schedule (cron or 'every 30m')"
+						placeholder="Cron expression or every 30m"
 						value={draft.schedule}
 						onChange={(e) => setDraft({ ...draft, schedule: e.target.value })}
 					/>
@@ -321,7 +321,7 @@ function CronForm({
 						))}
 					</div>
 					<p className="mt-1 text-xs text-[var(--ret-text-dim)]">
-						{scheduleValid ? describeSchedule(draft.schedule) : "invalid schedule"} · UTC
+						{scheduleValid ? describeSchedule(draft.schedule) : "Invalid schedule"}
 					</p>
 				</div>
 				<label className="text-sm font-medium" htmlFor="schedule-prompt">Agent prompt</label>
@@ -329,17 +329,17 @@ function CronForm({
 					id="schedule-prompt"
 					maxLength={100000}
 					className={cn(inputCls, "min-h-[120px] resize-y leading-relaxed")}
-					placeholder="prompt to run on the agent…"
+					placeholder="Prompt to run on the agent…"
 					value={draft.prompt}
 					onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
 				/>
 				<p id="schedule-execution-notice" className={cn("mt-2 text-sm leading-6 text-[var(--ret-text-dim)]")}>
 					{creating ? "Saving enables automatic execution on this machine. " : "Enabled schedules run automatically on this machine. "}
-					Scheduled runs may incur provider and model charges. Times use UTC; the machine must be available to run.
+					Scheduled runs can incur provider and model charges. Times use UTC, and the machine must be available to run.
 				</p>
 				<div className="flex items-center gap-2">
 					<ReticleButton variant="primary" size="sm" onClick={onSave} disabled={!canSave} aria-describedby="schedule-execution-notice">
-						{saving ? "Saving…" : "Save schedule"}
+						{saving ? "Saving…" : "Save Schedule"}
 					</ReticleButton>
 					<button
 						type="button"
@@ -347,7 +347,7 @@ function CronForm({
 						disabled={saving}
 						className="text-sm text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]"
 					>
-						cancel
+						Cancel
 					</button>
 				</div>
 			</div>
@@ -403,7 +403,7 @@ function CronRow({
 				</div>
 				{!cron.enabled ? (
 					<span className="shrink-0 text-xs text-[var(--ret-text-muted)]">
-						paused
+						Paused
 					</span>
 				) : null}
 				<span
@@ -419,10 +419,10 @@ function CronRow({
 				<div className="border-t border-[var(--ret-border)]/20 px-3 py-2">
 					<p className="text-sm leading-relaxed text-[var(--ret-text-dim)]">{cron.prompt}</p>
 					<div className="mt-2 flex flex-wrap items-center gap-1.5">
-						<RowAction label={busy ? "…" : "run now"} onClick={onRun} disabled={busy || !cron.enabled} accent />
-						<RowAction label={cron.enabled ? "pause" : "resume"} onClick={onToggle} disabled={busy} />
-						<RowAction label="edit" onClick={onEdit} disabled={busy} />
-						<RowAction label="delete" onClick={onDelete} disabled={busy} danger />
+						<RowAction label={busy ? "…" : "Run Now"} onClick={onRun} disabled={busy || !cron.enabled} accent />
+						<RowAction label={cron.enabled ? "Pause" : "Resume"} onClick={onToggle} disabled={busy} />
+						<RowAction label="Edit" onClick={onEdit} disabled={busy} />
+						<RowAction label="Delete" onClick={onDelete} disabled={busy} danger />
 					</div>
 					{runOutput ? (
 						<pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap border border-[var(--ret-border)] bg-[var(--ret-bg)] p-2 text-xs leading-relaxed text-[var(--ret-text-dim)]">
@@ -469,7 +469,7 @@ function RowAction({
 
 function timeAgo(iso: string): string {
 	const then = new Date(iso).getTime();
-	if (Number.isNaN(then)) return "--";
+	if (Number.isNaN(then)) return "—";
 	const s = Math.max(0, Math.floor((Date.now() - then) / 1000));
 	if (s < 60) return `${s}s ago`;
 	const m = Math.floor(s / 60);

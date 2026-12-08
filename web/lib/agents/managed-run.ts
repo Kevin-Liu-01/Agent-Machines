@@ -41,11 +41,11 @@ export async function prepareManagedRun(request: Request, userId: string) {
 	const provider = getProvider(machine.providerKind, config.providers);
 	const state = await provider.state(machine.id);
 	if (state.state !== "ready") {
-		throw new AgentRunRequestError("runtime_not_ready", "Wake or finish bootstrapping this Worker from its overview before submitting a run.", 409);
+		throw new AgentRunRequestError("runtime_not_ready", "This Worker is not ready. Wake it or finish setup from its overview, then try again.", 409);
 	}
 	assertRuntimeCapacity(machine.agentKind, state.spec?.memoryMib);
 	if (machine.bootstrapState.phase !== "succeeded" || !(await agentArtifactsPresent(machine, provider))) {
-		throw new AgentRunRequestError("runtime_not_ready", "Wake or finish bootstrapping this Worker from its overview before submitting a run.", 409);
+		throw new AgentRunRequestError("runtime_not_ready", "This Worker is not ready. Wake it or finish setup from its overview, then try again.", 409);
 	}
 	const sessionPackageIds = Array.isArray(body.sessionPackageIds) ? [...new Set(body.sessionPackageIds.filter((id): id is string => typeof id === "string" && id.length > 0))].slice(0, 100) : [];
 	const last = messages.at(-1)!;
@@ -68,7 +68,7 @@ export async function prepareManagedRun(request: Request, userId: string) {
 			while (operation.status === "queued" || operation.status === "running") {
 				if (Date.now() >= deadline - 30_000) break;
 				const outcome = await managed.controlPlane.reconcileNext(managed.accepted.worker.id);
-				if (outcome?.operation.status === "failed" && outcome.operation.payload?.type === "reconcile") throw new Error(outcome.operation.error ?? "Worker preparation failed.");
+				if (outcome?.operation.status === "failed" && outcome.operation.payload?.type === "reconcile") throw new Error(outcome.operation.error ?? "Could not prepare the Worker.");
 				operation = outcome?.operation.id === operation.id ? outcome.operation : (await managed.controlPlane.store.getOperation(operation.id)) ?? operation;
 				await onOperation?.(operation);
 				if (operation.status !== "queued" && operation.status !== "running") break;
@@ -81,7 +81,7 @@ export async function prepareManagedRun(request: Request, userId: string) {
 			const result = (operation.result ?? {}) as ManagedRunResult;
 			if (result.exitCode !== 0) throw new Error(`Agent run exited with ${result.exitCode ?? "an unknown status"}.`);
 			const failure = result.events?.find((event) => event.type === "error" || (event.type === "result" && event.isError));
-			if (failure) throw new Error(failure.type === "error" ? failure.message : failure.type === "result" ? failure.text || "Agent reported failure." : "Agent reported failure.");
+			if (failure) throw new Error(failure.type === "error" ? failure.message : failure.type === "result" ? failure.text || "The agent reported a failure." : "The agent reported a failure.");
 			return { operation, result, machineId: machine.id, agent: managed.accepted.worker.spec.runtime, model: managed.accepted.worker.spec.model };
 		},
 	};

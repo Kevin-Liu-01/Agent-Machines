@@ -102,7 +102,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 			});
 			if (!response.ok) {
 				setChats([]);
-				setMachineState({ ok: false, reason: "fetch_error", message: `HTTP ${response.status}` });
+				setMachineState({ ok: false, reason: "fetch_error", message: `Could not load chats. The server returned HTTP ${response.status}.` });
 				return null;
 			}
 			const body = (await response.json()) as ChatsListResponse;
@@ -119,7 +119,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 			}
 			return body;
 		} catch (err) {
-			const msg = err instanceof Error ? err.message : "fetch failed";
+			const msg = err instanceof Error ? err.message : "Could not load chats. Try again.";
 			setMachineState({ ok: false, reason: "network", message: msg });
 			return null;
 		}
@@ -166,7 +166,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 			titleRef.current = body.chat.title;
 			createdAtRef.current = body.chat.createdAt;
 		} catch (err) {
-			setLoadError(err instanceof Error ? err.message : "load failed");
+			setLoadError(err instanceof Error ? err.message : "Could not open this chat. Try again.");
 		}
 	}, [activeChatStorageKey, activeMachineId]);
 
@@ -181,7 +181,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 
 	const deleteChat = useCallback(
 		async (chatId: string) => {
-			if (!window.confirm("Delete this chat history?")) return;
+			if (!window.confirm("Delete this chat and its messages?")) return;
 			try {
 				const params = activeMachineId
 					? `?machineId=${encodeURIComponent(activeMachineId)}`
@@ -193,7 +193,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 					const body = (await response.json().catch(() => ({}))) as {
 						message?: string;
 					};
-					setLoadError(body.message ?? `delete failed: HTTP ${response.status}`);
+					setLoadError(body.message ?? `Could not delete the chat. The server returned HTTP ${response.status}.`);
 					return;
 				}
 				if (chatId === activeChatId) {
@@ -203,7 +203,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 				}
 				await refreshList();
 			} catch (err) {
-				setLoadError(err instanceof Error ? err.message : "delete failed");
+				setLoadError(err instanceof Error ? err.message : "Could not delete the chat. Try again.");
 			}
 		},
 		[activeChatId, activeChatStorageKey, activeMachineId, refreshList],
@@ -270,14 +270,14 @@ export function ChatShell({ activeMachineId, model }: Props) {
 				error?: string;
 			};
 			if (!response.ok) {
-				throw new Error(body.message ?? body.error ?? `HTTP ${response.status}`);
+				throw new Error(body.message ?? body.error ?? `Gateway setup failed with HTTP ${response.status}.`);
 			}
-			setBootstrapState({ phase: "ok", message: "agent gateway bootstrapped" });
+			setBootstrapState({ phase: "ok", message: "Gateway setup finished." });
 			await refreshList();
 		} catch (err) {
 			setBootstrapState({
 				phase: "error",
-				message: err instanceof Error ? err.message : "bootstrap failed",
+				message: err instanceof Error ? err.message : "Gateway setup failed. Try again.",
 			});
 		}
 	}, [activeMachineId, refreshList]);
@@ -295,7 +295,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 						onClick={newChat}
 						disabled={!machineState.ok}
 					>
-						New
+						New Chat
 					</ReticleButton>
 				</div>
 				<MachineStateBanner
@@ -315,7 +315,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 						<li className="space-y-2 bg-[var(--ret-bg)] p-2.5">
 							<BrailleSpinner
 								name="orbit"
-								label="loading chats"
+								label="Loading chats"
 								className="text-[10px] text-[var(--ret-text-muted)]"
 							/>
 							{[0, 1, 2].map((i) => (
@@ -328,7 +328,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 					) : null}
 					{machineState.ok && chats.length === 0 ? (
 					<li className="bg-[var(--ret-bg)] p-3 text-[11px] text-[var(--ret-text-muted)]">
-						no past chats
+						No saved chats yet.
 					</li>
 					) : null}
 					{chats.map((chat) => {
@@ -359,7 +359,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 									{chat.title}
 								</p>
 									<p className="font-mono text-[10px] text-[var(--ret-text-muted)]">
-										{chat.messageCount} msg . {timeAgo(chat.updatedAt)}
+										{chat.messageCount} {chat.messageCount === 1 ? "message" : "messages"} · {timeAgo(chat.updatedAt)}
 									</p>
 								</button>
 								<div className="flex items-center justify-end opacity-0 transition-opacity group-hover:opacity-100">
@@ -368,7 +368,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 										onClick={() => void deleteChat(chat.id)}
 										className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)] hover:text-[var(--ret-red)]"
 									>
-										delete
+										Delete
 									</button>
 								</div>
 							</li>
@@ -379,8 +379,6 @@ export function ChatShell({ activeMachineId, model }: Props) {
 
 			<section className="bg-[var(--ret-bg)] p-5">
 				<div className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-					<span>chat</span>
-					<span>.</span>
 					<span className="text-[var(--ret-text-dim)]">
 						{titleRef.current}
 					</span>
@@ -396,11 +394,11 @@ export function ChatShell({ activeMachineId, model }: Props) {
 							className="text-[10px]"
 						>
 							{activeMachineId.slice(0, 14)}
-							{isTransient ? " · waking" : ""}
+							{isTransient ? " · starting" : ""}
 						</ReticleBadge>
 					) : (
 						<ReticleBadge variant="warning" className="text-[10px]">
-							no active machine
+							No active machine
 						</ReticleBadge>
 					)}
 				</div>
@@ -422,9 +420,9 @@ export function ChatShell({ activeMachineId, model }: Props) {
 					machineId={activeMachineId}
 					disabledReason={
 						!activeMachineId
-							? "No active machine. Pick or provision one in /dashboard/machines."
+							? "No active machine. Choose or create one in Workspaces."
 							: !machineState.ok
-								? machineState.message ?? "Storage unavailable."
+								? machineState.message ?? "Could not reach chat storage. Try again."
 								: undefined
 					}
 				/>
@@ -452,11 +450,11 @@ function BootstrapAgentPanel({
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div>
 					<p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
-						agent gateway
+						Agent gateway
 					</p>
 					<p className="mt-1 text-[12px] leading-relaxed text-[var(--ret-text-dim)]">
-						If chat is offline, bootstrap the installed Hermes/OpenClaw gateway
-						and save its URL/key back to this machine record.
+						If chat is offline, set up the installed Hermes or OpenClaw gateway
+						again. Setup saves its URL and key to this machine.
 					</p>
 				{state.phase === "error" ? (
 					<p className="mt-1 text-[10px] text-[var(--ret-red)]">
@@ -475,7 +473,7 @@ function BootstrapAgentPanel({
 					onClick={onBootstrap}
 					disabled={state.phase === "running"}
 				>
-					{state.phase === "running" ? "Bootstrapping..." : "Bootstrap agent"}
+					{state.phase === "running" ? "Setting Up…" : "Set Up Gateway"}
 				</ReticleButton>
 			</div>
 		</ReticleFrame>
@@ -503,8 +501,8 @@ function MachineStateBanner({
 					<div>
 					<p className="text-[10px] text-[var(--ret-amber)]">
 						{phase === "sleeping"
-							? "Machine paused. Wake it to read its saved chats."
-							: "Machine starting… chats will be available when it is ready."}
+							? "The machine is paused. Wake it to read its saved chats."
+							: "The machine is starting. Chat opens when it is ready."}
 					</p>
 					<p className="mt-1 text-[10px] text-[var(--ret-text-muted)]">
 						{state.message ?? "Viewing this page does not start compute."}
@@ -533,7 +531,7 @@ function MachineStateBanner({
 				href="/dashboard/setup"
 				className="mt-1 inline-block text-[10px] text-[var(--ret-purple)] underline"
 			>
-				Provision one →
+				Create a machine
 			</a>
 		</ReticleFrame>
 		);
@@ -541,7 +539,7 @@ function MachineStateBanner({
 	return (
 		<ReticleFrame className="mb-3 border-[var(--ret-red)]/40 bg-[var(--ret-red)]/5 p-3">
 		<p className="text-[10px] text-[var(--ret-red)]">
-			{state.message ?? "Storage unavailable."}
+			{state.message ?? "Could not reach chat storage. Try again."}
 		</p>
 	</ReticleFrame>
 	);
@@ -549,7 +547,7 @@ function MachineStateBanner({
 
 function timeAgo(iso: string): string {
 	const then = new Date(iso).getTime();
-	if (Number.isNaN(then)) return "--";
+	if (Number.isNaN(then)) return "—";
 	const seconds = Math.max(0, Math.floor((Date.now() - then) / 1000));
 	if (seconds < 60) return `${seconds}s ago`;
 	const minutes = Math.floor(seconds / 60);

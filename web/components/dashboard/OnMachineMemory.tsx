@@ -18,7 +18,7 @@ type State =
 
 const ROWS: ReadonlyArray<{ key: keyof Docs; label: string }> = [
 	{ key: "soul", label: "Persona" },
-	{ key: "agentDocs", label: "Rules & docs" },
+	{ key: "agentDocs", label: "Rules and docs" },
 	{ key: "memory", label: "Memory" },
 	{ key: "user", label: "Operator" },
 ];
@@ -62,7 +62,7 @@ export function OnMachineMemory({
 			}
 			const body = (await r.json()) as { ok?: boolean; docs?: Docs; error?: string };
 			if (controller.signal.aborted) return;
-			if (!r.ok || !body.ok || !body.docs || ROWS.some(row => typeof body.docs?.[row.key] !== "string")) throw new Error(body.error ?? "Could not read this machine's memory. Please try again.");
+			if (!r.ok || !body.ok || !body.docs || ROWS.some(row => typeof body.docs?.[row.key] !== "string")) throw new Error(body.error ?? "Could not read this machine's memory. Try again.");
 			setState({ phase: "ready", docs: body.docs });
 		} catch (err) {
 			if (!controller.signal.aborted) setState({ phase: "error", message: err instanceof Error ? err.message : "Could not read this machine's memory." });
@@ -89,13 +89,13 @@ export function OnMachineMemory({
 					disabled={current.phase === "loading"}
 					className="inline-flex min-h-11 items-center gap-2 rounded px-2 text-sm text-[var(--ret-text-muted)] hover:text-[var(--ret-accent)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)] disabled:opacity-50"
 				>
-					<RefreshCcw size={16} aria-hidden="true" />{current.phase === "loading" ? "Reading…" : current.phase === "error" ? "Retry comparison" : "Refresh comparison"}
+					<RefreshCcw size={16} aria-hidden="true" />{current.phase === "loading" ? "Reading…" : current.phase === "error" ? "Retry Comparison" : "Refresh Comparison"}
 				</button>
 			</div>
 			{current.phase === "loading" || current.phase === "idle" ? (
 				<div role="status" className="space-y-3"><p className="text-sm text-[var(--ret-text-muted)]">Reading this machine's memory…</p><div aria-hidden="true" className="space-y-2"><Skeleton className="h-4 w-3/4" /><Skeleton className="h-4 w-1/2" /></div></div>
 			) : current.phase === "offline" ? (
-				<p className="text-sm text-[var(--ret-text-muted)]">Machine is asleep. <Link href={`/dashboard/machines/${encodeURIComponent(machineId)}`} className="inline-flex min-h-11 items-center underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Manage this machine</Link> to wake it and compare.</p>
+				<p className="text-sm text-[var(--ret-text-muted)]">The machine is asleep. Wake it from the <Link href={`/dashboard/machines/${encodeURIComponent(machineId)}`} className="inline-flex min-h-11 items-center underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">machine page</Link> to compare.</p>
 			) : current.phase === "error" ? (
 				<p role="alert" className="text-sm text-[var(--ret-red)]">{current.message}</p>
 			) : current.phase === "ready" ? (
@@ -124,7 +124,7 @@ export function OnMachineMemory({
 													: "text-[var(--ret-text-muted)]",
 										)}
 									>
-										{status === "synced" ? "in sync" : status === "differs" ? "differs" : "not installed"}
+										{status === "synced" ? "In sync" : status === "differs" ? "Differs" : "Not installed"}
 									</span>
 								</div>
 							</div>

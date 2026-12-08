@@ -17,13 +17,12 @@ export default function MachinesPage() {
 	return (
 		<div className="flex flex-col">
 			<PageHeader
-				kicker="Workspaces"
 				title="Workspaces"
-				description="Find a workspace, open its terminal, or manage its runtime and compute."
+				description="Find a workspace, open its terminal or manage its runtime and compute."
 				right={
 					<>
 						<ReticleButton as="a" href="/dashboard/agents" variant="ghost" size="sm">
-							Saved setups
+							Saved Setups
 						</ReticleButton>
 					</>
 				}

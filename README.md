@@ -2,17 +2,16 @@
 
 > Open-source building blocks for agent harnesses.
 
-Choose a runtime. Connect tools, state, and compute. Start from a working
-implementation you can inspect, edit, and extend.
+Agent Machines runs **Claude Code, Codex, Hermes or OpenClaw** on a cloud
+machine from Daytona, E2B, Sprites or Vercel Sandbox. It installs the agent,
+connects your model key and opens the agent's own CLI in your browser. One
+dashboard manages every agent with its files, logs, schedules and usage.
 
-Agent runtimes are powerful; assembling the surrounding system is still hard.
-Agent Machines brings together **Claude Code, Codex, Hermes, and OpenClaw**,
-sandbox adapters, bootstrap recipes, a real browser terminal, configuration,
-skills, and a dashboard for operating multiple agents.
+The source is MIT licensed. Start from a working setup and change any part of
+it, from the provider adapters to the browser terminal.
 
-Think **shadcn for agent harnesses**: useful source you can adopt and make your
-own. This is an analogy for the source-first approach, not a claim of a shadcn
-registry, a component-install CLI, or a public marketplace.
+The design borrows the shadcn idea of source that you adopt and own. There is
+no shadcn registry, component install CLI or public marketplace.
 
 [Explore the building blocks](https://agent-machines.dev/components) ·
 [Open Agent Machines](https://agent-machines.dev) ·
@@ -31,10 +30,10 @@ registry, a component-install CLI, or a public marketplace.
 | Lifecycle and multiple-agent dashboard | Manage configured workspaces, launch operations, schedules, files, logs, and results | [Lifecycle kernel](src/control-plane), [dashboard](web/app/dashboard) |
 | SDK and CLI | Use the hosted app from code or talk directly to your sandbox providers | [Public exports](src/index.ts), [CLI](src/cli.ts) |
 
-The bundled catalog contains **161 skills and 39 MCP servers**. Catalog entries
-and selected abilities are not proof of installation, credentials, or successful
-runtime use. The dashboard separates discovery, installation attempts, and
-verification; some integrations need manual setup.
+The bundled catalog contains **161 skills and 39 MCP servers**. An entry is not
+installed until you add it, and some entries need their own credentials or
+manual setup. The dashboard shows discovery, installation and verification as
+separate steps.
 
 ## Start with the app
 
@@ -54,9 +53,9 @@ a local-only development session when Clerk keys are blank. On an existing
 checkout, preserve your environment file instead of copying over it.
 
 1. Configure a sandbox credential and a compatible model credential in Settings.
-2. Choose a runtime and provider, or start from a preconfigured agent recipe.
-3. Launch, watch bootstrap, and open the real CLI in the browser.
-4. Run a small task, inspect its files and logs, then edit the instructions or
+2. Pick an agent and a provider, or start from a template.
+3. Launch the machine, watch it set up and open the agent's CLI in the browser.
+4. Run a small task and check its files and logs. Then edit the instructions or
    loadout and try again.
 
 A local preview does not prove hosted authentication. Hosted deployments require

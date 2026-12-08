@@ -3,9 +3,9 @@ import { resourcePageBySlug } from "@/lib/marketing/public-site";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildPageMetadata({
-	title: "API Reference",
+	title: "API reference",
 	description:
-		"Agent Machines SDK exports and hosted endpoint map for creating agents, streaming runs, configuring Workers, and inspecting operations.",
+		"Reference for the Agent Machines SDK exports and hosted endpoints that create agents, stream runs, configure Workers and inspect operations.",
 	path: "/api-reference",
 	keywords: ["Agent Machines API", "agent SDK", "worker API", "agent run API"],
 });
@@ -16,7 +16,7 @@ export default function ApiReferencePage() {
 	return (
 		<ResourcePageContent
 			page={page}
-			terminalTitle="hosted endpoint examples · authentication required"
+			terminalTitle="Example hosted endpoints"
 			terminalLines={[
 				"POST /api/dashboard/control-plane/workers",
 				"GET /api/dashboard/machines",

@@ -98,7 +98,7 @@ export async function POST(request: Request): Promise<Response> {
 			{
 				ok: false,
 				error: "not_in_pool",
-				message: "Package registry items could not be installed.",
+				message: "Could not install the items in this package.",
 			},
 			{ status: 422 },
 		);

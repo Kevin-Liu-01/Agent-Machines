@@ -7,9 +7,8 @@ export default function MachineTerminalPage() {
 	return (
 		<div className="flex flex-col">
 			<PageHeader
-				kicker="TERMINAL -- live PTY + one-shot command"
-				title="Talk to this machine."
-				description="Work in the agent’s terminal, or run a command and inspect its output."
+				title="Terminal"
+				description="Open a terminal on this machine or run one command and read its output."
 			/>
 			<div className="px-4 py-4 sm:px-5 sm:py-5">
 				<TerminalWorkspace />

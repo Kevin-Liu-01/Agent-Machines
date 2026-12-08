@@ -62,7 +62,7 @@ export async function GET(request: Request): Promise<Response> {
 		const envelope: LiveDataEnvelope<CursorRunsPayload> = {
 			ok: false,
 			reason: "machine_offline",
-			message: "Machine is not running. Wake it with `npm run wake`.",
+			message: "The machine is not running. Wake it from its overview or run `npm run wake`.",
 		};
 		return Response.json(envelope);
 	}

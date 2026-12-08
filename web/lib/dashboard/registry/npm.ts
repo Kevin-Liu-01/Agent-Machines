@@ -126,7 +126,7 @@ async function searchNpm(query: string, size: number): Promise<RegistryItem[]> {
 		headers: { Accept: "application/json" },
 		signal: AbortSignal.timeout(8_000),
 	});
-	if (!res.ok) throw new Error(`npm search ${res.status}`);
+	if (!res.ok) throw new Error(`npm search returned HTTP ${res.status}.`);
 	const body = (await res.json()) as NpmSearchResponse;
 	return body.objects.map(normalize);
 }

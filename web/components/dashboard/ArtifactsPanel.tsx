@@ -102,7 +102,7 @@ function MachineArtifacts({ machineId }: { machineId?: string }) {
 			});
 			const body = (await response.json()) as ListResponse;
 			if (controller.signal.aborted) return;
-			if (!body || typeof body.ok !== "boolean" || (body.ok && (!response.ok || !Array.isArray(body.artifacts) || !body.machineId))) throw new Error("Could not load files. Please try again.");
+			if (!body || typeof body.ok !== "boolean" || (body.ok && (!response.ok || !Array.isArray(body.artifacts) || !body.machineId))) throw new Error("Could not load files.");
 			if (body.ok) {
 				setResolvedMachineId(body.machineId);
 				setArtifacts(body.artifacts);
@@ -120,7 +120,7 @@ function MachineArtifacts({ machineId }: { machineId?: string }) {
 			}
 		} catch (err) {
 			if (controller.signal.aborted) return;
-			setError(err instanceof Error ? err.message : "fetch failed");
+			setError(err instanceof Error ? err.message : "Could not load files.");
 		} finally {
 			if (pendingRefresh.current === controller) pendingRefresh.current = null;
 		}
@@ -134,11 +134,11 @@ function MachineArtifacts({ machineId }: { machineId?: string }) {
 			const response = await fetch(`/api/dashboard/machines/${encodeURIComponent(targetMachineId)}/wake`, { method: "POST", cache: "no-store" });
 			if (!response.ok) {
 				const body = await response.json().catch(() => ({}));
-				throw new Error(body.message ?? body.error ?? `HTTP ${response.status}`);
+				throw new Error(body.message ?? body.error ?? `Could not wake the machine. The server returned HTTP ${response.status}.`);
 			}
 			await refresh(true);
 		} catch (err) {
-			setError(err instanceof Error ? err.message : "Wake failed.");
+			setError(err instanceof Error ? err.message : "Could not wake the machine. Try again.");
 		} finally { setWaking(false); }
 	}, [refresh, targetMachineId]);
 
@@ -177,11 +177,11 @@ function MachineArtifacts({ machineId }: { machineId?: string }) {
 					const body = (await response.json().catch(() => ({}))) as {
 						message?: string;
 					};
-					throw new Error(body.message ?? `HTTP ${response.status}`);
+					throw new Error(body.message ?? `Upload failed. The server returned HTTP ${response.status}.`);
 				}
 				await refresh(true);
 			} catch (err) {
-				setError(err instanceof Error ? err.message : "upload failed");
+				setError(err instanceof Error ? err.message : "Upload failed. Try again.");
 			} finally {
 				setUploading(false);
 			}
@@ -201,12 +201,12 @@ function MachineArtifacts({ machineId }: { machineId?: string }) {
 					const body = (await response.json().catch(() => ({}))) as {
 						message?: string;
 					};
-					setError(body.message ?? `HTTP ${response.status}`);
+					setError(body.message ?? `Could not delete the file. The server returned HTTP ${response.status}.`);
 					return;
 				}
 				await refresh(true);
 			} catch (err) {
-				setError(err instanceof Error ? err.message : "delete failed");
+				setError(err instanceof Error ? err.message : "Could not delete the file. Try again.");
 			}
 		},
 		[refresh, targetMachineId],
@@ -232,7 +232,7 @@ function MachineArtifacts({ machineId }: { machineId?: string }) {
 				<p role="alert" className="text-sm text-[var(--ret-red)]">
 					{error}
 				</p>
-				<ReticleButton variant="secondary" className="mt-3" onClick={() => void refresh()}>Retry files</ReticleButton>
+				<ReticleButton variant="secondary" className="mt-3" onClick={() => void refresh()}>Reload Files</ReticleButton>
 			</ReticleFrame>
 			) : null}
 
@@ -270,10 +270,9 @@ function MachineArtifacts({ machineId }: { machineId?: string }) {
 						<h3 className="ret-display text-base">No artifacts yet</h3>
 						<p className="mx-auto max-w-[60ch] text-sm text-[var(--ret-text-dim)]">
 							Upload a file or save an output to{" "}
-							<code className="font-mono">~/.agent-machines/artifacts/</code>{" "}
-							. Files stay on this Worker's disk.
+							<code className="font-mono">~/.agent-machines/artifacts/</code>. Files stay on this Worker's disk.
 						</p>
-						{targetMachineId ? <ReticleButton as="a" href={`/dashboard/machines/${encodeURIComponent(targetMachineId)}/console`} variant="secondary">Open agent console</ReticleButton> : null}
+						{targetMachineId ? <ReticleButton as="a" href={`/dashboard/machines/${encodeURIComponent(targetMachineId)}/console`} variant="secondary">Open Agent Console</ReticleButton> : null}
 					</div>
 				</ReticleFrame>
 			) : null}
@@ -310,9 +309,9 @@ function MachineStateBanner({
 	if (state.reason === "machine_asleep") {
 		return (
 			<ReticleFrame className="border-[var(--ret-amber)]/40 bg-[var(--ret-amber)]/5 p-3">
-				<p className="text-[13px] text-[var(--ret-amber)]">Machine paused.</p>
-				<p className="mt-1 text-xs text-[var(--ret-text-muted)]">{state.message ?? "Artifacts remain on its disk. Wake the machine when you want to access them."}</p>
-				{onWake ? <ReticleButton className="mt-3" disabled={waking} onClick={() => void onWake()}>{waking ? "Waking…" : "Wake machine"}</ReticleButton> : null}
+				<p className="text-[13px] text-[var(--ret-amber)]">This machine is paused.</p>
+				<p className="mt-1 text-xs text-[var(--ret-text-muted)]">{state.message ?? "Its files stay on disk. Wake it to open them."}</p>
+				{onWake ? <ReticleButton className="mt-3" disabled={waking} onClick={() => void onWake()}>{waking ? "Waking…" : "Wake Machine"}</ReticleButton> : null}
 			</ReticleFrame>
 		);
 	}
@@ -320,7 +319,7 @@ function MachineStateBanner({
 		return (
 		<ReticleFrame className="border-[var(--ret-amber)]/40 bg-[var(--ret-amber)]/5 p-3">
 			<p className="text-[13px] text-[var(--ret-amber)]">
-				Machine starting… artifacts will be available when it is ready.
+				The machine is starting. Files appear when it is ready.
 			</p>
 			<p className="mt-1 text-xs text-[var(--ret-text-muted)]">
 				{state.message ?? "Waiting for the provider to finish starting."}
@@ -338,7 +337,7 @@ function MachineStateBanner({
 				href="/dashboard/setup"
 				className="mt-1 inline-block text-xs text-[var(--ret-purple)] underline"
 			>
-				Provision one →
+				Set up a machine
 			</a>
 		</ReticleFrame>
 		);
@@ -346,9 +345,9 @@ function MachineStateBanner({
 	return (
 	<ReticleFrame className="border-[var(--ret-red)]/40 bg-[var(--ret-red)]/5 p-3">
 		<p role="alert" className="text-sm text-[var(--ret-red)]">
-			{state.message ?? "Storage unavailable."}
+			{state.message ?? "File storage is unavailable."}
 		</p>
-		<ReticleButton as="a" href={state.reason === "missing_credentials" ? "/dashboard/settings" : machineId ? `/dashboard/machines/${encodeURIComponent(machineId)}` : "/dashboard/machines"} variant="secondary" className="mt-3">{state.reason === "missing_credentials" ? "Open Settings" : "Manage machines"}</ReticleButton>
+		<ReticleButton as="a" href={state.reason === "missing_credentials" ? "/dashboard/settings" : machineId ? `/dashboard/machines/${encodeURIComponent(machineId)}` : "/dashboard/machines"} variant="secondary" className="mt-3">{state.reason === "missing_credentials" ? "Open Settings" : "Manage Machines"}</ReticleButton>
 	</ReticleFrame>
 	);
 }
@@ -387,9 +386,9 @@ function UploadZone({
 		>
 		<p className="text-sm text-[var(--ret-text)]">
 			{uploading ? (
-				<BrailleSpinner name="cascade" label="uploading" className="text-sm" />
+				<BrailleSpinner name="cascade" label="Uploading…" className="text-sm" />
 			) : (
-				"drop a file here"
+				"Drop a file here"
 			)}
 		</p>
 			<p className="text-xs font-medium text-[var(--ret-text-muted)]">
@@ -401,11 +400,11 @@ function UploadZone({
 				onClick={onPickFile}
 				disabled={disabled}
 			>
-				Pick a file
+				Choose a File
 			</ReticleButton>
 		<p className="text-xs text-[var(--ret-text-muted)]">
-			Max 8 MiB. Stored on your active machine's disk under
-			~/.agent-machines/artifacts/
+			Files up to 8 MiB are saved to ~/.agent-machines/artifacts/ on the
+			active machine.
 		</p>
 		</div>
 	);
@@ -436,7 +435,7 @@ function ArtifactCard({
 			<div className="flex items-center justify-center bg-[var(--ret-bg-soft)] p-3">
 				{waking ? (
 					<span className="text-xs font-medium text-[var(--ret-amber)]">
-						machine waking...
+						Machine waking…
 					</span>
 				) : isImage(artifact.mime) ? (
 					/* eslint-disable-next-line @next/next/no-img-element */
@@ -464,14 +463,14 @@ function ArtifactCard({
 						download={artifact.name}
 						className="text-xs font-medium text-[var(--ret-purple)] hover:underline"
 					>
-						download
+						Download
 					</a>
 					<button
 						type="button"
 						onClick={onDelete}
 						className="text-xs font-medium text-[var(--ret-text-muted)] hover:text-[var(--ret-red)]"
 					>
-						delete
+						Delete
 					</button>
 				</div>
 			</div>
@@ -490,7 +489,7 @@ function TextPreview({ url }: { url: string }) {
 				return r.text();
 			})
 			.then((body) => setText(body.slice(0, 320)))
-			.catch(() => { if (!controller.signal.aborted) setText("(failed to load preview)"); });
+			.catch(() => { if (!controller.signal.aborted) setText("Could not load a preview."); });
 		return () => controller.abort();
 	}, [url]);
 	if (text === null) {

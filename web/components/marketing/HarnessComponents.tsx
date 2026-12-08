@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Code2, Layers } from "@/components/ui/icons";
+import { ArrowRight, Code2 } from "@/components/ui/icons";
 import { Logo } from "@/components/Logo";
 import { PublicIcon } from "@/components/marketing/PublicIcon";
 import { HARNESS_PRIMITIVES, harnessSourceHref } from "@/lib/marketing/harness-primitives";
@@ -13,7 +13,6 @@ export function HarnessComponentGrid({ dashboard = false }: { dashboard?: boolea
 				<article key={block.id} id={block.id} className={cn("group flex min-w-0 flex-col rounded-lg border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] p-5 transition-colors duration-200 hover:border-[var(--ret-text-muted)] motion-reduce:transition-none md:p-6")}>
 					<div className={cn("mb-5 flex items-center justify-between gap-3")}>
 						<span className={cn("flex size-10 items-center justify-center rounded-lg bg-[var(--ret-bg)] text-[var(--ret-text)]")}><PublicIcon name={block.icon} className={cn("size-5")} /></span>
-						<span className={cn("text-xs text-[var(--ret-text-muted)]")}>Source included</span>
 					</div>
 					<h3 className={cn("text-xl font-semibold tracking-tight text-[var(--ret-text)]")}>{block.title}</h3>
 					<p className={cn("mt-3 text-sm leading-relaxed text-[var(--ret-text-dim)]")}>{block.description}</p>
@@ -29,7 +28,7 @@ export function HarnessComponentGrid({ dashboard = false }: { dashboard?: boolea
 					</div>
 				</article>
 			))}
-			{!dashboard ? <p className={cn("text-sm leading-relaxed text-[var(--ret-text-muted)] md:col-span-2 xl:col-span-3")}>Configuration links open the dashboard and require an account. Inspecting or forking the source does not. Creating a machine uses your connected provider and model accounts.</p> : null}
+			{!dashboard ? <p className={cn("text-sm leading-relaxed text-[var(--ret-text-muted)] md:col-span-2 xl:col-span-3")}>Configuration links open the dashboard, which requires an account. You can read or fork the source without one. Creating a machine uses your connected provider and model accounts.</p> : null}
 		</div>
 	);
 }
@@ -38,9 +37,8 @@ export function HarnessComponentsSection() {
 	return (
 		<section id="building-blocks" aria-labelledby="building-blocks-title" className={cn(LANDING_INSET, "py-16 md:py-20")}>
 			<header className={cn("mx-auto mb-9 max-w-2xl text-center")}>
-				<p className={cn("mb-3 inline-flex items-center gap-2 text-sm text-[var(--ret-text-muted)]")}><Layers size={16} aria-hidden="true" />The building blocks</p>
-				<h2 id="building-blocks-title" className={cn("text-3xl font-semibold tracking-tight text-[var(--ret-text)] md:text-[40px]")}>Use the parts you need.</h2>
-				<p className={cn("mx-auto mt-4 max-w-xl text-base leading-7 text-[var(--ret-text-dim)]")}>Configure each layer in the dashboard, or change its source.</p>
+				<h2 id="building-blocks-title" className={cn("text-3xl font-semibold tracking-tight text-[var(--ret-text)] md:text-[40px]")}>Use the parts you need</h2>
+				<p className={cn("mx-auto mt-4 max-w-xl text-base leading-7 text-[var(--ret-text-dim)]")}>Configure each part in the dashboard or change its source.</p>
 			</header>
 			<div className={cn("grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3")}>
 				{HARNESS_PRIMITIVES.map((block) => <Link key={block.id} href={`/components#${block.id}`} className={cn("group flex min-h-[128px] items-start gap-4 border-t border-[var(--ret-border)] py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ret-purple)]")} data-home-primitive={block.id}>
@@ -48,7 +46,7 @@ export function HarnessComponentsSection() {
 					<span className={cn("min-w-0 flex-1")}><span className={cn("flex items-center justify-between gap-3 text-base font-semibold tracking-tight text-[var(--ret-text)]")}>{block.title}<ArrowRight size={14} className={cn("text-[var(--ret-text-muted)]")} aria-hidden="true" /></span><span className={cn("mt-2 block text-sm leading-6 text-[var(--ret-text-dim)]")}>{block.options.join(" · ")}</span></span>
 				</Link>)}
 			</div>
-			<div className={cn("mt-7 text-center")}><Link href="/components" className={cn("inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--ret-border)] px-4 text-sm font-medium text-[var(--ret-text)] hover:bg-[var(--ret-bg-soft)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ret-purple)]")}>Explore the component guide<ArrowRight size={15} aria-hidden="true" /></Link></div>
+			<div className={cn("mt-7 text-center")}><Link href="/components" className={cn("inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--ret-border)] px-4 text-sm font-medium text-[var(--ret-text)] hover:bg-[var(--ret-bg-soft)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ret-purple)]")}>Browse Building Blocks<ArrowRight size={15} aria-hidden="true" /></Link></div>
 		</section>
 	);
 }

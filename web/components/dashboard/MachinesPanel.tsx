@@ -113,12 +113,12 @@ export function MachinesPanel() {
 				cache: "no-store",
 			});
 			if (!response.ok) {
-				if (generation === refreshGeneration.current) setError(`HTTP ${response.status}`);
+				if (generation === refreshGeneration.current) setError(`Could not load your machines. The server returned HTTP ${response.status}.`);
 				return;
 			}
 			const payload = (await response.json()) as Payload;
 			if (generation !== refreshGeneration.current) return;
-			if (!payload.ok || !Array.isArray(payload.machines)) throw new Error("Workspace data is unavailable. Try again.");
+			if (!payload.ok || !Array.isArray(payload.machines)) throw new Error("Could not load your machines.");
 			setData(payload);
 			setError(null);
 			// The default table needs metadata only, not a log-tail request per machine.
@@ -144,7 +144,7 @@ export function MachinesPanel() {
 				...Object.fromEntries(pollable.map((m) => [m.id, true])),
 			}));
 		} catch (err) {
-			if (generation === refreshGeneration.current) setError(err instanceof Error ? err.message : "fetch failed");
+			if (generation === refreshGeneration.current) setError(err instanceof Error ? err.message : "Could not load your machines.");
 		} finally {
 			if (generation === refreshGeneration.current) setLoading(false);
 		}
@@ -168,7 +168,7 @@ export function MachinesPanel() {
 		(machine) => !machine.live.ok || (machine.live.state !== "ready" && machine.live.state !== "sleeping"),
 	).length;
 	const providerCount = new Set(current.map((machine) => machine.providerKind)).size;
-	const activeName = current.find((machine) => machine.id === activeMachineId)?.name ?? "none";
+	const activeName = current.find((machine) => machine.id === activeMachineId)?.name ?? "None";
 	const focusMachine = focusId
 		? machines.find((m) => m.id === focusId && !m.archived) ?? null
 		: null;
@@ -207,7 +207,7 @@ export function MachinesPanel() {
 			{error ? (
 				<ReticleFrame className="border-[var(--ret-red)]/50 bg-[var(--ret-red)]/5 p-3">
 				<p role="alert" className="text-sm text-[var(--ret-red)]">
-					error: {error} <button type="button" onClick={() => void refresh()} className="ml-2 min-h-9 underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Retry</button>
+					{error} <button type="button" onClick={() => void refresh()} className="ml-2 min-h-9 underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Try Again</button>
 				</p>
 				</ReticleFrame>
 			) : null}
@@ -240,7 +240,7 @@ export function MachinesPanel() {
 							onClick={() => setShowProvision((v) => !v)}
 							className="w-full sm:w-auto"
 						>
-							{showProvision ? "Cancel" : "New machine"}
+							{showProvision ? "Cancel" : "New Machine"}
 						</ReticleButton>
 						<ReticleButton
 							as="a"
@@ -249,7 +249,7 @@ export function MachinesPanel() {
 							size="sm"
 							className="w-full sm:w-auto"
 						>
-							Guided setup
+							Guided Setup
 						</ReticleButton>
 					</div>
 				</div>
@@ -275,13 +275,13 @@ export function MachinesPanel() {
           <label className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 focus-within:border-[var(--ret-purple)]">
             <Search size={18} aria-hidden="true" className="shrink-0 text-[var(--ret-text-muted)]" />
             <span className="sr-only">Search machines</span>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name, runtime, provider, or model…" className="min-w-0 flex-1 bg-transparent py-2 text-[15px] text-[var(--ret-text)] outline-none placeholder:text-[var(--ret-text-muted)]" />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, runtime, provider or model" className="min-w-0 flex-1 bg-transparent py-2 text-[15px] text-[var(--ret-text)] outline-none placeholder:text-[var(--ret-text-muted)]" />
           </label>
           <div className="w-full sm:w-44"><ReticleSelect ariaLabel="Filter machine status" value={statusFilter} onChange={(value) => setStatusFilter(value as FleetFilter)} options={[{ value: "all", label: "All statuses" }, { value: "ready", label: "Running" }, { value: "sleeping", label: "Sleeping" }, { value: "attention", label: "Needs attention" }]} /></div>
           <span role="status" className="text-sm text-[var(--ret-text-muted)]">{visible.length} of {current.length}</span>
         </div>
       ) : null}
-      {!loading && current.length > 0 && visible.length === 0 ? <EmptyShell title="No matching machines" body="Try another name, provider, runtime, or status." cta={<ReticleButton variant="ghost" onClick={() => { setQuery(""); setStatusFilter("all"); }}>Clear filters</ReticleButton>} /> : null}
+      {!loading && current.length > 0 && visible.length === 0 ? <EmptyShell title="No matching machines" body="Try another name, provider, runtime or status." cta={<ReticleButton variant="ghost" onClick={() => { setQuery(""); setStatusFilter("all"); }}>Clear Filters</ReticleButton>} /> : null}
 
 			{visible.length > 0 && view === "table" ? (
 				<MachineTable machines={visible} activeMachineId={activeMachineId} />
@@ -389,7 +389,7 @@ function FleetSummary({
 }) {
 	const cells = [
 		{ label: "machines", value: String(total), tone: "text-[var(--ret-text)]" },
-		{ label: "ready", value: String(ready), tone: "text-[var(--ret-green)]" },
+		{ label: "running", value: String(ready), tone: "text-[var(--ret-green)]" },
 		{ label: "attention", value: String(attention), tone: attention > 0 ? "text-[var(--ret-amber)]" : "text-[var(--ret-text-muted)]" },
 		{ label: "providers", value: String(providers), tone: "text-[var(--ret-purple)]" },
 		{ label: "active", value: activeName, tone: "text-[var(--ret-text)]" },
@@ -446,10 +446,10 @@ function MachineTable({
     <ReticleFrame corners={false} className="overflow-hidden rounded-xl">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[760px] text-left text-sm">
-          <caption className="sr-only">Machines in your fleet. Status and allocation are reported by the provider.</caption>
+          <caption className="sr-only">Machines in your fleet. The provider reports each status and allocation.</caption>
           <thead className="bg-[var(--ret-bg-soft)] text-[var(--ret-text-muted)]">
             <tr className="border-b border-[var(--ret-border)]">
-              {["Machine", "Runtime / provider", "Status", "Actual allocation", "Actions"].map((label) => <th key={label} scope="col" className="px-5 py-4 text-sm font-medium">{label}</th>)}
+              {["Machine", "Runtime and provider", "Status", "Actual allocation", "Actions"].map((label) => <th key={label} scope="col" className="px-5 py-4 text-sm font-medium">{label}</th>)}
             </tr>
           </thead>
           <tbody>
@@ -547,11 +547,11 @@ function EditPanel({
 				const body = (await response.json().catch(() => ({}))) as {
 					message?: string;
 				};
-				throw new Error(body.message ?? `HTTP ${response.status}`);
+				throw new Error(body.message ?? `Could not save these changes. The server returned HTTP ${response.status}.`);
 			}
 			onSaved();
 		} catch (e) {
-			setErr(e instanceof Error ? e.message : "save failed");
+			setErr(e instanceof Error ? e.message : "Could not save these changes. Try again.");
 		} finally {
 			setBusy(false);
 		}
@@ -566,29 +566,29 @@ function EditPanel({
 			) : null}
 			<div className="grid gap-3 md:grid-cols-2">
 				<EditField
-					label="name"
+					label="Name"
 					value={n}
 					onChange={setN}
 					placeholder="my-machine"
 				/>
 				<EditField
-					label="model"
+					label="Model"
 					value={m}
 					onChange={setM}
 					placeholder="anthropic/claude-..."
 				/>
 				<EditField
-					label="gateway URL"
+					label="Gateway URL"
 					value={u}
 					onChange={setU}
 					placeholder="https://example.trycloudflare.com/v1"
 					colSpan
 				/>
 				<EditField
-					label={hasApiKey ? "gateway bearer (already on file)" : "gateway bearer"}
+					label="Gateway API key"
 					value={k}
 					onChange={setK}
-					placeholder={hasApiKey ? "leave blank to keep existing" : "hp-..."}
+					placeholder={hasApiKey ? "Leave blank to keep the saved key" : "hp-..."}
 					password
 					colSpan
 				/>
@@ -598,7 +598,7 @@ function EditPanel({
 					Cancel
 				</ReticleButton>
 				<ReticleButton variant="primary" size="sm" onClick={save} disabled={busy}>
-					{busy ? "Saving..." : "Save"}
+					{busy ? "Saving…" : "Save"}
 				</ReticleButton>
 			</div>
 		</div>
@@ -652,21 +652,21 @@ function QuickProvisionForm({
 			});
 			const data = (await response.json()) as Record<string, unknown>;
 			if (!response.ok) {
-				throw new Error((data.message as string) ?? (data.error as string) ?? `HTTP ${response.status}`);
+				throw new Error((data.message as string) ?? (data.error as string) ?? `Could not launch the machine. The server returned HTTP ${response.status}.`);
 			}
 			const operationId = (data.operation as { id?: string } | undefined)?.id;
-			if (!operationId) throw new Error("provision response did not include an operation");
-			setResult("Intent accepted -- provisioning and bootstrapping...");
+			if (!operationId) throw new Error("The server did not start the launch. Try again.");
+			setResult("Creating the machine and installing the runtime…");
 			const completed = await waitForControlPlaneOperation(operationId);
 			const machineId = completed.machineId;
-			if (!machineId) throw new Error("provision completed without a machine id");
+			if (!machineId) throw new Error("The launch finished without a machine ID. Refresh the page to check your fleet.");
 			const displayId = machineId;
-			setResult(`Ready: ${displayId}`);
+			setResult(`${displayId} is ready.`);
 			await onRefresh();
 
 			onDone();
 		} catch (e) {
-			setErr(e instanceof Error ? e.message : "provision failed");
+			setErr(e instanceof Error ? e.message : "Could not launch the machine. Try again.");
 		} finally {
 			setBusy(false);
 		}
@@ -676,7 +676,7 @@ function QuickProvisionForm({
 		<ReticleFrame>
 			<div className="space-y-3 p-4">
 				<p className="text-sm font-medium text-[var(--ret-text-muted)]">
-					Quick provision
+					New machine
 				</p>
 				{err ? (
 					<p className="break-words text-sm text-[var(--ret-red)]">{err}</p>
@@ -710,25 +710,25 @@ function QuickProvisionForm({
 							}))}
 						/>
 					</label>
-					<EditField label="name" value={name} onChange={setName} placeholder="my-agent" />
+					<EditField label="Name" value={name} onChange={setName} placeholder="my-agent" />
 				</div>
 				<div className="grid gap-3 md:grid-cols-4">
-					<EditField label="Model ID (optional)" value={model} onChange={setModel} placeholder="Leave blank for a supported runtime default" colSpan />
+					<EditField label="Model ID (optional)" value={model} onChange={setModel} placeholder="Leave blank to use the runtime default" colSpan />
 					<EditField label="Requested vCPU" value={vcpu} onChange={setVcpu} placeholder="1" />
 					<EditField label="Requested RAM (MiB)" value={memoryMib} onChange={setMemoryMib} placeholder="2048" />
 					<EditField label="Requested disk (GiB)" value={storageGib} onChange={setStorageGib} placeholder="10" />
 				</div>
 				{providerKind === "e2b" ? (
-					<p className="text-sm text-[var(--ret-amber)]">E2B allocation is defined by its template. These sizing requests do not resize the sandbox; a larger allocation requires a suitable E2B template.</p>
+					<p className="text-sm text-[var(--ret-amber)]">The E2B template sets the allocation. These sizing requests do not resize the sandbox. A larger allocation needs a larger E2B template.</p>
 				) : null}
-				<p className="text-sm leading-6 text-[var(--ret-text-muted)]">Launching creates paid compute on your provider account. Sizing is requested; actual allocation and runtime support depend on the provider.</p>
-        {!canProvision ? <p role="status" className="text-sm leading-6 text-[var(--ret-amber)]">{!config ? "Loading configuration…" : !config.providers[providerKind]?.configured ? `Add ${PROVIDER_LABEL[providerKind]} credentials before launching.` : credentials && !credentials.ok ? credentials.message : "Connect model credentials."} <Link href="/dashboard/settings" className="underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Open Settings</Link></p> : null}
+				<p className="text-sm leading-6 text-[var(--ret-text-muted)]">Launching creates paid compute on your provider account. Allocation and runtime support depend on the provider.</p>
+        {!canProvision ? <p role="status" className="text-sm leading-6 text-[var(--ret-amber)]">{!config ? "Loading configuration…" : !config.providers[providerKind]?.configured ? `Add ${PROVIDER_LABEL[providerKind]} credentials in Settings before launching.` : credentials && !credentials.ok ? credentials.message : "Add model credentials in Settings."} <Link href="/dashboard/settings" className="underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Open Settings</Link></p> : null}
         <div className="grid grid-cols-1 gap-2 sm:flex sm:justify-end">
 					<ReticleButton variant="ghost" size="sm" onClick={onCancel} disabled={busy} className="w-full sm:w-auto">
 						Cancel
 					</ReticleButton>
 					<ReticleButton variant="primary" size="sm" onClick={() => void provision()} disabled={busy || !canProvision} className="w-full sm:w-auto">
-						{busy ? "Launching…" : "Launch machine"}
+						{busy ? "Launching…" : "Launch Machine"}
 					</ReticleButton>
 				</div>
 			</div>

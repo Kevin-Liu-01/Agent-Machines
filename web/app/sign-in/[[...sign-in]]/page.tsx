@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 
 import { BrandMark } from "@/components/BrandMark";
 import { ClerkAppProvider } from "@/components/ClerkAppProvider";
-import { ReticleLabel } from "@/components/reticle/ReticleLabel";
 import { SignInAvailability } from "@/components/SignInAvailability";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { WingBackground } from "@/components/WingBackground";
@@ -44,15 +43,14 @@ export default async function SignInPage({ searchParams, params }: {
 			<div className="relative z-10 flex w-full max-w-md flex-col items-center gap-6">
 				<div className="flex flex-col items-center gap-3 text-center">
 					<BrandMark size={28} withLabel={false} />
-					<ReticleLabel>AGENT MACHINES</ReticleLabel>
 					<h1 className="text-2xl font-semibold tracking-tight">
-						{CLERK_READY ? "Welcome to your fleet" : "Sign-in is unavailable"}
+						{CLERK_READY ? "Sign in to Agent Machines" : "Sign-in is unavailable"}
 					</h1>
-					<p className="max-w-[44ch] text-sm text-[var(--ret-text-dim)]">
-						{CLERK_READY
-							? "Create an account or sign in to keep your Workers, files, and progress together across devices."
-							: "We can’t connect to sign-in right now. Please try again shortly."}
-					</p>
+					{CLERK_READY ? null : (
+						<p className="max-w-[44ch] text-sm text-[var(--ret-text-dim)]">
+							Try again later or go back to the home page.
+						</p>
+					)}
 				</div>
 				{CLERK_READY ? (
 					<SignInAvailability>
@@ -120,7 +118,7 @@ export default async function SignInPage({ searchParams, params }: {
 						href="/"
 						className="border border-[var(--ret-border)] bg-[var(--ret-surface)] px-4 py-2 font-mono text-sm text-[var(--ret-text-dim)] hover:border-[var(--ret-border-hover)]"
 					>
-						{"<- back to landing"}
+						Back to Home
 					</a>
 				)}
 			</div>

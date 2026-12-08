@@ -112,8 +112,8 @@ describe("Public catalog states and actions", () => {
 		const ui = mount(); ui.advance(); await ui.settle();
 		expect(ui.fetch.mock.calls[0][0]).toBe("/api/registry/search?source=bundled");
 		expect(ui.text()).toContain("Showing 1 of 1 returned entries");
-		expect(ui.text()).toContain("Source-provided command. Inspect it before execution.");
-		expect(ui.all().find((node) => node.type === "a" && copy(node).includes("Review in dashboard"))!.props.href).toBe("/dashboard/registry?q=Tool+one&kind=tool");
+		expect(ui.text()).toContain("The source supplied this command. Read it before you run it.");
+		expect(ui.all().find((node) => node.type === "a" && copy(node).includes("Review in Dashboard"))!.props.href).toBe("/dashboard/registry?q=Tool+one&kind=tool");
 		expect(ui.all().some((node) => node.type === "button" && /install/i.test(copy(node)))).toBe(false);
 		ui.unmount();
 	});
@@ -134,9 +134,9 @@ describe("Public catalog states and actions", () => {
 	it("offers retry after HTTP failure and rejects malformed success data", async () => {
 		const ui = mount(async () => response({}, false)); ui.advance(); await ui.settle();
 		expect(ui.text()).toContain("Catalog unavailable");
-		ui.respond(async () => response({ items: [null], sources: [] })); ui.click("Retry search"); ui.advance(); await ui.settle();
+		ui.respond(async () => response({ items: [null], sources: [] })); ui.click("Retry Search"); ui.advance(); await ui.settle();
 		expect(ui.text()).toContain("incomplete response");
-		ui.respond(async () => response(result())); ui.click("Retry search"); ui.advance(); await ui.settle();
+		ui.respond(async () => response(result())); ui.click("Retry Search"); ui.advance(); await ui.settle();
 		expect(ui.text()).toContain("Tool one"); ui.unmount();
 	});
 	it("distinguishes no matches, partial failures, and completely unavailable sources", async () => {
@@ -144,19 +144,19 @@ describe("Public catalog states and actions", () => {
 		const ui = mount(async () => response({ items: [], sources: [failed] })); ui.advance(); await ui.settle();
 		expect(ui.text()).toContain("Sources unavailable"); expect(ui.text()).not.toContain("No matching entries");
 		expect(ui.text()).not.toContain("private diagnostic");
-		ui.respond(async () => response({ ...result(), sources: [...result().sources, failed] })); ui.click("Retry search"); ui.advance(); await ui.settle();
+		ui.respond(async () => response({ ...result(), sources: [...result().sources, failed] })); ui.click("Retry Search"); ui.advance(); await ui.settle();
 		expect(ui.text()).toContain("Some sources are unavailable"); expect(ui.text()).toContain("Tool one");
-		ui.respond(async () => response(result([]))); ui.click("Retry sources"); ui.advance(); await ui.settle();
-		expect(ui.text()).toContain("No matching entries"); ui.click("Clear filters"); ui.advance(); await ui.settle();
+		ui.respond(async () => response(result([]))); ui.click("Retry Sources"); ui.advance(); await ui.settle();
+		expect(ui.text()).toContain("No matching entries"); ui.click("Clear Filters"); ui.advance(); await ui.settle();
 		expect(ui.fetch.mock.calls.at(-1)![0]).toBe("/api/registry/search?source=bundled"); ui.unmount();
 	});
 	it("retains exact query and kind in the dashboard handoff and only paginates locally", async () => {
 		const ui = mount(async () => response(result(Array.from({ length: 28 }, (_, index) => item(String(index))))));
 		ui.change("Search the catalog", "a&b"); ui.click("Skills"); ui.advance(300); await ui.settle();
 		expect(ui.all().filter((node) => node.type === "article")).toHaveLength(24);
-		ui.click("Show 4 more"); expect(ui.all().filter((node) => node.type === "article")).toHaveLength(28);
+		ui.click("Show 4 More"); expect(ui.all().filter((node) => node.type === "article")).toHaveLength(28);
 		expect(ui.fetch).toHaveBeenCalledTimes(1);
-		expect(ui.all().find((node) => node.type === "a" && copy(node).includes("Open in dashboard"))!.props.href).toBe("/dashboard/registry?q=a%26b&kind=skill"); ui.unmount();
+		expect(ui.all().find((node) => node.type === "a" && copy(node).includes("Open in Dashboard"))!.props.href).toBe("/dashboard/registry?q=a%26b&kind=skill"); ui.unmount();
 	});
 	it("cleans up pending debounce and requests on unmount", async () => {
 		const ui = mount(); ui.change("Search the catalog", "pending"); ui.unmount(); ui.advance(400);
@@ -167,7 +167,7 @@ describe("Public catalog states and actions", () => {
 	});
 	it("times out a hanging request with recovery guidance", async () => {
 		const ui = mount(async (_url, { signal }) => new Promise((_resolve, reject) => signal.addEventListener("abort", () => reject(new Error("Aborted")))));
-		ui.advance(); ui.advance(20000); await ui.settle(); expect(ui.text()).toContain("Search took too long"); expect(ui.button("Retry search")).toBeDefined(); ui.unmount();
+		ui.advance(); ui.advance(20000); await ui.settle(); expect(ui.text()).toContain("Search took too long"); expect(ui.button("Retry Search")).toBeDefined(); ui.unmount();
 	});
 	it("validates catalog structure and never exposes executable external links", () => {
 		expect(isPublicRegistryResult(result())).toBe(true);
@@ -201,9 +201,9 @@ describe("Readable public templates and honest result paths", () => {
 	it("gives contact and blog accurate states, real destinations, and visible privacy guidance", () => {
 		const render = (slug: string) => renderToStaticMarkup(React.createElement(ResourcePageContent, { page: RESOURCE_PAGES.find((page) => page.slug === slug)!, terminalLines: ["legacy illustration"] }));
 		const blog = render("blog"), contact = render("contact"), api = render("api-reference");
-		expect(blog).toContain("No posts published yet."); expect(blog).toContain("docs/WHITEPAPER.md"); expect(blog).not.toContain("legacy illustration");
+		expect(blog).toContain("No posts yet"); expect(blog).toContain("docs/WHITEPAPER.md"); expect(blog).not.toContain("legacy illustration");
 		expect(contact).toContain("/issues/new/choose"); expect(contact).toContain("GitHub issues are public."); expect(contact).toContain("Do not include API keys");
-		expect(api).toContain('href="/dashboard/settings"'); expect(api).toContain("Hosted endpoints require authentication."); expect(api).toContain("Hosted memory/profile integration is not supplied");
+		expect(api).toContain('href="/dashboard/settings"'); expect(api).toContain("Hosted endpoints require authentication."); expect(api).toContain("does not apply hosted memory or profile settings");
 	});
 	it("calculates sample costs without implying a live quote or executing any run", () => {
 		expect(illustrativeComputeEstimate({ cpu: "1", memory: "2", hours: "8" })).toBeCloseTo(0.6336);
@@ -211,9 +211,9 @@ describe("Readable public templates and honest result paths", () => {
 		expect(illustrativeComputeEstimate({ cpu: "1", memory: "2", hours: "0" })).toBe(0);
 		const ui = mount(undefined, "PricingCalculator"); expect(ui.text()).toContain("$0.6336"); ui.input(0, "2"); expect(ui.text()).toContain("$1.152");
 		ui.click("Per second"); expect(ui.text()).toContain("GiB-month"); expect(ui.text()).toContain("$1.152"); expect(ui.fetch).not.toHaveBeenCalled(); ui.input(2, ""); expect(ui.text()).toContain("Enter values within the ranges"); ui.unmount();
-		const html = renderToStaticMarkup(React.createElement(PricingCalculator)); expect(html).toContain("Not a live quote"); expect(html).toContain("Excludes storage, network, model calls, taxes, and provider minimums.");
+		const html = renderToStaticMarkup(React.createElement(PricingCalculator)); expect(html).toContain("not a live quote"); expect(html).toContain("It excludes storage, network, model calls, taxes and provider minimums.");
 		const pricingPage = readFileSync(resolve(process.cwd(), "app/pricing/page.tsx"), "utf8");
-		expect(pricingPage).toContain('title="Illustrative usage records"');
+		expect(pricingPage).toContain('title="Example usage records"');
 		for (const destination of ["/dashboard/usage", "/dashboard/benchmarks", "/dashboard/setup"]) expect(pricingPage).toContain(`href="${destination}"`);
 		expect(pricingPage).not.toContain('title="dashboard surfaces"');
 	});

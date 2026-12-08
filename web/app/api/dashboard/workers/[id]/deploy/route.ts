@@ -20,6 +20,7 @@ import { getUserConfig } from "@/lib/user-config/clerk";
 import {
 	DEFAULT_MACHINE_SPEC,
 	PROVIDER_KINDS,
+	PROVIDER_LABEL,
 	type MachineSpec,
 	type ProviderKind,
 } from "@/lib/user-config/schema";
@@ -77,7 +78,7 @@ export async function POST(request: Request, ctx: Ctx): Promise<Response> {
 		return Response.json(
 			{
 				error: "missing_provider_credentials",
-				message: `No ${providerKind} credentials on file. Add them in /dashboard/setup. Missing: ${primaryMissing.missing.join(", ")}`,
+				message: `No ${PROVIDER_LABEL[providerKind]} credentials are saved. Add them in Settings. Missing: ${primaryMissing.missing.join(", ")}`,
 			},
 			{ status: 400 },
 		);
@@ -118,7 +119,7 @@ export async function POST(request: Request, ctx: Ctx): Promise<Response> {
 			ok: true,
 			operation: accepted.operation,
 			statusUrl: `/api/dashboard/control-plane/operations/${accepted.operation.id}`,
-			message: "Worker intent accepted. Provisioning and bootstrap are journaled.",
+			message: "Launch accepted. Machine creation and runtime setup continue in the background.",
 		},
 		{ status: 202 },
 	);

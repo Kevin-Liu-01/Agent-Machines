@@ -11,7 +11,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
 	title: "Registry",
 	description:
-		"Browse skill, MCP, CLI, and source entries for your agent setup. Inspect installation instructions, then configure runtime access and credentials.",
+		"Browse skill, MCP, CLI and source entries for your agent setup. Read the install instructions, then set up runtime access and keys.",
 	path: "/registry",
 	keywords: ["agent registry", "MCP registry", "SKILL.md skills", "agent loadout"],
 });
@@ -21,14 +21,11 @@ export default function RegistryPage() {
 		<MarketingShell>
 			<main id="top">
 				<MarketingHero
-					kicker="Registry"
-					title="Find the parts your agent needs."
-					description="Search skills, MCP servers, and tools. Review an entry, then open it in your dashboard. Saving is not installation or verification; runtime access and credentials still need setup."
-					badges={["Skills", "MCPs", "CLIs", "Plugins"]}
-					icon="search"
+					title="Find skills, MCP servers and tools"
+					description="Search the bundled catalog and public registries, then review an entry in your dashboard."
 					aside={
 						<TerminalPanel
-							title="Available catalog sources"
+							title="Catalog sources"
 							lines={[
 								"skills.sh registry",
 								"official MCP registry",

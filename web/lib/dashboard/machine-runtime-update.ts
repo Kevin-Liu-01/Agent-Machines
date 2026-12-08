@@ -14,9 +14,9 @@ export async function requestMachineRuntimeUpdate(
 		operation?: { id: string; status: string; error?: string | null };
 	};
 	if (!response.ok || !body.ok || body.operation?.status === "failed") {
-		throw new Error(body.message ?? body.operation?.error ?? body.error ?? `Runtime update failed (HTTP ${response.status}).`);
+		throw new Error(body.message ?? body.operation?.error ?? body.error ?? `Could not update the runtime. The server returned HTTP ${response.status}.`);
 	}
-	if (!body.operation?.id) throw new Error("The server did not confirm a runtime operation. Refresh before retrying.");
+	if (!body.operation?.id) throw new Error("The server did not confirm the runtime update. Refresh the page before you try again.");
 	onProgress?.(body.deferredUntilWake ? "Saving configuration for the next wake…" : "Runtime update queued…");
 	const completed = body.operation.status === "succeeded" ? null : await waitForControlPlaneOperation(body.operation.id, {
 		onUpdate: (view) => onProgress?.(view.operation.status === "queued" ? "Runtime update queued…"
@@ -25,7 +25,7 @@ export async function requestMachineRuntimeUpdate(
 	const phase = completed?.worker?.status?.phase;
 	const deferred = phase ? phase === "sleeping" : body.deferredUntilWake;
 	const result = deferred
-		? "Saved for next wake. The Worker remains paused."
-		: "Configured for new runs. Relaunch an already-open CLI to use it there.";
+		? "Saved for the next wake. The Worker stays paused."
+		: "New runs use this setting. Restart any open CLI to use it there.";
 	return body.metadataWarning ? `${result} ${body.metadataWarning}` : result;
 }

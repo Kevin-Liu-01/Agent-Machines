@@ -70,7 +70,7 @@ it("reports exit failure without undoing a saved entry and bounds logs", async (
 	mocks.exec.mockResolvedValue({ exitCode: 7, stdout: "x".repeat(40_000), stderr: "failed" });
 	const body = await (await POST(request({ item, install: true, machineId: "chosen-worker" }))).json();
 	expect(body).toMatchObject({ ok: true, status: "failed", installOk: false });
-	expect(body.installLog).toContain("exit 7"); expect(body.installLog).toContain("truncated"); expect(body.installLog.length).toBeLessThan(33_000);
+	expect(body.installLog).toContain("exit code 7"); expect(body.installLog).toContain("truncated"); expect(body.installLog.length).toBeLessThan(33_000);
 });
 it("reports thrown execution errors as retryable failure", async () => {
 	mocks.exec.mockRejectedValue(new Error("Worker stopped"));

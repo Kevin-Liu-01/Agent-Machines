@@ -7,9 +7,8 @@ export default function MachineLogsPage() {
 	return (
 		<div className="flex flex-col">
 			<PageHeader
-				kicker="LOGS -- ~/.agent-machines/logs/"
-				title="Gateway tail"
-				description="Inspect recent output and errors. Updates every 7 seconds."
+				title="Logs"
+				description="This view shows the latest lines from ~/.agent-machines/logs and refreshes every 7 seconds."
 			/>
 			<LogsTail />
 		</div>

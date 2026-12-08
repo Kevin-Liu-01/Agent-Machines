@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 type Props = {
-	kicker: string;
+	kicker?: string;
 	title: string;
 	description?: ReactNode;
 	right?: ReactNode;
@@ -25,7 +25,7 @@ export function PageHeader({ kicker, title, description, right }: Props) {
 		<header data-page-header>
 			<div className={cn("flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-[var(--dashboard-gutter,20px)] pb-1 pt-5 sm:pt-6")}>
 				<div className="min-w-0 flex-1">
-					{kicker !== title ? <p className={cn("mb-1 text-xs font-medium text-[var(--ret-text-muted)]")}>{kicker}</p> : null}
+					{kicker && kicker !== title ? <p className={cn("mb-1 text-xs font-medium text-[var(--ret-text-muted)]")}>{kicker}</p> : null}
 					<h1 className={cn("ret-display break-words text-[28px] leading-tight tracking-tight sm:text-[32px]")}>{title}</h1>
 					{description ? (
 						<p className={cn("mt-1.5 max-w-[68ch] text-[15px] leading-6 text-[var(--ret-text-dim)]")}>

@@ -10,8 +10,8 @@ export function BetaBanner() {
 					<ReticleBadge variant="accent" className="mr-2 inline-flex">
 						Early access
 					</ReticleBadge>
-					Some integrations require additional setup, and provider limits
-					still apply. Back up important work.
+					Some integrations need extra setup. Provider limits apply. Back up
+					important work.
 				</p>
 			</div>
 		</div>

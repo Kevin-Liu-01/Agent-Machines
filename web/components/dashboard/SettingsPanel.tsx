@@ -10,7 +10,6 @@ import { ServiceIcon } from "@/components/ServiceIcon";
 import { ReticleBadge } from "@/components/reticle/ReticleBadge";
 import { ReticleButton } from "@/components/reticle/ReticleButton";
 import { ReticleFrame } from "@/components/reticle/ReticleFrame";
-import { ReticleLabel } from "@/components/reticle/ReticleLabel";
 import { ReticleSelect } from "@/components/reticle/ReticleSelect";
 import { AGENTS } from "@/lib/agents";
 import { TRUSTED_ADDONS } from "@/lib/dashboard/loadout";
@@ -53,6 +52,12 @@ type CredentialField = [
 	placeholder: string,
 	type: "password" | "text",
 ];
+
+const CONFIG_FIELD_LABEL: Record<string, string> = {
+	agent: "Runtime",
+	substrate: "Compute provider",
+	model: "Model",
+};
 
 export function SettingsPanel({ initialConfig }: Props) {
 	const [config, setConfig] = useState(initialConfig);
@@ -101,6 +106,7 @@ export function SettingsPanel({ initialConfig }: Props) {
 		if (settingsWriteInFlight.current) return;
 		settingsWriteInFlight.current = true;
 		setSavingField(field);
+		const label = CONFIG_FIELD_LABEL[field] ?? "Setting";
 		try {
 			const response = await fetch(`/api/dashboard/admin/${endpoint}`, {
 				method: "POST",
@@ -112,14 +118,14 @@ export function SettingsPanel({ initialConfig }: Props) {
 				message?: string;
 			};
 			if (!response.ok || !result.config) {
-				throw new Error(result.message ?? `HTTP ${response.status}`);
+				throw new Error(result.message ?? `Could not save the ${label.toLowerCase()} (HTTP ${response.status}). Try again.`);
 			}
 			setConfig(result.config);
-			setState({ phase: "ok", message: `${field} updated` });
+			setState({ phase: "ok", message: `${label} saved.` });
 		} catch (err) {
 			setState({
 				phase: "error",
-				message: err instanceof Error ? err.message : `${field} update failed`,
+				message: err instanceof Error ? err.message : `Could not save the ${label.toLowerCase()}. Try again.`,
 			});
 		} finally {
 			settingsWriteInFlight.current = false;
@@ -186,14 +192,14 @@ export function SettingsPanel({ initialConfig }: Props) {
 				message?: string;
 			};
 			if (!response.ok || !body.config) {
-				throw new Error(body.message ?? `HTTP ${response.status}`);
+				throw new Error(body.message ?? `Could not save settings (HTTP ${response.status}). Try again.`);
 			}
 			setConfig(body.config);
-			setState({ phase: "ok", message: "settings saved" });
+			setState({ phase: "ok", message: "Settings saved." });
 		} catch (err) {
 			setState({
 				phase: "error",
-				message: err instanceof Error ? err.message : "settings save failed",
+				message: err instanceof Error ? err.message : "Could not save settings. Try again.",
 			});
 		} finally {
 			settingsWriteInFlight.current = false;
@@ -215,7 +221,7 @@ export function SettingsPanel({ initialConfig }: Props) {
 				message?: string;
 			};
 			if (!response.ok || !body.config) {
-				throw new Error(body.message ?? `HTTP ${response.status}`);
+				throw new Error(body.message ?? `Could not sync from the machine (HTTP ${response.status}). Try again.`);
 			}
 			setConfig(body.config);
 			setGatewayJson(json(body.config.gatewayProfiles));
@@ -223,11 +229,11 @@ export function SettingsPanel({ initialConfig }: Props) {
 			setPresetJson(json(body.config.bootstrapPresets));
 			setLoadoutJson(json(body.config.customLoadout));
 			setSourceJson(json(body.config.loadoutSources));
-			setState({ phase: "ok", message: "synced from machine settings.json" });
+			setState({ phase: "ok", message: "Synced from the machine's settings.json." });
 		} catch (err) {
 			setState({
 				phase: "error",
-				message: err instanceof Error ? err.message : "sync failed",
+				message: err instanceof Error ? err.message : "Could not sync from the machine. Try again.",
 			});
 		} finally {
 			settingsWriteInFlight.current = false;
@@ -237,7 +243,7 @@ export function SettingsPanel({ initialConfig }: Props) {
 	async function removeCredential(): Promise<void> {
 		if (settingsWriteInFlight.current || !selectedCredential) return;
 		const { id, label } = selectedCredential;
-		if (!window.confirm(`Remove the saved ${label} credential from this account?\n\nThis also clears any unsaved value for this credential. It does not revoke the key at the vendor, stop sandboxes, or erase copies already installed in Workers or profiles. Future work may fail until you add a replacement. Deployment-provided defaults, if any, remain available.`)) return;
+		if (!window.confirm(`Remove the saved ${label} credential from this account?\n\nThis also clears any unsaved value for this credential. It does not revoke the key at the vendor, stop sandboxes or erase copies already installed in Workers or profiles. Future work may fail until you add a replacement. Any deployment defaults remain available.`)) return;
 		settingsWriteInFlight.current = true;
 		setRemovalState({ phase: "saving" });
 		// Clear the selected draft even if the response is lost after the server removes it.
@@ -270,13 +276,13 @@ export function SettingsPanel({ initialConfig }: Props) {
 			}
 			const stillConfigured = result.stillConfigured.includes(id);
 			removedMessage = `${label}: this account's saved copy was removed. ${stillConfigured
-				? "Still configured through a deployment-provided default; that default was not removed."
-				: "No account credential remains configured."}`;
+				? "A deployment default still provides this credential. That default was not removed."
+				: "It is no longer configured."}`;
 			setConfig((current) => withCredentialConfigured(current, id, stillConfigured));
 			setCredentialSelection("");
 			const refresh = await fetch("/api/dashboard/admin/settings", { cache: "no-store" });
 			const refreshed = (await refresh.json().catch(() => ({}))) as { config?: PublicUserConfig; message?: string };
-			if (!refresh.ok || !refreshed.config) throw new Error("The Settings refresh failed. Reload to check other configuration.");
+			if (!refresh.ok || !refreshed.config) throw new Error("Could not refresh Settings. Reload the page to check other settings.");
 			setConfig(refreshed.config);
 			setRemovalState({ phase: "ok", message: removedMessage });
 		} catch (error) {
@@ -307,7 +313,7 @@ export function SettingsPanel({ initialConfig }: Props) {
 					}
 				>
 				<p role="status" aria-live="polite" className={cn("p-4 text-sm text-[var(--ret-text)]")}>
-					{state.phase === "saving" ? "saving..." : state.message}
+					{state.phase === "saving" ? "Saving…" : state.message}
 				</p>
 				</ReticleFrame>
 			) : null}
@@ -315,9 +321,8 @@ export function SettingsPanel({ initialConfig }: Props) {
 			<fieldset disabled={busy} className={cn("min-w-0 space-y-6")} aria-label="Account settings">
 			<Section
 				id="workspace-defaults"
-				kicker="ACTIVE CONFIGURATION"
 				title="Defaults for new workspaces"
-				description="These selections save immediately. They set starting values for new setups, without changing already deployed workspaces. Choose a model supported by the selected runtime and your credentials."
+				description="These selections save immediately. They set starting values for new setups and leave deployed workspaces unchanged. Pick a model your runtime and keys support."
 			>
 				<div className={cn("grid gap-px bg-[var(--ret-border)] sm:grid-cols-2 lg:grid-cols-3")}>
 					<ConfigSelect
@@ -356,9 +361,8 @@ export function SettingsPanel({ initialConfig }: Props) {
 
 			<Section
 				id="compute-credentials"
-				kicker="SECRETS"
 				title="Compute accounts"
-				description="Open a provider to add or replace its credentials, then save settings. Blank fields preserve existing secrets. Keys on file have not necessarily been validated."
+				description="Open a provider to add or replace its keys, then choose Save Settings. Blank fields keep saved keys. Saving a key does not check it with the provider."
 			>
 			<div className={cn("grid items-start gap-3 md:grid-cols-2")}>
 				<ProviderBox
@@ -408,7 +412,7 @@ export function SettingsPanel({ initialConfig }: Props) {
 						spellCheck={false}
 						value={cursorApiKey}
 						onChange={(event) => setCursorApiKey(event.target.value)}
-						placeholder={config.hasCursorKey ? "configured (leave blank to preserve)" : "optional"}
+						placeholder={config.hasCursorKey ? "Key on file. Leave blank to keep it." : "Optional"}
 						className={cn("mt-2 min-h-11 w-full rounded-md border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 py-2 text-base text-[var(--ret-text)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ret-purple)]")}
 					/>
 				</label>
@@ -416,9 +420,8 @@ export function SettingsPanel({ initialConfig }: Props) {
 
 			<Section
 				id="model-credentials"
-				kicker="AI PROVIDERS"
-				title="LLM inference keys"
-				description="Connect a supported model provider. Hermes and OpenClaw can use supported OpenAI-compatible endpoints; model and tool compatibility varies. Hosted Claude Code requires native Anthropic credentials, and Codex requires native OpenAI credentials. Blank fields preserve existing keys."
+				title="Model keys"
+				description="Add a key for a supported model provider. Hermes and OpenClaw can use supported OpenAI-compatible endpoints. Model and tool support varies by endpoint. Hosted Claude Code needs a native Anthropic key. Codex needs a native OpenAI key. Blank fields keep saved keys."
 			>
 				<div className={cn("mb-3 grid gap-px bg-[var(--ret-border)] md:grid-cols-4")}>
 					{AGENTS.map((agent) => {
@@ -441,7 +444,7 @@ export function SettingsPanel({ initialConfig }: Props) {
 				<div className={cn("grid items-start gap-3 md:grid-cols-2")}>
 					<AiProviderBox
 						title="Vercel AI Gateway"
-						hint="Hermes, OpenClaw preferred"
+						hint="Preferred for Hermes and OpenClaw"
 						configured={config.aiProviders.vercelAiGateway.configured}
 						fields={[
 							["API key", vercelAiGatewayKey, setVercelAiGatewayKey, "vck_...", "password"],
@@ -449,7 +452,7 @@ export function SettingsPanel({ initialConfig }: Props) {
 					/>
 					<AiProviderBox
 						title="OpenRouter"
-						hint="Hermes, OpenClaw fallback"
+						hint="Fallback for Hermes and OpenClaw"
 						configured={config.aiProviders.openrouter.configured}
 						fields={[
 							["API key", openrouterKey, setOpenrouterKey, "sk-or-...", "password"],
@@ -457,7 +460,7 @@ export function SettingsPanel({ initialConfig }: Props) {
 					/>
 					<AiProviderBox
 						title="Anthropic"
-						hint="Claude Code, OpenClaw, Hermes"
+						hint="Claude Code, OpenClaw and Hermes"
 						configured={config.aiProviders.anthropic.configured}
 						fields={[
 							["API key", anthropicKey, setAnthropicKey, "sk-ant-...", "password"],
@@ -465,7 +468,7 @@ export function SettingsPanel({ initialConfig }: Props) {
 					/>
 					<AiProviderBox
 						title="OpenAI"
-						hint="Codex CLI, OpenClaw, Hermes"
+						hint="Codex, OpenClaw and Hermes"
 						configured={config.aiProviders.openai.configured}
 						fields={[
 							["API key", openaiKey, setOpenaiKey, "sk-...", "password"],
@@ -473,7 +476,7 @@ export function SettingsPanel({ initialConfig }: Props) {
 					/>
 					<AiProviderBox
 						title="Google AI"
-						hint="Hermes -- Gemini models"
+						hint="Gemini models for Hermes"
 						configured={config.aiProviders.google.configured}
 						fields={[
 							["API key", googleKey, setGoogleKey, "AIza...", "password"],
@@ -483,7 +486,7 @@ export function SettingsPanel({ initialConfig }: Props) {
 				<div className={cn("mt-3")}>
 					<AiProviderBox
 						title="Custom gateway"
-						hint="Supported OpenAI-compatible endpoints, including compatible self-hosted gateways. Check the endpoint's model and tool support."
+						hint="Any supported OpenAI-compatible endpoint, including self-hosted gateways. Check its model and tool support."
 						configured={config.aiProviders.custom.configured}
 						fields={[
 							["Label", customLabel, setCustomLabel, "My gateway", "text"],
@@ -495,9 +498,8 @@ export function SettingsPanel({ initialConfig }: Props) {
 			</Section>
 
 			<Section
-				kicker="CREDENTIAL CONTROL"
 				title="Remove a saved credential"
-				description="Remove a provider, model, or tool credential saved to this account. Blank fields above still preserve saved credentials."
+				description="Remove a provider, model or tool credential saved to this account."
 			>
 				<div className={cn("flex flex-col gap-2 sm:flex-row sm:items-center")}>
 					<div className={cn("min-w-0 flex-1")}>
@@ -505,7 +507,7 @@ export function SettingsPanel({ initialConfig }: Props) {
 							ariaLabel="Saved credential to remove"
 							value={selectedCredential?.id ?? ""}
 							onChange={setCredentialSelection}
-							placeholder={removableCredentials.length ? "Choose a configured credential" : "No credentials configured"}
+							placeholder={removableCredentials.length ? "Choose a saved credential" : "No saved credentials"}
 							options={removableCredentials.map((option) => ({ value: option.id, label: option.label }))}
 						/>
 					</div>
@@ -515,12 +517,12 @@ export function SettingsPanel({ initialConfig }: Props) {
 						aria-describedby="credential-removal-limits"
 						onClick={() => void removeCredential()}
 					>
-						{removalState.phase === "saving" ? "Removing…" : "Remove saved credential"}
+						{removalState.phase === "saving" ? "Removing…" : "Remove Saved Credential"}
 					</ReticleButton>
 				</div>
 				<p id="credential-removal-limits" className={cn("mt-4 max-w-[90ch] text-sm leading-6 text-[var(--ret-text-muted)]")}>
 					This removes only this account’s saved copy. It does not revoke the vendor key,
-					stop sandboxes, or erase copies already installed in Workers or profiles.
+					stop sandboxes or erase copies already installed in Workers or profiles.
 					Future work may fail until you add a replacement. Revoke compromised keys with the vendor.
 				</p>
 				<p role="status" aria-live="polite" className={cn("mt-3 text-sm text-[var(--ret-text)]")}>
@@ -536,10 +538,10 @@ export function SettingsPanel({ initialConfig }: Props) {
 				</summary>
 				<div className={cn("border-t border-[var(--ret-border)] p-6")}>
 					<p className={cn("mb-5 max-w-[80ch] text-sm leading-6 text-[var(--ret-text-muted)]")}>
-						Account-level recipes: bundled sources are the opinionated default;
-						add GitHub repos, URLs, MCP servers, CLIs, npm packages, or manual
-						tools and compose presets. Gateway profiles are your routers. Edit
-						the JSON, then Save settings below.
+						These JSON lists hold your account’s profiles, presets and tool sources.
+						Bundled sources are the default. You can add GitHub repos, URLs, MCP servers,
+						CLIs, npm packages or manual tools, then combine them into presets. Gateway
+						profiles are your model routers. Edit the JSON, then choose Save Settings.
 					</p>
 					<CatalogHint />
 					<JsonEditor label="Gateway profiles (routers)" value={gatewayJson} onChange={setGatewayJson} />
@@ -551,13 +553,13 @@ export function SettingsPanel({ initialConfig }: Props) {
 			</details>
 
 			<div className={cn("sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[var(--ret-border)] bg-[var(--ret-bg)] p-4")}>
-				<p className={cn("text-sm text-[var(--ret-text-muted)]")}>Credentials and advanced edits save together.</p>
+				<p className={cn("text-sm text-[var(--ret-text-muted)]")}>Keys and advanced edits save together.</p>
 				<div className={cn("flex flex-wrap gap-3")}>
 				<ReticleButton variant="ghost" onClick={() => void syncFromMachine()}>
-					Sync from machine
+					Sync from Machine
 				</ReticleButton>
 				<ReticleButton variant="primary" onClick={() => void save()}>
-					Save settings
+					Save Settings
 				</ReticleButton>
 				</div>
 			</div>
@@ -590,7 +592,6 @@ function Section({
 	children,
 }: {
 	id?: string;
-	kicker: string;
 	title: string;
 	description: string;
 	children: React.ReactNode;
@@ -633,7 +634,7 @@ function ConfigSelect({
 				</p>
 				{saving ? (
 					<span className={cn("text-sm font-medium text-[var(--ret-purple)]")}>
-						saving…
+						Saving…
 					</span>
 				) : null}
 			</div>
@@ -683,7 +684,7 @@ function ModelConfigSelect({
 				</p>
 				{saving ? (
 					<span className={cn("text-sm font-medium text-[var(--ret-purple)]")}>
-						saving…
+						Saving…
 					</span>
 				) : null}
 			</div>
@@ -772,7 +773,7 @@ function AiProviderBox({
 							spellCheck={false}
 							value={value}
 							onChange={(event) => onChange(event.target.value)}
-							placeholder={configured && label.toLowerCase().includes("key") ? "configured (leave blank to preserve)" : placeholder}
+							placeholder={configured && label.toLowerCase().includes("key") ? "Key on file. Leave blank to keep it." : placeholder}
 							className={cn("mt-2 min-h-11 w-full rounded-md border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-2 text-base text-[var(--ret-text)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ret-purple)]")}
 						/>
 					</label>
@@ -787,11 +788,10 @@ function CatalogHint() {
 	return (
 		<div className={cn("mb-3 grid gap-px bg-[var(--ret-border)] lg:grid-cols-[0.9fr_1.1fr]")}>
 			<div className={cn("bg-[var(--ret-bg)] p-3")}>
-				<ReticleLabel>AVAILABLE CATALOG</ReticleLabel>
 				<p className={cn("mt-2 text-sm leading-relaxed text-[var(--ret-text-dim)]")}>
-					{TRUSTED_ADDONS.length} trusted add-ons are browsable in the Registry.
-					Installing one adds a `customLoadout` entry to your imported pool;
-					a Memory then selects from that pool (or `*` for all of it).
+					The Registry lists {TRUSTED_ADDONS.length} trusted add-ons.
+					Installing one adds a <code className={cn("font-mono")}>customLoadout</code> entry to your imported pool.
+					A Memory bundle then selects from that pool, or uses <code className={cn("font-mono")}>*</code> for all of it.
 				</p>
 				<pre className={cn("mt-3 overflow-x-auto border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] p-2 font-mono text-sm text-[var(--ret-text-dim)]")}>
 					{`{
@@ -805,7 +805,6 @@ function CatalogHint() {
 				</pre>
 			</div>
 			<div className={cn("bg-[var(--ret-bg)] p-3")}>
-				<ReticleLabel>STARTING POINTS</ReticleLabel>
 				<div className={cn("mt-2 grid gap-1 sm:grid-cols-2")}>
 					{preview.map((item) => (
 						<div
@@ -907,7 +906,7 @@ function DeveloperApiKey() {
 					return;
 				}
 				if (!response.ok || !((body.configured === false && body.key === null) || (body.configured === true && isApiKeyInfo(body.key)))) {
-					throw new Error("Could not check your API key. Retry before creating or changing a key.");
+					throw new Error("Could not check your API key. Retry before you create or change a key.");
 				}
 				const nextKey = isApiKeyInfo(body.key) ? body.key : null;
 				const previous = keyInfoRef.current;
@@ -949,7 +948,7 @@ function DeveloperApiKey() {
 				return;
 			}
 			if (!response.ok || body.ok !== true || typeof body.token !== "string" || !body.token.trim() || !isApiKeyInfo(body.key)) {
-				throw new Error("Could not confirm the key change. The server may have processed it; check key status before trying again. Any previously displayed key may no longer work.");
+				throw new Error("Could not confirm the key change. The server may have processed it. Check key status before you try again. Any key shown earlier may no longer work.");
 			}
 			setKey(body.key);
 			keyInfoRef.current = body.key;
@@ -958,7 +957,7 @@ function DeveloperApiKey() {
 		} catch {
 			setPhase("error");
 			setMessageError(true);
-			setMessage("Could not confirm the key change. The server may have processed it; check key status before trying again. Any previously displayed key may no longer work.");
+			setMessage("Could not confirm the key change. The server may have processed it. Check key status before you try again. Any key shown earlier may no longer work.");
 		} finally {
 			requestBusy.current = false;
 			setAction(null);
@@ -988,7 +987,7 @@ function DeveloperApiKey() {
 		} catch {
 			setPhase("error");
 			setMessageError(true);
-			setMessage("Could not confirm revocation. The server may have processed it; check key status before trying again.");
+			setMessage("Could not confirm revocation. The server may have processed it. Check key status before you try again.");
 		} finally {
 			requestBusy.current = false;
 			setAction(null);
@@ -1003,10 +1002,10 @@ function DeveloperApiKey() {
 		setMessageError(false);
 		try {
 			await navigator.clipboard.writeText(token);
-			setMessage("Key copied. Store it securely; it will not be shown after you leave this page.");
+			setMessage("Key copied. Store it somewhere safe. It will not be shown after you leave this page.");
 		} catch {
 			setMessageError(true);
-			setMessage("Clipboard access failed. Select and copy the displayed key manually before leaving this page.");
+			setMessage("Could not copy to the clipboard. Select the key and copy it manually before you leave this page.");
 		} finally {
 			requestBusy.current = false;
 			setAction(null);
@@ -1020,9 +1019,8 @@ function DeveloperApiKey() {
 	return (
 		<Section
 			id="developer-access"
-			kicker="DEVELOPER API"
 			title="Connect the Agent Machines SDK"
-			description="Create a user-scoped key for scripts and servers. Keys are stored as hashes and can be rotated or revoked here."
+			description="Create a key tied to your account for scripts and servers. Agent Machines stores only a hash of it. You can rotate or revoke it here."
 		>
 			<div className={cn("grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]")}>
 				<div className={cn("flex min-h-28 flex-col justify-between border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] p-3")}>
@@ -1041,34 +1039,34 @@ function DeveloperApiKey() {
 					</div>
 					<div className={cn("mt-4 flex flex-wrap gap-2")}>
 						{phase === "ready" ? <ReticleButton size="sm" onClick={() => void rotate()} disabled={working}>
-							{action === "create" ? "Creating…" : action === "rotate" ? "Rotating…" : key ? "Rotate key" : "Create key"}
+							{action === "create" ? "Creating…" : action === "rotate" ? "Rotating…" : key ? "Rotate Key" : "Create Key"}
 						</ReticleButton> : null}
 						{phase === "ready" && key ? (
 							<ReticleButton size="sm" variant="ghost" onClick={() => void revoke()} disabled={working}>
-								{action === "revoke" ? "Revoking…" : "Revoke key"}
+								{action === "revoke" ? "Revoking…" : "Revoke Key"}
 							</ReticleButton>
 						) : null}
-						{needsSignIn ? <a href="/sign-in?redirect_url=%2Fdashboard%2Fsettings" className={cn("inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--ret-border)] px-3 text-sm outline-none hover:bg-[var(--ret-surface)] focus-visible:ring-2 focus-visible:ring-[var(--ret-purple)]")}>Sign in to manage keys <ArrowRight size={16} aria-hidden="true" /></a> : null}
-						{phase === "error" || needsSignIn ? <ReticleButton size="sm" variant="secondary" disabled={working} onClick={() => { if (!requestBusy.current) { requestBusy.current = true; setRefresh((value) => value + 1); } }}>Retry key status</ReticleButton> : null}
+						{needsSignIn ? <a href="/sign-in?redirect_url=%2Fdashboard%2Fsettings" className={cn("inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--ret-border)] px-3 text-sm outline-none hover:bg-[var(--ret-surface)] focus-visible:ring-2 focus-visible:ring-[var(--ret-purple)]")}>Sign In to Manage Keys <ArrowRight size={16} aria-hidden="true" /></a> : null}
+						{phase === "error" || needsSignIn ? <ReticleButton size="sm" variant="secondary" disabled={working} onClick={() => { if (!requestBusy.current) { requestBusy.current = true; setRefresh((value) => value + 1); } }}>Retry Key Status</ReticleButton> : null}
 					</div>
 				</div>
 				<div className={cn("min-w-0 border border-[var(--ret-border)] bg-[var(--ret-bg)] p-3")}>
-					{token && phase === "error" ? <p className={cn("mb-2 text-sm text-[var(--ret-text-muted)]")}>Previously displayed key · status unverified. Check its status before using it.</p> : null}
+					{token && phase === "error" ? <p className={cn("mb-2 text-sm text-[var(--ret-text-muted)]")}>The status of this key is unknown. Check it before you use it.</p> : null}
 					{token && !needsSignIn ? (
 						<div className={cn("mb-3 flex items-center gap-2")}>
 							<code className={cn("min-w-0 flex-1 overflow-x-auto border border-[var(--ret-purple)]/40 bg-[var(--ret-purple)]/5 px-3 py-3 text-sm text-[var(--ret-text)]")}>
 								{token}
 							</code>
 							<ReticleButton size="sm" variant="secondary" disabled={working || phase === "loading"} onClick={() => void copyKey()}>
-								{action === "copy" ? "Copying…" : "Copy key"}
+								{action === "copy" ? "Copying…" : "Copy Key"}
 							</ReticleButton>
 						</div>
 					) : null}
 					<pre className={cn("overflow-x-auto font-mono text-sm leading-relaxed text-[var(--ret-text-dim)]")}>{`export AGENT_MACHINES_URL=https://www.agent-machines.dev
 export AGENT_MACHINES_API_KEY=your_account_api_key`}</pre>
-					<p className={cn("mt-4 text-sm leading-6 text-[var(--ret-text-muted)]")}>This account key connects hosted SDK requests. It does not replace the compute and model keys above. Provisioning workspaces and running models can incur provider charges. <a href="/docs" className={cn("text-[var(--ret-text)] underline-offset-4 hover:underline")}>Read the SDK guide.</a></p>
-					{needsSignIn ? <p role="status" className={cn("mt-3 text-sm leading-6 text-[var(--ret-text-muted)]")}>Sign in with Clerk to manage account API keys. Local development access does not grant permission to create keys.</p> : null}
-					{phase === "error" && !message ? <p role="alert" className={cn("mt-3 text-sm leading-6 text-[var(--ret-text-muted)]")}>Could not check your API key. Retry before creating or changing a key.</p> : null}
+					<p className={cn("mt-4 text-sm leading-6 text-[var(--ret-text-muted)]")}>This key authenticates hosted SDK requests. You still need the compute and model keys above. Creating workspaces and running models can incur provider charges. <a href="/docs" className={cn("text-[var(--ret-text)] underline-offset-4 hover:underline")}>Read the SDK guide.</a></p>
+					{needsSignIn ? <p role="status" className={cn("mt-3 text-sm leading-6 text-[var(--ret-text-muted)]")}>Sign in to manage account API keys. Local development access cannot create keys.</p> : null}
+					{phase === "error" && !message ? <p role="alert" className={cn("mt-3 text-sm leading-6 text-[var(--ret-text-muted)]")}>Could not check your API key. Retry before you create or change a key.</p> : null}
 					{message ? <p role={messageError ? "alert" : "status"} className={cn("mt-3 text-sm leading-6 text-[var(--ret-text-muted)]")}>{message}</p> : null}
 				</div>
 			</div>

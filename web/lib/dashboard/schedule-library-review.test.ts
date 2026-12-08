@@ -96,7 +96,7 @@ describe("schedule machine selection states", () => {
 		let tree = panel.render();
 		expect(text(tree)).toContain("Could not load your machines");
 		expect(hasSetupAction(tree)).toBe(false);
-		const retry = elements(tree).find(element => element.type === "button" && text(element).includes("Retry machine list"))!;
+		const retry = elements(tree).find(element => element.type === "button" && text(element).includes("Try Again"))!;
 		(retry.props.onClick as () => void)();
 		panel.render(); await settle(); tree = panel.render();
 		expect(attempt).toBe(2);
@@ -161,9 +161,9 @@ describe("honest mutation boundaries", () => {
 
 	it("labels MCP handoff as setup, not an implemented installer", () => {
 		const html = renderToStaticMarkup(React.createElement(McpLibrary, { servers: [{ name: "Example & Tools", transport: "stdio", source: "library", tools: [] }] }));
-		expect(html).toContain("Review setup");
-		expect(html).not.toContain("Review setup &amp; install");
+		expect(html).toContain("Review Setup");
+		expect(html).not.toContain("Review Setup &amp; Install");
 		expect(html).toContain('href="/dashboard/registry?kind=mcp&amp;q=Example%20%26%20Tools"');
-		expect(html).toContain("Library entries, not connection checks.");
+		expect(html).toContain("Connect the server on a machine before an agent can use its tools.");
 	});
 });

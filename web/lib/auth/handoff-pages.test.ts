@@ -40,7 +40,7 @@ describe("mounted auth and setup route contracts", () => {
 		const { default: SignInPage } = await import("@/app/sign-in/[[...sign-in]]/page");
 		const html = renderToStaticMarkup(await SignInPage({ params: Promise.resolve({}), searchParams: Promise.resolve({}) }));
 		expect(html).toContain('role="status"');
-		expect(html).toContain("Connecting to secure sign-in");
+		expect(html).toContain("Loading sign-in");
 		expect(html).not.toContain('role="alert"');
 		expect(mocks.signIn).not.toHaveBeenCalled();
 	});
@@ -50,9 +50,9 @@ describe("mounted auth and setup route contracts", () => {
 		const html = renderToStaticMarkup(await SignInPage({ params: Promise.resolve({}), searchParams: Promise.resolve({ redirect_url: "/onboarding?preset=computer-use" }) }));
 		expect(html).toContain('role="alert"');
 		expect(html).toContain("Sign-in couldn’t connect");
-		expect(html).toContain("Try again");
+		expect(html).toContain("Try Again");
 		expect(html).toContain('href="/"');
-		expect(html).not.toContain("Connecting to secure sign-in");
+		expect(html).not.toContain("Loading sign-in");
 		expect(mocks.signIn).not.toHaveBeenCalled();
 	});
 	it.each(["ready", "degraded"])("does not obscure a usable Clerk form in the %s state", async (status) => {
@@ -60,7 +60,7 @@ describe("mounted auth and setup route contracts", () => {
 		const { default: SignInPage } = await import("@/app/sign-in/[[...sign-in]]/page");
 		const html = renderToStaticMarkup(await SignInPage({ params: Promise.resolve({}), searchParams: Promise.resolve({}) }));
 		expect(html).not.toContain('role="alert"');
-		expect(html).not.toContain("Connecting to secure sign-in");
+		expect(html).not.toContain("Loading sign-in");
 		expect(mocks.signIn).toHaveBeenCalledOnce();
 	});
 	it("retries the current sign-in URL without discarding its step or destination", async () => {
@@ -121,7 +121,7 @@ describe("mounted auth and setup route contracts", () => {
 		expect(mocks.onboarding).toHaveBeenCalledWith(expect.objectContaining({ embedded: true, initialConfig: config }));
 		expect(html).toContain("Quickstart");
 		expect(html).toContain("Advanced setup and routing");
-		expect(html).toContain("creating compute remains a separate action");
+		expect(html).toContain("Creating compute is a separate action");
 	});
 	it("keeps the preset across the legacy Workers redirect and into the library", async () => {
 		const { default: WorkersPage } = await import("@/app/dashboard/workers/page");

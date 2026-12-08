@@ -14,6 +14,7 @@ import {
 	DEFAULT_MACHINE_SPEC,
 	DEFAULT_MEMORY_BUNDLE_ID,
 	PROVIDER_KINDS,
+	PROVIDER_LABEL,
 	type AgentKind,
 	type MachineSpec,
 	type ProviderKind,
@@ -62,12 +63,12 @@ export async function POST(request: Request): Promise<Response> {
 	const userId = await getEffectiveUserId();
 	if (!userId) return Response.json({ error: "unauthorized" }, { status: 401 });
 	const body = ((await request.json().catch(() => ({}))) ?? {}) as Body;
-	if (body.providerKind !== undefined && !isProvider(body.providerKind)) return Response.json({ error: "invalid_provider_kind", message: "Choose Daytona, E2B, Sprites, or Vercel." }, { status: 400 });
+	if (body.providerKind !== undefined && !isProvider(body.providerKind)) return Response.json({ error: "invalid_provider_kind", message: "Choose Daytona, E2B, Sprites or Vercel Sandbox." }, { status: 400 });
 	if (isRemovedDedalusRouter(body.gatewayProfileId)) {
 		return Response.json(
 			{
 				error: "unsupported_gateway",
-				message: "This model gateway is retired. Choose a supported model endpoint.",
+				message: "This model gateway is retired. Choose another model route.",
 			},
 			{ status: 400 },
 		);
@@ -79,7 +80,7 @@ export async function POST(request: Request): Promise<Response> {
 		return Response.json(
 			{
 				error: "config_read_failed",
-				message: error instanceof Error ? error.message : "config read failed",
+				message: error instanceof Error ? error.message : "Could not read your settings. Try again.",
 			},
 			{ status: 500 },
 		);
@@ -124,7 +125,7 @@ export async function POST(request: Request): Promise<Response> {
 		return Response.json(
 			{
 				error: "missing_provider_credentials",
-				message: `No ${providerKind} credentials on file. Missing: ${primaryMissing.missing.join(", ")}`,
+				message: `No ${PROVIDER_LABEL[providerKind]} credentials are saved. Add them in Settings. Missing: ${primaryMissing.missing.join(", ")}`,
 				attempts: resolved.skipped,
 			},
 			{ status: 400 },
@@ -206,7 +207,7 @@ export async function POST(request: Request): Promise<Response> {
 			statusUrl: `/api/dashboard/control-plane/operations/${accepted.operation.id}`,
 			attempts: [],
 			bootstrapScheduled: true,
-			message: "Worker intent accepted. Placement and runtime bootstrap are journaled.",
+			message: "Launch accepted. Machine creation and runtime setup continue in the background.",
 		},
 		{ status: 202 },
 	);

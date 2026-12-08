@@ -59,10 +59,10 @@ describe("source-backed harness building blocks", () => {
 	});
 	it("uses modular source-first metadata and explicitly limits sharing and model compatibility", () => {
 		expect(PRODUCT.tagline).toBe("Open-source building blocks for agent harnesses.");
-		expect(SITE.description).toContain("inspect and extend the source");
+		expect(SITE.description).toContain("open-source building blocks for agent harnesses");
 		expect(SITE.keywords).not.toContain("agent template marketplace");
 		expect(SITE.keywords).not.toContain("digital labor operating system");
-		const inference = FAQ.find((entry) => entry.question.includes("inference"))!.answer;
+		const inference = FAQ.find((entry) => entry.question.includes("model providers"))!.answer;
 		expect(inference).toContain("hosted dashboard");
 		expect(inference).toContain("direct mux SDK");
 		const sharing = FAQ.find((entry) => entry.question.includes("share or customize"))!.answer;

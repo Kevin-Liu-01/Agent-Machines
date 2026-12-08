@@ -12,8 +12,8 @@ export function gettingStartedSteps(config: PublicUserConfig) {
 	const active = machines.find((machine) => machine.id === config.activeMachineId) ?? machines[0];
 	const runtime = active?.agentKind ?? config.draftAgentKind;
 	return [
-		{ id: "compute", title: "Connect compute", detail: "Save credentials for a supported compute account.", complete: PROVIDER_KINDS.some((kind) => config.providers[kind].configured), href: "/dashboard/settings" },
-		{ id: "model", title: `Connect a model for ${AGENT_LABEL[runtime]}`, detail: "Save the model credentials required by this runtime.", complete: validateAgentCredentials(runtime, config).ok, href: "/dashboard/settings" },
+		{ id: "compute", title: "Connect compute", detail: "Save a key for Daytona, E2B, Sprites or Vercel Sandbox.", complete: PROVIDER_KINDS.some((kind) => config.providers[kind].configured), href: "/dashboard/settings" },
+		{ id: "model", title: `Connect a model for ${AGENT_LABEL[runtime]}`, detail: "Save the model key this runtime needs.", complete: validateAgentCredentials(runtime, config).ok, href: "/dashboard/settings" },
 		{ id: "workspace", title: "Create a workspace", detail: "Choose a runtime and provider, then confirm the launch.", complete: machines.length > 0, href: machines.length ? "/dashboard/machines" : "#launch-worker" },
 		{ id: "runtime", title: "Install the runtime", detail: "Check the installation result, then open the terminal.", complete: machines.some((machine) => machine.bootstrapState.phase === "succeeded"), href: active ? `/dashboard/machines/${encodeURIComponent(active.id)}` : "#launch-worker" },
 	];
@@ -43,7 +43,7 @@ export function OverviewGettingStarted() {
 					</li>
 				))}
 			</ol>
-			<p className="border-t border-[var(--ret-border)] px-4 py-2 text-xs leading-5 text-[var(--ret-text-muted)]">Based on saved configuration and recorded installation results. Credentials are not connection-tested here.</p>
+			<p className="border-t border-[var(--ret-border)] px-4 py-2 text-xs leading-5 text-[var(--ret-text-muted)]">Steps reflect saved settings and recorded install results. Saved keys are not tested here.</p>
 		</section>
 	);
 }

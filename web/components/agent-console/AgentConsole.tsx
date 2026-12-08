@@ -130,7 +130,7 @@ export function AgentConsole({ activeMachineId, model, agentKind, loadoutItems =
 				setStorageError(null);
 			} else {
 				setMachineOk(false);
-				setStorageError(body.message || body.error || `Conversation storage is unavailable (HTTP ${response.status}). Retrying…`);
+				setStorageError(body.message || body.error || `Could not read saved conversations. The server returned HTTP ${response.status}. Retrying…`);
 			}
 		} catch {
 			if (!controller.signal.aborted && machineIdRef.current === activeMachineId) {
@@ -309,7 +309,7 @@ export function AgentConsole({ activeMachineId, model, agentKind, loadoutItems =
 
 			if (!response.ok || !response.body) {
 				const detail = await response.json().catch(() => ({}));
-				throw new Error(detail?.message || detail?.error || `HTTP ${response.status}`);
+				throw new Error(detail?.message || detail?.error || `The run did not start. The server returned HTTP ${response.status}.`);
 			}
 
 			let acc: StreamAccumulator = createStreamAccumulator();
@@ -338,7 +338,7 @@ export function AgentConsole({ activeMachineId, model, agentKind, loadoutItems =
 					if (!rightPanelOpen) setRightPanelOpen(true);
 				}
 			}
-			if (!completed) throw new Error("Connection ended before the Worker reported completion. Check its operation history before retrying.");
+			if (!completed) throw new Error("The connection ended before the Worker reported completion. Check its operation history before you try again.");
 			const runError = [...acc.events].reverse().find((event) => event.kind === "error");
 			if (runError?.kind === "error") throw new Error(runError.message);
 
@@ -437,7 +437,7 @@ export function AgentConsole({ activeMachineId, model, agentKind, loadoutItems =
 	const stop = useCallback(() => {
 		abortRef.current?.abort();
 		setStreamState("idle");
-		setErrorMessage("Disconnected from output, not cancelled. The current bounded run may still finish and save its result. Check this conversation or the operation history before submitting the same work again.");
+		setErrorMessage("Output disconnected. The run was not cancelled and may still finish and save its result. Check this conversation or the operation history before you send the same work again.");
 	}, []);
 
 	const disabled = !activeMachineId || !activeConvoId || !machineOk || health?.ok !== true;
@@ -620,18 +620,18 @@ function TranscriptActions({
 	return (
 		<div className="flex shrink-0 items-center gap-1.5 border-b border-[var(--ret-border)] px-3 py-1.5">
 			<span className="mr-auto font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-				transcript · {turns.length} turns
+				{turns.length} {turns.length === 1 ? "message" : "messages"}
 			</span>
-			<ToolbarButton label={copied ? "copied" : "copy"} onClick={() => void copy()} disabled={empty} />
+			<ToolbarButton label={copied ? "Copied" : "Copy"} onClick={() => void copy()} disabled={empty} />
 			<ToolbarButton
-				label="export .md"
+				label="Export Markdown"
 				onClick={() =>
 					downloadText(`console-${timestampSlug()}.md`, transcriptToMarkdown(turns), "text/markdown")
 				}
 				disabled={empty}
 			/>
 			<ToolbarButton
-				label=".json"
+				label="Export JSON"
 				onClick={() =>
 					downloadText(
 						`console-${timestampSlug()}.json`,
@@ -641,7 +641,7 @@ function TranscriptActions({
 				}
 				disabled={empty}
 			/>
-			<ToolbarButton label="save" onClick={onSave} disabled={empty || !canSave} />
+			<ToolbarButton label="Save" onClick={onSave} disabled={empty || !canSave} />
 		</div>
 	);
 }

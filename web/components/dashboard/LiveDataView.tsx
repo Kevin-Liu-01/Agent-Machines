@@ -45,18 +45,18 @@ export function LiveDataView<T>({
 				if (!response.ok) {
 					const body = await response.json().catch(() => null);
 					const detail = body?.message ?? body?.error;
-					if (!stopped) setError(typeof detail === "string" && /\s/.test(detail) ? detail : "Workspace data couldn’t be loaded. Try again.");
+					if (!stopped) setError(typeof detail === "string" && /\s/.test(detail) ? detail : "The server returned an error. Try again.");
 					return;
 				}
 				const body = (await response.json()) as LiveDataEnvelope<T>;
-				if (!body || typeof body.ok !== "boolean" || (body.ok ? !("data" in body) : typeof body.reason !== "string")) throw new Error("The response was incomplete. Please try again.");
+				if (!body || typeof body.ok !== "boolean" || (body.ok ? !("data" in body) : typeof body.reason !== "string")) throw new Error("The response was incomplete. Try again.");
 				if (!stopped) {
 					setEnvelope(body);
 					setError(null);
 				}
 			} catch {
 				if (!stopped) {
-					setError("Workspace data couldn’t be loaded. Check your connection and try again.");
+					setError("Check your connection and try again.");
 				}
 			} finally {
 				pending = false;
@@ -93,8 +93,8 @@ export function LiveDataView<T>({
 	if (!envelope.ok) {
 		const titles: Record<string, string> = {
 			machine_offline: "Machine is asleep",
-			config_missing: "Dashboard not configured",
-			exec_failed: "Couldn't read the machine",
+			config_missing: "Setup is not finished",
+			exec_failed: "Could not read the machine",
 		};
 		const machineId = new URLSearchParams(endpoint.split("?")[1] ?? "").get("machineId");
 		return (
@@ -106,7 +106,7 @@ export function LiveDataView<T>({
 				action={
 					envelope.reason === "config_missing"
 						? { label: "Open Quickstart", href: "/dashboard/setup" }
-						: { label: machineId ? "Manage this machine" : "Manage machines", href: machineId ? `/dashboard/machines/${encodeURIComponent(machineId)}` : "/dashboard/machines" }
+						: { label: machineId ? "Manage Machine" : "Manage Machines", href: machineId ? `/dashboard/machines/${encodeURIComponent(machineId)}` : "/dashboard/machines" }
 				}
 			/>
 		);

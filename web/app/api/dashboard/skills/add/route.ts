@@ -124,7 +124,7 @@ export async function POST(request: Request): Promise<Response> {
 		return Response.json(
 			{
 				ok: false,
-				error: err instanceof Error ? err.message : "could not resolve skill",
+				error: err instanceof Error ? err.message : "Could not read this skill.",
 				phase: "resolve",
 			} satisfies AddSkillResponse,
 			{ status: 400 },
@@ -156,7 +156,7 @@ export async function POST(request: Request): Promise<Response> {
 					sourceUrl: resolved.sourceUrl,
 				},
 				config: toPublicConfig(nextConfig),
-				installLog: "Skill metadata saved to your account, but no skill file was installed: no selected machine is available for installation. Pasted instructions are not stored in account settings. Start or select a running machine and submit again. Nothing is queued for automatic installation.",
+				installLog: "Saved the skill's name and path to your account. No running machine is selected, so the skill file was not installed.",
 				installOk: false,
 			} satisfies AddSkillResponse);
 		}
@@ -168,7 +168,7 @@ export async function POST(request: Request): Promise<Response> {
 		installLog = [result.stdout, result.stderr].filter(Boolean).join("\n");
 		installOk = result.exitCode === 0;
 	} catch (err) {
-		installLog = err instanceof Error ? err.message : "install exec failed";
+		installLog = err instanceof Error ? err.message : "The install command could not run.";
 		installOk = false;
 	}
 

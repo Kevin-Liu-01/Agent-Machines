@@ -45,13 +45,13 @@ function History({ data, fetchedAt, endpoint, machineId }: { data: SessionsPaylo
 	const workHref = machineId ? `/dashboard/machines/${encodeURIComponent(machineId)}/view` : "/dashboard/machines";
 	return <div className="px-[var(--dashboard-gutter,20px)] py-8">
 		<div className="mb-5 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-xs text-[var(--ret-text-dim)]">
-			<span>{data.totalSessions} saved {data.totalSessions === 1 ? "session" : "sessions"}</span>
+			<span>{data.totalSessions} saved {data.totalSessions === 1 ? "conversation" : "conversations"}</span>
 			<span>{formatBytes(data.totalBytes)} on disk</span>
 			<span className="ml-auto text-[var(--ret-text-muted)]">Refreshed {formatAge(fetchedAt)}</span>
 		</div>
 		<HistoryWarnings warnings={data.warnings} />
 		{data.sessions.length === 0 ? <div className="rounded-md border border-dashed border-[var(--ret-border)] px-6 py-8 text-center text-sm text-[var(--ret-text-dim)]">
-			<h2 className="text-lg font-medium text-[var(--ret-text)]">No saved conversations</h2><p className="mt-2">Complete a conversation in the runtime. Histories it saves appear here.</p><a href={workHref} className="mt-4 inline-flex min-h-11 items-center rounded-md border border-[var(--ret-border)] px-4 text-[var(--ret-text)] hover:bg-[var(--ret-surface)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Open the live runtime</a>
+			<h2 className="text-lg font-medium text-[var(--ret-text)]">No saved conversations yet</h2><p className="mt-2">Finish a conversation with the runtime and its history appears here.</p><a href={workHref} className="mt-4 inline-flex min-h-11 items-center rounded-md border border-[var(--ret-border)] px-4 text-[var(--ret-text)] hover:bg-[var(--ret-surface)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">{machineId ? "Open Workbench" : "Open Workspaces"}</a>
 		</div> : <div className="overflow-x-auto rounded-md border border-[var(--ret-border)]">
 			<table className="w-full border-collapse text-sm">
 				<thead className="bg-[var(--ret-bg-soft)] text-xs text-[var(--ret-text-muted)]"><tr>

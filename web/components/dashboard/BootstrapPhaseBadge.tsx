@@ -13,11 +13,16 @@ const PHASE_TONE: Record<BootstrapState["phase"], string> = {
 };
 
 const PHASE_LABEL: Record<BootstrapState["phase"], string> = {
-	idle: "bootstrap idle",
-	running: "bootstrapping",
-	succeeded: "bootstrapped",
-	failed: "bootstrap failed",
+	idle: "Not set up",
+	running: "Setting up",
+	succeeded: "Runtime ready",
+	failed: "Setup failed",
 };
+
+/** Plain label for a runtime setup phase, shared by every machine surface. */
+export function bootstrapPhaseLabel(phase: BootstrapState["phase"]): string {
+	return PHASE_LABEL[phase] ?? phase;
+}
 
 export function BootstrapPhaseBadge({
 	state,
@@ -29,8 +34,8 @@ export function BootstrapPhaseBadge({
 	const tone = PHASE_TONE[state.phase];
 	const label =
 		state.phase === "running" && state.current
-			? `boot · ${state.current}`
-			: PHASE_LABEL[state.phase];
+			? `Setup: ${state.current}`
+			: bootstrapPhaseLabel(state.phase);
 
 	return (
 		<span
@@ -41,7 +46,7 @@ export function BootstrapPhaseBadge({
 			)}
 			title={
 				state.lastError ??
-				(state.current ? `phase: ${state.current}` : undefined)
+				(state.current ? `Step: ${state.current}` : undefined)
 			}
 		>
 			<span

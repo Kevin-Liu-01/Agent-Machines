@@ -32,7 +32,7 @@ async function post(url: string, payload?: unknown, idempotencyKey?: string) {
 	});
 	const body = await response.json().catch(() => ({}));
 	if (!response.ok) {
-		throw new Error(body.message ?? body.error ?? `Launch request failed (HTTP ${response.status}).`);
+		throw new Error(body.message ?? body.error ?? `Could not start the launch (HTTP ${response.status}). Try again.`);
 	}
 	return body as { workerId?: string; operation?: { id?: string; status?: string } };
 }
@@ -64,13 +64,13 @@ export async function submitOnboardingLaunch(
 			...(input.model?.trim() ? { model: input.model.trim() } : {}),
 			machineId: null,
 		});
-		if (preset.workerId !== launch.workerId) throw new Error("Could not save the Worker recipe.");
+		if (preset.workerId !== launch.workerId) throw new Error("Could not save the setup. Try again.");
 		const accepted = await post("/api/dashboard/admin/provision-machine", {
 			providerKind: input.providerKind,
 			workerId: launch.workerId,
 			gatewayProfileId: input.gatewayProfileId,
 		}, `onboarding:${launch.workerId}`);
-		if (!accepted.operation?.id) throw new Error("Launch did not return a lifecycle operation.");
+		if (!accepted.operation?.id) throw new Error("The launch did not start. Try again.");
 		launch.operationId = accepted.operation.id;
 		retryFailed = accepted.operation.status === "failed";
 	}
@@ -83,7 +83,7 @@ export async function submitOnboardingLaunch(
 	}
 	if (retryFailed && body.operation.status === "failed") {
 		const retry = await post(url);
-		if (!retry.operation?.id) throw new Error("Retry did not return a lifecycle operation.");
+		if (!retry.operation?.id) throw new Error("The retry did not start. Try again.");
 		launch.operationId = retry.operation.id;
 	}
 	return launch.operationId;

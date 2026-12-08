@@ -141,7 +141,7 @@ export class VercelProvider implements MachineProvider {
 			throw new MachineProviderError(
 				"vercel",
 				"missing_credentials",
-				"Vercel Sandbox credentials required: add your token, team ID, and project ID in /dashboard/setup.",
+				"Vercel Sandbox needs credentials. Add your token, team ID and project ID in /dashboard/setup.",
 			);
 		}
 		this.facade = createMuxBackedProvider(vercelBinding(creds));

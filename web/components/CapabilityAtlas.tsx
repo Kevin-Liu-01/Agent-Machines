@@ -8,13 +8,13 @@ import { CapabilityDiagram } from "@/components/marketing/CapabilityDiagrams";
 import { PublicIcon } from "@/components/marketing/PublicIcon";
 import { cn } from "@/lib/cn";
 import { HARNESS } from "@/lib/platform/harness";
-import { LANDING_BODY, LANDING_EYEBROW, LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, LANDING_TITLE } from "@/lib/marketing/layout";
+import { LANDING_BODY, LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, LANDING_TITLE } from "@/lib/marketing/layout";
 import type { PublicIconName } from "@/lib/marketing/public-site";
 
 type Capability = {
 	title: string;
 	description: string;
-	meta: string;
+	meta?: string;
 	href: string;
 	icon: PublicIconName;
 	dashboardId: string;
@@ -22,7 +22,6 @@ type Capability = {
 
 type CapabilityGroup = {
 	id: string;
-	number: string;
 	title: string;
 	description: string;
 	capabilities: ReadonlyArray<Capability>;
@@ -31,21 +30,19 @@ type CapabilityGroup = {
 export const CAPABILITY_GROUPS: ReadonlyArray<CapabilityGroup> = [
 	{
 		id: "compose",
-		number: "01",
-		title: "Start with the job.",
-		description: "Choose a specialist, connect its tools, and decide how it should run.",
+		title: "Set up a Worker",
+		description: "Pick a template, an agent, a provider and a model.",
 		capabilities: [
 			{
-				title: "Worker recipes",
-				description: "Save an agent, model, memory, tools, and schedule together as a reusable specialist template.",
-				meta: "One reusable Worker recipe",
+				title: "Worker templates",
+				description: "Save an agent, model, memory, tools and schedule together and reuse them.",
 				href: "/agents",
 				icon: "bot",
 				dashboardId: "agent-templates",
 			},
 			{
 				title: "Choose your agent",
-				description: "Run Claude Code, Codex, OpenClaw, or Hermes from the same dashboard.",
+				description: "Run Claude Code, Codex, OpenClaw or Hermes from the same dashboard.",
 				meta: `${HARNESS.agentRuntimeCount} agent runtimes`,
 				href: "/agents",
 				icon: "route",
@@ -53,16 +50,15 @@ export const CAPABILITY_GROUPS: ReadonlyArray<CapabilityGroup> = [
 			},
 			{
 				title: "Choose where it runs",
-				description: "Launch on E2B, Sprites, Daytona, or Vercel Sandbox, with compatible backup providers for launch failures.",
-				meta: `${HARNESS.providersLive.length} providers · Primary and backups`,
+				description: "Launch on E2B, Sprites, Daytona or Vercel Sandbox. You can set a backup provider for launches that fail.",
+				meta: `${HARNESS.providersLive.length} providers, with backups`,
 				href: "/product/lifecycle",
 				icon: "server",
 				dashboardId: "provider-routing",
 			},
 			{
 				title: "Connect your models",
-				description: "Bring native API keys, OpenRouter, Vercel AI Gateway, or a compatible custom endpoint.",
-				meta: "Your models, your credentials",
+				description: "Use native API keys, OpenRouter, Vercel AI Gateway or a compatible endpoint.",
 				href: "/product/model-routing",
 				icon: "boxes",
 				dashboardId: "model-paths",
@@ -71,38 +67,35 @@ export const CAPABILITY_GROUPS: ReadonlyArray<CapabilityGroup> = [
 	},
 	{
 		id: "operate",
-		number: "02",
-		title: "Keep work moving.",
-		description: "Manage the machine, schedule recurring work, and move providers when you need to.",
+		title: "Manage the machine",
+		description: "Pause it, schedule work and move it to another provider when you need to.",
 		capabilities: [
 			{
 				title: "Machine lifecycle",
-				description: "Launch, configure, repair, and retire a Worker through tracked operations. Pause and wake are available where supported.",
-				meta: "Track each step from request to result",
+				description: "Launch, configure, repair and retire a Worker. Each step is recorded as an operation you can follow.",
 				href: "/product/lifecycle",
 				icon: "activity",
 				dashboardId: "machines",
 			},
 			{
 				title: "Pause and resume",
-				description: "Pause supported machines and resume from persistent files when work is needed again.",
-				meta: "Availability depends on the provider",
+				description: "Pause a machine and resume it later from its saved files.",
+				meta: "Depends on the provider",
 				href: "/product/persistent-machines",
 				icon: "zap",
 				dashboardId: "machines",
 			},
 			{
 				title: "Recurring jobs",
-				description: "Schedule prompts and commands, then inspect when they ran and what happened.",
-				meta: "Saved schedules and run history",
+				description: "Schedule prompts and commands, then check when they ran and what happened.",
 				href: "/docs",
 				icon: "clock",
 				dashboardId: "cron",
 			},
 			{
 				title: "Move between providers",
-				description: "Drain managed work, copy durable files and state, then cut over while keeping the Worker's identity.",
-				meta: "Not a transfer of running processes or RAM",
+				description: "Finish managed work, copy the saved files to the new provider and switch over. The Worker keeps its identity.",
+				meta: "Migration does not copy RAM, and running processes restart.",
 				href: "/product/lifecycle",
 				icon: "git-branch",
 				dashboardId: "migration",
@@ -111,38 +104,33 @@ export const CAPABILITY_GROUPS: ReadonlyArray<CapabilityGroup> = [
 	},
 	{
 		id: "work",
-		number: "03",
-		title: "Work right alongside it.",
-		description: "Open the real agent, follow its progress, and inspect what it produces.",
+		title: "Work with the agent",
+		description: "Open the agent's CLI, follow its progress and check what it makes.",
 		capabilities: [
 			{
-				title: "A real terminal, in your browser",
-				description: "Use the agent's own command-line interface on the remote machine, with a terminal session you can reconnect to.",
-				meta: "Worker-owned terminal sessions",
+				title: "The agent's CLI in your browser",
+				description: "Use the agent's own command-line interface on the remote machine. Close the tab and reconnect to the same session later.",
 				href: "/product/persistent-machines",
 				icon: "terminal",
 				dashboardId: "terminal",
 			},
 			{
 				title: "Chat and streaming commands",
-				description: "Send a prompt or run a command and follow output as it arrives, with streaming where supported.",
-				meta: "Prompts, commands, and progress",
+				description: "Send a prompt or run a command and watch the output arrive. Output streams where the runtime supports it.",
 				href: "/product/api",
 				icon: "code",
 				dashboardId: "console",
 			},
 			{
 				title: "Logs and sessions",
-				description: "Return to saved conversations, review command history, and inspect the machine's logs and activity.",
-				meta: "Context beyond a single browser tab",
+				description: "Go back to saved conversations, command history and the machine's logs.",
 				href: "/product/api",
 				icon: "message",
 				dashboardId: "sessions",
 			},
 			{
 				title: "Files and artifacts",
-				description: "Find reports, screenshots, and other outputs beside the Worker that made them. Inspect its installed runtime, too.",
-				meta: "See the work, not just the answer",
+				description: "Find reports, screenshots and other outputs next to the Worker that made them. You can also check its installed runtime.",
 				href: "/product/snapshots-volumes",
 				icon: "file",
 				dashboardId: "artifacts",
@@ -151,38 +139,36 @@ export const CAPABILITY_GROUPS: ReadonlyArray<CapabilityGroup> = [
 	},
 	{
 		id: "extend",
-		number: "04",
-		title: "Give it the right tools.",
-		description: "Add repeatable procedures, connected services, and context worth keeping.",
+		title: "Add tools",
+		description: "Give the Worker skills, connected services and context it keeps.",
 		capabilities: [
 			{
 				title: "Reusable skills",
-				description: "Give a Worker written procedures it can use again, stored as versioned SKILL.md files.",
-				meta: `${HARNESS.skillCount} synced skills`,
+				description: "Give a Worker written procedures it can reuse, stored as versioned SKILL.md files.",
+				meta: `${HARNESS.skillCount} skills`,
 				href: "/registry",
 				icon: "book",
 				dashboardId: "skills",
 			},
 			{
 				title: "Connected tools and services",
-				description: "Configure MCP connections and service routes with the credentials each needs. Add Cursor delegation when available.",
-				meta: `${HARNESS.mcpServerCount} MCP servers · ${HARNESS.serviceRouteCount} service routes`,
+				description: "Set up MCP connections and service routes with the credentials each one needs. Cursor delegation is optional.",
+				meta: `${HARNESS.mcpServerCount} MCP servers and ${HARNESS.serviceRouteCount} service routes`,
 				href: "/registry",
 				icon: "braces",
 				dashboardId: "mcps",
 			},
 			{
 				title: "A searchable tool catalog",
-				description: "Search the MCP registry, skills.sh, npm, Cursor plugins, GitHub, and URL manifests.",
-				meta: "2,595 audited items",
+				description: "Search the MCP registry, skills.sh, npm, Cursor plugins, GitHub and URL manifests.",
+				meta: "2,595 entries at the last audit",
 				href: "/registry",
 				icon: "search",
 				dashboardId: "registry",
 			},
 			{
 				title: "Memory and tool bundles",
-				description: "Keep instructions, agent docs, skills, and tool configuration together in a portable loadout.",
-				meta: "Context that belongs to the Worker",
+				description: "Keep instructions, agent docs, skills and tool settings together in one loadout.",
 				href: "/docs",
 				icon: "database",
 				dashboardId: "loadout",
@@ -191,38 +177,35 @@ export const CAPABILITY_GROUPS: ReadonlyArray<CapabilityGroup> = [
 	},
 	{
 		id: "observe",
-		number: "05",
-		title: "See the whole fleet.",
-		description: "Know what's running, review activity, and compare providers using evidence.",
+		title: "Watch the fleet",
+		description: "See what is running, review activity and compare providers.",
 		capabilities: [
 			{
 				title: "One view of your Workers",
-				description: "See each Worker's agent, provider, status, tools, and recent activity without juggling separate provider dashboards.",
-				meta: "Your fleet, in one place",
+				description: "See each Worker's agent, provider, status, tools and recent activity in one place.",
 				href: "/product/api",
 				icon: "layers",
 				dashboardId: "machines",
 			},
 			{
 				title: "Usage and activity",
-				description: "Review recorded activity and sampled compute usage. Missing measurements stay unknown; cost estimates are labeled.",
-				meta: "Machine-level and fleet-wide views",
+				description: "Review recorded activity and sampled compute usage. Costs are labeled as estimates, and gaps show as unknown.",
+				meta: "Per machine and fleet-wide",
 				href: "/product/api",
 				icon: "bar-chart",
 				dashboardId: "usage",
 			},
 			{
 				title: "Provider benchmarks",
-				description: "Compare recorded startup, resume, command latency, and compute tests across providers.",
-				meta: "Measured results, not a speed promise",
+				description: "Compare recorded startup, resume, command latency and compute tests across providers.",
+				meta: "Results from past test runs",
 				href: "/product/lifecycle",
 				icon: "cpu",
 				dashboardId: "benchmarks",
 			},
 			{
-				title: "SDK, API, and CLI",
-				description: "Manage Workers from your own code with TypeScript, REST, and command-line tools.",
-				meta: "Built for people and software",
+				title: "SDK, API and CLI",
+				description: "Manage Workers from your own code with TypeScript, REST and command-line tools.",
 				href: "/api-reference",
 				icon: "braces",
 				dashboardId: "api-access",
@@ -231,13 +214,12 @@ export const CAPABILITY_GROUPS: ReadonlyArray<CapabilityGroup> = [
 	},
 	{
 		id: "protect",
-		number: "06",
-		title: "Keep the important parts.",
-		description: "Preserve context and files, scope credentials, and make recovery visible.",
+		title: "Saved state and keys",
+		description: "Know what is saved, where your keys live and what happens after a failure.",
 		capabilities: [
 			{
-				title: "Files and context that persist",
-				description: "Keep the Worker's memory, runtime files, sessions, schedules, and outputs in its persistent storage.",
+				title: "Saved files and context",
+				description: "The Worker's memory, runtime files, sessions, schedules and outputs live in its persistent storage.",
 				meta: "~/.agent-machines",
 				href: "/product/persistent-machines",
 				icon: "hard-drive",
@@ -245,24 +227,22 @@ export const CAPABILITY_GROUPS: ReadonlyArray<CapabilityGroup> = [
 			},
 			{
 				title: "Scoped credentials",
-				description: "Check credential presence and model compatibility before launch. Saved account secrets are stored server-side, not returned in settings.",
-				meta: "Preflight is not vendor credential validation",
+				description: "Before launch, Agent Machines checks that each key is present and fits the model. Saved keys stay on the server, and Settings never shows them.",
+				meta: "This check does not test the key with the vendor.",
 				href: "/product/isolation",
 				icon: "shield",
 				dashboardId: "model-paths",
 			},
 			{
 				title: "A record of every operation",
-				description: "Follow lifecycle requests through a durable journal, with recorded failures and recovery steps.",
-				meta: "Inspect progress and failures",
+				description: "Every lifecycle request is recorded with its failures and recovery steps.",
 				href: "/product/lifecycle",
 				icon: "activity",
 				dashboardId: "machines",
 			},
 			{
 				title: "Know what survives a pause",
-				description: "See the provider's actual persistence and pause capabilities. Persistent disk does not automatically mean preserved process memory.",
-				meta: "Capabilities stay explicit",
+				description: "See what each provider keeps when a machine pauses. Files on disk always stay. Process memory depends on the provider.",
 				href: "/product/snapshots-volumes",
 				icon: "git-branch",
 				dashboardId: "machines",
@@ -285,13 +265,12 @@ export function CapabilityAtlas() {
 		<div id="loadout" className={cn("scroll-mt-[72px] bg-[var(--ret-bg)]")}>
 			<header className={cn(LANDING_INSET, LANDING_SECTION_SPACE, LANDING_SPLIT, "items-end")}>
 				<div>
-					<p className={cn(LANDING_EYEBROW)}><PublicIcon name="layers" className={cn("h-[18px] w-[18px] shrink-0")} />Worker capabilities</p>
 					<h2 className={cn(LANDING_TITLE, "max-w-[18ch]")}>
-						Build a Worker. Run a fleet.
+						Build Workers and run them from one dashboard.
 					</h2>
 					<p className={cn(LANDING_BODY, "mt-5 max-w-[60ch]")}>
-						Choose the agent. Give it tools and a place to work. Then manage its
-						sessions, schedules, files, and activity from one dashboard.
+						Pick the agent, give it tools and a machine, then manage its sessions,
+						schedules, files and activity.
 					</p>
 				</div>
 				<dl className={cn("grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[var(--ret-border)]/30 pt-5 sm:grid-cols-4 lg:grid-cols-2")}>
@@ -330,9 +309,6 @@ export function CapabilityAtlas() {
 								))}
 							</div>
 						</div>
-						<span className={cn("pointer-events-none absolute bottom-3 right-5 font-sans text-[40px] font-light leading-none tracking-tight text-[var(--ret-text-muted)] opacity-[0.12] md:right-8 lg:right-10")} aria-hidden="true">
-							{group.number}
-						</span>
 					</section>
 				))}
 			</div>
@@ -363,10 +339,8 @@ function CapabilityFeature({
 				</div>
 				<p className={cn(LANDING_BODY, "mt-2 max-w-[58ch]")}>{capability.description}</p>
 				<div className={cn("mt-4 flex flex-wrap items-center justify-between gap-3")}>
-					<span className={cn("text-[13px] leading-5 text-[var(--ret-text-muted)]")}>{capability.meta}</span>
-					<span className={cn("flex items-center gap-2 text-sm font-medium text-[var(--ret-text)] group-hover:text-[var(--ret-purple)]")}>
-						Explore <ArrowRight className={cn("h-4 w-4")} aria-hidden="true" />
-					</span>
+					<span className={cn("text-[13px] leading-5 text-[var(--ret-text-muted)]")}>{capability.meta ?? ""}</span>
+					<ArrowRight className={cn("h-4 w-4 shrink-0 text-[var(--ret-text)] group-hover:text-[var(--ret-purple)]")} aria-hidden="true" />
 				</div>
 			</div>
 		</Link>
@@ -387,7 +361,7 @@ function CapabilityCompact({ capability }: { capability: Capability }) {
 					<ArrowUpRight className={cn("mt-0.5 h-4 w-4 shrink-0 text-[var(--ret-text-muted)] group-hover:text-[var(--ret-purple)]")} aria-hidden="true" />
 				</div>
 				<p className={cn("mt-2 max-w-[62ch] text-base leading-6 text-[var(--ret-text-dim)]")}>{capability.description}</p>
-				<p className={cn("mt-2 text-[13px] leading-5 text-[var(--ret-text-muted)]")}>{capability.meta}</p>
+				{capability.meta ? <p className={cn("mt-2 text-[13px] leading-5 text-[var(--ret-text-muted)]")}>{capability.meta}</p> : null}
 			</div>
 		</Link>
 	);

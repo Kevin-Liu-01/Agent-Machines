@@ -51,7 +51,7 @@ export function agentCredentialRequirements(
 				{
 					field: "anthropic",
 					label: "Anthropic API key (required)",
-					hint: "Claude Code speaks the Anthropic Messages API, so a native Anthropic key is required. Router-only? Use Hermes or OpenClaw instead.",
+					hint: "Claude Code needs a native Anthropic key.",
 					signupUrl: SIGNUP.anthropic,
 					required: true,
 				},
@@ -61,7 +61,7 @@ export function agentCredentialRequirements(
 				{
 					field: "openai",
 					label: "OpenAI API key (required)",
-					hint: "Codex speaks the OpenAI Responses API, so a native OpenAI key is required. Router-only? Use Hermes or OpenClaw instead.",
+					hint: "Codex needs a native OpenAI key.",
 					signupUrl: SIGNUP.openai,
 					required: true,
 				},
@@ -71,21 +71,21 @@ export function agentCredentialRequirements(
 				{
 					field: "vercelAiGateway",
 					label: "Vercel AI Gateway key",
-					hint: "Preferred upstream for OpenClaw",
+					hint: "Preferred route for OpenClaw",
 					signupUrl: SIGNUP.vercelAiGateway,
 					required: false,
 				},
 				{
 					field: "openrouter",
 					label: "OpenRouter API key",
-					hint: "Fallback upstream",
+					hint: "Fallback route",
 					signupUrl: SIGNUP.openrouter,
 					required: false,
 				},
 				{
 					field: "anthropic",
 					label: "Anthropic API key",
-					hint: "Native fallback upstream",
+					hint: "Native Anthropic fallback",
 					signupUrl: SIGNUP.anthropic,
 					required: false,
 				},
@@ -102,28 +102,28 @@ export function agentCredentialRequirements(
 				{
 					field: "vercelAiGateway",
 					label: "Vercel AI Gateway key",
-					hint: "Recommended upstream",
+					hint: "Recommended route",
 					signupUrl: SIGNUP.vercelAiGateway,
 					required: false,
 				},
 				{
 					field: "openrouter",
 					label: "OpenRouter API key",
-					hint: "Fallback upstream",
+					hint: "Fallback route",
 					signupUrl: SIGNUP.openrouter,
 					required: false,
 				},
 				{
 					field: "anthropic",
 					label: "Anthropic API key",
-					hint: "Direct Anthropic upstream",
+					hint: "Direct Anthropic route",
 					signupUrl: SIGNUP.anthropic,
 					required: false,
 				},
 				{
 					field: "openai",
 					label: "OpenAI API key",
-					hint: "Direct OpenAI upstream",
+					hint: "Direct OpenAI route",
 					signupUrl: SIGNUP.openai,
 					required: false,
 				},
@@ -194,7 +194,7 @@ export function validateAgentCredentials(
 				return {
 					ok: false,
 					message:
-						"Claude Code needs a native Anthropic API key — it speaks the Anthropic Messages API. Add one at console.anthropic.com, or deploy Hermes/OpenClaw through Vercel AI Gateway, OpenRouter, or another configured router.",
+						"Claude Code needs a native Anthropic API key. It uses the Anthropic Messages API. Add one at console.anthropic.com, or use Hermes or OpenClaw with Vercel AI Gateway, OpenRouter or another configured router.",
 				};
 			}
 			return { ok: true };
@@ -205,7 +205,7 @@ export function validateAgentCredentials(
 				return {
 					ok: false,
 					message:
-						"Codex CLI needs a native OpenAI API key — it speaks the OpenAI Responses API. Add one at platform.openai.com, or deploy Hermes/OpenClaw through Vercel AI Gateway, OpenRouter, or another configured router.",
+						"Codex needs a native OpenAI API key. It uses the OpenAI Responses API. Add one at platform.openai.com, or use Hermes or OpenClaw with Vercel AI Gateway, OpenRouter or another configured router.",
 				};
 			}
 			return { ok: true };
@@ -214,7 +214,7 @@ export function validateAgentCredentials(
 			if (!hasAnyGatewayUpstream(config, draft)) {
 				return {
 					ok: false,
-					message: `At least one AI provider key is required for ${label} (Vercel AI Gateway, OpenRouter, or another configured upstream).`,
+					message: `${label} needs at least one model key. Add a key for Vercel AI Gateway, OpenRouter or another supported model provider.`,
 				};
 			}
 			return { ok: true };

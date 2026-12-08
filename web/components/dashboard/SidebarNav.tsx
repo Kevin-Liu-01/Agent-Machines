@@ -46,7 +46,6 @@ type NavItem = {
 type NavSection = {
 	id: string;
 	label: string;
-	hint: string;
 	items: ReadonlyArray<NavItem>;
 };
 
@@ -108,8 +107,8 @@ export function SidebarNav({ setupComplete, machines, compact = false, onExpand 
 		const machineName = machine?.name ?? machineId.slice(0, 12);
 		const base = `/dashboard/machines/${machineId}`;
 		const sections: NavSection[] = [
-			{ id: "work", label: "Work", hint: "Workspace", items: machineWorkItems(base) },
-			{ id: "live", label: "Live", hint: "Runtime activity", items: machineLiveItems(base) },
+			{ id: "work", label: "Work", items: machineWorkItems(base) },
+			{ id: "live", label: "Output", items: machineLiveItems(base) },
 		];
 		return (
 			<nav
@@ -135,11 +134,10 @@ export function SidebarNav({ setupComplete, machines, compact = false, onExpand 
 
 	const setupItem: NavItem = { ...SETUP_ITEM, dot: !setupComplete };
 	const sections: NavSection[] = [
-		{ id: "fleet", label: "Workspace", hint: "", items: FLEET_ITEMS.map(item => item.href === setupItem.href ? setupItem : item) },
+		{ id: "fleet", label: "Workspace", items: FLEET_ITEMS.map(item => item.href === setupItem.href ? setupItem : item) },
 		{
 			id: "account",
 			label: "Account",
-			hint: "Keys & setup",
 			items: ACCOUNT_ITEMS.map(item => item.href === setupItem.href ? setupItem : item),
 		},
 	];
@@ -186,7 +184,7 @@ export function MobileDashboardNav({ setupComplete, machines }: Props) {
 			<details key={pathname} className={cn("group/mobile-navigation px-[var(--dashboard-gutter,16px)]")}>
 				<summary className={cn("flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ret-text)] [&::-webkit-details-marker]:hidden")}>
 					<span className={cn("flex min-w-0 items-center gap-2")}><LayoutGrid className={cn("size-4 shrink-0 text-[var(--ret-text-muted)]")} aria-hidden="true" /><span className={cn("truncate")}>{activeItem?.label ?? "Workspace navigation"}</span></span>
-					<span className={cn("flex shrink-0 items-center gap-2 text-[var(--ret-text-muted)]")}>Navigate <ChevronDown className={cn("size-4 group-open/mobile-navigation:rotate-180")} aria-hidden="true" /></span>
+					<span className={cn("flex shrink-0 items-center gap-2 text-[var(--ret-text-muted)]")}><ChevronDown className={cn("size-4 group-open/mobile-navigation:rotate-180")} aria-hidden="true" /></span>
 				</summary>
 			<div className={cn("grid max-h-[65dvh] grid-cols-2 gap-1 overflow-y-auto overscroll-contain border-t border-[var(--ret-border)] py-3")}>
 				{items.map((item) => {
@@ -264,9 +262,6 @@ function Section({
 			<div className={cn(compact ? "sr-only" : "flex items-baseline justify-between gap-2 px-2 pb-1.5")}>
 				<p className={cn("text-xs font-medium text-[var(--ret-text-muted)]")}>
 					{section.label}
-				</p>
-				<p className={cn("text-xs leading-5 text-[var(--ret-text-muted)]")}>
-					{section.hint}
 				</p>
 			</div>
 			{section.items.map((item) => {

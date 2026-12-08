@@ -40,11 +40,11 @@ export async function GET(request: Request): Promise<Response> {
 			timeoutMs: 20_000,
 		});
 		if (result.exitCode !== 0) {
-			throw new Error("The native history reader could not run. Verify that Python 3 is installed on this machine.");
+			throw new Error("The native history reader could not run. Check that Python 3 is installed on this machine.");
 		}
 		const data = JSON.parse(result.stdout.trim());
 		if (data.error === "session_not_found") {
-			return Response.json({ error: "Session no longer exists in this machine's history." }, { status: 404, headers });
+			return Response.json({ error: "This session no longer exists in the machine's history." }, { status: 404, headers });
 		}
 		if (data.error || (sessionId ? !Array.isArray(data.messages) : !Array.isArray(data.sessions))) {
 			throw new Error(data.message || "Native history returned an unreadable response.");

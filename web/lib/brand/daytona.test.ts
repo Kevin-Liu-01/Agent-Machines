@@ -54,8 +54,8 @@ describe("official Daytona provider branding (actual TSX)", () => {
 		const nodes = elements(tree);
 		const disclaimer = nodes.find((node) => node.type === "p"
 			&& typeof node.props.children === "string"
-			&& node.props.children.includes("not live Workers or provider benchmarks"));
-		expect(disclaimer?.props.children).toBe("Illustrative activity and uptime, not live Workers or provider benchmarks. Open a card for the runtime’s documentation.");
+			&& node.props.children.includes("sample output and uptime"));
+		expect(disclaimer?.props.children).toBe("These cards show sample output and uptime. Open one to read that runtime’s documentation.");
 		const cards = nodes.filter((node) => node.props.card);
 		expect(cards).toHaveLength(AGENTS.length);
 		for (const node of cards) {

@@ -129,7 +129,7 @@ export function MachineFleetCard({
 
 	const base = `/dashboard/machines/${encodeURIComponent(machine.id)}`;
 	const activity = card.headline ?? card.lines.at(-1) ?? "Waiting for work";
-	const connection = machine.apiUrl ? shortenUrl(machine.apiUrl) : "direct control plane";
+	const connection = machine.apiUrl ? shortenUrl(machine.apiUrl) : "Through the dashboard";
 	const modelMark = modelLogoMark(machine.model);
 
 	return (
@@ -140,8 +140,8 @@ export function MachineFleetCard({
 		)}>
 			<div className={cn("flex flex-wrap items-center gap-2 border-b border-[var(--ret-border)] px-4 py-3")}>
 				<StateBadge state={state} />
-				{active ? <ReticleBadge variant="accent">active</ReticleBadge> : null}
-				{machine.archived ? <ReticleBadge variant="default">archived</ReticleBadge> : null}
+				{active ? <ReticleBadge variant="accent">Active</ReticleBadge> : null}
+				{machine.archived ? <ReticleBadge variant="default">Archived</ReticleBadge> : null}
 				<BootstrapPhaseBadge state={machine.bootstrapState} />
 				<MigrationPhaseBadge state={machine.migrationState} />
 				<span className={cn("ml-auto font-mono text-[12px] text-[var(--ret-text-muted)]")}>{card.shortId}</span>
@@ -174,7 +174,7 @@ export function MachineFleetCard({
 				<div className={cn("mt-4 flex min-w-0 items-start gap-3 rounded-lg border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-3")}>
 					<ActivityMark />
 					<div className={cn("min-w-0 flex-1")}>
-						<p className={cn("text-[14px] font-medium text-[var(--ret-text-muted)]")}>Latest signal</p>
+						<p className={cn("text-[14px] font-medium text-[var(--ret-text-muted)]")}>Latest activity</p>
 						<p className={cn("mt-1 line-clamp-2 text-[16px] leading-relaxed text-[var(--ret-text-dim)]")}>{activity}</p>
 					</div>
 				</div>
@@ -186,7 +186,7 @@ export function MachineFleetCard({
 				</div>
 			</div>
 
-			<div className="border-t border-[var(--ret-border)] px-4 py-3"><Link href={`${base}/loadout`} className="inline-flex min-h-9 items-center gap-2 text-sm text-[var(--ret-text-dim)] hover:text-[var(--ret-purple)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]"><Brain size={16} aria-hidden="true" />Inspect tools &amp; memory <ArrowRight size={16} aria-hidden="true" /></Link></div>
+			<div className="border-t border-[var(--ret-border)] px-4 py-3"><Link href={`${base}/loadout`} className="inline-flex min-h-9 items-center gap-2 text-sm text-[var(--ret-text-dim)] hover:text-[var(--ret-purple)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]"><Brain size={16} aria-hidden="true" />View tools and memory <ArrowRight size={16} aria-hidden="true" /></Link></div>
 
 			{providerMessage ? (
 				<p className={cn("border-t border-[var(--ret-border)] bg-[var(--ret-amber)]/5 px-4 py-3 text-[14px] leading-relaxed text-[var(--ret-amber)]")}>
@@ -222,9 +222,9 @@ export function MachineFleetCard({
 					) : null}
 					<div className={cn("flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ret-border)] pt-3")}>
 						<div className={cn("flex flex-wrap items-center gap-1.5")}>
-							{!machine.archived ? <ReticleButton as="a" href={`${base}/terminal`} variant="primary" size="sm"><SquareTerminal size={16} aria-hidden="true" />Open terminal</ReticleButton> : null}
+							{!machine.archived ? <ReticleButton as="a" href={`${base}/terminal`} variant="primary" size="sm"><SquareTerminal size={16} aria-hidden="true" />Open Terminal</ReticleButton> : null}
 							{onInteract && !machine.archived ? (
-								<ReticleButton variant="ghost" size="sm" onClick={onInteract}>Preview console</ReticleButton>
+								<ReticleButton variant="ghost" size="sm" onClick={onInteract}>Preview Console</ReticleButton>
 							) : null}
 							<ReticleButton as="a" href={base} variant="ghost" size="sm">
 								Manage <ArrowRight aria-hidden="true" size={16} strokeWidth={1.75} />

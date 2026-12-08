@@ -23,9 +23,9 @@ export async function GET(request: Request): Promise<Response> {
 		const capacity = runtimeCapacity(machine.agentKind, state.spec?.memoryMib);
 		if (capacity.status === "blocked") return Response.json({ ok: false, machineId: machine.id, agent: machine.agentKind, error: "insufficient_runtime_memory", capacity, message: capacity.message });
 		const ready = await agentArtifactsPresent(machine, provider);
-		return Response.json({ ok: ready, machineId: machine.id, agent: machine.agentKind, model: machine.model, mode: "managed-runtime", capacity, message: ready ? `Runtime installed and machine reachable. Model credentials are checked when a run starts.${capacity.message ? ` ${capacity.message}` : ""}` : "The selected runtime is not installed or configured. Bootstrap the Worker first." });
+		return Response.json({ ok: ready, machineId: machine.id, agent: machine.agentKind, model: machine.model, mode: "managed-runtime", capacity, message: ready ? `The runtime is installed and the machine is reachable. Model credentials are checked when a run starts.${capacity.message ? ` ${capacity.message}` : ""}` : "The selected runtime is not installed or configured. Set up the Worker first." });
 	} catch (error) {
-		return Response.json({ ok: false, error: "runtime_unreachable", message: error instanceof Error ? error.message : "Runtime probe failed." }, { status: 502 });
+		return Response.json({ ok: false, error: "runtime_unreachable", message: error instanceof Error ? error.message : "Could not check the runtime." }, { status: 502 });
 	}
 }
 

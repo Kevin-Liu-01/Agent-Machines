@@ -43,9 +43,9 @@ export function CronPanel() {
 			try {
 				const response = await fetch("/api/dashboard/crons", { cache: "no-store", signal: controller.signal });
 				const json = await response.json() as Payload;
-				if (!response.ok || !json.ok) throw new Error(json.error ?? `Cron history unavailable (HTTP ${response.status}).`);
+				if (!response.ok || !json.ok) throw new Error(json.error ?? `Could not load run history. The server returned HTTP ${response.status}.`);
 				if (!disposed) { setCrons(json.crons ?? []); setRuns(json.runs ?? []); setError(null); }
-			} catch (failure) { if (!disposed) setError(failure instanceof Error ? failure.message : "Cron history unavailable."); }
+			} catch (failure) { if (!disposed) setError(failure instanceof Error ? failure.message : "Could not load run history."); }
 			finally { pending = false; }
 		};
 		void refresh();
@@ -61,10 +61,10 @@ export function CronPanel() {
 			try {
 				const response = await fetch("/api/dashboard/machines", { cache: "no-store", signal: controller.signal });
 				const json = await response.json() as { machines?: PublicMachineRef[]; error?: string; message?: string };
-				if (!response.ok || !Array.isArray(json.machines)) throw new Error(json.message ?? json.error ?? `Machine list unavailable (HTTP ${response.status}).`);
+				if (!response.ok || !Array.isArray(json.machines)) throw new Error(json.message ?? json.error ?? `The server returned HTTP ${response.status}.`);
 				if (!disposed) setMachines(json.machines);
 			} catch (failure) {
-				if (!disposed) setMachineError(failure instanceof Error ? failure.message : "Could not load your machines.");
+				if (!disposed) setMachineError(failure instanceof Error ? failure.message : "Try again in a moment.");
 			}
 		};
 		void loadMachines();
@@ -75,7 +75,6 @@ export function CronPanel() {
 		<div className={cn("flex flex-col")}>
 			<PageHeader
 				artSlug="cron"
-				kicker="Automations"
 				title="Automations"
 				description="Schedule recurring prompts and review the results."
 			/>
@@ -83,20 +82,20 @@ export function CronPanel() {
 				{machineError ? <div role="alert" className={cn("rounded-lg border border-[var(--ret-border)] p-6")}>
 					<h2 className={cn("text-lg font-semibold")}>Could not load your machines</h2>
 					<p className={cn("mt-2 text-sm text-[var(--ret-text-dim)]")}>{machineError}</p>
-					<button type="button" onClick={() => setMachineRetry(value => value + 1)} className={cn("mt-4 inline-flex min-h-11 items-center rounded-md border border-[var(--ret-border)] px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2")}>Retry machine list</button>
+					<button type="button" onClick={() => setMachineRetry(value => value + 1)} className={cn("mt-4 inline-flex min-h-11 items-center rounded-md border border-[var(--ret-border)] px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2")}>Try Again</button>
 				</div> : machines === null ? <DashboardLoadingState label="Loading your machines…" variant="table" /> : availableMachines.length ? <section aria-label="Manage machine schedules" className={cn("overflow-hidden rounded-lg border border-[var(--ret-border)]")}>
 					<div className={cn("flex flex-wrap items-center justify-between gap-4 border-b border-[var(--ret-border)] p-5")}>
-						<div className={cn("flex items-center gap-3")}><Clock className={cn("size-5")} aria-hidden="true" /><div><h2 className={cn("text-base font-semibold")}>Scheduled work</h2><p className={cn("mt-1 text-sm text-[var(--ret-text-muted)]")}>Select the machine that will run these prompts.</p></div></div>
+						<div className={cn("flex items-center gap-3")}><Clock className={cn("size-5")} aria-hidden="true" /><div><h2 className={cn("text-base font-semibold")}>Scheduled work</h2><p className={cn("mt-1 text-sm text-[var(--ret-text-muted)]")}>The selected machine runs these prompts.</p></div></div>
 						<label className={cn("flex items-center gap-3 text-sm")}>Machine<select value={targetId} onChange={event => setSelectedMachineId(event.target.value)} className={cn("min-h-11 max-w-full rounded-md border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 text-sm")}>{availableMachines.map(machine => <option key={machine.id} value={machine.id}>{machine.name}</option>)}</select></label>
 					</div>
 					<CronManager key={targetId} machineId={targetId} machineOk={false} />
-				</section> : <div className="space-y-3"><p className="text-sm text-[var(--ret-text-dim)]">A schedule needs a machine. Explore a draft below, then choose a workspace to configure it.</p><ScheduleStarters /></div>}
-				{error ? <div role="alert" className="rounded-md border border-[var(--ret-red)]/30 p-4 text-sm text-[var(--ret-red)]"><p>{error}</p><button type="button" onClick={() => setHistoryRetry(value => value + 1)} className="mt-2 min-h-11 rounded-md border border-[var(--ret-border)] px-4 text-[var(--ret-text)] hover:bg-[var(--ret-surface)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Retry run history</button></div> : null}
+				</section> : <div className="space-y-3"><p className="text-sm text-[var(--ret-text-dim)]">A schedule needs a machine. Look through the drafts below, then set up a machine to run one.</p><ScheduleStarters /></div>}
+				{error ? <div role="alert" className="rounded-md border border-[var(--ret-red)]/30 p-4 text-sm text-[var(--ret-red)]"><p>{error}</p><button type="button" onClick={() => setHistoryRetry(value => value + 1)} className="mt-2 min-h-11 rounded-md border border-[var(--ret-border)] px-4 text-[var(--ret-text)] hover:bg-[var(--ret-surface)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Try Again</button></div> : null}
 				<section aria-label="Cron run history" className={cn("space-y-3")}>
 					<h2 className={cn("text-base font-medium text-[var(--ret-text)]")}>Fleet run history</h2>
-					<p className={cn("text-sm text-[var(--ret-text-muted)]")}>Recorded operations remain here after a schedule is deleted.</p>
+					<p className={cn("text-sm text-[var(--ret-text-muted)]")}>Recorded runs stay here after their schedule is deleted.</p>
 					{crons === null && !error ? <DashboardLoadingState label="Loading run history…" variant="table" /> : null}
-					{crons !== null && !error && runs.length === 0 ? <p className={cn("text-sm text-[var(--ret-text-dim)]")}>No recorded runs yet. Completed and attempted scheduled work will appear here.</p> : null}
+					{crons !== null && !error && runs.length === 0 ? <p className={cn("text-sm text-[var(--ret-text-dim)]")}>No recorded runs yet. Scheduled runs appear here, including failed ones.</p> : null}
 					{runs.map((run) => (
 						<details key={run.operationId} className={cn("border border-[var(--ret-border)] p-3")}>
 							<summary className={cn("cursor-pointer text-sm text-[var(--ret-text)]")}>

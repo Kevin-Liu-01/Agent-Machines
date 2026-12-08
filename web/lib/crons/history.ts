@@ -19,7 +19,7 @@ export function operationRun(operation: ControlPlaneOperation): CronRunView | nu
 		createdAt: operation.createdAt, startedAt: operation.startedAt ?? null, finishedAt: operation.finishedAt ?? null,
 		scheduledFor: operation.payload.scheduledFor ?? null, exitCode: result.exitCode,
 		output: typeof result.text === "string" ? result.text.slice(-4000) : "",
-		summary: operation.error ?? error?.message ?? error?.text ?? (pending ? operation.status : status === "success" ? "Completed successfully" : `Run failed (exit ${result.exitCode ?? "unknown"})`),
+		summary: operation.error ?? error?.message ?? error?.text ?? (pending ? operation.status : status === "success" ? "Completed." : `Run failed with exit code ${result.exitCode ?? "unknown"}.`),
 	};
 }
 

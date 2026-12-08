@@ -69,13 +69,13 @@ export async function withActiveMachine(
 			ok: false,
 			reason: "no_active_machine",
 			message:
-				"No active machine. Pick one in /dashboard/machines or provision via /dashboard/setup.",
+				"No active machine. Choose one in /dashboard/machines or create one in /dashboard/setup.",
 		};
 	}
 	try {
 		const provider = getProvider(machine.providerKind, config.providers);
 		if (!provider.capabilities.hasPersistentDisk) {
-			return { ok: false, reason: "missing_credentials", message: `Machine ${machine.id} runs on ${machine.providerKind}; chats and artifacts need an external storage backend for ephemeral sessions.` };
+			return { ok: false, reason: "missing_credentials", message: `Machine ${machine.id} runs on ${machine.providerKind}. Chats and artifacts on ephemeral sessions need an external storage backend.` };
 		}
 		const summary = await provider.state(machine.id);
 		if (summary.state === "ready") return { machine, storage: storageContextFor(machine) };
@@ -83,18 +83,18 @@ export async function withActiveMachine(
 			return {
 				ok: false,
 				reason: "machine_asleep",
-				message: "This machine is paused. Wake it explicitly to read its saved chats and artifacts; viewing this page does not start compute.",
+				message: "This machine is paused. Wake it to read its saved chats and artifacts. Viewing this page does not start compute.",
 				machineId: machine.id,
 			};
 		}
 		if (summary.state === "destroyed" || summary.state === "destroying") {
-			return { ok: false, reason: "machine_missing", message: "This sandbox has been deleted or is being deleted. Its disk is unavailable and cannot be recovered by Wake. Restore a backup or create a new Worker.", machineId: machine.id };
+			return { ok: false, reason: "machine_missing", message: "This sandbox is deleted or being deleted. Its disk is unavailable and cannot be recovered by Wake. Restore a backup or create a new Worker.", machineId: machine.id };
 		}
 		if (summary.state === "starting") {
 			return {
 				ok: false,
 				reason: "machine_starting",
-				message: "Machine is starting. Retry in a few seconds.",
+				message: "The machine is starting. Try again in a few seconds.",
 				machineId: machine.id,
 			};
 		}
@@ -104,14 +104,14 @@ export async function withActiveMachine(
 				reason: "machine_error",
 				message:
 					summary.lastError ??
-					"Machine entered an error state. Open /dashboard/machines to inspect.",
+					"The machine is in an error state. Check it in /dashboard/machines.",
 				machineId: machine.id,
 			};
 		}
 		return {
 			ok: false,
 			reason: "machine_error",
-			message: `Machine state is '${summary.state}'. Inspect its provider status before starting work.`,
+			message: `The machine state is '${summary.state}'. Check its provider status before you start work.`,
 			machineId: machine.id,
 		};
 	} catch (err) {

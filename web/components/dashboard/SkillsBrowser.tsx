@@ -40,6 +40,7 @@ const SKILL_CATEGORY_ICON: Record<string, ToolCategory> = {
 
 const ALL = "all";
 const CUSTOM = "custom";
+const sentenceCase = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
 type Props = {
 	skills: SkillSummary[];
@@ -85,16 +86,16 @@ export function SkillsBrowser({ skills, categories, customSkills = [] }: Props) 
 			{isEmpty ? (
 				<div className="px-[var(--dashboard-gutter,20px)] py-10">
 					<div className="border border-[var(--ret-border)] bg-[var(--ret-bg)] px-6 py-12 text-center">
-						<p className="text-[13px] text-[var(--ret-text-dim)]">No skills imported yet.</p>
+						<p className="text-[13px] text-[var(--ret-text-dim)]">No saved skills yet.</p>
 						<p className="mx-auto mt-1 max-w-[48ch] text-[13px] text-[var(--ret-text-muted)]">
-							Save skills from the Registry to see them here. Installation is a
-							separate step on a selected, supported machine.
+							Save skills from the Registry to see them here. Install a skill on a
+							machine before an agent can use it.
 						</p>
 						<Link
 							href="/dashboard/registry"
 							className="mt-4 inline-block border border-[var(--ret-purple)]/40 bg-[var(--ret-purple-glow)] px-4 py-2 text-sm font-medium text-[var(--ret-purple)] transition-colors hover:bg-[var(--ret-purple)]/20"
 						>
-							Browse the Registry →
+							Browse the Registry
 						</Link>
 					</div>
 				</div>
@@ -103,13 +104,13 @@ export function SkillsBrowser({ skills, categories, customSkills = [] }: Props) 
 				<LibrarySearch value={query} onChange={setQuery} label="Search skills" />
 				<div className="flex flex-wrap items-center gap-2">
 					<Chip
-						label={`all (${skills.length + userSkills.length})`}
+						label={`All (${skills.length + userSkills.length})`}
 						active={active === ALL}
 						onClick={() => setActive(ALL)}
 					/>
 					{userSkills.length > 0 ? (
 						<Chip
-							label={`custom (${userSkills.length})`}
+							label={`Custom (${userSkills.length})`}
 							active={active === CUSTOM}
 							onClick={() => setActive(CUSTOM)}
 						/>
@@ -119,7 +120,7 @@ export function SkillsBrowser({ skills, categories, customSkills = [] }: Props) 
 						return (
 							<Chip
 								key={c}
-								label={`${c} (${count})`}
+								label={`${sentenceCase(c)} (${count})`}
 								active={active === c}
 								onClick={() => setActive(c)}
 							/>
@@ -127,7 +128,7 @@ export function SkillsBrowser({ skills, categories, customSkills = [] }: Props) 
 					})}
 				</div>
 
-				{!filteredSkills.length && !filteredCustom.length ? <div role="status" className="rounded-lg border border-dashed border-[var(--ret-border)] p-8 text-center text-sm text-[var(--ret-text-muted)]"><p>No skills match this search and category.</p><button type="button" onClick={() => { setQuery(""); setActive(ALL); }} className="mt-3 min-h-11 rounded-md border border-[var(--ret-border)] px-4 text-[var(--ret-text)] hover:bg-[var(--ret-surface)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Clear filters</button></div> : null}
+				{!filteredSkills.length && !filteredCustom.length ? <div role="status" className="rounded-lg border border-dashed border-[var(--ret-border)] p-8 text-center text-sm text-[var(--ret-text-muted)]"><p>No skills match this search and category.</p><button type="button" onClick={() => { setQuery(""); setActive(ALL); }} className="mt-3 min-h-11 rounded-md border border-[var(--ret-border)] px-4 text-[var(--ret-text)] hover:bg-[var(--ret-surface)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Clear Filters</button></div> : null}
 				<div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
 					{active !== CUSTOM
 						? filteredSkills.map((skill) => <SkillCard key={skill.slug} skill={skill} />)
@@ -178,7 +179,7 @@ function CustomSkillCard({ entry }: { entry: CustomLoadoutEntry }) {
 					<p className="font-mono text-sm text-[var(--ret-purple)]">{slug}</p>
 				</div>
 				<span className="border border-[var(--ret-purple)]/30 bg-[var(--ret-purple-glow)] px-1.5 py-0.5 text-xs font-medium text-[var(--ret-purple)]">
-					custom
+					Custom
 				</span>
 			</div>
 			<p className="mt-3 line-clamp-3 text-sm text-[var(--ret-text-dim)]">
@@ -215,7 +216,7 @@ function SkillCard({ skill }: { skill: SkillSummary }) {
 					</p>
 				</div>
 				<span className="border border-[var(--ret-border)] bg-[var(--ret-surface)] px-1.5 py-0.5 text-xs font-medium text-[var(--ret-text-muted)]">
-					{skill.category}
+					{sentenceCase(skill.category)}
 				</span>
 			</div>
 			<p className="mt-3 line-clamp-3 text-sm text-[var(--ret-text-dim)]">
@@ -232,7 +233,7 @@ function SkillCard({ skill }: { skill: SkillSummary }) {
 				))}
 			</div>
 			<div className="mt-auto pt-4 font-mono text-xs text-[var(--ret-text-muted)]">
-				{(skill.bytes / 1024).toFixed(1)} KiB . read
+				{(skill.bytes / 1024).toFixed(1)} KiB
 			</div>
 		</Link>
 	);

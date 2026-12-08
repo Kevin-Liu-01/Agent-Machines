@@ -247,19 +247,19 @@ export function describeSchedule(input: string): string {
 
 	const everyMin = m.match(/^\*\/(\d+)$/);
 	if (everyMin && h === "*" && dom === "*" && mon === "*" && dow === "*") {
-		return `every ${everyMin[1]} min`;
+		return `Every ${everyMin[1]} min`;
 	}
 	if (m === "0" && h === "*" && dom === "*" && mon === "*" && dow === "*") {
-		return "hourly";
+		return "Hourly";
 	}
 	const everyHour = h.match(/^\*\/(\d+)$/);
 	if (m === "0" && everyHour && dom === "*" && mon === "*" && dow === "*") {
-		return `every ${everyHour[1]}h`;
+		return `Every ${everyHour[1]}h`;
 	}
 	if (/^\d+$/.test(m) && /^\d+$/.test(h) && dom === "*" && mon === "*") {
 		const time = `${h.padStart(2, "0")}:${m.padStart(2, "0")} UTC`;
-		if (dow === "*") return `daily at ${time}`;
-		return `weekly (${dow}) at ${time}`;
+		if (dow === "*") return `Daily at ${time}`;
+		return `Weekly (${dow}) at ${time}`;
 	}
 	return norm;
 }

@@ -25,21 +25,21 @@ import {
 
 /** Why a number is missing, in the user's words. None of these mean zero. */
 const REASON_COPY: Record<UnavailableReason, string> = {
-	no_runs: "no run on this route in the window",
-	no_samples: "no run recorded a usable value",
-	no_successful_run: "no successful run yet, so there is nothing to price",
-	not_captured_by_source: "the on-box run log does not record it yet",
-	no_resume_path: "nothing resumes or replays a hosted run yet",
+	no_runs: "This route has no runs in this window.",
+	no_samples: "No run recorded a usable value.",
+	no_successful_run: "No run has succeeded yet, so there is nothing to price.",
+	not_captured_by_source: "The run log on the machine does not record this yet.",
+	no_resume_path: "Hosted runs cannot be resumed or replayed yet.",
 };
 
 const GAP_LABEL: Record<string, string> = {
-	taskSuccess: "task success",
-	timeToFirstOutput: "time to first output",
-	costSandbox: "sandbox cost per success",
-	costModel: "model cost per success",
-	costTotal: "total cost per success",
-	truncated: "truncation rate",
-	resumed: "resume outcome",
+	taskSuccess: "Task success",
+	timeToFirstOutput: "Time to first output",
+	costSandbox: "Sandbox cost per success",
+	costModel: "Model cost per success",
+	costTotal: "Total cost per success",
+	truncated: "Truncation rate",
+	resumed: "Resume outcome",
 };
 
 function Unknown({ reason }: { reason: UnavailableReason }) {
@@ -48,7 +48,7 @@ function Unknown({ reason }: { reason: UnavailableReason }) {
 			className="font-mono text-[13px] text-[var(--ret-text-muted)]"
 			title={REASON_COPY[reason]}
 		>
-			unknown
+			Unknown
 		</span>
 	);
 }
@@ -105,9 +105,9 @@ function RouteAxis({ route }: { route: RouteOutcome }) {
 			{route.recognized ? null : (
 				<span
 					className="border border-[var(--ret-amber)]/30 px-1.5 py-0.5 text-xs font-medium text-[var(--ret-amber)]"
-					title="the run log's arm snapshot is unvalidated free text; this axis is not a known agent or substrate"
+					title="The run log names a runtime or provider this dashboard does not know."
 				>
-					unrecognized
+					Unrecognized
 				</span>
 			)}
 		</div>
@@ -148,8 +148,8 @@ function FirstOutputCell({ route }: { route: RouteOutcome }) {
 			)}
 			<Hint>
 				{wall.status === "available"
-					? `wall p50 ${formatDuration(wall.value.p50Ms)}`
-					: "wall clock unknown"}
+					? `Wall clock p50 ${formatDuration(wall.value.p50Ms)}`
+					: "Wall clock unknown"}
 			</Hint>
 		</>
 	);
@@ -167,12 +167,12 @@ function CostCell({ cost }: { cost: RouteOutcome["cost"] }) {
 			)}
 			<Hint>
 				{cost.sandbox.status === "available"
-					? `sandbox ${cost.sandbox.value.basis} ${formatCost(cost.sandbox.value.meanMillicents)}`
-					: "sandbox unknown"}
-				{" . "}
+					? `Sandbox ${cost.sandbox.value.basis} ${formatCost(cost.sandbox.value.meanMillicents)}`
+					: "Sandbox unknown"}
+				{" · "}
 				{cost.model.status === "available"
-					? `model ${formatCost(cost.model.value.meanMillicents)}`
-					: "model unknown"}
+					? `Model ${formatCost(cost.model.value.meanMillicents)}`
+					: "Model unknown"}
 			</Hint>
 		</>
 	);
@@ -268,19 +268,19 @@ export function RouteOutcomesPanel({ machineId, days = 30, className }: Props) {
 			<div className="flex items-baseline justify-between gap-3 border-b border-[var(--ret-border)] px-4 py-3">
 				<ReticleLabel>Route outcomes</ReticleLabel>
 				<span className="font-mono text-xs text-[var(--ret-text-muted)]">
-					{report ? `${report.totalRuns} traced runs . last ${days}d` : `last ${days}d`}
+					{report ? `${report.totalRuns} traced runs · last ${days}d` : `Last ${days}d`}
 				</span>
 			</div>
 
 			{error ? (
 				<div className={cn("p-5")}>
 					<div role="alert"><h3 className={cn("text-base font-semibold")}>{METRICS_AVAILABILITY_COPY[error].title}</h3><p className={cn("mt-2 text-sm leading-6 text-[var(--ret-text-dim)]")}>{METRICS_AVAILABILITY_COPY[error].description}</p></div>
-					<ReticleButton variant="secondary" size="sm" className={cn("mt-4")} onClick={() => setRetry(value => value + 1)}>Retry route outcomes</ReticleButton>
+					<ReticleButton variant="secondary" size="sm" className={cn("mt-4")} onClick={() => setRetry(value => value + 1)}>Try Again</ReticleButton>
 				</div>
 			) : loading ? (
 				<DashboardLoadingState label="Loading route outcomes…" variant="table" className="p-4" />
 			) : !report || report.routes.length === 0 ? (
-				<div className="px-4 py-6 text-center text-sm text-[var(--ret-text-muted)]"><p>No traced runs in this window. Only scheduled (cron) runs are included; console, API, and SDK runs are not tracked here.</p><ReticleButton as="a" href="/dashboard/cron" variant="secondary" className="mt-4">Open schedules</ReticleButton></div>
+				<div className="px-4 py-6 text-center text-sm text-[var(--ret-text-muted)]"><p>No traced runs in this window. Only scheduled runs are traced. Console, API and SDK runs are not included.</p><ReticleButton as="a" href="/dashboard/cron" variant="secondary" className="mt-4">Open Automations</ReticleButton></div>
 			) : (
 				<div className="overflow-x-auto">
 					<table className="w-full text-left">
@@ -290,7 +290,7 @@ export function RouteOutcomesPanel({ machineId, days = 30, className }: Props) {
 								<th className={HEAD_CLASS}>Runs</th>
 								<th className={HEAD_CLASS}>Task success</th>
 								<th className={HEAD_CLASS}>First output</th>
-								<th className={HEAD_CLASS}>Cost / success</th>
+								<th className={HEAD_CLASS}>Cost per success</th>
 								<th className={cn(HEAD_CLASS, "hidden sm:table-cell")}>Truncated</th>
 								<th className={cn(HEAD_CLASS, "hidden md:table-cell")}>Resumed</th>
 							</tr>
@@ -334,7 +334,7 @@ export function RouteOutcomesPanel({ machineId, days = 30, className }: Props) {
 			{report && report.gaps.length > 0 ? (
 				<div className="border-t border-[var(--ret-border)] px-4 py-3">
 					<div className="text-xs font-medium text-[var(--ret-text-muted)]">
-						not reported on any route
+						Not reported on any route
 					</div>
 					<ul className="mt-2 grid gap-1.5">
 						{report.gaps.map((gap) => (
@@ -346,7 +346,7 @@ export function RouteOutcomesPanel({ machineId, days = 30, className }: Props) {
 									{GAP_LABEL[gap.metric] ?? gap.metric}
 								</span>
 								<span className="font-mono text-xs text-[var(--ret-text-muted)]">
-									{gap.reasons.map((reason) => REASON_COPY[reason]).join("; ")}
+									{gap.reasons.map((reason) => REASON_COPY[reason]).join(" ")}
 								</span>
 							</li>
 						))}

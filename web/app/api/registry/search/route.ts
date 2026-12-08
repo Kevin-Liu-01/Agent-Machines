@@ -83,7 +83,7 @@ export async function GET(request: Request): Promise<Response> {
 				label: adapter?.label ?? "Unknown",
 				ok: false,
 				count: 0,
-				error: result.reason instanceof Error ? result.reason.message : "adapter failed",
+				error: result.reason instanceof Error ? result.reason.message : "Search failed for this source.",
 			});
 		}
 	}

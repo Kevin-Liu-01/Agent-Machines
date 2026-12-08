@@ -182,7 +182,7 @@ describe("onboarding presentation contracts (actual TSX)", () => {
 		passwordInputs[1].props.onChange({ target: { value: "test-ai-value" } });
 		expect(onChange).toHaveBeenCalledWith("test-provider-value");
 		expect(onAiKeyChange).toHaveBeenCalledWith("openai", "test-ai-value");
-		expect(text(tree)).toContain("Leave blank to keep the existing key");
+		expect(text(tree)).toContain("Leave this blank to keep it");
 		expect(text(tree)).toContain("providers bill you directly");
 		const launch = (value: Element) => nodes(value).find((node) => node.props.onClick === onProvision)!;
 		expect(launch(tree).props.disabled).toBe(true);
@@ -208,7 +208,7 @@ describe("onboarding presentation contracts (actual TSX)", () => {
 		keyStep.props.onProvision();
 		tree = render();
 		const review = nodes(tree).find((node) => node.type?.name === "PresetStep")!;
-		expect(review.props.continueLabel).toBe("Launch workspace");
+		expect(review.props.continueLabel).toBe("Launch Workspace");
 		expect(review.props.canContinue).toBe(true);
 		review.props.onBack();
 		tree = render();
@@ -249,7 +249,7 @@ describe("onboarding presentation contracts (actual TSX)", () => {
 		const welcome = wizard.WelcomeStep({ onNext });
 		expect(text(welcome)).toContain("Build your first agent setup");
 		expect(text(welcome)).toContain("A chat subscription is not an API key");
-		expect(text(welcome)).toContain("Nothing new is saved or provisioned by this quickstart until");
+		expect(text(welcome)).toContain("saves nothing and creates no compute until");
 		nodes(welcome).find((node) => node.props.onClick === onNext)!.props.onClick();
 		expect(onNext).toHaveBeenCalledOnce();
 		const embedded = render(undefined, { embedded: true });
@@ -315,8 +315,8 @@ describe("onboarding presentation contracts (actual TSX)", () => {
 		keys.props.onProvision();
 		const review = nodes(render()).find((node) => node.type?.name === "PresetStep")!;
 		expectStepHeading(review);
-		expect(text(review.props.launchOptions)).toContain("before requesting a cloud workspace");
-		expect(text(review.props.launchOptions)).toContain("can remain saved if launch fails");
+		expect(text(review.props.launchOptions)).toContain("then asks your provider for a workspace");
+		expect(text(review.props.launchOptions)).toContain("Saved changes stay if the launch fails");
 		expect(submit).not.toHaveBeenCalled();
 		review.props.onNext();
 		review.props.onNext();

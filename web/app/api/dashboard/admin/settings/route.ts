@@ -69,7 +69,7 @@ export async function GET(): Promise<Response> {
 			},
 		});
 	} catch (err) {
-		const message = err instanceof Error ? err.message : "settings read failed";
+		const message = err instanceof Error ? err.message : "Could not read settings. Try again.";
 		return Response.json(
 			{ error: "read_failed", message },
 			{ status: 500 },
@@ -96,7 +96,7 @@ export async function POST(request: Request): Promise<Response> {
 						message:
 							err instanceof Error
 								? err.message
-								: "could not read machine settings.json",
+								: "Could not read settings.json from the machine.",
 					},
 					{ status: 502 },
 				);
@@ -107,7 +107,7 @@ export async function POST(request: Request): Promise<Response> {
 				{
 					error: "unsupported_gateway",
 					message:
-						"This model gateway is no longer supported. Use Vercel AI Gateway, OpenRouter, or another supported OpenAI-compatible endpoint.",
+						"This model gateway is no longer supported. Use Vercel AI Gateway, OpenRouter or another supported OpenAI-compatible endpoint.",
 				},
 				{ status: 400 },
 			);
@@ -115,7 +115,7 @@ export async function POST(request: Request): Promise<Response> {
 
 		const patch: Parameters<typeof setUserConfig>[0] = {};
 		if (body.providers) {
-			if (body.providers.dedalus) return Response.json({ error: "retired_provider", message: "This sandbox provider has been retired. Choose Daytona, E2B, Sprites, or Vercel." }, { status: 400 });
+			if (body.providers.dedalus) return Response.json({ error: "retired_provider", message: "This sandbox provider is retired. Choose Daytona, E2B, Sprites or Vercel Sandbox." }, { status: 400 });
 			if (body.providers.daytona !== undefined) {
 				const message = daytonaCredentialsError(body.providers.daytona);
 				if (message) return Response.json({ error: "invalid_daytona_credentials", message }, { status: 400 });
@@ -148,7 +148,7 @@ export async function POST(request: Request): Promise<Response> {
 		const next = await setUserConfig(patch);
 		return Response.json({ config: toPublicConfig(next) });
 	} catch (err) {
-		const message = err instanceof Error ? err.message : "settings save failed";
+		const message = err instanceof Error ? err.message : "Could not save settings. Try again.";
 		return Response.json(
 			{ error: "save_failed", message },
 			{ status: 500 },
@@ -170,7 +170,7 @@ export async function DELETE(request: Request): Promise<Response> {
 		return Response.json(await removeSavedCredentialsForUser(userId, credentials), { headers });
 	} catch {
 		// Do not return provider keys, metadata, or Clerk exception details.
-		return Response.json({ error: "credential_removal_unverified", message: "Saved credential removal could not be verified. Refresh Settings before trying again." }, { status: 503, headers });
+		return Response.json({ error: "credential_removal_unverified", message: "Could not verify that the credential was removed. Refresh Settings before you try again." }, { status: 503, headers });
 	}
 }
 

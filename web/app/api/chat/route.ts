@@ -56,7 +56,7 @@ export async function POST(request: Request): Promise<Response> {
 			}, 10_000);
 			completion = (async () => {
 				try {
-					emit(consoleEvent("status", { label: "Preparing Worker run", detail: "The selected runtime executes inside this machine. Activity and the answer appear when the run returns." }));
+					emit(consoleEvent("status", { label: "Preparing Worker run", detail: "The selected runtime runs on this machine. Activity and the answer appear when the run returns." }));
 					const outcome = await run.execute(async (operation) => {
 						if (operationId !== operation.id) {
 							operationId = operation.id;
@@ -70,7 +70,7 @@ export async function POST(request: Request): Promise<Response> {
 							emittedResult = true;
 						}
 					});
-					if (!outcome.result) throw new Error(`Worker run is ${outcome.operation.status}, not completed. Operation: ${outcome.operation.id}. Another request may own it; inspect its status before retrying with the same run key. Queued work is not guaranteed to execute unattended.`);
+					if (!outcome.result) throw new Error(`The Worker run is ${outcome.operation.status} and not completed. Operation: ${outcome.operation.id}. Another request may own it. Check its status before you retry with the same run key. Queued work is not guaranteed to execute unattended.`);
 					if (!emittedResult) for (const event of consoleResultEvents(outcome.result)) emit(event);
 					emit(consoleEvent("status", { label: "Worker run completed", detail: operationId }));
 				} catch (error) {

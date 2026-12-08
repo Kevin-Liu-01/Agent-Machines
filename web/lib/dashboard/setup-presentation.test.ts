@@ -143,7 +143,7 @@ describe("dashboard setup presentation", () => {
 		const props = { config: config(), hasOwnerDaytonaKey: false, busy: false, onSave };
 		const draw = () => components.CredentialsStep(props);
 		let tree = draw();
-		const save = () => nodes(tree).find((node) => text(node).trim() === "Save and continue" && node.props.onClick)!.props.onClick();
+		const save = () => nodes(tree).find((node) => text(node).trim() === "Save and Continue" && node.props.onClick)!.props.onClick();
 		await save();
 		expect(onSave.mock.calls[0]).toEqual([{}, undefined, undefined]);
 		const replacements: Record<string, string> = {

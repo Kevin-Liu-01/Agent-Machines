@@ -81,7 +81,7 @@ export function WorkersLibrary({ presets, initialPresetId }: { presets: Preset[]
 			})),
 		);
 		if (!workerPayload || !memoryPayload) {
-			setLoadWarning("Some library data is temporarily unavailable. Presets and retries remain available.");
+			setLoadWarning("Some saved data did not load. Templates are still available.");
 		}
 	}, []);
 
@@ -113,11 +113,11 @@ export function WorkersLibrary({ presets, initialPresetId }: { presets: Preset[]
 					error?: string;
 				};
 				if (!r.ok || !body.ok || !body.worker) {
-					throw new Error(body.message ?? body.error ?? `Create failed (HTTP ${r.status}).`);
+					throw new Error(body.message ?? body.error ?? `Could not save the setup (HTTP ${r.status}). Try again.`);
 				}
 				router.push(`/dashboard/workers/${encodeURIComponent(body.worker.id)}`);
 			} catch (cause) {
-				setCreateError(cause instanceof Error ? cause.message : "Agent creation failed.");
+				setCreateError(cause instanceof Error ? cause.message : "Could not save the setup. Try again.");
 			} finally {
 				setBusy(false);
 			}
@@ -154,7 +154,7 @@ export function WorkersLibrary({ presets, initialPresetId }: { presets: Preset[]
 					<h2 className={cn("text-xl font-medium tracking-tight text-[var(--ret-text)]")}>Your saved setups</h2>
 					<ReticleBadge>{workers?.length ?? "…"} saved</ReticleBadge>
 				</div>
-				{workerLoadFailed && workers === null ? <ReticleFrame className="p-5 text-sm text-[var(--ret-text-muted)]"><p>Saved setups are unavailable.</p><ReticleButton variant="secondary" className="mt-3" onClick={() => void load()}>Retry saved setups</ReticleButton></ReticleFrame> : workers === null ? (
+				{workerLoadFailed && workers === null ? <ReticleFrame className="p-5 text-sm text-[var(--ret-text-muted)]"><p>Could not load your saved setups.</p><ReticleButton variant="secondary" className="mt-3" onClick={() => void load()}>Try Again</ReticleButton></ReticleFrame> : workers === null ? (
 					<DashboardLoadingState label="Loading your saved setups…" variant="table" />
 				) : workers.length === 0 ? (
 					<ReticleFrame className={cn("flex flex-wrap items-center gap-4 p-5 sm:p-6")}>
@@ -162,10 +162,10 @@ export function WorkersLibrary({ presets, initialPresetId }: { presets: Preset[]
 						<div className={cn("min-w-0 flex-1 basis-64")}>
 						<p className={cn("text-[18px] font-medium text-[var(--ret-text)]")}>No saved setups yet</p>
 						<p className={cn("mt-2 max-w-[56ch] text-[16px] leading-relaxed text-[var(--ret-text-dim)]")}>
-							Start from a template or memory bundle. Saving a setup does not launch compute.
+							Start from a template or a Memory bundle.
 						</p>
 						</div>
-						<ReticleButton variant="secondary" onClick={() => setSeed({ name: "", sourceValue: firstSource })}>Create a saved setup</ReticleButton>
+						<ReticleButton variant="secondary" onClick={() => setSeed({ name: "", sourceValue: firstSource })}>Create Setup</ReticleButton>
 					</ReticleFrame>
 				) : (
           <div className="overflow-x-auto rounded-xl border border-[var(--ret-border)]">
@@ -175,7 +175,7 @@ export function WorkersLibrary({ presets, initialPresetId }: { presets: Preset[]
                 <td className="max-w-64 px-4 py-3"><Link href={`/dashboard/workers/${encodeURIComponent(worker.id)}`} className="block truncate text-[15px] font-medium hover:text-[var(--ret-purple)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">{worker.name}</Link><p className="mt-1 truncate text-sm text-[var(--ret-text-muted)]">{worker.model || "Runtime default"}</p></td>
                 <td className="px-4 py-3 text-[var(--ret-text-dim)]">{AGENT_LABEL[worker.agentKind]}</td>
                 <td className="max-w-48 px-4 py-3"><span className="block truncate text-[var(--ret-text-muted)]">{bundleNames[worker.memoryBundleId] ?? "Memory bundle"}</span></td>
-                <td className="px-4 py-3"><div className="flex flex-wrap items-center gap-4"><Link href={`/dashboard/workers/${encodeURIComponent(worker.id)}`} aria-label={`Edit setup ${worker.name}`} className="min-h-10 content-center text-sm text-[var(--ret-purple)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Edit & launch</Link>{worker.lastMachineId ? <Link href={`/dashboard/machines/${encodeURIComponent(worker.lastMachineId)}`} className="min-h-10 content-center text-sm text-[var(--ret-text-muted)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Last workspace</Link> : <span className="text-sm text-[var(--ret-text-muted)]">Not launched</span>}</div></td>
+                <td className="px-4 py-3"><div className="flex flex-wrap items-center gap-4"><Link href={`/dashboard/workers/${encodeURIComponent(worker.id)}`} aria-label={`Edit setup ${worker.name}`} className="min-h-10 content-center text-sm text-[var(--ret-purple)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Edit and launch</Link>{worker.lastMachineId ? <Link href={`/dashboard/machines/${encodeURIComponent(worker.lastMachineId)}`} className="min-h-10 content-center text-sm text-[var(--ret-text-muted)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Last workspace</Link> : <span className="text-sm text-[var(--ret-text-muted)]">Not launched</span>}</div></td>
               </tr>)}</tbody>
             </table>
           </div>
@@ -191,7 +191,7 @@ export function WorkersLibrary({ presets, initialPresetId }: { presets: Preset[]
 							<ReticleBadge>{matchingPresets.length} templates</ReticleBadge>
 						</div>
 						<p className={cn("mt-2 max-w-[66ch] text-[16px] leading-relaxed text-[var(--ret-text-dim)]")}>
-							Templates supply instructions and selected tools, not finished work. Edit a setup, then launch when ready.
+							A template supplies starting instructions and selected tools. Edit the setup, then launch it.
 						</p>
 					</div>
 					<ReticleButton
@@ -199,11 +199,11 @@ export function WorkersLibrary({ presets, initialPresetId }: { presets: Preset[]
 						size="sm"
 						onClick={() => setSeed({ name: "", sourceValue: firstSource })}
 					>
-						<Plus className={cn("h-4 w-4")} strokeWidth={1.75} /> Custom setup
+						<Plus className={cn("h-4 w-4")} strokeWidth={1.75} /> Custom Setup
 					</ReticleButton>
 				</div>
-				<label className="flex min-h-11 items-center gap-2 rounded-lg border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 focus-within:border-[var(--ret-purple)]"><Search size={18} aria-hidden="true" className="text-[var(--ret-text-muted)]" /><span className="sr-only">Search templates</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search templates by name, runtime, or category…" className="min-w-0 flex-1 bg-transparent py-2 text-[15px] outline-none placeholder:text-[var(--ret-text-muted)]" /></label>
-        {matchingPresets.length === 0 ? <p role="status" className="rounded-lg border border-[var(--ret-border)] p-5 text-sm text-[var(--ret-text-muted)]">No matching templates. <button type="button" onClick={() => setQuery("")} className="min-h-9 underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Clear search</button></p> : null}
+				<label className="flex min-h-11 items-center gap-2 rounded-lg border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 focus-within:border-[var(--ret-purple)]"><Search size={18} aria-hidden="true" className="text-[var(--ret-text-muted)]" /><span className="sr-only">Search templates</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, runtime or category…" className="min-w-0 flex-1 bg-transparent py-2 text-[15px] outline-none placeholder:text-[var(--ret-text-muted)]" /></label>
+        {matchingPresets.length === 0 ? <p role="status" className="rounded-lg border border-[var(--ret-border)] p-5 text-sm text-[var(--ret-text-muted)]">No templates match your search. <button type="button" onClick={() => setQuery("")} className="min-h-9 underline focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Clear Search</button></p> : null}
         <div className={cn("grid gap-4 md:grid-cols-2 xl:grid-cols-3")}>
 					{matchingPresets.map((preset) => {
 						const skillCount = preset.skillIds.filter((id) => id !== "*").length;
@@ -244,7 +244,7 @@ export function WorkersLibrary({ presets, initialPresetId }: { presets: Preset[]
 									</span>
 								</div>
 								<div className={cn("mt-auto flex items-center justify-between gap-3 border-t border-[var(--ret-border)] pt-3 text-[14px] font-medium text-[var(--ret-purple)]")}>
-									<span>Customize setup</span>
+									<span>Customize Setup</span>
 									<ArrowRight aria-hidden="true" className={cn("h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)] pointer-fine:motion-safe:[@media(hover:hover)]:group-[:hover:not(:disabled):not(:focus-visible)]:translate-x-0.5 group-focus-visible:transition-none")} strokeWidth={1.75} />
 								</div>
 							</button>
@@ -302,12 +302,12 @@ function CreateWorkerModal({
 	const [model, setModel] = useState("");
 	const nativeUpstream = requiredNativeUpstream(agentKind);
 	const modelHelp = nativeUpstream
-		? `Hosted ${AGENT_LABEL[agentKind]} uses a native ${nativeUpstream === "openai" ? "OpenAI" : "Anthropic"} key and compatible model. Leave blank for its default model; router and custom-endpoint model IDs are not supported.`
-		: "Leave blank for an automatic model on supported OpenAI, Anthropic, OpenRouter, or Vercel AI Gateway paths. Google and custom endpoints require the exact model ID they support.";
+		? `Hosted ${AGENT_LABEL[agentKind]} uses a native ${nativeUpstream === "openai" ? "OpenAI" : "Anthropic"} key and compatible model. Leave blank for its default model. Router and custom-endpoint model IDs are not supported.`
+		: "Leave blank for an automatic model on supported OpenAI, Anthropic, OpenRouter or Vercel AI Gateway paths. Google and custom endpoints require the exact model ID they support.";
 
 	const sourceOptions: ReticleSelectOption[] = [
-		...presets.map((p) => ({ value: `preset:${p.id}`, label: p.name, group: "Curated presets" })),
-		...bundles.map((b) => ({ value: `bundle:${b.id}`, label: b.name, group: "Your memories" })),
+		...presets.map((p) => ({ value: `preset:${p.id}`, label: p.name, group: "Agent templates" })),
+		...bundles.map((b) => ({ value: `bundle:${b.id}`, label: b.name, group: "Memory bundles" })),
 	];
 
 	function parseSource(value: string): CreateSource {
@@ -319,7 +319,7 @@ function CreateWorkerModal({
 	return (
 		<DashboardDialog title="Save an agent setup" onClose={onCancel} busy={busy}>
 			<div className="space-y-4">
-				<p className={cn("mb-5 text-[14px] leading-relaxed text-[var(--ret-text-dim)]")}>Choose the starting configuration here. Connect credentials, edit memory and tools, and launch compute from the setup page.</p>
+				<p className={cn("mb-5 text-[14px] leading-relaxed text-[var(--ret-text-dim)]")}>Saving a setup creates no compute. After you save, connect keys, edit memory and tools, then launch from the setup page.</p>
 				<div className={cn("flex flex-col gap-2")}>
 					<label htmlFor="create-worker-name" className={cn("text-[14px] text-[var(--ret-text-dim)]")}>Setup name</label>
 					<input id="create-worker-name" className={cn(fieldCls)} placeholder="e.g. code-reviewer" value={name} autoFocus onChange={(e) => setName(e.target.value)} />
@@ -350,13 +350,13 @@ function CreateWorkerModal({
 						value={sourceValue}
 						onChange={setSourceValue}
 						options={sourceOptions}
-						placeholder="Pick a preset or memory"
+						placeholder="Choose a template or Memory bundle"
 					/>
 				</div>
 				{error ? <p role="alert" className={cn("mt-3 text-sm text-[var(--ret-red)]")}>{error}</p> : null}
 				<div className={cn("mt-5 flex items-center gap-3 border-t border-[var(--ret-border)] pt-4")}>
 					<ReticleButton variant="primary" size="sm" disabled={!name.trim() || !sourceValue.split(":")[1] || busy} onClick={() => onSubmit(name.trim(), agentKind, parseSource(sourceValue), model.trim() || undefined)}>
-						<Rocket className={cn("h-4 w-4")} strokeWidth={1.75} /> {busy ? "Saving…" : "Save setup"}
+						<Rocket className={cn("h-4 w-4")} strokeWidth={1.75} /> {busy ? "Saving…" : "Save Setup"}
 					</ReticleButton>
 					<button type="button" disabled={busy} onClick={onCancel} className={cn("min-h-10 px-2 text-[14px] text-[var(--ret-text-muted)] hover:text-[var(--ret-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ret-purple)]")}>
 						Cancel

@@ -37,9 +37,8 @@ describe("custom skill save-versus-install response", () => {
 		mocks.running.mockResolvedValue(false);
 		const result = await (await POST(request())).json();
 		expect(result).toMatchObject({ ok: true, installOk: false });
-		expect(result.installLog).toContain("Skill metadata saved");
-		expect(result.installLog).toContain("Pasted instructions are not stored in account settings");
-		expect(result.installLog).toContain("Nothing is queued for automatic installation");
+		expect(result.installLog).toContain("Saved the skill's name and path to your account");
+		expect(result.installLog).toContain("not installed");
 		expect(result.installLog).not.toMatch(/will install|next wake|ask the agent to sync/i);
 		expect(mocks.set).toHaveBeenCalledOnce();
 		expect(JSON.stringify(mocks.set.mock.calls[0][0])).not.toContain(content);

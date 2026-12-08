@@ -48,7 +48,7 @@ export function EmptyState({
 					) : null}
 					{action || secondaryAction || onRetry ? (
 						<div className="mt-4 flex flex-wrap justify-center gap-2">
-							{onRetry ? <ReticleButton onClick={onRetry} variant="primary" size="sm">Try again</ReticleButton> : null}
+							{onRetry ? <ReticleButton onClick={onRetry} variant="primary" size="sm">Try Again</ReticleButton> : null}
 							{action ? <ReticleButton as="a" href={action.href} variant={onRetry ? "secondary" : "primary"} size="sm">
 								{action.label}
 								<ArrowRight className={cn("size-4")} aria-hidden="true" />

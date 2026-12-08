@@ -34,7 +34,7 @@ export async function POST(request: Request): Promise<Response> {
 		return Response.json(
 			{
 				error: "config_read_failed",
-				message: error instanceof Error ? error.message : "config read failed",
+				message: error instanceof Error ? error.message : "Could not read your settings. Try again.",
 			},
 			{ status: 500 },
 		);
@@ -47,7 +47,7 @@ export async function POST(request: Request): Promise<Response> {
 		return Response.json(
 			{
 				error: "not_found",
-				message: "No machine found. Provision one first via /dashboard/setup.",
+				message: "No machine found. Launch one from Quickstart first.",
 			},
 			{ status: 404 },
 		);
@@ -60,7 +60,7 @@ export async function POST(request: Request): Promise<Response> {
 			{
 				error: "missing_credentials",
 				message:
-					error instanceof Error ? error.message : "Provider credentials missing.",
+					error instanceof Error ? error.message : "Provider credentials are missing. Add them in Settings.",
 			},
 			{ status: 400 },
 		);
@@ -102,7 +102,7 @@ export async function POST(request: Request): Promise<Response> {
 			{
 				ok: false,
 				error: "bootstrap_submit_failed",
-				message: error instanceof Error ? error.message : "bootstrap submit failed",
+				message: error instanceof Error ? error.message : "Could not start runtime setup. Try again.",
 			},
 			{ status: 502 },
 		);

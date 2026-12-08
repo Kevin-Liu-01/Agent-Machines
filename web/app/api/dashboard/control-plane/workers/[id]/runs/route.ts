@@ -38,7 +38,7 @@ export async function POST(request: Request, context: Ctx): Promise<Response> {
 			{ status: 202 },
 		);
 	} catch (error) {
-		const message = error instanceof Error ? error.message : "run submission failed";
+		const message = error instanceof Error ? error.message : "Could not start the run. Try again.";
 		return Response.json({ error: "run_rejected", message }, { status: 400 });
 	}
 }

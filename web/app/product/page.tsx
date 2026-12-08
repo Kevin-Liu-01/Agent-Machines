@@ -14,7 +14,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
 	title: "Product",
 	description:
-		"Build an agent setup from open-source runtime adapters, sandbox providers, tools, memory documents, and browser terminals. Inspect the source and customize each layer.",
+		"Build an agent setup from open-source runtime adapters, sandbox providers, tools, memory documents and browser terminals. Read the source and customize each part.",
 	path: "/product",
 	keywords: ["agent product", "runtime router", "sandbox router", "worker observability"],
 });
@@ -24,28 +24,25 @@ export default function ProductPage() {
 		<MarketingShell>
 			<main id="top">
 				<MarketingHero
-					kicker="Product"
-					title="Your agent setup. Built from open parts."
-					description="Real agent runtimes, your tools, and a remote workspace. Configure each layer in the dashboard or adapt the open-source implementation."
-					badges={["MIT source", "Runtime adapters", "Your credentials", "Real CLIs"]}
-					icon="server"
+					title="Build an agent setup from open-source parts"
+					description="Agent Machines runs each runtime's own CLI with your tools on a remote machine. Configure each part in the dashboard or change the open-source code."
 					actions={
 						<>
 							<ReticleButton as="a" href="/dashboard/agents" size="lg" className="rounded-[var(--ret-card-radius)]">
-								Build your setup
+								Build Your Setup
 							</ReticleButton>
 							<ReticleButton as="a" href="/docs" variant="secondary" size="lg" className="rounded-[var(--ret-card-radius)]">
-								Read docs
+								Read the Docs
 							</ReticleButton>
 						</>
 					}
 					aside={
 						<TerminalPanel
-								title="The configurable layers · overview"
+								title="Configurable parts"
 							lines={[
 									"runtime: hermes | openclaw | claude-code | codex",
 								"provider: e2b | sprites | daytona | vercel",
-									"model: supported router profile or native key",
+									"model: gateway or native key",
 								"loadout: skills + MCP + CLI + cron",
 								"observe: logs + usage + artifacts",
 							]}

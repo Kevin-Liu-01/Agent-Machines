@@ -14,16 +14,13 @@ export default function NotFound() {
 					src={ERROR_ART.notFound}
 					className="mx-auto mb-8 w-full max-w-sm"
 				/>
-				<p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-					Error 404
-				</p>
 				<h1 className="ret-display mt-2 text-3xl">Page not found</h1>
 				<p className="mx-auto mt-3 max-w-[46ch] text-sm leading-relaxed text-[var(--ret-text-dim)]">
-					Check the address, or return home to find what you need.
+					Check the address or go to the home page.
 				</p>
 				<div className="mt-6 flex flex-wrap items-center justify-center gap-2">
 					<ReticleButton as="a" href="/dashboard" variant="primary" size="sm">
-						Go to dashboard
+						Go to Dashboard
 					</ReticleButton>
 					<ReticleButton as="a" href="/" variant="secondary" size="sm">
 						Home

@@ -23,7 +23,7 @@ describe("calm settings and quickstart presentation", () => {
 		));
 		expect([...html.matchAll(/<h1\b/g)]).toHaveLength(1);
 		expect(html).toMatch(embedded ? /<h2\b[^>]*data-onboarding-step-heading/ : /<h1\b[^>]*data-onboarding-step-heading/);
-		expect(html).toMatch(embedded ? /<h3\b[^>]*>Bring two things<\/h3>/ : /<h2\b[^>]*>Bring two things<\/h2>/);
+		expect(html).toMatch(embedded ? /<h3\b[^>]*>You need two things<\/h3>/ : /<h2\b[^>]*>You need two things<\/h2>/);
 		const brainPath = renderToStaticMarkup(React.createElement(Brain)).match(/<path\b[^>]*>/)?.[0];
 		expect(brainPath).toBeTruthy();
 		expect(html).toContain(brainPath);
@@ -40,8 +40,8 @@ describe("calm settings and quickstart presentation", () => {
 		expect(html).toContain("Open quickstart");
 		expect(html).toContain("Defaults for new workspaces");
 		expect(html).toContain("These selections save immediately");
-		expect(html).toContain("Blank fields preserve existing secrets");
-		expect(html).toContain("Keys on file have not necessarily been validated");
+		expect(html).toContain("Blank fields keep saved keys");
+		expect(html).toContain("Saving a key does not check it with the provider");
 		const details = [...html.matchAll(/<details\b([^>]*)>/g)];
 		expect(details.length).toBeGreaterThanOrEqual(11);
 		expect(details.every(([, attributes]) => !/\bopen\b/.test(attributes))).toBe(true);
@@ -63,7 +63,7 @@ describe("calm settings and quickstart presentation", () => {
 	it("shows the real repository CLI entry without inventing login or automatic account-key export", () => {
 		const html = renderToStaticMarkup(React.createElement(QuickstartGuide));
 		expect(html).toContain("pnpm mux help");
-		expect(html).toContain("dashboard keys are not automatically exported");
+		expect(html).toContain("Dashboard keys are not automatically exported");
 		expect(html).toContain("without launching compute");
 		expect(html).toContain("github.com/Kevin-Liu-01/Agent-Machines#cli");
 		const pkg = JSON.parse(readFileSync(resolve(process.cwd(), "../package.json"), "utf8"));

@@ -38,7 +38,7 @@ export function AddAbilityChip({ suggestion, onAccept, disabled }: Props) {
 			type="button"
 			disabled={disabled}
 			onClick={onAccept}
-			title={[suggestion.description, suggestion.docsUrl].filter(Boolean).join(" — ")}
+			title={[suggestion.description, suggestion.docsUrl].filter(Boolean).join(" · ")}
 			className={cn(
 				"inline-flex max-w-full items-center gap-2 rounded-full",
 				"border border-[var(--ret-border)] bg-[var(--ret-surface)]",
@@ -59,7 +59,7 @@ export function AddAbilityChip({ suggestion, onAccept, disabled }: Props) {
 					onClick={(e) => e.stopPropagation()}
 					className="hidden shrink-0 font-mono text-[9px] uppercase tracking-wider text-[var(--ret-text-muted)] hover:text-[var(--ret-purple)] sm:inline"
 				>
-					docs
+					Docs
 				</a>
 			) : null}
 			<span className="hidden shrink-0 items-center gap-0.5 font-mono text-[10px] text-[var(--ret-text-muted)] sm:inline-flex">

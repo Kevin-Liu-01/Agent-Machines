@@ -49,7 +49,7 @@ describe("focused landing journey", () => {
 		expect(html).toContain('href="/agents"');
 		expect(html).toContain('href="/sign-in"');
 		expect(html).toContain("Choose a Worker");
-		expect(html).toContain("Build your own");
+		expect(html).toContain("Build Your Own");
 		expect(html).not.toContain("data-starter-cta");
 	});
 

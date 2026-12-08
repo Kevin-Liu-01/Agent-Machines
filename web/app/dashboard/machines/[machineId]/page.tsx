@@ -135,18 +135,18 @@ export default function MachineOverviewPage() {
 				if (stopped) return;
 				if (res.status === 404) {
 					setStatus(null);
-					setStatusError("This machine is no longer available. Return to your fleet to choose another.");
+					setStatusError("This machine no longer exists. Choose another one from your fleet.");
 					setLoading(false);
 					stopped = true;
 					window.clearInterval(id);
 					return;
 				}
-				if (!res.ok) { setStatus(null); setStatusError("Live status is unavailable. Retrying automatically; saved configuration is shown below."); return; }
+				if (!res.ok) { setStatus(null); setStatusError("Could not read the live status. Retrying. The saved configuration is below."); return; }
 				const data = (await res.json()) as MachineRouteResponse;
 				const live =
 					data.ok && data.live && typeof data.live === "object" ? data.live : null;
 				if (!stopped) {
-					setStatusError(!data.ok || live?.error ? "Live status is unavailable. Retrying automatically; saved configuration is shown below." : null);
+					setStatusError(!data.ok || live?.error ? "Could not read the live status. Retrying. The saved configuration is below." : null);
 					setStatus({
 						machineId,
 						capabilities: data.ok ? data.machine?.capabilities ?? null : null,
@@ -161,7 +161,7 @@ export default function MachineOverviewPage() {
 					}
 				}
 			} catch {
-				if (!stopped) { setStatus(null); setStatusError("Live status is unavailable. Retrying automatically; saved configuration is shown below."); }
+				if (!stopped) { setStatus(null); setStatusError("Could not read the live status. Retrying. The saved configuration is below."); }
 			} finally {
 				if (!stopped) setLoading(false);
 			}
@@ -216,7 +216,7 @@ export default function MachineOverviewPage() {
 		[usageResources],
 	);
 
-	if (!machine) return <EmptyState title="Machine not available" description="Choose an existing machine from your fleet to continue." action={{ label: "Open your fleet", href: "/dashboard/machines" }} />;
+	if (!machine) return <EmptyState title="Machine not available" description="Choose an existing machine from your fleet to continue." action={{ label: "Open Fleet", href: "/dashboard/machines" }} />;
 
 	const allocation = status?.machineId === machineId ? status.spec : null;
 	const stateName = status?.machineId === machineId ? status.state : loading ? "loading" : "unknown";
@@ -225,9 +225,8 @@ export default function MachineOverviewPage() {
 		<div className="flex flex-col">
 			<PageHeader
 				artSlug="machines"
-				kicker="Workspace"
 				title={machine.name}
-				description={`${PROVIDER_LABEL[machine.providerKind]} / ${AGENT_LABEL[machine.agentKind]} / ${machine.model}`}
+				description={`${PROVIDER_LABEL[machine.providerKind]} · ${AGENT_LABEL[machine.agentKind]} · ${machine.model}`}
 				right={
 					<div className="flex flex-wrap items-center justify-end gap-1">
 						{/* The two router verbs live beside MachineActions, not inside
@@ -261,18 +260,18 @@ export default function MachineOverviewPage() {
 						{migration.phase === "succeeded" && migration.report ? (
 							<>
 								<span className="font-mono text-sm text-[var(--ret-text-dim)]">
-									moved to {PROVIDER_LABEL[migration.report.to.providerKind]} --{" "}
+									Moved to {PROVIDER_LABEL[migration.report.to.providerKind]}. Copied{" "}
 									{migration.report.state.moved.length} paths,{" "}
-									{(migration.report.state.bytes / 1024).toFixed(0)} KB; old sandbox{" "}
-									{migration.report.source.action}
-									{migration.report.source.error ? ` (${migration.report.source.error})` : ""}
+									{(migration.report.state.bytes / 1024).toFixed(0)} KB. Old sandbox{" "}
+									{migration.report.source.action}.
+									{migration.report.source.error ? ` ${migration.report.source.error}` : ""}
 								</span>
 								{/* A button, not a redirect -- the user may be mid-read. */}
 								<a
 									href={`/dashboard/machines/${encodeURIComponent(migration.report.newMachineId)}`}
 									className="border border-[var(--ret-purple)]/40 px-1.5 py-0.5 text-sm font-medium text-[var(--ret-purple)] hover:bg-[var(--ret-purple)]/10"
 								>
-									open new machine
+									Open New Machine
 								</a>
 							</>
 						) : null}
@@ -322,14 +321,14 @@ export default function MachineOverviewPage() {
 						<div>
 							<p className="flex items-center gap-1.5 text-sm font-medium text-[var(--ret-text-muted)]">
 								<SquareTerminal size={16} />
-								Ready for a task?
+								Terminal
 							</p>
 							<p className="mt-1 text-sm text-[var(--ret-text-dim)]">
 								Open the terminal to work with {AGENT_LABEL[machine.agentKind]} on {PROVIDER_LABEL[machine.providerKind]}.
 							</p>
 						</div>
 						<Link href={`/dashboard/machines/${encodeURIComponent(machineId)}/terminal`} className="inline-flex shrink-0 items-center gap-1 border border-[var(--ret-purple)]/40 px-2.5 py-1.5 text-xs uppercase tracking-[0.16em] text-[var(--ret-purple)] hover:bg-[var(--ret-purple)]/10">
-							Open terminal <SquareTerminal size={16} />
+							Open Terminal <SquareTerminal size={16} />
 						</Link>
 					</div>
 				</ReticleFrame>
@@ -340,7 +339,7 @@ export default function MachineOverviewPage() {
 					<TimeRangeSelector options={RANGE_OPTIONS_DETAIL} selected={chartDays} onSelect={setChartDays} />
 				</div>
 				{usageLoading ? <p role="status" className="text-sm text-[var(--ret-text-muted)]">Loading allocation and activity…</p> : null}
-				{usageError ? <ReticleFrame className="p-6"><h2 className="text-lg font-semibold">Usage data is unavailable</h2><p role="alert" className="mt-2 text-sm leading-6 text-[var(--ret-text-dim)]">We couldn’t load allocation or activity. This does not mean usage is zero.</p><ReticleButton className="mt-4" variant="secondary" size="sm" onClick={() => setRefreshKey(value => value + 1)}>Retry usage</ReticleButton></ReticleFrame> : <>
+				{usageError ? <ReticleFrame className="p-6"><h2 className="text-lg font-semibold">Usage data is unavailable</h2><p role="alert" className="mt-2 text-sm leading-6 text-[var(--ret-text-dim)]">Could not load allocation or activity. This does not mean usage is zero.</p><ReticleButton className="mt-4" variant="secondary" size="sm" onClick={() => setRefreshKey(value => value + 1)}>Try Again</ReticleButton></ReticleFrame> : <>
 				<ReticleFrame>
 					<div className="divide-y divide-[var(--ret-border)]">
 					<UsageChartRow
@@ -402,7 +401,7 @@ export default function MachineOverviewPage() {
 							</div>
 						) : !usageData?.transitions?.length ? (
 							<p className="py-4 text-center text-sm text-[var(--ret-text-muted)]">
-								No status changes recorded for this period. Choose a wider date range or inspect the machine’s <Link className="underline underline-offset-4" href={`/dashboard/machines/${encodeURIComponent(machineId)}/logs`}>logs</Link>.
+								No status changes in this period. Choose a wider date range or check the machine’s <Link className="underline underline-offset-4" href={`/dashboard/machines/${encodeURIComponent(machineId)}/logs`}>logs</Link>.
 							</p>
 						) : (
 							<ol className="relative ml-2 border-l border-[var(--ret-border)]">
@@ -433,12 +432,12 @@ export default function MachineOverviewPage() {
 }
 
 const MACHINE_SURFACES = [
-	{ slug: "console", label: "Console", detail: "Talk to the runtime", icon: MessagesSquare },
-	{ slug: "terminal", label: "Terminal", detail: "Live PTY and commands", icon: SquareTerminal },
+	{ slug: "console", label: "Console", detail: "Chat with the runtime", icon: MessagesSquare },
+	{ slug: "terminal", label: "Terminal", detail: "Shell and agent CLI", icon: SquareTerminal },
 	{ slug: "logs", label: "Logs", detail: "Runtime and control events", icon: ScrollText },
-	{ slug: "sessions", label: "Sessions", detail: "Persistent conversations", icon: History },
-	{ slug: "artifacts", label: "Artifacts", detail: "Files and outputs", icon: FileOutput },
-	{ slug: "loadout", label: "Loadout", detail: "Skills, MCPs, and tools", icon: PackageOpen },
+	{ slug: "sessions", label: "Sessions", detail: "Saved conversations", icon: History },
+	{ slug: "artifacts", label: "Artifacts", detail: "Files the agent saved", icon: FileOutput },
+	{ slug: "loadout", label: "Loadout", detail: "Skills, MCP servers and tools", icon: PackageOpen },
 ] as const;
 
 function MachineSurfaceDeck({ machineId }: { machineId: string }) {

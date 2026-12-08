@@ -61,7 +61,7 @@ export function WorkerGearMotion({ children }: { children: ReactNode }) {
 						className={cn("size-4 shrink-0 cursor-pointer accent-[var(--ret-text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ret-text)]")}
 					/>
 					<Cog size={16} aria-hidden="true" />
-					<span>Animate engine</span>
+					<span>Animate gears</span>
 				</label>
 				<p className={cn("hidden items-center gap-2 text-sm text-[var(--ret-text-muted)] motion-reduce:inline-flex")}>
 					<Cog size={16} aria-hidden="true" />

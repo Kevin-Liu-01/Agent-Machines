@@ -7,9 +7,8 @@ export default function ComponentsPage() {
 	return (
 		<div className={cn("flex min-w-0 flex-col")}>
 			<PageHeader
-				kicker="Building blocks"
-				title="Understand the parts. Configure your setup."
-				description="Explore the building blocks, then open their settings or source."
+				title="Building blocks"
+				description="Each part of the harness links to its settings and its source."
 			/>
 			<DashboardPageBody>
 				<HarnessComponentGrid dashboard />

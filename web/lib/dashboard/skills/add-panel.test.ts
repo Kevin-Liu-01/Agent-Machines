@@ -64,41 +64,41 @@ const saved = { ok: true, skill: { slug: "my-skill", name: "My skill", path: "~/
 describe("custom skill installation presentation", () => {
 	it("blocks empty submissions and states the running-machine and metadata prerequisite", () => {
 		const ui = mount(async () => response(saved));
-		ui.click("Add skill");
+		ui.click("Add Skill");
 		expect(ui.copy()).toContain("selected machine to be running");
-		expect(ui.copy()).toContain("pasted instructions are not stored in account settings");
-		expect(ui.button("Save and install").props.disabled).toBe(true);
-		ui.click("Save and install");
+		expect(ui.copy()).toContain("It does not store pasted instructions");
+		expect(ui.button("Save and Install").props.disabled).toBe(true);
+		ui.click("Save and Install");
 		expect(ui.fetch).not.toHaveBeenCalled();
 	});
 
 	it.each([false, undefined])("retains pasted input for metadata-only results with installOk=%s", async (installOk) => {
 		const ui = mount(async () => response({ ...saved, installOk, installLog: "Test install unavailable" }));
-		ui.click("Add skill");
+		ui.click("Add Skill");
 		ui.change("Slug", "my-skill"); ui.change("Display name", "My skill");
 		ui.change("Description override", "Test purpose"); ui.change("SKILL.md content", "# Instructions\nKeep this content");
-		ui.click("Save and install"); await ui.settled();
+		ui.click("Save and Install"); await ui.settled();
 		expect(ui.field("SKILL.md content").props.value).toBe("# Instructions\nKeep this content");
 		expect(ui.field("Slug").props.value).toBe("my-skill");
 		expect(ui.field("Display name").props.value).toBe("My skill");
 		expect(ui.field("Description override").props.value).toBe("Test purpose");
-		expect(ui.copy()).toContain("Metadata saved · not installed");
-		expect(ui.copy()).toContain("Nothing is queued for automatic installation");
+		expect(ui.copy()).toContain("Saved without installing");
+		expect(ui.copy()).toContain("Nothing is queued to install later");
 		expect(ui.copy()).not.toContain("machine offline");
 		expect(ui.copy()).toContain("Intended path");
 		expect(ui.onAdded).toHaveBeenCalledOnce();
-		ui.click("Close"); ui.click("Add skill");
+		ui.click("Close"); ui.click("Add Skill");
 		expect(ui.field("SKILL.md content").props.value).toBe("# Instructions\nKeep this content");
 	});
 
 	it.each(["Import URL", "Absorb link"])("retains %s for an unsuccessful install", async (mode) => {
 		const ui = mount(async () => response({ ...saved, installOk: false }));
-		ui.click("Add skill"); ui.click(mode);
+		ui.click("Add Skill"); ui.click(mode);
 		const label = mode === "Import URL" ? "Skill URL" : "Page URL to absorb";
 		ui.change(label, "https://example.invalid/my-skill");
-		ui.click("Save and install"); await ui.settled();
+		ui.click("Save and Install"); await ui.settled();
 		expect(ui.field(label).props.value).toBe("https://example.invalid/my-skill");
-		expect(ui.copy()).toContain("Metadata saved · not installed");
+		expect(ui.copy()).toContain("Saved without installing");
 	});
 
 	it.each(["http", "network", "malformed"])("keeps the draft when the %s outcome is unconfirmed", async (failure) => {
@@ -106,18 +106,18 @@ describe("custom skill installation presentation", () => {
 			if (failure === "network") throw new Error("Response lost");
 			return failure === "http" ? response({ ok: false, error: "Test rejected" }, false) : response({ installOk: true });
 		});
-		ui.click("Add skill"); ui.change("SKILL.md content", "# Preserve me");
-		ui.click("Save and install"); await ui.settled();
+		ui.click("Add Skill"); ui.change("SKILL.md content", "# Preserve me");
+		ui.click("Save and Install"); await ui.settled();
 		expect(ui.field("SKILL.md content").props.value).toBe("# Preserve me");
 		expect(ui.all().find((node) => node.props.role === "alert")).toBeDefined();
-		expect(ui.copy()).toContain("result could not be confirmed");
+		expect(ui.copy()).toContain("Could not confirm the result");
 		expect(ui.onAdded).not.toHaveBeenCalled();
 	});
 
 	it("clears the form only after the machine installation is confirmed", async () => {
 		const ui = mount(async () => response({ ...saved, installOk: true }));
-		ui.click("Add skill"); ui.change("Slug", " my-skill "); ui.change("SKILL.md content", "# Installed content");
-		ui.click("Save and install"); await ui.settled();
+		ui.click("Add Skill"); ui.change("Slug", " my-skill "); ui.change("SKILL.md content", "# Installed content");
+		ui.click("Save and Install"); await ui.settled();
 		expect(ui.field("SKILL.md content").props.value).toBe("");
 		expect(ui.field("Slug").props.value).toBe("");
 		expect(ui.copy()).toContain("Installed on machine");
@@ -129,8 +129,8 @@ describe("custom skill installation presentation", () => {
 	it("guards same-tick double submit and freezes close, mode, and inputs while pending", async () => {
 		let finish!: (result: ResponseStub) => void;
 		const ui = mount(() => new Promise((resolve) => { finish = resolve; }));
-		ui.click("Add skill"); ui.change("SKILL.md content", "# Keep while pending");
-		const submit = ui.button("Save and install").props.onClick;
+		ui.click("Add Skill"); ui.change("SKILL.md content", "# Keep while pending");
+		const submit = ui.button("Save and Install").props.onClick;
 		const close = ui.button("Close").props.onClick;
 		const switchTab = ui.button("Import URL").props.onClick;
 		submit(); submit(); close(); switchTab(); ui.render();

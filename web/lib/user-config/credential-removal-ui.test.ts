@@ -90,16 +90,16 @@ describe("saved credential removal (actual Settings TSX)", () => {
 			{ value: "provider:e2b", label: "E2B" }, { value: "provider:dedalus", label: "Dedalus (retired)" },
 			{ value: "model:anthropic", label: "Anthropic" }, { value: "cursor", label: "Cursor" },
 		]);
-		expect(ui.button("Remove saved credential").props.disabled).toBe(true);
+		expect(ui.button("Remove Saved Credential").props.disabled).toBe(true);
 		ui.select("provider:e2b");
-		expect(ui.button("Remove saved credential").props.disabled).toBe(false);
+		expect(ui.button("Remove Saved Credential").props.disabled).toBe(false);
 	});
 
 	it("cannot remove an unconfigured or unknown credential", () => {
 		const ui = mount({ configured: [] });
 		expect(ui.selector().props.options).toEqual([]);
 		ui.select("provider:e2b");
-		ui.click("Remove saved credential");
+		ui.click("Remove Saved Credential");
 		expect(ui.confirm).not.toHaveBeenCalled();
 		expect(ui.fetch).not.toHaveBeenCalled();
 	});
@@ -107,19 +107,19 @@ describe("saved credential removal (actual Settings TSX)", () => {
 	it("asks explicit scope/impact confirmation; cancel performs no mutation or refresh", () => {
 		const ui = mount({ confirm: false });
 		ui.select("provider:daytona");
-		ui.click("Remove saved credential");
+		ui.click("Remove Saved Credential");
 		expect(ui.confirm).toHaveBeenCalledOnce();
 		expect(ui.confirm.mock.calls[0][0]).toContain("saved Daytona credential from this account");
 		for (const scope of ["does not revoke", "stop sandboxes", "copies already installed", "Future work may fail", "defaults"]) expect(ui.confirm.mock.calls[0][0]).toContain(scope);
 		expect(ui.fetch).not.toHaveBeenCalled();
-		expect(ui.button("Remove saved credential").props["aria-describedby"]).toBe("credential-removal-limits");
+		expect(ui.button("Remove Saved Credential").props["aria-describedby"]).toBe("credential-removal-limits");
 		expect(ui.nodes().find((node) => node.props.role === "status")?.props["aria-live"]).toBe("polite");
 	});
 
 	it.each(credentials.CREDENTIAL_OPTIONS)("removes exactly $id and refreshes redacted Settings", async ({ id }) => {
 		const ui = mount({ configured: [id] });
 		ui.select(id);
-		ui.click("Remove saved credential");
+		ui.click("Remove Saved Credential");
 		await ui.settle();
 		expect(ui.fetch.mock.calls[0]).toEqual(["/api/dashboard/admin/settings", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ credentials: [id] }) }]);
 		expect(ui.fetch.mock.calls[1]).toEqual(["/api/dashboard/admin/settings", { cache: "no-store" }]);
@@ -129,7 +129,7 @@ describe("saved credential removal (actual Settings TSX)", () => {
 
 	it("preserves blank-to-keep saves and clears only the removed pending credential fields", async () => {
 		const ui = mount();
-		ui.click("Save settings");
+		ui.click("Save Settings");
 		await ui.settle();
 		const blank = JSON.parse(ui.fetch.mock.calls[0][1]!.body!);
 		expect(blank).not.toHaveProperty("providers");
@@ -140,11 +140,11 @@ describe("saved credential removal (actual Settings TSX)", () => {
 		ui.change("Daytona", "Target (optional)", "us");
 		ui.change("Anthropic", "API key", "pending-other-key");
 		ui.select("provider:daytona");
-		ui.click("Remove saved credential");
+		ui.click("Remove Saved Credential");
 		await ui.settle();
 		for (const field of ["API key", "API URL", "Target (optional)"]) expect(ui.input("Daytona", field).props.value).toBe("");
 		expect(ui.input("Anthropic", "API key").props.value).toBe("pending-other-key");
-		ui.click("Save settings");
+		ui.click("Save Settings");
 		await ui.settle();
 		const saved = JSON.parse(ui.fetch.mock.calls.at(-1)![1]!.body!);
 		expect(saved).not.toHaveProperty("providers");
@@ -154,23 +154,23 @@ describe("saved credential removal (actual Settings TSX)", () => {
 	it("reports remaining deployment defaults without falsely claiming the provider is disconnected", async () => {
 		const ui = mount({ configured: ["provider:daytona"], remove: async () => response({ removed: ["provider:daytona"], stillConfigured: ["provider:daytona"] }), refresh: response({ config: publicConfig(["provider:daytona"]) }) });
 		ui.select("provider:daytona");
-		ui.click("Remove saved credential");
+		ui.click("Remove Saved Credential");
 		await ui.settle();
-		expect(ui.status()).toContain("Still configured through a deployment-provided default; that default was not removed.");
+		expect(ui.status()).toContain("A deployment default still provides this credential. That default was not removed.");
 		expect(ui.selector().props.options).toHaveLength(1);
-		expect(ui.button("Remove saved credential").props.disabled).toBe(true);
+		expect(ui.button("Remove Saved Credential").props.disabled).toBe(true);
 	});
 
 	it("fails visibly without claiming success on a rejected removal", async () => {
 		const ui = mount({ remove: async () => response({ message: "Sign in again before removing credentials." }, false) });
 		ui.change("Daytona", "API key", "pending-key");
 		ui.select("provider:daytona");
-		ui.click("Remove saved credential");
+		ui.click("Remove Saved Credential");
 		await ui.settle();
 		expect(ui.status()).toBe("Sign in again before removing credentials.");
 		expect(ui.input("Daytona", "API key").props.value).toBe("");
 		expect(ui.fetch).toHaveBeenCalledOnce();
-		expect(ui.button("Remove saved credential").props.disabled).toBe(false);
+		expect(ui.button("Remove Saved Credential").props.disabled).toBe(false);
 	});
 
 	it.each(["unverified", "network"])("cannot silently restore the selected credential after an ambiguous %s failure", async (failure) => {
@@ -182,12 +182,12 @@ describe("saved credential removal (actual Settings TSX)", () => {
 		ui.change("Daytona", "API URL", "https://app.daytona.io/api");
 		ui.change("Anthropic", "API key", "pending-other-key");
 		ui.select("provider:daytona");
-		ui.click("Remove saved credential");
+		ui.click("Remove Saved Credential");
 		await ui.settle();
 		expect(ui.status()).not.toContain("was removed");
 		expect(ui.fetch).toHaveBeenCalledOnce();
 		expect(ui.confirm).toHaveBeenCalledOnce();
-		ui.click("Save settings");
+		ui.click("Save Settings");
 		await ui.settle();
 		const saved = JSON.parse(ui.fetch.mock.calls.at(-1)![1]!.body!);
 		expect(saved).not.toHaveProperty("providers");
@@ -197,10 +197,10 @@ describe("saved credential removal (actual Settings TSX)", () => {
 	it("distinguishes successful removal from a subsequent failed refresh", async () => {
 		const ui = mount({ configured: ["provider:daytona"], refresh: response({}, false) });
 		ui.select("provider:daytona");
-		ui.click("Remove saved credential");
+		ui.click("Remove Saved Credential");
 		await ui.settle();
 		expect(ui.status()).toContain("this account's saved copy was removed.");
-		expect(ui.status()).toContain("Settings refresh failed");
+		expect(ui.status()).toContain("Could not refresh Settings");
 		expect(ui.selector().props.options).toEqual([]);
 	});
 
@@ -208,11 +208,11 @@ describe("saved credential removal (actual Settings TSX)", () => {
 		let finish!: (value: ResponseStub) => void;
 		const ui = mount({ remove: () => new Promise((resolve) => { finish = resolve; }) });
 		ui.select("provider:daytona");
-		ui.click("Remove saved credential");
+		ui.click("Remove Saved Credential");
 		expect(ui.nodes().find((node) => node.type === "fieldset")?.props.disabled).toBe(true);
 		ui.click("Removing…");
-		ui.click("Save settings");
-		ui.click("Sync from machine");
+		ui.click("Save Settings");
+		ui.click("Sync from Machine");
 		ui.nodes().find((node) => node.props.label === "Agent runtime")!.props.onChange("hermes");
 		expect(ui.fetch).toHaveBeenCalledOnce();
 		finish(response({ removed: ["provider:daytona"], stillConfigured: [] }));

@@ -98,7 +98,7 @@ export async function GET(request: NextRequest) {
 					cpuVcpuSeconds: sampled.cpu.evidence === "sampled" ? sampled.cpu.total : null,
 					memoryGibSeconds: sampled.memory.evidence === "sampled" ? sampled.memory.total : null,
 					costFormatted: estimatesByMachine.get(machineId)?.costFormatted ?? "Unknown",
-					costNote: estimatesByMachine.get(machineId)?.costNote ?? "No usable cost observations for this machine.",
+					costNote: estimatesByMachine.get(machineId)?.costNote ?? "This machine has no usable cost observations.",
 				};
 			},
 		);

@@ -31,69 +31,69 @@ const SCROLLBACK_KEY = "agent-machines:terminal:scrollback";
 const MAX_HISTORY = 200;
 const MAX_SCROLLBACK = 100;
 const OUTPUT_COLLAPSE_LINES = 25;
-const UNCONFIRMED_COMMAND = "Completion was not confirmed. The command may still be running on this Worker; inspect it before retrying.";
+const UNCONFIRMED_COMMAND = "Completion was not confirmed. The command may still be running on this Worker. Check it before you run it again.";
 
 const COMMAND_GROUPS: ReadonlyArray<{
 	label: string;
 	items: ReadonlyArray<{ label: string; command: string; hint: string }>;
 }> = [
 	{
-		label: "machine",
+		label: "Machine",
 		items: [
 			{
 				label: "identity",
 				command: "whoami && hostname && pwd && echo HOME=$HOME",
-				hint: "user + host + cwd",
+				hint: "User, host and working directory",
 			},
 			{
 				label: "ports",
 				command: "ss -tlnp 2>/dev/null | grep -E ':(8642|18789|9119)\\b' || echo 'no agent ports listening'",
-				hint: "gateway listeners",
+				hint: "Listening gateway ports",
 			},
 			{
 				label: "processes",
 				command: "ps aux --sort=-pcpu | head -12",
-				hint: "top by cpu",
+				hint: "Top processes by CPU",
 			},
 			{
 				label: "disk",
 				command: "df -h /home/machine && echo --- && du -sh /home/machine/.agent-machines 2>/dev/null",
-				hint: "persistent volume",
+				hint: "Free space and app data size",
 			},
 		],
 	},
 	{
-		label: "agent state",
+		label: "Agent state",
 		items: [
 			{
 				label: "app data",
 				command: "find /home/machine/.agent-machines -maxdepth 2 -type f 2>/dev/null | sort | head -60 || echo 'no app data yet'",
-				hint: "chats, artifacts, settings",
+				hint: "Chats, artifacts and settings",
 			},
 			{
 				label: "settings.json",
 				command: "python3 -m json.tool /home/machine/.agent-machines/settings.json 2>/dev/null || echo 'no settings.json yet'",
-				hint: "terminal -> UI sync source",
+				hint: "Settings file the dashboard syncs from",
 			},
 			{
 				label: "repo checkout",
 				command: "cd /home/machine/agent-machines 2>/dev/null && git status --short && git rev-parse --short HEAD || echo 'repo checkout missing'",
-				hint: "git-backed reload",
+				hint: "Git status of the repo checkout",
 			},
 			{
 				label: "live marker",
 				command: "cat /home/machine/.agent-machines/live-fire-agent.txt 2>/dev/null || echo 'live-fire marker not found'",
-				hint: "last e2e artifact",
+				hint: "Marker from the last end-to-end run",
 			},
 		],
 	},
 	{
-		label: "agent runtime",
+		label: "Agent runtime",
 		items: [
 			{
 				label: "version",
 				command: "hermes --version 2>/dev/null || echo 'agent runtime not installed'",
-				hint: "runtime version",
+				hint: "Runtime version",
 			},
 			{
 				label: "skills",
@@ -103,17 +103,17 @@ const COMMAND_GROUPS: ReadonlyArray<{
 			{
 				label: "crons",
 				command: "find /home/machine/.agent-machines/crons -maxdepth 2 -type f 2>/dev/null | sort || echo 'no cron state yet'",
-				hint: "scheduled automations",
+				hint: "Scheduled automations",
 			},
 			{
 				label: "gateway log",
 				command: "tail -n 80 /home/machine/.agent-machines/logs/gateway.log 2>/dev/null || echo 'no gateway log yet'",
-				hint: "last 80 lines",
+				hint: "Last 80 lines of the gateway log",
 			},
 			{
 				label: "models",
 				command: "set -a; [ -f /home/machine/.agent-machines/.env ] && . /home/machine/.agent-machines/.env; set +a; curl -s -H \"Authorization: Bearer $API_SERVER_KEY\" http://127.0.0.1:8642/v1/models 2>/dev/null | head -c 1200 || echo 'gateway not responding'",
-				hint: "local /v1/models",
+				hint: "Local /v1/models response",
 			},
 		],
 	},
@@ -128,12 +128,12 @@ const COMMAND_GROUPS: ReadonlyArray<{
 			{
 				label: "log",
 				command: "tail -n 80 /home/machine/.openclaw/logs/gateway.log 2>/dev/null || tail -n 80 /home/machine/.openclaw/gateway.log 2>/dev/null || echo 'no OpenClaw gateway log yet'",
-				hint: "computer-use gateway",
+				hint: "OpenClaw gateway log",
 			},
 			{
 				label: "config",
 				command: "OPENCLAW_STATE_DIR=$HOME/.openclaw PATH=$HOME/.agent-machines/node/bin:$HOME/.agent-machines/pkgs/node_modules/.bin:$HOME/.npm-global/bin:$PATH openclaw config list 2>/dev/null || echo 'OpenClaw config unavailable'",
-				hint: "runtime config",
+				hint: "OpenClaw config",
 			},
 		],
 	},
@@ -156,7 +156,7 @@ type Props = {
 export function TerminalPanel({ initialCommand }: Props) {
 	const machineCtx = useOptionalMachineContext();
 	const machineId = machineCtx?.machineId;
-	if (!machineId) return <p role="status">Select a Worker before opening its one-shot terminal.</p>;
+	if (!machineId) return <p role="status">No Worker selected. Choose a Worker to run commands.</p>;
 	// A machine switch owns a new set of hooks, timers, drafts, and streams.
 	return <MachineTerminalPanel key={machineId} machineId={machineId} initialCommand={initialCommand} />;
 }
@@ -286,7 +286,7 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 				if (!response.ok || !response.body) {
 					const detail = await response.json().catch(() => ({})) as { message?: string; error?: string };
 					if (!isCurrent()) return;
-					const message = detail.message ?? detail.error ?? `HTTP ${response.status}`;
+					const message = detail.message ?? detail.error ?? `Could not run the command. The server returned HTTP ${response.status}.`;
 					setEntries((prev) =>
 						prev.map((e) =>
 							e.id === tempId
@@ -345,7 +345,7 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 				);
 			} catch (err) {
 				if (!isCurrent()) return;
-				const message = err instanceof Error ? err.message : "fetch failed";
+				const message = err instanceof Error ? err.message : "Could not reach the machine. Try again.";
 				setError(message);
 				setEntries((prev) =>
 					prev.map((e) =>
@@ -445,7 +445,7 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 								? {
 										...e,
 										state: "error" as EntryState,
-										error: (data.message as string) ?? "command failed",
+										error: (data.message as string) ?? "The command failed.",
 										elapsedMs: (data.elapsedMs as number) ?? e.elapsedMs,
 										finishedAt: (data.finishedAt as string) ?? new Date().toISOString(),
 									}
@@ -532,9 +532,6 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 					<div key={group.label} className="bg-[var(--ret-bg)] p-2">
 						<div className="mb-2 flex items-center justify-between gap-2">
 							<ReticleLabel>{group.label}</ReticleLabel>
-							<span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
-								{group.items.length} refs
-							</span>
 						</div>
 						<div className="flex flex-wrap gap-1">
 							{group.items.map((s) => (
@@ -542,7 +539,7 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 									key={s.command}
 									type="button"
 									onClick={() => void executeStreaming(s.command)}
-									title={`${s.hint} — click to run`}
+									title={s.hint}
 									className="border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ret-text-dim)] transition-colors hover:border-[var(--ret-purple)]/40 hover:text-[var(--ret-purple)]"
 								>
 									{s.label}
@@ -557,13 +554,13 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 			<div className="flex flex-col border border-[var(--ret-border)] bg-[var(--ret-bg)]">
 				<div className="flex items-center justify-between gap-2 border-b border-[var(--ret-border)] px-3 py-2">
 					<div className="flex items-center gap-2">
-						<ReticleLabel>SCROLLBACK</ReticleLabel>
+						<ReticleLabel>Scrollback</ReticleLabel>
 						<ReticleBadge>
 							{stats.entryCount} {stats.entryCount === 1 ? "command" : "commands"}
 						</ReticleBadge>
 						{stats.failureCount > 0 ? (
 							<ReticleBadge variant="warning">
-								{stats.failureCount} non-zero
+								{stats.failureCount} failed
 							</ReticleBadge>
 						) : null}
 						{runningCount > 0 ? (
@@ -585,7 +582,7 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 									: "text-[var(--ret-text-dim)] hover:text-[var(--ret-green)]",
 							)}
 						>
-							run all
+							Run All
 						</button>
 						<button
 							type="button"
@@ -598,7 +595,7 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 									: "text-[var(--ret-text-dim)] hover:text-[var(--ret-purple)]",
 							)}
 						>
-							clear
+							Clear
 						</button>
 					</div>
 				</div>
@@ -608,12 +605,9 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 				>
 					{entries.length === 0 ? (
 						<div className="flex h-full flex-col items-start gap-1 py-6 text-[var(--ret-text-muted)]">
-							<p className="text-[11px] uppercase tracking-[0.2em]">
-								empty scrollback
-							</p>
 							<p className="max-w-[60ch] text-[12px] text-[var(--ret-text-dim)]">
-								Run one-shot commands on the active machine. Output streams
-								in real-time. Ctrl/Cmd-L clears.
+								No commands yet. Run a command on this machine and its output
+								appears here.
 							</p>
 						</div>
 					) : (
@@ -643,7 +637,7 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 							value={input}
 							onChange={(e) => setInput(e.target.value)}
 							onKeyDown={onKey}
-							placeholder="type a command or click a chip above..."
+							placeholder="Type a command"
 							disabled={submitting}
 							spellCheck={false}
 							autoCorrect="off"
@@ -660,16 +654,14 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 							size="sm"
 							disabled={!input.trim() || submitting}
 						>
-							run
+							Run
 						</ReticleButton>
 					</form>
 					<div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ret-border)] px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
-						<span>history: up/down . clear: ctrl/cmd+L</span>
+						<span>History: Up and Down · Clear: Ctrl+L or Cmd+L</span>
 						{error ? (
 							<span className="text-[var(--ret-red)]">! {error}</span>
-						) : (
-							<span>SSE command stream · live sandbox output</span>
-						)}
+						) : null}
 					</div>
 				</div>
 			</div>
@@ -723,10 +715,10 @@ function EntryRow({ entry }: { entry: Entry }) {
 		: null;
 
 	const statusLabel = isRunning
-		? "running"
+		? "Running"
 		: entry.state === "error"
-			? "error"
-			: `exit ${entry.exitCode ?? "?"}`;
+			? "Failed"
+			: `Exit ${entry.exitCode ?? "?"}`;
 
 	return (
 		<li
@@ -777,13 +769,13 @@ function EntryRow({ entry }: { entry: Entry }) {
 								{isRunning ? (
 									<span className="flex items-center gap-1.5">
 										<BrailleSpinner name="scan" className="text-[9px] text-[var(--ret-purple)]" />
-										streaming output...
+										Streaming output
 										{elapsed ? <span className="tabular-nums">({elapsed})</span> : null}
 									</span>
 								) : (
 									<>
 										{outputLines.filter(Boolean).length} line{outputLines.filter(Boolean).length !== 1 ? "s" : ""}
-										{entry.stderr ? " · stderr present" : ""}
+										{entry.stderr ? " · includes stderr" : ""}
 									</>
 								)}
 							</span>
@@ -794,7 +786,7 @@ function EntryRow({ entry }: { entry: Entry }) {
 										onClick={(e) => { e.stopPropagation(); setShowAll((v) => !v); }}
 										className="hover:text-[var(--ret-purple)]"
 									>
-										{showAll ? "collapse" : `show all ${outputLines.length}`}
+										{showAll ? "Collapse" : `Show All ${outputLines.length}`}
 									</button>
 								) : null}
 								{fullOutput.trim() ? (
@@ -803,7 +795,7 @@ function EntryRow({ entry }: { entry: Entry }) {
 										onClick={(e) => { e.stopPropagation(); copyOutput(); }}
 										className="hover:text-[var(--ret-purple)]"
 									>
-										{copied ? "copied!" : "copy"}
+										{copied ? "Copied" : "Copy"}
 									</button>
 								) : null}
 							</div>
@@ -825,7 +817,7 @@ function EntryRow({ entry }: { entry: Entry }) {
 									onClick={() => setShowAll(true)}
 									className="mt-1 font-mono text-[10px] text-[var(--ret-purple)] hover:underline"
 								>
-									... {outputLines.length - OUTPUT_COLLAPSE_LINES} more lines
+									Show {outputLines.length - OUTPUT_COLLAPSE_LINES} More Lines
 								</button>
 							) : null}
 						</div>
@@ -833,7 +825,7 @@ function EntryRow({ entry }: { entry: Entry }) {
 						<div className="flex items-center gap-2 px-3 py-3">
 							<BrailleSpinner name="scan" className="text-[10px] text-[var(--ret-purple)]" />
 							<span className="text-[11px] text-[var(--ret-text-muted)]">
-								executing on machine...
+								Waiting for output
 							</span>
 							{elapsed ? (
 								<span className="tabular-nums text-[10px] text-[var(--ret-text-muted)]">
@@ -847,7 +839,7 @@ function EntryRow({ entry }: { entry: Entry }) {
 					{entry.error ? (
 						<div className="border-t border-[var(--ret-red)]/20 px-3 py-2">
 							<p className="text-[11px] text-[var(--ret-red)]">
-								<span className="font-bold">error:</span> {entry.error}
+								<span className="font-bold">Error:</span> {entry.error}
 							</p>
 						</div>
 					) : null}

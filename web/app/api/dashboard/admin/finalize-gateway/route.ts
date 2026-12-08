@@ -52,7 +52,7 @@ export async function POST(request: Request): Promise<Response> {
 		});
 		return Response.json({ ok: true, machineId: machine.id, apiUrl: result.apiUrl });
 	} catch (err) {
-		const message = err instanceof Error ? err.message : "finalize failed";
+		const message = err instanceof Error ? err.message : "Could not finish gateway setup. Try again.";
 		return Response.json({ ok: false, error: "finalize_failed", message }, { status: 502 });
 	}
 }

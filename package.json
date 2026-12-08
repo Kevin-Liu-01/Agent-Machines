@@ -1,7 +1,7 @@
 {
   "name": "agent-machines",
   "version": "0.2.0",
-  "description": "Open-source building blocks for agent harnesses: runtimes, tools, state, and compute. Adopt, tune, and extend the source. Catalog: 161 skills · 39 MCP servers.",
+  "description": "Open-source building blocks for agent harnesses. Run Claude Code, Codex, Hermes or OpenClaw on Daytona, E2B, Sprites or Vercel Sandbox. The catalog has 161 skills and 39 MCP servers.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

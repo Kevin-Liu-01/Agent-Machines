@@ -39,28 +39,28 @@ export function CursorRunsList() {
 			endpoint={endpoint}
 			loadingLabel="Loading Cursor runs…"
 			pollMs={30_000}
-			offlineHint={"# the dashboard reads:\ncat ~/.agent-machines/cursor-runs.jsonl"}
+			offlineHint={"# The dashboard reads this file:\ncat ~/.agent-machines/cursor-runs.jsonl"}
 			render={(data, fetchedAt) => (
 				<div className="flex flex-col gap-5 px-[var(--dashboard-gutter,20px)] py-8">
 					<div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-mono text-[13px] text-[var(--ret-text-dim)]">
 						<span>
-							<span className="text-[var(--ret-text-muted)]">total</span>{" "}
+							<span className="text-[var(--ret-text-muted)]">Total</span>{" "}
 							{data.totalRuns}
 						</span>
 						<span>
-							<span className="text-[var(--ret-text-muted)]">log</span>{" "}
+							<span className="text-[var(--ret-text-muted)]">Log</span>{" "}
 							{data.logPath}
 						</span>
 						<span className="ml-auto text-[var(--ret-text-muted)]">
-							refreshed {formatAge(fetchedAt)}
+							Refreshed {formatAge(fetchedAt)}
 						</span>
 					</div>
 
 					{data.runs.length === 0 ? (
 						<div className="border border-dashed border-[var(--ret-border)] bg-[var(--ret-bg)] px-6 py-12 text-center text-sm text-[var(--ret-text-dim)]">
-						<h2 className="text-lg font-medium text-[var(--ret-text)]">No recorded Cursor runs</h2>
-						<p className="mt-2">Delegate a coding task from chat. Runs recorded by the runtime appear here.</p>
-						<a href={chatHref} className="mt-4 inline-flex min-h-11 items-center rounded-md border border-[var(--ret-border)] px-4 text-[var(--ret-text)] hover:bg-[var(--ret-surface)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Open chat</a>
+						<h2 className="text-lg font-medium text-[var(--ret-text)]">No Cursor runs yet</h2>
+						<p className="mt-2">Ask the agent in chat to hand a coding task to Cursor. Runs appear here.</p>
+						<a href={chatHref} className="mt-4 inline-flex min-h-11 items-center rounded-md border border-[var(--ret-border)] px-4 text-[var(--ret-text)] hover:bg-[var(--ret-surface)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Open Chat</a>
 						</div>
 					) : (
 						<div className="flex flex-col gap-3">
@@ -108,7 +108,7 @@ function RunCard({ run }: { run: CursorRun }) {
 						{run.status}
 					</span>
 					<span className="text-[var(--ret-text-muted)]">
-						{formatDuration(run.durationMs)} . {formatAge(run.loggedAt)}
+						{formatDuration(run.durationMs)} · {formatAge(run.loggedAt)}
 					</span>
 				</div>
 				<span
@@ -123,18 +123,18 @@ function RunCard({ run }: { run: CursorRun }) {
 			</button>
 			{open ? (
 				<div className="grid gap-3 border-t border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-5 py-4 text-sm md:grid-cols-2">
-					<RunMeta label="agent_id" value={run.agentId} />
-					<RunMeta label="working_dir" value={run.workingDir} />
-					<RunMeta label="status" value={run.status} />
-					<RunMeta label="logged_at" value={run.loggedAt} />
+					<RunMeta label="Agent ID" value={run.agentId} />
+					<RunMeta label="Working directory" value={run.workingDir} />
+					<RunMeta label="Status" value={run.status} />
+					<RunMeta label="Logged" value={run.loggedAt} />
 					<RunMeta
-						label="loaded_skills"
-						value={run.loadedSkills.length > 0 ? run.loadedSkills.join(",") : "(none)"}
+						label="Loaded skills"
+						value={run.loadedSkills.length > 0 ? run.loadedSkills.join(", ") : "None"}
 					/>
-					<RunMeta label="duration" value={formatDuration(run.durationMs)} />
+					<RunMeta label="Duration" value={formatDuration(run.durationMs)} />
 					<div className="md:col-span-2">
 						<p className="text-xs font-medium text-[var(--ret-text-muted)]">
-							prompt
+							Prompt
 						</p>
 						<pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 py-2 font-mono text-sm text-[var(--ret-text)]">
 							{run.prompt}
@@ -143,7 +143,7 @@ function RunCard({ run }: { run: CursorRun }) {
 					{run.finalText ? (
 						<div className="md:col-span-2">
 							<p className="text-xs font-medium text-[var(--ret-text-muted)]">
-								final_text
+								Final output
 							</p>
 							<pre className="mt-1 max-h-60 overflow-auto whitespace-pre-wrap border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 py-2 font-mono text-sm text-[var(--ret-text-dim)]">
 								{run.finalText}

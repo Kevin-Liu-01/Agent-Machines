@@ -40,13 +40,6 @@ const LABEL: Record<AgentKind, string> = {
 	codex: "Codex CLI",
 };
 
-const TAGLINE: Record<AgentKind, string> = {
-	hermes: "self-improving . persistent memory . MCP-native",
-	openclaw: "computer-use . shell . browser . vision",
-	"claude-code": "edit repos . run shell . SDK . headless",
-	codex: "ship tasks . sandbox . JSONL . CI",
-};
-
 const MARK: Record<AgentKind, "nous" | "openclaw" | "claudecode" | "codex"> = {
 	hermes: "nous",
 	openclaw: "openclaw",
@@ -165,7 +158,7 @@ export function AgentSwitcher({
 			body: JSON.stringify({ draftAgentKind: next }),
 		});
 		if (!response.ok) {
-			throw new Error(`setup HTTP ${response.status}`);
+			throw new Error(`Could not save your runtime choice. The server returned HTTP ${response.status}.`);
 		}
 		if (response.body) await response.body.cancel().catch(() => undefined);
 	}
@@ -176,7 +169,7 @@ export function AgentSwitcher({
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({ active: true }),
 		});
-		if (!response.ok) throw new Error(`machine HTTP ${response.status}`);
+		if (!response.ok) throw new Error(`Could not switch machines. The server returned HTTP ${response.status}.`);
 	}
 
 	/**
@@ -201,7 +194,7 @@ export function AgentSwitcher({
 			if (response.status === 202) {
 				setMessage({
 					tone: "info",
-					text: `Installing ${LABEL[next]} on this machine. The old agent stays installed -- switching back is fast.`,
+					text: `Installing ${LABEL[next]} on this machine. The current runtime stays installed, so switching back is fast.`,
 				});
 				void saveDraft(next).catch(() => undefined);
 				router.refresh();
@@ -212,13 +205,13 @@ export function AgentSwitcher({
 				};
 				setMessage({
 					tone: "error",
-					text: body.message ?? body.error ?? `switch HTTP ${response.status}`,
+					text: body.message ?? body.error ?? `Could not switch the runtime. The server returned HTTP ${response.status}.`,
 				});
 			}
 		} catch (err) {
 			setMessage({
 				tone: "error",
-				text: err instanceof Error ? err.message : "switch failed",
+				text: err instanceof Error ? err.message : "Could not switch the runtime. Try again.",
 			});
 		} finally {
 			setSwitchPending(null);
@@ -249,14 +242,14 @@ export function AgentSwitcher({
 				keepOpen = true;
 				setMessage({
 					tone: "info",
-					text: `No ${LABEL[next]} machine yet. Draft saved.`,
+					text: `No ${LABEL[next]} machine yet. It is saved as the runtime for your next machine.`,
 				});
 				router.refresh();
 			}
 		} catch (err) {
 			setMessage({
 				tone: "error",
-				text: err instanceof Error ? err.message : "switch failed",
+				text: err instanceof Error ? err.message : "Could not switch the runtime. Try again.",
 			});
 			keepOpen = true;
 		} finally {
@@ -276,7 +269,7 @@ export function AgentSwitcher({
 				)}
 				aria-haspopup="listbox"
 				aria-expanded={open}
-				title="Switch agent runtime"
+				title="Switch runtime"
 			>
 				<span
 					className={cn(
@@ -286,7 +279,7 @@ export function AgentSwitcher({
 							: "hidden md:inline",
 					)}
 				>
-					Agent
+					Runtime
 				</span>
 				<Logo mark={MARK[value]} size={14} className="shrink-0" />
 				<span
@@ -302,7 +295,6 @@ export function AgentSwitcher({
 						"flex shrink-0 items-center gap-0.5 text-[10px] font-medium text-[var(--ret-purple)]",
 					)}
 				>
-					<span className={sidebar ? "sr-only" : "hidden sm:inline"}>Swap</span>
 					<ChevronDown
 						className={cn(
 							"h-3.5 w-3.5 shrink-0",
@@ -328,7 +320,7 @@ export function AgentSwitcher({
 					)}
 				>
 					<li className={cn(headerPopoverTitle, "list-none uppercase tracking-[0.12em]")}>
-						Pick an agent
+						Choose a runtime
 					</li>
 						{AGENT_KINDS.map((kind) => {
 							const selected = kind === value;
@@ -361,21 +353,20 @@ export function AgentSwitcher({
 												by {SOURCE[kind]}
 											</span>
 										</span>
-										<span
-											className="mt-0.5 block truncate font-mono text-[10px] text-[var(--ret-text-muted)]"
-											title={TAGLINE[kind]}
-										>
-											{inFlight ? "switching..." : switchInFlight ? "installing..." : TAGLINE[kind]}
-										</span>
+										{inFlight || switchInFlight ? (
+											<span className="mt-0.5 block truncate font-mono text-[10px] text-[var(--ret-text-muted)]">
+												{inFlight ? "Switching…" : "Installing…"}
+											</span>
+										) : null}
 										{targetMachine ? (
 											<span className="mt-1 block truncate font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--ret-text-muted)]">
-												opens {targetMachine.name ?? targetMachine.id}
+												Opens {targetMachine.name ?? targetMachine.id}
 											</span>
 										) : null}
 									</span>
 									{selected ? (
 										<span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-purple)]">
-											active
+											Active
 										</span>
 									) : null}
 								</>
@@ -406,9 +397,9 @@ export function AgentSwitcher({
 													"border border-[var(--ret-purple)]/40 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ret-purple)] transition-colors hover:bg-[var(--ret-purple)]/10",
 													anyPending && "opacity-50",
 												)}
-												title={`Install ${LABEL[kind]} on this machine and switch to it -- same sandbox, same files; the current agent stays installed for instant rollback`}
+												title={`Install ${LABEL[kind]} on this machine and switch to it. The sandbox and files stay the same. The current runtime stays installed, so you can switch back.`}
 											>
-												{switchInFlight ? "installing..." : "switch this machine"}
+												{switchInFlight ? "Installing…" : "Switch This Machine"}
 											</button>
 										</div>
 									) : null}
@@ -429,8 +420,8 @@ export function AgentSwitcher({
 					) : null}
 					<li className="break-words border-t border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-1.5 font-mono text-[10px] leading-relaxed text-[var(--ret-text-muted)]">
 						{activeMachineId
-							? "row: opens another machine already running that agent. switch this machine: installs the agent here -- same sandbox, old agent stays for instant rollback."
-							: "sets the agent for the next provisioned machine"}
+							? "Choosing a runtime opens a machine that already runs it. Switch This Machine installs it here and keeps the current runtime installed."
+							: "Sets the runtime for your next machine."}
 					</li>
 				</ul>
 			) : null}

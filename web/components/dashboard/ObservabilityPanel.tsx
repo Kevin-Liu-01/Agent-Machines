@@ -154,7 +154,7 @@ export function ObservabilityPanel({
 				if (!stopped) {
 					setState((prev) => ({
 						...prev,
-						error: err instanceof Error ? err.message : "fetch failed",
+						error: err instanceof Error ? err.message : "the request failed",
 					}));
 				}
 			}
@@ -177,7 +177,7 @@ export function ObservabilityPanel({
 					role="alert"
 					className="border border-[var(--ret-red)]/40 bg-[var(--ret-red)]/5 px-3 py-2 font-mono text-[10px] text-[var(--ret-red)]"
 				>
-					observability poll failed: {state.error}
+					Could not refresh these metrics: {state.error}
 				</p>
 			) : null}
 			<section
@@ -242,10 +242,10 @@ function IdentityCell({
 		machineSummary?.memoryMib != null
 			? Math.round(machineSummary.memoryMib / 1024)
 			: null;
-	const spec = vcpu && memoryGib ? `microVM . ${vcpu}v . ${memoryGib} GiB` : "microVM";
+	const spec = vcpu && memoryGib ? `microVM · ${vcpu} vCPU · ${memoryGib} GiB` : "microVM";
 	const modelLabel = model ?? "—";
 	return (
-		<CellShell kicker="IDENTITY" footnote={`${label} Agent`}>
+		<CellShell kicker="Identity" footnote={`${label} Agent`}>
 			<div className="grid h-full grid-cols-[88px_1fr] gap-3">
 				<div className="aspect-square w-full border border-[var(--ret-border)] bg-[var(--ret-bg-soft)]">
 					{/* Bust always renders the Hermes wireframe today; the
@@ -295,12 +295,12 @@ function LatencyCell({
 				: "text-[var(--ret-amber)]";
 	return (
 		<CellShell
-			kicker="LATENCY"
+			kicker="Latency"
 			footnote={`${history.length} samples`}
 		>
 			<div className="flex items-end justify-between gap-3">
 				<p className={cn("font-mono text-2xl tabular-nums leading-none", tone)}>
-					{last ?? "--"}
+					{last ?? "—"}
 					<span className="ml-1 text-[11px] text-[var(--ret-text-muted)]">ms</span>
 				</p>
 				<Sparkline
@@ -313,13 +313,13 @@ function LatencyCell({
 				/>
 			</div>
 			<div className="grid grid-cols-3 gap-2 font-mono text-[11px] text-[var(--ret-text-dim)]">
-				<MiniStat label="min" value={`${min} ms`} />
-				<MiniStat label="avg" value={`${avg} ms`} />
-				<MiniStat label="max" value={`${max} ms`} />
+				<MiniStat label="Min" value={`${min} ms`} />
+				<MiniStat label="Avg" value={`${avg} ms`} />
+				<MiniStat label="Max" value={`${max} ms`} />
 			</div>
 			{gateway?.modelCount != null ? (
 				<p className="mt-auto font-mono text-[10px] text-[var(--ret-text-muted)]">
-					gateway . {gateway.modelCount} models . {gateway.apiHost.slice(0, 28)}
+					Gateway · {gateway.modelCount} models · {gateway.apiHost.slice(0, 28)}
 				</p>
 			) : null}
 		</CellShell>
@@ -357,7 +357,7 @@ function ActivityCell({
 				when: run.loggedAt,
 				kind: "cursor",
 				tone: run.status === "completed" || run.status === "succeeded" ? "ok" : "warn",
-				message: `cursor_${run.kind} . ${run.prompt.slice(0, 60)}`,
+				message: `cursor_${run.kind} · ${run.prompt.slice(0, 60)}`,
 			});
 		}
 	}
@@ -367,10 +367,10 @@ function ActivityCell({
 		.slice(0, 8);
 
 	return (
-		<CellShell kicker="ACTIVITY" footnote={`${sorted.length} recent`}>
+		<CellShell kicker="Activity" footnote={`${sorted.length} recent`}>
 			{sorted.length === 0 ? (
 			<p className="text-[11px] text-[var(--ret-text-dim)]">
-				no activity yet -- send a message in chat to populate.
+				No activity yet. Send a message in the console to start.
 			</p>
 			) : (
 				<ul className="flex flex-col gap-1.5">
@@ -391,7 +391,7 @@ function ActivityCell({
 							/>
 						</span>
 						<span className="w-14 shrink-0 font-mono text-[10px] text-[var(--ret-text-muted)]">
-								{item.when ? formatAge(item.when) : "--"}
+								{item.when ? formatAge(item.when) : "—"}
 							</span>
 							<span className="min-w-0 flex-1 truncate text-[var(--ret-text-dim)]">
 								{item.message}
@@ -427,26 +427,26 @@ function BreakdownCell({
 		: 0;
 
 	return (
-		<CellShell kicker="BREAKDOWN" footnote="all-time">
+		<CellShell kicker="Breakdown" footnote="All time">
 			<div className="grid grid-cols-2 gap-3">
 				<MiniStat
-					label="cursor runs"
+					label="Cursor runs"
 					value={String(cursorRuns)}
-					hint={cursorRuns === 0 ? "delegate to fill" : "code delegations"}
+					hint={cursorRuns === 0 ? "None yet" : "Code delegations"}
 				/>
 				<MiniStat
-					label="sessions"
+					label="Sessions"
 					value={String(sessionCount)}
 					hint={
 						sessionBytes > 0
 							? formatBytes(sessionBytes)
-							: "open chat to start"
+							: "Open the console to start"
 					}
 				/>
 			</div>
 			<div className="mt-2 border-t border-[var(--ret-border)] pt-3">
 				<p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
-					last 40 log lines
+					Last 40 log lines
 				</p>
 				<div className="mt-2 flex h-3 w-full overflow-hidden border border-[var(--ret-border)]">
 					<LevelBar
@@ -466,9 +466,9 @@ function BreakdownCell({
 					/>
 				</div>
 				<div className="mt-2 grid grid-cols-3 gap-2 font-mono text-[10px] text-[var(--ret-text-muted)]">
-					<span>info {infos}</span>
-					<span className="text-[var(--ret-amber)]">warn {warns}</span>
-					<span className="text-[var(--ret-red)]">error {errors}</span>
+					<span>Info {infos}</span>
+					<span className="text-[var(--ret-amber)]">Warn {warns}</span>
+					<span className="text-[var(--ret-red)]">Error {errors}</span>
 				</div>
 			</div>
 		</CellShell>

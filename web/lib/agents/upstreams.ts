@@ -95,13 +95,13 @@ export function requiredNativeUpstream(
 }
 
 export function nativeUpstreamLabel(provider: "openai" | "anthropic"): string {
-	return provider === "openai" ? "OpenAI (native)" : "Anthropic (native)";
+	return provider === "openai" ? "native OpenAI" : "native Anthropic";
 }
 
 export function nativeUpstreamReason(provider: "openai" | "anthropic"): string {
 	return provider === "openai"
-		? "Codex speaks the OpenAI Responses API — only a native OpenAI key works."
-		: "Claude Code speaks the Anthropic Messages API — only a native Anthropic key works.";
+		? "Codex uses the OpenAI Responses API. Only a native OpenAI key works."
+		: "Claude Code uses the Anthropic Messages API. Only a native Anthropic key works.";
 }
 
 /**
@@ -164,8 +164,8 @@ export function agentUpstreamReadiness(
 		}
 		return {
 			status: "blocked",
-			detail: `Needs a native ${native === "openai" ? "OpenAI" : "Anthropic"} key — ${
-				agentKind === "codex" ? "the OpenAI Responses API" : "the Anthropic Messages API"
+			detail: `Needs a native ${native === "openai" ? "OpenAI" : "Anthropic"} key. ${
+				agentKind === "codex" ? "The OpenAI Responses API" : "The Anthropic Messages API"
 			} can't run through an OpenAI-compatible router.`,
 			needs: native,
 		};
@@ -179,13 +179,13 @@ export function agentUpstreamReadiness(
 	if (anyUpstream) {
 		return {
 			status: "fallback",
-			detail: `${preset?.label ?? "Selected router"} has no key — bootstrap falls back in provider priority order.`,
+			detail: `${preset?.label ?? "The selected router"} has no key. Runtime setup falls back to other saved keys in priority order.`,
 			needs: preset?.source ?? null,
 		};
 	}
 	return {
 		status: "blocked",
-		detail: "No AI provider key configured. Add one to deploy a gateway agent.",
+		detail: "No model key is saved. Add one to launch this runtime.",
 		needs: preset?.source ?? "vercelAiGateway",
 	};
 }

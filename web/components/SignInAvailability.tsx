@@ -11,7 +11,7 @@ export function SignInAvailability({ children }: { children: ReactNode }) {
 			<ClerkLoading>
 				<div role="status" className="flex min-h-28 w-full items-center justify-center gap-3 border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] p-6 text-sm text-[var(--ret-text-dim)]">
 					<LoaderCircle size={18} aria-hidden="true" className="shrink-0 motion-safe:animate-spin" />
-					Connecting to secure sign-in…
+					Loading sign-in…
 				</div>
 			</ClerkLoading>
 			<ClerkFailed>
@@ -19,7 +19,7 @@ export function SignInAvailability({ children }: { children: ReactNode }) {
 					<ShieldAlert size={24} aria-hidden="true" className="mb-4 text-[var(--ret-text-dim)]" />
 					<h2 className="text-lg font-semibold text-[var(--ret-text)]">Sign-in couldn’t connect</h2>
 					<p className="mt-2 text-sm leading-relaxed text-[var(--ret-text-dim)]">
-						We couldn’t load secure sign-in. Please try again shortly, or return to the homepage.
+						Try again in a moment or go back to the home page.
 					</p>
 					<div className="mt-5 flex flex-wrap gap-2">
 						<button
@@ -28,11 +28,11 @@ export function SignInAvailability({ children }: { children: ReactNode }) {
 							className="inline-flex min-h-11 items-center gap-2 bg-[var(--ret-accent)] px-4 text-sm font-medium text-[var(--ret-bg)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ret-accent)] motion-safe:active:scale-[0.97]"
 						>
 							<RotateCw size={15} aria-hidden="true" />
-							Try again
+							Try Again
 						</button>
 						<a href="/" className="inline-flex min-h-11 items-center gap-2 border border-[var(--ret-border)] px-4 text-sm text-[var(--ret-text)] hover:bg-[var(--ret-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ret-accent)] motion-safe:active:scale-[0.97]">
 							<ArrowLeft size={15} aria-hidden="true" />
-							Back to home
+							Back to Home
 						</a>
 					</div>
 				</section>

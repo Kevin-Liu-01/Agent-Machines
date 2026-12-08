@@ -20,8 +20,8 @@ export default async function OverviewPage() {
   }
   return (
     <div className="flex flex-col">
-      <PageHeader kicker="Workspace" title="Overview" description="Your agent workspaces, saved setups, and next steps."
-        right={<ReticleButton as="a" href="/dashboard/agents" variant="ghost">Saved setups</ReticleButton>} />
+      <PageHeader title="Overview"
+        right={<ReticleButton as="a" href="/dashboard/agents" variant="ghost">Saved Setups</ReticleButton>} />
       <DashboardPageBody>
         <OverviewGettingStarted />
         {hasMachines ? <OverviewClient savedSetupCount={savedSetupCount} /> : null}

@@ -168,10 +168,10 @@ export function ActivityStream({
 					{health?.ok ? (
 						<ReticleBadge variant="success">
 							<span className="inline-block h-1.5 w-1.5 bg-[var(--ret-green)]" />
-							runtime ready
+							Runtime ready
 						</ReticleBadge>
 					) : health ? (
-						<ReticleBadge variant="warning">not ready</ReticleBadge>
+						<ReticleBadge variant="warning">Not ready</ReticleBadge>
 					) : (
 						<ReticleBadge>
 							<BrailleSpinner name="orbit" className="text-[10px]" />
@@ -199,7 +199,7 @@ export function ActivityStream({
 							size="sm"
 							onClick={onToggleRightPanel}
 						>
-							{rightPanelOpen ? "Hide" : "Show"} artifacts ({artifactCount})
+							{rightPanelOpen ? "Hide" : "Show"} Artifacts ({artifactCount})
 						</ReticleButton>
 					) : null}
 					{streaming ? (
@@ -219,7 +219,7 @@ export function ActivityStream({
 				{disabled && !streaming ? (
 					<div className="border border-[var(--ret-amber)]/40 bg-[var(--ret-amber)]/5 p-4 font-mono text-[12px] text-[var(--ret-amber)]">
 						{!activeMachineId
-							? "No active machine. Pick or provision one in /dashboard/machines."
+							? "No active machine. Choose or create one in Workspaces."
 							: storageError ?? health?.message ?? "Checking the Worker's runtime and conversation storage…"}
 					</div>
 				) : null}
@@ -250,7 +250,7 @@ export function ActivityStream({
 				{sessionPackageIds.length > 0 ? (
 					<div className="flex flex-wrap items-center gap-2">
 						<span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
-							attached
+							Attached
 						</span>
 						{sessionPackageIds.map((id) => {
 							const pkg = findPackage(id);
@@ -300,7 +300,7 @@ export function ActivityStream({
 					placeholder={
 						disabled
 							? "Waiting for the Worker runtime to be ready."
-							: "Message the agent. Shift+Enter for newline."
+							: "Message the agent. Shift+Enter adds a new line."
 					}
 					value={input}
 					onChange={(e) => setInput(e.target.value)}
@@ -340,7 +340,7 @@ function TurnBlock({
 			{/* Role + metadata */}
 			<div className={cn("flex items-center gap-2", isUser ? "flex-row-reverse" : "flex-row")}>
 				<span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-					{isUser ? "you" : "agent"}
+					{isUser ? "You" : "Agent"}
 				</span>
 				{turn.durationMs && !streaming ? (
 					<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
@@ -353,7 +353,7 @@ function TurnBlock({
 					</span>
 				) : null}
 				{streaming && !turn.content && !hasEvents ? (
-					<BrailleSpinner name="braille" label="thinking" className="text-[10px] text-[var(--ret-purple)]" />
+					<BrailleSpinner name="braille" label="Thinking" className="text-[10px] text-[var(--ret-purple)]" />
 				) : null}
 			</div>
 
@@ -383,7 +383,7 @@ function TurnBlock({
 				</div>
 			) : streaming && !hasEvents ? (
 				<div className="border border-[var(--ret-purple)]/30 bg-[var(--ret-purple-glow)] px-4 py-3">
-					<span className="ret-caret" aria-label="thinking" />
+					<span className="ret-caret" aria-label="Thinking" />
 				</div>
 			) : null}
 		</div>
@@ -409,7 +409,7 @@ function EventTimeline({
 					onClick={() => setExpandAll((v) => !v)}
 					className="mb-1 self-start font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)] transition-colors hover:text-[var(--ret-purple)]"
 				>
-					{expandAll ? "collapse all" : `${events.length} events · expand all`}
+					{expandAll ? "Collapse All" : `${events.length} events · Expand All`}
 				</button>
 			) : null}
 			{events.map((event, i) => {
@@ -440,9 +440,6 @@ function EmptyState({ onPick }: { onPick: (text: string) => void }) {
 		<div className="space-y-5">
 			<div className="flex flex-col items-center gap-3 py-2 text-center">
 				<SchematicPanel slug="console" className="w-full max-w-md" />
-				<p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-					Talk to your machine
-				</p>
 			</div>
 			<div className="grid grid-cols-1 gap-3 md:grid-cols-2">
 			{CONSOLE_STARTERS.map((s) => (

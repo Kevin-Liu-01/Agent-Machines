@@ -50,17 +50,17 @@ export async function POST(request: Request): Promise<Response> {
 	try {
 		next = await setUserConfig({ customLoadout: [...config.customLoadout.filter((candidate) => candidate.id !== item.id), entry] });
 	} catch {
-		return Response.json({ ok: false, error: "Could not save the library entry. No install was run." }, { status: 500 });
+		return Response.json({ ok: false, error: "Could not save this item to your library. Nothing was installed." }, { status: 500 });
 	}
 	const reply = (outcome: RegistryInstallOutcome) => Response.json({ ok: true, config: toPublicConfig(next), ...outcome });
-	if (!body.install) return reply({ status: "saved", installOk: false, machineId: null, installLog: "Saved to your library. No command was run and no runtime connection was configured." });
+	if (!body.install) return reply({ status: "saved", installOk: false, machineId: null, installLog: "Saved to your library. No command ran on a Worker." });
 	// A server launch command is not an installer. MCP credentials, permissions,
 	// transports and runtime wiring need explicit configuration, not a hung npx.
 	if (!item.installCommand?.trim() || item.kind === "mcp" || item.kind === "plugin" || item.kind === "provider" || item.kind === "source") {
-		return reply({ status: "manual_setup", installOk: false, machineId, installLog: "Saved to your library. This item requires manual setup; follow its source documentation and configure the selected runtime. It is not installed or verified." });
+		return reply({ status: "manual_setup", installOk: false, machineId, installLog: "Saved to your library. Set this item up by hand from its source documentation. Nothing was installed." });
 	}
 	if (!(await isMachineRunning(machineId))) {
-		return reply({ status: "machine_offline", installOk: false, machineId, installLog: "Saved, but this Worker is offline. Wake it, then retry installation here. Nothing is queued to run automatically." });
+		return reply({ status: "machine_offline", installOk: false, machineId, installLog: "Saved to your library. This Worker is offline. Wake it and run the install again here. Nothing is queued." });
 	}
 	try {
 		const result = await execOnMachine(item.installCommand, { machineId, timeoutMs: 120_000 });
@@ -68,8 +68,8 @@ export async function POST(request: Request): Promise<Response> {
 		const output = [result.stdout, result.stderr].filter(Boolean).join("\n");
 		const limit = 32_000;
 		return reply({ status: succeeded ? "command_succeeded" : "failed", installOk: succeeded, machineId,
-			installLog: `${succeeded ? "Install command completed. Runtime availability and permissions have not been verified." : `Install command failed (exit ${result.exitCode}). You can retry.`}\n${output.slice(0, limit)}${output.length > limit ? "\n[Log truncated.]" : ""}` });
+			installLog: `${succeeded ? "Install command completed. Runtime access and permissions have not been verified." : `Install command failed with exit code ${result.exitCode}. Read the output below and try again.`}\n${output.slice(0, limit)}${output.length > limit ? "\n[Log truncated.]" : ""}` });
 	} catch (error) {
-		return reply({ status: "failed", installOk: false, machineId, installLog: `Install did not complete: ${error instanceof Error ? error.message.slice(0, 2_000) : "execution failed"}. The library entry is saved; retry when the Worker is ready.` });
+		return reply({ status: "failed", installOk: false, machineId, installLog: `Install did not finish: ${error instanceof Error ? error.message.slice(0, 2_000) : "the command could not run"}. The item is saved in your library. Try again when the Worker is ready.` });
 	}
 }

@@ -48,45 +48,42 @@ export default async function AgentTemplatePage({ params }: Params) {
 		<MarketingShell>
 			<main id="top">
 				<MarketingHero
-					kicker={agent.category}
 					title={agent.title}
 					description={agent.longDescription}
-					badges={[agent.runtime, agent.category, "editable setup", "BYOK"]}
-					icon={agent.icon}
 					actions={
 						<>
 							<ReticleButton as="a" href={presetDestination("/dashboard/agents", listPresets(), agent.slug)} size="lg" className="rounded-[var(--ret-card-radius)]">
-								Customize this setup
+								Customize This Template
 							</ReticleButton>
 							<ReticleButton as="a" href="/agents" variant="secondary" size="lg" className="rounded-[var(--ret-card-radius)]">
-								All templates
+								All Templates
 							</ReticleButton>
 						</>
 					}
 					aside={
 						<TerminalPanel
-							title="starting configuration illustration"
+							title="Template settings"
 							lines={[
-								`suggested runtime: ${agent.runtime}`,
-								`compute: ${agent.providerLane}`,
-								`model setup: ${agent.modelPath}`,
-								...agent.loadout.map((item) => `selected entry: ${item}`),
+								`runtime: ${agent.runtime}`,
+								`provider: ${agent.providerLane}`,
+								`model: ${agent.modelPath}`,
+								...agent.loadout.map((item) => `loadout: ${item}`),
 							]}
 							className="h-full rounded-none border-0"
 						/>
 					}
 				/>
 				<ReticleSpacer />
-				<SectionBand label="Template" title="Review the starting setup.">
+				<SectionBand title="Setup details">
 					<p className="mb-5 max-w-3xl text-sm leading-relaxed text-[var(--ret-text-dim)]">
-						Selected entries are not verified tools. Installation, credentials, runtime support, and permissions require setup. Provider choices are not a guarantee that every workload fits every machine.
+						The template selects these entries. Install each one, add its keys and set its permissions before the agent uses it. Machine sizes differ by provider, so check that your workload fits.
 					</p>
 					<div className="space-y-5">
 						<MetricGrid metrics={agent.metrics} />
 						<div className="overflow-hidden rounded-lg border border-[var(--ret-border)]/45 bg-[var(--ret-bg)]">
 							<div className="px-5 pt-5">
 								<p className="text-sm font-medium text-[var(--ret-text-dim)]">
-									Selected skill and MCP entries
+									Loadout
 								</p>
 							</div>
 							<div className="flex flex-wrap gap-2 border-b border-[var(--ret-border)]/35 p-5">
@@ -120,12 +117,12 @@ export default async function AgentTemplatePage({ params }: Params) {
 					</div>
 				</SectionBand>
 				<ReticleSpacer />
-				<SectionBand label="Example task" title="Adapt the workflow.">
+				<SectionBand title="Example workflow">
 					<FlowSteps steps={agent.workflow} />
 					<div className="mt-5 flex flex-wrap gap-3">
-						<ReticleButton as="a" href="/dashboard/memory" variant="secondary">Edit memory</ReticleButton>
-						<ReticleButton as="a" href="/dashboard/registry" variant="secondary">Configure tools</ReticleButton>
-						<ReticleButton as="a" href="https://github.com/Kevin-Liu-01/Agent-Machines/blob/main/web/data/presets.json" variant="ghost" target="_blank" rel="noreferrer">View preset source</ReticleButton>
+						<ReticleButton as="a" href="/dashboard/memory" variant="secondary">Edit Memory</ReticleButton>
+						<ReticleButton as="a" href="/dashboard/registry" variant="secondary">Configure Tools</ReticleButton>
+						<ReticleButton as="a" href="https://github.com/Kevin-Liu-01/Agent-Machines/blob/main/web/data/presets.json" variant="ghost" target="_blank" rel="noreferrer">View Template Source</ReticleButton>
 					</div>
 				</SectionBand>
 				<ReticleSpacer />

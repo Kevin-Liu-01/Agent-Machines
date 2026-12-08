@@ -174,7 +174,7 @@ export async function PATCH(request: Request, ctx: Ctx): Promise<Response> {
 	if (body.model !== undefined || body.gatewayProfileId !== undefined) {
 		if (machine.archived) return Response.json({ error: "not_found" }, { status: 404 });
 		if (machine.bootstrapState.phase === "running" || machine.migrationState?.phase === "running") {
-			return Response.json({ error: "operation_running", message: "Wait for the current bootstrap or migration before changing runtime configuration." }, { status: 409 });
+			return Response.json({ error: "operation_running", message: "Wait for the current setup or move to finish, then change the runtime." }, { status: 409 });
 		}
 		const gatewayProfileId = body.gatewayProfileId !== undefined
 			? patch.gatewayProfileId ?? DEFAULT_ROUTER_ID
@@ -204,7 +204,7 @@ export async function PATCH(request: Request, ctx: Ctx): Promise<Response> {
 			if (!managed) {
 				const observed = await getProvider(machine.providerKind, config.providers).state(id);
 				if (observed.state !== "sleeping" && observed.state !== "ready") {
-					return Response.json({ error: "machine_not_ready", message: "Verify the machine is running or paused before changing its runtime configuration." }, { status: 409 });
+					return Response.json({ error: "machine_not_ready", message: "Wait until the machine is running or paused, then change its runtime." }, { status: 409 });
 				}
 				legacyDesiredState = observed.state === "sleeping" ? "sleeping" : "running";
 			}
@@ -228,7 +228,7 @@ export async function PATCH(request: Request, ctx: Ctx): Promise<Response> {
 					});
 					updated = next.machines.find((entry) => entry.id === id) ?? machine;
 				} catch {
-					metadataWarning = "Runtime update was accepted, but other metadata changes could not be saved. Retry those separately.";
+					metadataWarning = "The runtime update was accepted. Other changes could not be saved. Try them again separately.";
 				}
 			}
 			const operation = submitted.accepted.operation;
@@ -241,12 +241,12 @@ export async function PATCH(request: Request, ctx: Ctx): Promise<Response> {
 				ok: operation.status !== "failed", machine: { ...rest, hasApiKey: Boolean(apiKey) },
 				requested: { model, gatewayProfileId }, operation, deferredUntilWake, metadataWarning,
 				statusUrl: `/api/dashboard/control-plane/operations/${operation.id}`,
-				message: operation.status === "failed" ? operation.error ?? "Runtime update failed."
-					: deferredUntilWake ? "Configuration saved for the next wake. The Worker remains paused."
-						: operation.status === "succeeded" ? "Runtime configuration is reconciled." : "Runtime update queued. The current model remains shown until configuration succeeds.",
+				message: operation.status === "failed" ? operation.error ?? "Could not update the runtime."
+					: deferredUntilWake ? "Saved for the next wake. The Worker stays paused."
+						: operation.status === "succeeded" ? "The runtime configuration is applied." : "Runtime update queued. The current model stays shown until the update succeeds.",
 			}, { status: operation.status === "failed" ? 502 : operation.status === "succeeded" ? 200 : 202 });
 		} catch (error) {
-			return Response.json({ error: "runtime_update_failed", message: error instanceof Error ? error.message : "Could not submit runtime configuration." }, { status: 502 });
+			return Response.json({ error: "runtime_update_failed", message: error instanceof Error ? error.message : "Could not submit the runtime update." }, { status: 502 });
 		}
 	}
 

@@ -134,7 +134,7 @@ export function lookupRegistryItem(id: string): RegistryItem | null {
 
 export const bundledAdapter: RegistryAdapter = {
 	id: "bundled",
-	label: "Bundled",
+	label: "Bundled catalog",
 	async search(opts: RegistrySearchOptions): Promise<RegistryItem[]> {
 		const all = buildCatalog();
 		const q = opts.query.trim().toLowerCase();

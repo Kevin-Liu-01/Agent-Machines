@@ -134,7 +134,7 @@ export class HostedWorkerRuntimeDriver implements WorkerRuntimeDriver {
 		if (!Number.isFinite(deadline)) throw new Error("Worker run execution deadline is invalid.");
 		// Reserve ten seconds for guest termination and twenty for journal/save.
 		const remaining = Math.floor(deadline - Date.now() - 30_000);
-		if (remaining <= 0) throw new Error("Worker run did not start: its execution deadline has been reached.");
+		if (remaining <= 0) throw new Error("The Worker run did not start. Its execution deadline passed.");
 		return Math.min(180_000, remaining);
 	}
 
@@ -279,7 +279,7 @@ export class HostedWorkerRuntimeDriver implements WorkerRuntimeDriver {
 			return placement(worker, machine);
 		}
 		if (this.executionOptions.executionDeadlineMs !== undefined) {
-			throw new Error("Prepare the Worker through its lifecycle controls before starting a Console run. Its runtime configuration needs bootstrap.");
+			throw new Error("The Worker runtime is not set up. Finish setup from its overview before you start a Console run.");
 		}
 		// Bootstrap against the desired runtime in memory. Persisting agentKind
 		// before its install/probe succeeds would make the dashboard lie about
@@ -503,7 +503,7 @@ export class HostedWorkerRuntimeDriver implements WorkerRuntimeDriver {
 				? 15_000
 				: Math.min(15_000, this.executionOptions.executionDeadlineMs - Date.now() - 3_000);
 			if (!Number.isFinite(logBudgetMs) || logBudgetMs < 1_000) {
-				collected.warnings.push("The on-machine cron log was skipped because the execution deadline was exhausted; inspect this run in the operation journal.");
+				collected.warnings.push("The machine's cron log was skipped because the execution deadline passed. Check this run in its operation history.");
 			} else {
 				try {
 					const recorded = await provider.exec(
@@ -513,7 +513,7 @@ export class HostedWorkerRuntimeDriver implements WorkerRuntimeDriver {
 					);
 					if (recorded.exitCode !== 0) throw new Error("Cron log append failed.");
 				} catch {
-					collected.warnings.push("The on-machine cron log could not be saved; inspect this run in the operation journal. Paid work was not retried.");
+					collected.warnings.push("The machine's cron log could not be saved. Check this run in its operation history. Paid work was not retried.");
 				}
 			}
 		}

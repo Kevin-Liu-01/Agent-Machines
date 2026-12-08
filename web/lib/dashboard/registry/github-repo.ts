@@ -40,7 +40,7 @@ async function fetchRepoMeta(ownerRepo: string): Promise<GitHubRepo> {
 		headers: { Accept: "application/vnd.github+json" },
 		signal: AbortSignal.timeout(8_000),
 	});
-	if (!res.ok) throw new Error(`GitHub repo ${res.status}`);
+	if (!res.ok) throw new Error(`GitHub returned HTTP ${res.status} for this repository.`);
 	return (await res.json()) as GitHubRepo;
 }
 
@@ -52,7 +52,7 @@ async function fetchTree(ownerRepo: string): Promise<GitHubTreeEntry[]> {
 			signal: AbortSignal.timeout(10_000),
 		},
 	);
-	if (!res.ok) throw new Error(`GitHub tree ${res.status}`);
+	if (!res.ok) throw new Error(`GitHub returned HTTP ${res.status} for the repository files.`);
 	const body = (await res.json()) as GitHubTreeResponse;
 	return body.tree;
 }
@@ -99,7 +99,7 @@ function discoverItems(
 				id,
 				name: `${name} (MCP)`,
 				kind: "mcp",
-				description: `MCP server descriptor from ${repo.full_name}`,
+				description: `MCP server config from ${repo.full_name}`,
 				provider: repo.owner.login,
 				source: "github-repo",
 				installCommand: null,

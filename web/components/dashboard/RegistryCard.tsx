@@ -52,11 +52,11 @@ export function RegistryCard({ item, targetId, targetName, installBusy = false, 
 		setError(null); setRemoved(false); setOutcome(null);
 		try {
 			const result = await onAdd(item, install);
-			if (!result || !Object.hasOwn(OUTCOME_LABEL, result.status) || typeof result.installLog !== "string") throw new Error("The save status could not be confirmed. Refresh your library before retrying.");
+			if (!result || !Object.hasOwn(OUTCOME_LABEL, result.status) || typeof result.installLog !== "string") throw new Error("Could not confirm the save. Reload the page and check your library before you try again.");
 			setOutcome(result);
 			setSaved(true);
 		} catch (err) {
-			setError(err instanceof Error ? err.message : "Could not save this item. Please try again.");
+			setError(err instanceof Error ? err.message : "Could not save this item. Try again.");
 		} finally { lock.current = false; setPending(null); }
 	}
 	async function handleRemove() {
@@ -67,7 +67,7 @@ export function RegistryCard({ item, targetId, targetName, installBusy = false, 
 			await onRemove(item.id);
 			setSaved(false); setOutcome(null); setRemoved(true);
 		} catch (err) {
-			setError(err instanceof Error ? err.message : "Could not remove this item. Please try again.");
+			setError(err instanceof Error ? err.message : "Could not remove this item. Try again.");
 		} finally { lock.current = false; setPending(null); }
 	}
 	const blocked = Boolean(pending) || installBusy;
@@ -86,7 +86,7 @@ export function RegistryCard({ item, targetId, targetName, installBusy = false, 
 				{saved ? <Check className={cn("mt-1 size-4 shrink-0 text-[var(--ret-text-dim)]")} aria-label="Saved to library" /> : null}
 			</div>
 			<div className={cn("flex flex-1 flex-col px-5 pb-5")}>
-				<p className={cn("min-h-16 line-clamp-3 break-words text-sm leading-6 text-[var(--ret-text-dim)]")}>{item.description || "No description supplied. Review the source before adding this item."}</p>
+				<p className={cn("min-h-16 line-clamp-3 break-words text-sm leading-6 text-[var(--ret-text-dim)]")}>{item.description || "This item has no description. Check its source before you save it."}</p>
 				{item.description.length > 170 ? <details className={cn("mt-1 text-sm text-[var(--ret-text-dim)]")}><summary className={cn("w-fit cursor-pointer rounded py-1 text-xs text-[var(--ret-text-muted)] hover:text-[var(--ret-text)] focus-visible:outline-2")}>Read full description</summary><p className={cn("mt-2 break-words leading-6")}>{item.description}</p></details> : null}
 				<div className={cn("mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-4 text-xs text-[var(--ret-text-muted)]")}>
 					<span className={cn("max-w-full truncate")} title={item.provider}>{item.provider}</span>
@@ -95,24 +95,24 @@ export function RegistryCard({ item, targetId, targetName, installBusy = false, 
 				</div>
 				<div className={cn("mt-4 flex flex-wrap items-center justify-between gap-2")}>
 					{homepage ? <a href={homepage} target="_blank" rel="noreferrer" aria-label={"View source for " + item.name} className={cn("inline-flex min-h-10 items-center gap-1.5 rounded text-sm text-[var(--ret-text-dim)] hover:text-[var(--ret-text)] focus-visible:outline-2")}>View source<ExternalLink className={cn("size-3.5")} aria-hidden="true" /></a> : <span className={cn("text-xs text-[var(--ret-text-muted)]")}>No source link</span>}
-					{saved ? <button type="button" onClick={() => void handleRemove()} disabled={blocked} title="Remove the library entry only. Files already on a Worker are not removed." className={cn(action, "text-[var(--ret-text-dim)] hover:text-[var(--ret-red)]")}>{pending === "remove" ? <LoaderCircle className={cn("size-4 motion-safe:animate-spin")} aria-hidden="true" /> : <Trash2 className={cn("size-4")} aria-hidden="true" />}{pending === "remove" ? "Removing…" : "Remove from library"}</button> : <button type="button" onClick={() => void handleAdd()} disabled={blocked} className={cn(action, "bg-[var(--ret-surface)] text-[var(--ret-text)]")}>{pending === "save" ? <LoaderCircle className={cn("size-4 motion-safe:animate-spin")} aria-hidden="true" /> : <Plus className={cn("size-4")} aria-hidden="true" />}{pending === "save" ? "Saving…" : "Save to library"}</button>}
+					{saved ? <button type="button" onClick={() => void handleRemove()} disabled={blocked} title="Removes the library entry. Installed files stay on the Worker." className={cn(action, "text-[var(--ret-text-dim)] hover:text-[var(--ret-red)]")}>{pending === "remove" ? <LoaderCircle className={cn("size-4 motion-safe:animate-spin")} aria-hidden="true" /> : <Trash2 className={cn("size-4")} aria-hidden="true" />}{pending === "remove" ? "Removing…" : "Remove from Library"}</button> : <button type="button" onClick={() => void handleAdd()} disabled={blocked} className={cn(action, "bg-[var(--ret-surface)] text-[var(--ret-text)]")}>{pending === "save" ? <LoaderCircle className={cn("size-4 motion-safe:animate-spin")} aria-hidden="true" /> : <Plus className={cn("size-4")} aria-hidden="true" />}{pending === "save" ? "Saving…" : "Save to Library"}</button>}
 				</div>
 			</div>
 			{canInstall ? <details className={cn("group border-t border-[var(--ret-border)] bg-[var(--ret-bg-soft)]")}>
 				<summary className={cn("flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-b-lg px-5 py-3 text-sm text-[var(--ret-text-dim)] hover:text-[var(--ret-text)] focus-visible:outline-2 [&::-webkit-details-marker]:hidden")}><Terminal className={cn("size-4 shrink-0")} aria-hidden="true" />Review install command<ChevronDown className={cn("ml-auto size-4 shrink-0 group-open:rotate-180")} aria-hidden="true" /></summary>
 				<div className={cn("space-y-3 px-5 pb-5")}>
 					<pre className={cn("max-h-40 overflow-auto whitespace-pre-wrap break-all rounded-md border border-[var(--ret-border)] bg-[var(--ret-bg)] p-3 font-mono text-xs leading-6")}>{item.installCommand}</pre>
-					<p className={cn("text-sm leading-6 text-[var(--ret-text-dim)]")}>This third-party command runs with the selected Worker’s permissions. Review it before continuing.</p>
-					{targetId ? <p className={cn("break-words text-sm")}><span className={cn("text-[var(--ret-text-muted)]")}>Target: </span>{targetName ?? targetId}</p> : <p className={cn("text-sm text-[var(--ret-text-muted)]")}>Choose an installation target above. You can save this item without one.</p>}
-					<button type="button" disabled={blocked || !targetId} onClick={() => void handleAdd(true)} className={cn(action, "w-full bg-[var(--ret-text)] text-[var(--ret-bg)] hover:bg-[var(--ret-text-dim)]")}>{pending === "install" ? <LoaderCircle className={cn("size-4 motion-safe:animate-spin")} aria-hidden="true" /> : <Terminal className={cn("size-4")} aria-hidden="true" />}{pending === "install" ? "Installing…" : "Run on selected Worker"}</button>
+					<p className={cn("text-sm leading-6 text-[var(--ret-text-dim)]")}>This third-party command runs with the selected Worker’s permissions.</p>
+					{targetId ? <p className={cn("break-words text-sm")}><span className={cn("text-[var(--ret-text-muted)]")}>Target: </span>{targetName ?? targetId}</p> : <p className={cn("text-sm text-[var(--ret-text-muted)]")}>Choose a Worker above to run this command. You can save the item without one.</p>}
+					<button type="button" disabled={blocked || !targetId} onClick={() => void handleAdd(true)} className={cn(action, "w-full bg-[var(--ret-text)] text-[var(--ret-bg)] hover:bg-[var(--ret-text-dim)]")}>{pending === "install" ? <LoaderCircle className={cn("size-4 motion-safe:animate-spin")} aria-hidden="true" /> : <Terminal className={cn("size-4")} aria-hidden="true" />}{pending === "install" ? "Installing…" : "Run on Selected Worker"}</button>
 				</div>
-			</details> : <div className={cn("flex items-start gap-2 rounded-b-lg border-t border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-5 py-3 text-xs leading-5 text-[var(--ret-text-muted)]")}><ExternalLink className={cn("mt-0.5 size-3.5 shrink-0")} aria-hidden="true" /><p>Manual setup. Follow the source for credentials and runtime configuration.</p></div>}
+			</details> : <div className={cn("flex items-start gap-2 rounded-b-lg border-t border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-5 py-3 text-xs leading-5 text-[var(--ret-text-muted)]")}><ExternalLink className={cn("mt-0.5 size-3.5 shrink-0")} aria-hidden="true" /><p>This item needs manual setup. Follow its source for credentials and runtime configuration.</p></div>}
 			{outcome ? <div role="status" className={cn("border-t border-[var(--ret-border)] p-5 text-sm")}>
 				<p className={cn("mb-2 flex items-center gap-2 font-semibold", warning ? "text-[var(--ret-amber)]" : "text-[var(--ret-text)]")}>{warning ? <AlertCircle className={cn("size-4")} aria-hidden="true" /> : <CheckCircle2 className={cn("size-4")} aria-hidden="true" />}{OUTCOME_LABEL[outcome.status]}</p>
 				{outcome.machineId ? <p className={cn("mb-2 break-all text-xs text-[var(--ret-text-muted)]")}>Target: {outcome.machineId === targetId ? targetName ?? outcome.machineId : outcome.machineId}</p> : null}
 				<pre className={cn("max-h-48 overflow-auto whitespace-pre-wrap break-words font-sans text-sm leading-6 text-[var(--ret-text-dim)]")}>{outcome.installLog}</pre>
 			</div> : null}
-			{removed ? <p role="status" className={cn("border-t border-[var(--ret-border)] p-5 text-sm leading-6 text-[var(--ret-text-dim)]")}>Removed from your library. Existing Worker files were not changed.</p> : null}
+			{removed ? <p role="status" className={cn("border-t border-[var(--ret-border)] p-5 text-sm leading-6 text-[var(--ret-text-dim)]")}>Removed from your library. Installed files stay on the Worker.</p> : null}
 			{error ? <p role="alert" className={cn("border-t border-[var(--ret-border)] p-5 text-sm leading-6 text-[var(--ret-red)]")}>{error}</p> : null}
 		</article>
 	);

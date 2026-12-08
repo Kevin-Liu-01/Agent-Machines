@@ -207,8 +207,8 @@ export function MachineSwitcher({
 				)}
 				title={
 					displayed
-						? `${currentMachineId ? "Viewing" : "Active"}: ${displayed.name}. Click to switch machine.`
-					: "Pick a machine"
+						? `${currentMachineId ? "Viewing" : "Active"}: ${displayed.name}`
+					: "No machine selected"
 				}
 			>
 				<span
@@ -227,7 +227,7 @@ export function MachineSwitcher({
 							: "hidden max-w-[140px] md:inline",
 					)}
 				>
-					{displayed?.name ?? "none"}
+					{displayed?.name ?? "None"}
 				</span>
 				{displayed ? (
 					<StateDot
@@ -265,20 +265,20 @@ export function MachineSwitcher({
 							"flex items-center justify-between uppercase tracking-[0.12em]",
 						)}
 					>
-						<span>fleet</span>
+						<span>Fleet</span>
 						<span>{machines.length} total</span>
 					</header>
 					<ul className="max-h-[min(420px,55dvh)] overflow-y-auto">
 						{machines.length === 0 ? (
 							<li className="px-3 py-4 text-[12px] italic text-[var(--ret-text-muted)]">
-								No machines yet. Use Spin up below.
+								No machines yet. Create one below.
 							</li>
 						) : null}
 						{machines.map((machine) => {
 							const isActive = machine.id === data?.activeMachineId;
 							const isViewing = machine.id === displayed?.id;
 							const stateName = machine.live.ok ? machine.live.state : "unknown";
-							const specText = `Actual: ${compactSpec(reportedMachineSpec(machine.live))}`;
+							const specText = compactSpec(reportedMachineSpec(machine.live));
 							return (
 								<li
 									key={machine.id}
@@ -315,12 +315,12 @@ export function MachineSwitcher({
 												</span>
 												{isViewing ? (
 													<span className="shrink-0 border border-[var(--ret-purple)]/45 bg-[var(--ret-purple-glow)] px-1 text-[8px] uppercase tracking-[0.22em] text-[var(--ret-purple)]">
-														viewing
+														Viewing
 													</span>
 												) : null}
 												{isActive && !isViewing ? (
 													<span className="shrink-0 border border-[var(--ret-purple)]/45 bg-[var(--ret-purple-glow)] px-1 text-[8px] uppercase tracking-[0.22em] text-[var(--ret-purple)]">
-														active
+														Active
 													</span>
 												) : null}
 											</p>
@@ -331,11 +331,11 @@ export function MachineSwitcher({
 													className="shrink-0"
 												/>
 												<span className="truncate">{AGENT_LABEL[machine.agentKind]}</span>
-												<span>.</span>
+												<span>·</span>
 												<span className="shrink-0">
 													{specText}
 												</span>
-												<span>.</span>
+												<span>·</span>
 												<span className="shrink-0 capitalize">{stateName}</span>
 											</p>
 											<p
@@ -363,7 +363,7 @@ export function MachineSwitcher({
 										onClick={() => setOpen(false)}
 										className="self-end font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-purple)] hover:underline"
 									>
-										talk
+										Open console
 									</Link>
 								</li>
 							);
@@ -375,14 +375,14 @@ export function MachineSwitcher({
 							onClick={() => setOpen(false)}
 							className="text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]"
 						>
-							manage fleet
+							Manage fleet
 						</Link>
 						<Link
 							href="/dashboard"
 							onClick={() => setOpen(false)}
 							className="text-[var(--ret-purple)] hover:underline"
 						>
-							+ spin up
+							New machine
 						</Link>
 					</footer>
 				</div>

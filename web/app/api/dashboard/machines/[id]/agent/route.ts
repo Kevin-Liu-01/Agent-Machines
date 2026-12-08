@@ -99,13 +99,13 @@ export async function POST(request: Request, ctx: Ctx): Promise<Response> {
 	// migration would interleave phase writes on the same state machine.
 	if (machine.bootstrapState.phase === "running") {
 		return Response.json(
-			{ error: "operation_running", message: "A bootstrap is already running on this machine." },
+			{ error: "operation_running", message: "Setup is already running on this machine. Try again when it finishes." },
 			{ status: 409 },
 		);
 	}
 	if (machine.migrationState?.phase === "running") {
 		return Response.json(
-			{ error: "operation_running", message: "A migration is already running on this machine." },
+			{ error: "operation_running", message: "A move is already running on this machine. Try again when it finishes." },
 			{ status: 409 },
 		);
 	}
@@ -119,7 +119,7 @@ export async function POST(request: Request, ctx: Ctx): Promise<Response> {
 		return Response.json(
 			{
 				error: "missing_credentials",
-				message: err instanceof Error ? err.message : "Provider credentials missing.",
+				message: err instanceof Error ? err.message : "Provider credentials are missing. Add them in /dashboard/setup.",
 			},
 			{ status: 400 },
 		);
