@@ -40,7 +40,7 @@ export const DashboardBarChart = memo(function DashboardBarChart({
 	if (!data.length) {
 		return (
 			<div
-				className="flex items-center justify-center text-[12px] font-mono text-[var(--ret-text-muted)]"
+				className="flex items-center justify-center text-[12px] text-[var(--ret-text-muted)]"
 				style={{ height }}
 			>
 				No data
@@ -49,9 +49,9 @@ export const DashboardBarChart = memo(function DashboardBarChart({
 	}
 
 	const tickStyle = {
-		fontSize: 10,
+		fontSize: 11,
 		fill: "var(--ret-text-muted)",
-		fontFamily: "var(--font-mono)",
+		fontFamily: "var(--font-sans)",
 	};
 
 	return (
@@ -83,8 +83,8 @@ export const DashboardBarChart = memo(function DashboardBarChart({
 						backgroundColor: "var(--ret-bg)",
 						border: "1px solid var(--ret-border)",
 						borderRadius: 4,
-						fontSize: 11,
-						fontFamily: "var(--font-mono)",
+						fontSize: 12,
+						fontFamily: "var(--font-sans)",
 						color: "var(--ret-text)",
 					}}
 				labelFormatter={(label) => xFormatter ? xFormatter(String(label)) : String(label)}
@@ -111,8 +111,8 @@ export const DashboardBarChart = memo(function DashboardBarChart({
 										value: peakLabel,
 										position: "insideTopRight",
 										fill: "var(--ret-red)",
-										fontSize: 10,
-										fontFamily: "var(--font-mono)",
+										fontSize: 11,
+										fontFamily: "var(--font-sans)",
 									}
 								: undefined
 						}

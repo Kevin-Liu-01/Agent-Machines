@@ -77,10 +77,8 @@ function Input({
 				style={{
 					color: COLOR.muted,
 					display: "flex",
-					fontSize: 11,
+					fontSize: 13,
 					fontWeight: 600,
-					letterSpacing: 1.6,
-					textTransform: "uppercase",
 				}}
 			>
 				{label}

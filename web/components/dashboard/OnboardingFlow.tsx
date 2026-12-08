@@ -1298,9 +1298,9 @@ function BootStep({
 			</ReticleFrame>
 
 			{machineId ? (
-				<p className={cn("break-all font-mono text-[13px] text-[var(--ret-text-muted)]")}>
+				<p className={cn("break-all text-[13px] text-[var(--ret-text-muted)]")}>
 					Machine ID ·{" "}
-					<span className={cn("text-[var(--ret-text)]")}>{machineId}</span>
+					<span className={cn("font-mono text-[var(--ret-text)]")}>{machineId}</span>
 				</p>
 			) : (
 				<p className={cn("text-[14px] text-[var(--ret-text-muted)]")}>

@@ -49,7 +49,7 @@ export function ArtifactPanel({ artifacts, selected, onSelect, onClose }: Props)
 		<div className="flex h-full flex-col">
 			{/* Header with close */}
 			<div className="flex shrink-0 items-center justify-between border-b border-[var(--ret-border)] px-3 py-1.5">
-				<span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--ret-text-muted)]">
+				<span className="text-xs font-medium text-[var(--ret-text-muted)]">
 					Artifacts
 				</span>
 				<ReticleButton variant="secondary" size="sm" onClick={onClose}>
@@ -65,7 +65,7 @@ export function ArtifactPanel({ artifacts, selected, onSelect, onClose }: Props)
 						type="button"
 						onClick={() => setActiveTab(tab.id)}
 						className={cn(
-							"flex-1 bg-[var(--ret-bg)] px-2 py-1.5 font-mono text-[9px] uppercase tracking-[0.15em] transition-colors",
+							"flex-1 bg-[var(--ret-bg)] px-2 py-1.5 text-[11px] transition-colors",
 							activeTab === tab.id
 								? "text-[var(--ret-purple)]"
 								: "text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]",
@@ -73,7 +73,7 @@ export function ArtifactPanel({ artifacts, selected, onSelect, onClose }: Props)
 					>
 						{tab.label}
 						{tab.count > 0 ? (
-							<span className="ml-1 text-[8px]">({tab.count})</span>
+							<span className="ml-1 tabular-nums">({tab.count})</span>
 						) : null}
 					</button>
 				))}
@@ -113,7 +113,7 @@ function FilesTab({
 	const fileTree = useMemo(() => buildFileTree(artifacts), [artifacts]);
 	if (artifacts.length === 0) {
 		return (
-			<div className="flex h-full items-center justify-center p-6 font-mono text-[11px] text-[var(--ret-text-muted)]">
+			<div className="flex h-full items-center justify-center p-6 text-[12px] text-[var(--ret-text-muted)]">
 				No file changes yet. Diffs appear here when the agent edits files.
 			</div>
 		);
@@ -124,10 +124,10 @@ function FilesTab({
 			{/* File tree */}
 			<div className="shrink-0 border-b border-[var(--ret-border)] bg-[var(--ret-bg)]">
 				<div className="px-3 py-1.5">
-					<span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+					<span className="text-[11px] text-[var(--ret-text-muted)]">
 						Changed files
 					</span>
-					<span className="ml-1.5 font-mono text-[9px] text-[var(--ret-text-muted)]">
+					<span className="ml-1.5 text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 						{artifacts.length}
 					</span>
 				</div>
@@ -162,6 +162,13 @@ type FileTreeEntry = {
 	kind: "diff" | "file";
 	indicator: "M" | "A" | "D" | "?";
 	artifact: ConversationArtifact;
+};
+
+const INDICATOR_LABEL: Record<FileTreeEntry["indicator"], string> = {
+	M: "Modified",
+	A: "Added",
+	D: "Deleted",
+	"?": "Unknown change",
 };
 
 function buildFileTree(artifacts: ConversationArtifact[]): FileTreeEntry[] {
@@ -221,7 +228,7 @@ function FileTreeNode({
 				) : null}
 				{node.name}
 			</span>
-			<span className={cn("shrink-0 font-mono text-[9px] font-bold", indicatorColor)}>
+			<span className={cn("shrink-0 text-[11px] font-semibold", indicatorColor)} title={INDICATOR_LABEL[node.indicator]}>
 				{node.indicator}
 			</span>
 		</button>
@@ -233,7 +240,7 @@ function FileTreeNode({
 function TerminalTab({ artifacts }: { artifacts: ConversationArtifact[] }) {
 	if (artifacts.length === 0) {
 		return (
-			<div className="flex h-full items-center justify-center p-6 font-mono text-[11px] text-[var(--ret-text-muted)]">
+			<div className="flex h-full items-center justify-center p-6 text-[12px] text-[var(--ret-text-muted)]">
 				No terminal output yet. Commands the agent runs appear here.
 			</div>
 		);
@@ -261,7 +268,7 @@ function TerminalTab({ artifacts }: { artifacts: ConversationArtifact[] }) {
 function BrowserTab({ artifacts }: { artifacts: ConversationArtifact[] }) {
 	if (artifacts.length === 0) {
 		return (
-			<div className="flex h-full items-center justify-center p-6 font-mono text-[11px] text-[var(--ret-text-muted)]">
+			<div className="flex h-full items-center justify-center p-6 text-[12px] text-[var(--ret-text-muted)]">
 				No browser captures yet. Screenshots appear here.
 			</div>
 		);
@@ -272,7 +279,7 @@ function BrowserTab({ artifacts }: { artifacts: ConversationArtifact[] }) {
 			{artifacts.map((a) => (
 				<div key={a.id} className="mb-4 border border-[var(--ret-border)]">
 					<div className="border-b border-[var(--ret-border)] bg-[var(--ret-surface)] px-3 py-1.5">
-						<p className="font-mono text-[10px] text-[var(--ret-text-muted)]">{a.title}</p>
+						<p className="text-[11px] text-[var(--ret-text-muted)]">{a.title}</p>
 					</div>
 					{a.content.startsWith("http") || a.content.startsWith("data:") ? (
 						// eslint-disable-next-line @next/next/no-img-element
@@ -300,7 +307,7 @@ function ScratchpadTab({
 	return (
 		<div className="flex h-full flex-col">
 			<div className="shrink-0 border-b border-[var(--ret-border)] px-3 py-1.5">
-				<span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+				<span className="text-[11px] text-[var(--ret-text-muted)]">
 					Session scratchpad
 				</span>
 			</div>
@@ -310,7 +317,7 @@ function ScratchpadTab({
 				placeholder="Paste notes, results or context"
 				className={cn(
 					"flex-1 resize-none bg-[var(--ret-bg)] p-4",
-					"font-mono text-[12px] leading-relaxed text-[var(--ret-text)]",
+					"text-[13px] leading-relaxed text-[var(--ret-text)]",
 					"placeholder:text-[var(--ret-text-muted)]",
 					"focus:outline-none",
 				)}
@@ -347,12 +354,12 @@ function DiffViewer({ artifact }: { artifact: ConversationArtifact }) {
 				<div>
 					<p className="font-mono text-[12px] text-[var(--ret-text)]">{artifact.path ?? artifact.title}</p>
 					{artifact.language ? (
-						<span className="font-mono text-[9px] uppercase text-[var(--ret-text-muted)]">{artifact.language}</span>
+						<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{artifact.language}</span>
 					) : null}
 				</div>
 				<div className="flex items-center gap-2">
-					<span className="font-mono text-[10px] text-[var(--ret-green)]">+{stats.adds}</span>
-					<span className="font-mono text-[10px] text-[var(--ret-red)]">-{stats.dels}</span>
+					<span className="text-[11px] tabular-nums text-[var(--ret-green)]">+{stats.adds}</span>
+					<span className="text-[11px] tabular-nums text-[var(--ret-red)]">−{stats.dels}</span>
 				</div>
 			</div>
 
@@ -403,7 +410,7 @@ function FileViewer({ artifact }: { artifact: ConversationArtifact }) {
 			<div className="border-b border-[var(--ret-border)] bg-[var(--ret-surface)] px-4 py-2">
 				<p className="font-mono text-[12px] text-[var(--ret-text)]">{artifact.path ?? artifact.title}</p>
 				{artifact.language ? (
-					<span className="font-mono text-[9px] uppercase text-[var(--ret-text-muted)]">{artifact.language}</span>
+					<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{artifact.language}</span>
 				) : null}
 			</div>
 			<div className="overflow-auto">

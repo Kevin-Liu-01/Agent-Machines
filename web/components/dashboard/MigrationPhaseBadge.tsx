@@ -38,7 +38,7 @@ export function MigrationPhaseBadge({
 	return (
 		<span
 			className={cn(
-				"inline-flex items-center gap-1 px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.14em]",
+				"inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] leading-none",
 				PHASE_TONE[state.phase],
 				className,
 			)}

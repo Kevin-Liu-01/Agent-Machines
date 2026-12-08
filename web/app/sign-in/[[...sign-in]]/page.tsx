@@ -93,7 +93,7 @@ export default async function SignInPage({ searchParams, params }: {
 								dividerText: "text-[var(--ret-text-muted)]",
 								// Form
 								formFieldLabel:
-									"text-[var(--ret-text)] font-mono text-[10px] uppercase tracking-[0.18em]",
+									"text-[var(--ret-text)] text-sm font-medium",
 								formFieldInput:
 									"border border-[var(--ret-border)] bg-[var(--ret-bg)] text-[var(--ret-text)] rounded-none focus:border-[var(--ret-purple)] focus:ring-0",
 								formButtonPrimary:
@@ -116,7 +116,7 @@ export default async function SignInPage({ searchParams, params }: {
 				) : (
 					<a
 						href="/"
-						className="border border-[var(--ret-border)] bg-[var(--ret-surface)] px-4 py-2 font-mono text-sm text-[var(--ret-text-dim)] hover:border-[var(--ret-border-hover)]"
+						className="border border-[var(--ret-border)] bg-[var(--ret-surface)] px-4 py-2 text-sm text-[var(--ret-text-dim)] hover:border-[var(--ret-border-hover)]"
 					>
 						Back to Home
 					</a>

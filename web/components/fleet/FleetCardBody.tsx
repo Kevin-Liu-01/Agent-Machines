@@ -60,12 +60,9 @@ export function FleetCardBody({
 					className="h-3.5 w-3.5 text-[var(--ret-text-muted)]"
 					aria-hidden="true"
 				/>
-				<span className="text-[9px] font-medium uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
-					machine
-				</span>
 				{card.active ? (
-					<span className="rounded bg-[var(--ret-accent)]/15 px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-wider text-[var(--ret-accent)]">
-						active
+					<span className="rounded bg-[var(--ret-accent)]/15 px-1.5 py-0.5 text-[11px] leading-none text-[var(--ret-accent)]">
+						Active
 					</span>
 				) : null}
 				{extraBadges}
@@ -125,14 +122,14 @@ export function FleetCardBody({
 					<div className="grid grid-cols-3 border-b border-dashed border-[var(--ret-border)] text-center">
 						{[
 							{ label: "CPU", value: card.cpu },
-							{ label: "MEM", value: card.mem },
-							{ label: "DISK", value: card.disk },
+							{ label: "Memory", value: card.mem },
+							{ label: "Disk", value: card.disk },
 						].map((s) => (
 							<div
 								key={s.label}
 								className="border-r border-dashed border-[var(--ret-border)] px-1 py-1.5 last:border-r-0"
 							>
-								<p className="text-[8px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
+								<p className="text-[11px] text-[var(--ret-text-muted)]">
 									{s.label}
 								</p>
 								<p className="text-[10px] tabular-nums text-[var(--ret-text-dim)]">{s.value}</p>
@@ -154,8 +151,8 @@ export function FleetCardBody({
 				</div>
 
 				<div className="flex flex-col items-center border-l border-[var(--ret-border)] bg-[var(--ret-bg-soft)]">
-					<span className="p-1.5 text-[7px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-						tools
+					<span className="p-1.5 text-[11px] text-[var(--ret-text-muted)]">
+						Tools
 					</span>
 					<div className="h-px w-full bg-[var(--ret-border)]" />
 					<ToolRail tools={card.tools} color={color} />
@@ -165,7 +162,7 @@ export function FleetCardBody({
 			<div className="flex items-center justify-between border-t border-[var(--ret-border)] px-3 py-1.5">
 				<span className="text-[8px] tabular-nums text-[var(--ret-text-muted)]">↑ {card.uptime}</span>
 				{card.lastActivityLabel ? (
-					<span className="font-mono text-[8px] uppercase tracking-wider text-[var(--ret-text-dim)]">
+					<span className="text-[11px] text-[var(--ret-text-dim)]">
 						{card.lastActivityLabel}
 					</span>
 				) : null}

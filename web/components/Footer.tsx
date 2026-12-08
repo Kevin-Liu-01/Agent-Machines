@@ -84,7 +84,7 @@ export function Footer({ separated = false }: { separated?: boolean }) {
 							href="https://kevin-liu.tech"
 							target="_blank"
 							rel="noreferrer"
-							className="mt-8 inline-flex w-fit items-center border border-[var(--ret-border)] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ret-text-dim)] transition-colors hover:border-[var(--ret-border-strong)] hover:text-[var(--ret-text)]"
+							className="mt-8 inline-flex w-fit items-center border border-[var(--ret-border)] px-3 py-2 text-sm text-[var(--ret-text-dim)] transition-colors hover:border-[var(--ret-border-strong)] hover:text-[var(--ret-text)]"
 						>
 							Kevin Liu
 						</a>
@@ -168,7 +168,7 @@ function FooterLink({
 		>
 			<span>{label}</span>
 			<span
-				className="font-mono text-[10px] text-[var(--ret-text-muted)] transition-transform duration-[var(--ret-duration-hover)] group-hover:translate-x-0.5"
+				className="text-[11px] text-[var(--ret-text-muted)] transition-transform duration-[var(--ret-duration-hover)] group-hover:translate-x-0.5"
 				aria-hidden="true"
 			>
 				/

@@ -53,7 +53,7 @@ export function ProviderRouteBanner() {
 				className={cn(
 					"ml-auto inline-flex shrink-0 items-center gap-1",
 					"border border-[var(--ret-purple)]/25 bg-[var(--ret-purple-glow)] px-2 py-0.5",
-					"text-[9px] font-normal uppercase tracking-[0.14em] text-[var(--ret-purple)]",
+					"text-[11px] leading-none text-[var(--ret-purple)]",
 					"transition-colors group-hover/banner:border-[var(--ret-purple)]/45 group-hover/banner:bg-[var(--ret-purple)]/12",
 				)}
 			>

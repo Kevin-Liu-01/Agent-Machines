@@ -469,7 +469,7 @@ function MachineTable({
                     <span className={cn("inline-flex items-center gap-2 whitespace-nowrap", meta.text)}><span aria-hidden="true" className={cn("h-1.5 w-1.5 rounded-full", meta.dot)} />{meta.label}</span>
                     {!machine.live.ok ? <p className="mt-1 max-w-52 text-sm text-[var(--ret-text-muted)]">{machine.live.reason}</p> : null}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-5 font-mono text-sm text-[var(--ret-text-dim)]">{allocation}</td>
+                  <td className="whitespace-nowrap px-5 py-5 text-sm tabular-nums text-[var(--ret-text-dim)]">{allocation}</td>
                   <td className="px-5 py-5"><div className="flex items-center gap-3">
                     <Link href={`${base}/terminal`} aria-label={`Open terminal for ${machine.name}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--ret-border)] px-3 text-sm text-[var(--ret-text)] hover:bg-[var(--ret-bg-soft)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]"><SquareTerminal size={16} aria-hidden="true" />Terminal</Link>
                     <Link href={base} aria-label={`Manage ${machine.name}`} className="min-h-10 content-center text-sm text-[var(--ret-text-muted)] hover:text-[var(--ret-purple)] focus-visible:outline-2 focus-visible:outline-[var(--ret-purple)]">Manage</Link>

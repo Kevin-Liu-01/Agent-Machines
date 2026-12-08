@@ -198,7 +198,7 @@ function AgentCard({ agent }: { agent: AgentCardData }) {
 						) : (
 							<X className={cn("h-3 w-3 shrink-0", req.required ? "text-[var(--ret-red)]" : "text-[var(--ret-text-muted)]")} strokeWidth={2} />
 						)}
-						<span className="font-mono text-xs text-[var(--ret-text-muted)]">{req.label}</span>
+						<span className="text-xs text-[var(--ret-text-muted)]">{req.label}</span>
 					</div>
 				))}
 			</div>
@@ -230,7 +230,7 @@ function CursorCard({ hasKey }: { hasKey: boolean }) {
 				) : (
 					<X className="h-3 w-3 shrink-0 text-[var(--ret-text-muted)]" strokeWidth={2} />
 				)}
-				<span className="font-mono text-xs text-[var(--ret-text-muted)]">Cursor API key</span>
+				<span className="text-xs text-[var(--ret-text-muted)]">Cursor API key</span>
 			</div>
 			<Link
 				href="/dashboard/settings"
@@ -378,8 +378,8 @@ function InsightCell({
 				{icon}
 				<span className="text-xs font-medium">{label}</span>
 			</div>
-			<p className="mt-1 font-mono text-[16px] text-[var(--ret-text)]">{value}</p>
-			{sub ? <p className="font-mono text-[9px] text-[var(--ret-text-muted)]">{sub}</p> : null}
+			<p className="mt-1 text-[16px] tabular-nums text-[var(--ret-text)]">{value}</p>
+			{sub ? <p className="text-[11px] text-[var(--ret-text-muted)]">{sub}</p> : null}
 		</ReticleFrame>
 	);
 }

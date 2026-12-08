@@ -88,7 +88,7 @@ export function MachineRouterCard() {
 				<p
 					role={status === "error" ? "alert" : "status"}
 					className={cn(
-						"font-mono text-[10px] tracking-[0.04em]",
+						"text-[12px]",
 						status === "error" ? "text-[var(--ret-red)]" : "text-[var(--ret-text-dim)]",
 					)}
 				>

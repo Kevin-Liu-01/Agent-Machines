@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 
-/** Shared header control chrome — Nacelle body, mono only for micro labels when needed. */
+/** Shared header control chrome, all in the Nacelle body face. */
 export const headerControlTrigger = (active?: boolean) =>
 	cn(
 		"flex min-w-0 max-w-full items-center gap-2 overflow-hidden rounded-sm border bg-[var(--ret-bg)] px-2.5 py-1 text-[12px] leading-none transition-colors",
@@ -9,7 +9,7 @@ export const headerControlTrigger = (active?: boolean) =>
 	);
 
 export const headerControlKicker =
-	"text-[10px] font-medium uppercase tracking-[0.1em] text-[var(--ret-text-muted)]";
+	"text-[11px] font-medium text-[var(--ret-text-muted)]";
 
 export const headerControlValue =
 	"block min-w-0 max-w-full truncate text-[12px] text-[var(--ret-text)]";

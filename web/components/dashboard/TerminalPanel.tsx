@@ -41,22 +41,22 @@ const COMMAND_GROUPS: ReadonlyArray<{
 		label: "Machine",
 		items: [
 			{
-				label: "identity",
+				label: "Identity",
 				command: "whoami && hostname && pwd && echo HOME=$HOME",
 				hint: "User, host and working directory",
 			},
 			{
-				label: "ports",
+				label: "Ports",
 				command: "ss -tlnp 2>/dev/null | grep -E ':(8642|18789|9119)\\b' || echo 'no agent ports listening'",
 				hint: "Listening gateway ports",
 			},
 			{
-				label: "processes",
+				label: "Processes",
 				command: "ps aux --sort=-pcpu | head -12",
 				hint: "Top processes by CPU",
 			},
 			{
-				label: "disk",
+				label: "Disk",
 				command: "df -h /home/machine && echo --- && du -sh /home/machine/.agent-machines 2>/dev/null",
 				hint: "Free space and app data size",
 			},
@@ -66,7 +66,7 @@ const COMMAND_GROUPS: ReadonlyArray<{
 		label: "Agent state",
 		items: [
 			{
-				label: "app data",
+				label: "App data",
 				command: "find /home/machine/.agent-machines -maxdepth 2 -type f 2>/dev/null | sort | head -60 || echo 'no app data yet'",
 				hint: "Chats, artifacts and settings",
 			},
@@ -76,12 +76,12 @@ const COMMAND_GROUPS: ReadonlyArray<{
 				hint: "Settings file the dashboard syncs from",
 			},
 			{
-				label: "repo checkout",
+				label: "Repo checkout",
 				command: "cd /home/machine/agent-machines 2>/dev/null && git status --short && git rev-parse --short HEAD || echo 'repo checkout missing'",
 				hint: "Git status of the repo checkout",
 			},
 			{
-				label: "live marker",
+				label: "Live marker",
 				command: "cat /home/machine/.agent-machines/live-fire-agent.txt 2>/dev/null || echo 'live-fire marker not found'",
 				hint: "Marker from the last end-to-end run",
 			},
@@ -91,27 +91,27 @@ const COMMAND_GROUPS: ReadonlyArray<{
 		label: "Agent runtime",
 		items: [
 			{
-				label: "version",
+				label: "Version",
 				command: "hermes --version 2>/dev/null || echo 'agent runtime not installed'",
 				hint: "Runtime version",
 			},
 			{
-				label: "skills",
+				label: "Skills",
 				command: "find /home/machine/.agent-machines/skills -maxdepth 2 -type f 2>/dev/null | sed 's#^/home/machine/.agent-machines/skills/##' | sort | head -80 || echo 'no skills dir yet'",
 				hint: "/home/machine/.agent-machines/skills",
 			},
 			{
-				label: "crons",
+				label: "Crons",
 				command: "find /home/machine/.agent-machines/crons -maxdepth 2 -type f 2>/dev/null | sort || echo 'no cron state yet'",
 				hint: "Scheduled automations",
 			},
 			{
-				label: "gateway log",
+				label: "Gateway log",
 				command: "tail -n 80 /home/machine/.agent-machines/logs/gateway.log 2>/dev/null || echo 'no gateway log yet'",
 				hint: "Last 80 lines of the gateway log",
 			},
 			{
-				label: "models",
+				label: "Models",
 				command: "set -a; [ -f /home/machine/.agent-machines/.env ] && . /home/machine/.agent-machines/.env; set +a; curl -s -H \"Authorization: Bearer $API_SERVER_KEY\" http://127.0.0.1:8642/v1/models 2>/dev/null | head -c 1200 || echo 'gateway not responding'",
 				hint: "Local /v1/models response",
 			},
@@ -121,17 +121,17 @@ const COMMAND_GROUPS: ReadonlyArray<{
 		label: "OpenClaw",
 		items: [
 			{
-				label: "state",
+				label: "State",
 				command: "find /home/machine/.openclaw -maxdepth 2 -type f 2>/dev/null | sort | head -80 || echo 'OpenClaw not installed'",
 				hint: "/home/machine/.openclaw",
 			},
 			{
-				label: "log",
+				label: "Log",
 				command: "tail -n 80 /home/machine/.openclaw/logs/gateway.log 2>/dev/null || tail -n 80 /home/machine/.openclaw/gateway.log 2>/dev/null || echo 'no OpenClaw gateway log yet'",
 				hint: "OpenClaw gateway log",
 			},
 			{
-				label: "config",
+				label: "Config",
 				command: "OPENCLAW_STATE_DIR=$HOME/.openclaw PATH=$HOME/.agent-machines/node/bin:$HOME/.agent-machines/pkgs/node_modules/.bin:$HOME/.npm-global/bin:$PATH openclaw config list 2>/dev/null || echo 'OpenClaw config unavailable'",
 				hint: "OpenClaw config",
 			},
@@ -540,7 +540,7 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 									type="button"
 									onClick={() => void executeStreaming(s.command)}
 									title={s.hint}
-									className="border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ret-text-dim)] transition-colors hover:border-[var(--ret-purple)]/40 hover:text-[var(--ret-purple)]"
+									className="border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-2 py-1 text-xs text-[var(--ret-text-dim)] transition-colors hover:border-[var(--ret-purple)]/40 hover:text-[var(--ret-purple)]"
 								>
 									{s.label}
 								</button>
@@ -576,7 +576,7 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 							onClick={() => void runAllDiagnostics()}
 							disabled={runningCount > 0}
 							className={cn(
-								"font-mono text-[10px] uppercase tracking-[0.18em]",
+								"text-xs",
 								runningCount > 0
 									? "cursor-not-allowed text-[var(--ret-text-muted)]"
 									: "text-[var(--ret-text-dim)] hover:text-[var(--ret-green)]",
@@ -589,7 +589,7 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 							onClick={clearScrollback}
 							disabled={entries.length === 0}
 							className={cn(
-								"font-mono text-[10px] uppercase tracking-[0.18em]",
+								"text-xs",
 								entries.length === 0
 									? "cursor-not-allowed text-[var(--ret-text-muted)]"
 									: "text-[var(--ret-text-dim)] hover:text-[var(--ret-purple)]",
@@ -657,7 +657,7 @@ function MachineTerminalPanel({ machineId, initialCommand }: Props & { machineId
 							Run
 						</ReticleButton>
 					</form>
-					<div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ret-border)] px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+					<div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ret-border)] px-3 py-1.5 text-xs text-[var(--ret-text-muted)]">
 						<span>History: Up and Down · Clear: Ctrl+L or Cmd+L</span>
 						{error ? (
 							<span className="text-[var(--ret-red)]">! {error}</span>
@@ -764,7 +764,7 @@ function EntryRow({ entry }: { entry: Entry }) {
 				<div className="border-t border-[var(--ret-border)]/50 bg-[var(--ret-bg)]">
 					{/* Toolbar */}
 					{(fullOutput.trim() || isRunning) ? (
-						<div className="flex items-center justify-between gap-2 px-3 py-1 text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+						<div className="flex items-center justify-between gap-2 px-3 py-1 font-sans text-[11px] text-[var(--ret-text-muted)]">
 							<span>
 								{isRunning ? (
 									<span className="flex items-center gap-1.5">
@@ -815,7 +815,7 @@ function EntryRow({ entry }: { entry: Entry }) {
 								<button
 									type="button"
 									onClick={() => setShowAll(true)}
-									className="mt-1 font-mono text-[10px] text-[var(--ret-purple)] hover:underline"
+									className="mt-1 font-sans text-[11px] text-[var(--ret-purple)] hover:underline"
 								>
 									Show {outputLines.length - OUTPUT_COLLAPSE_LINES} More Lines
 								</button>

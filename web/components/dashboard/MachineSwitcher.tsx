@@ -213,7 +213,7 @@ export function MachineSwitcher({
 				<span
 					className={cn(
 						headerControlKicker,
-						sidebar && "w-[58px] shrink-0 tracking-[0.16em]",
+						sidebar && "w-[58px] shrink-0",
 					)}
 				>
 					Machine
@@ -261,7 +261,7 @@ export function MachineSwitcher({
 					<header
 						className={cn(
 							headerPopoverTitle,
-							"flex items-center justify-between uppercase tracking-[0.12em]",
+							"flex items-center justify-between",
 						)}
 					>
 						<span>Fleet</span>
@@ -308,22 +308,22 @@ export function MachineSwitcher({
 									>
 										<StateDot state={stateName} className="mt-1" />
 										<div className="min-w-0 flex-1">
-											<p className="flex min-w-0 items-center gap-1.5 font-mono text-[12px] text-[var(--ret-text)]">
+											<p className="flex min-w-0 items-center gap-1.5 text-[13px] text-[var(--ret-text)]">
 												<span className="min-w-0 truncate" title={machine.name}>
 													{machine.name}
 												</span>
 												{isViewing ? (
-													<span className="shrink-0 border border-[var(--ret-purple)]/45 bg-[var(--ret-purple-glow)] px-1 text-[8px] uppercase tracking-[0.22em] text-[var(--ret-purple)]">
+													<span className="shrink-0 border border-[var(--ret-purple)]/45 bg-[var(--ret-purple-glow)] px-1 text-[11px] text-[var(--ret-purple)]">
 														Viewing
 													</span>
 												) : null}
 												{isActive && !isViewing ? (
-													<span className="shrink-0 border border-[var(--ret-purple)]/45 bg-[var(--ret-purple-glow)] px-1 text-[8px] uppercase tracking-[0.22em] text-[var(--ret-purple)]">
+													<span className="shrink-0 border border-[var(--ret-purple)]/45 bg-[var(--ret-purple-glow)] px-1 text-[11px] text-[var(--ret-purple)]">
 														Active
 													</span>
 												) : null}
 											</p>
-											<p className="mt-0.5 flex min-w-0 items-center gap-1.5 font-mono text-[10px] text-[var(--ret-text-muted)]">
+											<p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] text-[var(--ret-text-muted)]">
 												<Logo
 													mark={AGENT_MARK[machine.agentKind]}
 													size={10}
@@ -360,7 +360,7 @@ export function MachineSwitcher({
 									<Link
 										href={`/dashboard/machines/${machine.id}/console`}
 										onClick={() => setOpen(false)}
-										className="self-end font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-purple)] hover:underline"
+										className="self-end text-[11px] text-[var(--ret-purple)] hover:underline"
 									>
 										Open console
 									</Link>
@@ -368,7 +368,7 @@ export function MachineSwitcher({
 							);
 						})}
 					</ul>
-					<footer className="flex items-center justify-between border-t border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.18em]">
+					<footer className="flex items-center justify-between border-t border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-2 text-xs">
 						<Link
 							href="/dashboard/machines"
 							onClick={() => setOpen(false)}

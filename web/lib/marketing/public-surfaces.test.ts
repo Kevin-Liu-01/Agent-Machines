@@ -185,10 +185,10 @@ describe("Public catalog states and actions", () => {
 });
 
 describe("Readable public templates and honest result paths", () => {
-	it("uses one heading and no empty second column when no hero visual exists", () => {
-		const html = renderToStaticMarkup(React.createElement(MarketingHero, { kicker: "./Agents", title: "Choose a job.", description: "Configure before launch." }));
-		expect(html.match(/<h1\b/g)).toHaveLength(1); expect(html).not.toContain("lg:grid-cols"); expect(html).toContain("Agents"); expect(html).not.toContain("ret-page-enter");
-		expect(renderToStaticMarkup(React.createElement(MarketingHero, { kicker: "./API", title: "API guide", description: "Credentials required." }))).toContain(">API</p>");
+	it("uses one heading, no eyebrow and no empty second column when no hero visual exists", () => {
+		const html = renderToStaticMarkup(React.createElement(MarketingHero, { title: "Choose a job.", description: "Configure before launch." }));
+		expect(html.match(/<h1\b/g)).toHaveLength(1); expect(html).not.toContain("lg:grid-cols"); expect(html).toContain("Choose a job."); expect(html).not.toContain("ret-page-enter");
+		expect(html.match(/<p\b/g)).toHaveLength(1);
 	});
 	it("keeps flow descriptions and long endpoint text readable without fake completed status", () => {
 		const flow = renderToStaticMarkup(React.createElement(FlowSteps, { steps: [{ label: "Connect", body: "Credentials required." }] }));

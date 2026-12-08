@@ -50,14 +50,14 @@ export function AddAbilityChip({ suggestion, onAccept, disabled }: Props) {
 			<span className="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[var(--ret-purple)]/10">
 				{logo}
 			</span>
-			<span className="truncate font-mono text-[11px] text-[var(--ret-text)]">{label}</span>
+			<span className="truncate text-[12px] text-[var(--ret-text)]">{label}</span>
 			{suggestion.homepage ? (
 				<a
 					href={suggestion.docsUrl ?? suggestion.homepage}
 					target="_blank"
 					rel="noreferrer"
 					onClick={(e) => e.stopPropagation()}
-					className="hidden shrink-0 font-mono text-[9px] uppercase tracking-wider text-[var(--ret-text-muted)] hover:text-[var(--ret-purple)] sm:inline"
+					className="hidden shrink-0 text-[11px] text-[var(--ret-text-muted)] hover:text-[var(--ret-purple)] sm:inline"
 				>
 					Docs
 				</a>

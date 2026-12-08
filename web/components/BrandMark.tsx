@@ -34,14 +34,15 @@ export function BrandMark({
 	return (
 		<span
 			className={cn(
-				"inline-flex items-center font-mono text-[var(--ret-text)]",
+				"inline-flex items-center text-[var(--ret-text)]",
 				gap === "tight" ? "gap-1.5" : "gap-2.5",
 				className,
 			)}
 		>
 			<AnimatedBrandMark size={size} gap={gap} intro={intro} />
 			{withLabel ? (
-				<span className="whitespace-nowrap text-sm">agent-machines</span>
+				// The wordmark is the npm package name, as typed in `npm i agent-machines`.
+				<span className="whitespace-nowrap font-mono text-sm">agent-machines</span>
 			) : null}
 		</span>
 	);

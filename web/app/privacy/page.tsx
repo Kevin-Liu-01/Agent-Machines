@@ -18,20 +18,14 @@ export const metadata = buildPageMetadata({
 export default function PrivacyPage() {
 	return (
 		<PublicDocPage
-			kicker="PRIVACY"
 			title="Privacy Policy"
 			description="This page explains what Agent Machines stores, where it lives, and which third-party services may process it. Durable machines preserve files, so delete anything you do not want retained."
 			badge={`effective ${LEGAL_EFFECTIVE_DATE}`}
 			aside={
-				<div className="space-y-3">
-					<p className="uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-						data boundary
-					</p>
-					<p>
-						Provider credentials live in Clerk private metadata. Agent files
-						live on the selected provider machine under /home/machine.
-					</p>
-				</div>
+				<p>
+					Provider credentials live in Clerk private metadata. Agent files
+					live on the selected provider machine under /home/machine.
+				</p>
 			}
 		>
 			<div className="mx-auto max-w-[920px]">

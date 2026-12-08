@@ -275,12 +275,12 @@ export function Logo({ mark, size = 18, className, tone }: Props) {
 				role="img"
 				aria-label={aria}
 				className={cn(
-					"inline-flex shrink-0 items-center justify-center rounded-sm border border-[var(--ret-border)] bg-[var(--ret-surface)] font-mono text-[9px] uppercase text-[var(--ret-text-muted)]",
+					"inline-flex shrink-0 items-center justify-center rounded-sm border border-[var(--ret-border)] bg-[var(--ret-surface)] text-[9px] font-medium text-[var(--ret-text-muted)]",
 					className,
 				)}
 				style={{ width: dim, height: dim }}
 			>
-				{String(mark).slice(0, 2)}
+				{String(mark).slice(0, 2).toUpperCase()}
 			</span>
 		);
 	}
