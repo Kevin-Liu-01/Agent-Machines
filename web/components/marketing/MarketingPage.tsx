@@ -23,7 +23,6 @@ export function MarketingShell({ children, footerSeparated = true }: { children:
 }
 
 type HeroProps = {
-	kicker?: string;
 	title: string;
 	description: string;
 	badges?: ReadonlyArray<string>;
@@ -31,13 +30,10 @@ type HeroProps = {
 	actions?: ReactNode;
 };
 
-export function MarketingHero({ kicker, title, description, badges = [], aside, actions }: HeroProps) {
+export function MarketingHero({ title, description, badges = [], aside, actions }: HeroProps) {
 	return <ReticleSection contentClassName={cn(LANDING_INSET, LANDING_SECTION_SPACE)}>
 		<div className={cn("grid items-center gap-8 lg:gap-12", Boolean(aside) && "lg:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)]")}>
 			<header className="min-w-0">
-				{kicker ? <p className="mb-5 flex items-center gap-2 text-sm font-medium text-[var(--ret-text-dim)]">
-					{kicker.replace(/^\.\//, "")}
-				</p> : null}
 				<h1 className={cn(LANDING_TITLE, "max-w-[20ch] text-[var(--ret-text)]")}>{title}</h1>
 				<p className="mt-5 max-w-[58ch] text-base leading-7 text-[var(--ret-text-dim)]">{description}</p>
 				{actions ? <div className="mt-7 flex flex-wrap gap-3">{actions}</div> : null}

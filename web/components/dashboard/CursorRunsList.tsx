@@ -104,7 +104,7 @@ function RunCard({ run }: { run: CursorRun }) {
 					</p>
 				</div>
 				<div className="hidden shrink-0 flex-col items-end gap-1 font-mono text-[13px] md:flex">
-					<span className={cn("uppercase tracking-[0.18em]", statusClass)}>
+					<span className={cn("font-sans capitalize", statusClass)}>
 						{run.status}
 					</span>
 					<span className="text-[var(--ret-text-muted)]">

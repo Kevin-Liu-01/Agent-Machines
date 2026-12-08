@@ -28,6 +28,7 @@ import { ReticleButton } from "@/components/reticle/ReticleButton";
 import { SchematicPanel } from "@/components/reticle/SchematicPanel";
 import { BrailleSpinner } from "@/components/ui/BrailleSpinner";
 import { cn } from "@/lib/cn";
+import { AGENT_LABEL, type AgentKind } from "@/lib/user-config/schema";
 import { CONSOLE_STARTERS } from "@/lib/agents/console-starters";
 import type {
 	AgentEvent,
@@ -181,8 +182,8 @@ export function ActivityStream({
 						<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">{model}</span>
 					) : null}
 					{agentKind ? (
-						<span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--ret-text-muted)]">
-							{agentKind}
+						<span className="text-xs text-[var(--ret-text-muted)]">
+							{AGENT_LABEL[agentKind as AgentKind] ?? agentKind}
 						</span>
 					) : null}
 					{streaming ? (
@@ -249,7 +250,7 @@ export function ActivityStream({
 			<div className="flex shrink-0 flex-col gap-2 border-t border-[var(--ret-border)] p-4">
 				{sessionPackageIds.length > 0 ? (
 					<div className="flex flex-wrap items-center gap-2">
-						<span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+						<span className="text-xs text-[var(--ret-text-muted)]">
 							Attached
 						</span>
 						{sessionPackageIds.map((id) => {
@@ -339,7 +340,7 @@ function TurnBlock({
 		<div className={cn("mb-6 flex flex-col gap-2", isUser ? "items-end" : "items-start")}>
 			{/* Role + metadata */}
 			<div className={cn("flex items-center gap-2", isUser ? "flex-row-reverse" : "flex-row")}>
-				<span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
+				<span className="text-xs text-[var(--ret-text-muted)]">
 					{isUser ? "You" : "Agent"}
 				</span>
 				{turn.durationMs && !streaming ? (
@@ -407,7 +408,7 @@ function EventTimeline({
 				<button
 					type="button"
 					onClick={() => setExpandAll((v) => !v)}
-					className="mb-1 self-start font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)] transition-colors hover:text-[var(--ret-purple)]"
+					className="mb-1 self-start text-xs text-[var(--ret-text-muted)] transition-colors hover:text-[var(--ret-purple)]"
 				>
 					{expandAll ? "Collapse All" : `${events.length} events · Expand All`}
 				</button>
@@ -453,7 +454,7 @@ function EmptyState({ onPick }: { onPick: (text: string) => void }) {
 						"hover:border-[var(--ret-border-hover)] hover:bg-[var(--ret-surface)]",
 					)}
 				>
-					<p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)] transition-colors group-hover:text-[var(--ret-purple)]">
+					<p className="text-sm font-medium text-[var(--ret-text)] transition-colors group-hover:text-[var(--ret-purple)]">
 						{s.label}
 					</p>
 					<p className="mt-2 text-sm text-[var(--ret-text-dim)]">{s.prompt}</p>

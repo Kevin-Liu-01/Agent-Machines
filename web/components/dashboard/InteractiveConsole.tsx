@@ -1191,7 +1191,7 @@ export function InteractiveConsole({
 									? "success"
 									: "warning"
 							}
-							className="font-mono text-[9px] uppercase tracking-[0.14em]"
+							className="tabular-nums"
 						>
 							Latency {Math.round(latency.lastMs)} ms · p95 {Math.round(latency.p95Ms)} ms
 						</ReticleBadge>
@@ -1204,7 +1204,7 @@ export function InteractiveConsole({
 							onClick={launchAgent}
 							disabled={status !== "ready"}
 							title={`Start the ${agentLabel(agentKind)} CLI in this console`}
-							className="min-h-10 w-full border border-[var(--ret-purple)]/40 bg-[var(--ret-purple-glow)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ret-purple)] transition-colors hover:border-[var(--ret-purple)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+							className="min-h-10 w-full border border-[var(--ret-purple)]/40 bg-[var(--ret-purple-glow)] px-2.5 py-1 text-xs text-[var(--ret-purple)] transition-colors hover:border-[var(--ret-purple)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
 						>
 							<span className="sm:hidden">Launch CLI</span>
 							<span className="hidden sm:inline">Launch {agentLabel(agentKind)} CLI</span>
@@ -1230,7 +1230,7 @@ export function InteractiveConsole({
 						{status === "connecting" ? (
 							<div className="flex flex-col items-center gap-2 text-center">
 								<BrailleSpinner name="scan" className="text-[var(--ret-purple)]" />
-								<p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ret-text-dim)]">
+								<p className="text-xs text-[var(--ret-text-dim)]">
 									Connecting to the console
 								</p>
 							</div>
@@ -1256,7 +1256,7 @@ export function InteractiveConsole({
 							 */
 							<div className="pointer-events-auto flex w-full min-w-0 max-w-[min(80ch,100%)] flex-col gap-1.5 border border-white/10 bg-[#0d0d12] px-3 py-2 text-left">
 								<div className="flex items-center justify-between gap-3">
-									<p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ret-amber)]">
+									<p className="text-xs font-medium text-[var(--ret-amber)]">
 										{failureKind === "expired"
 											? "Machine expired"
 											: failureKind === "session"
@@ -1269,7 +1269,7 @@ export function InteractiveConsole({
 										<button
 											type="button"
 											onClick={copyDetail}
-											className="shrink-0 font-mono text-[9px] uppercase tracking-[0.18em] text-white/45 transition-colors hover:text-white"
+											className="shrink-0 text-[11px] text-white/45 transition-colors hover:text-white"
 										>
 											{detailCopy === "copied"
 												? "Copied"
@@ -1316,7 +1316,7 @@ export function InteractiveConsole({
 									<button
 										type="button"
 										onClick={() => window.location.reload()}
-										className="self-start border border-[var(--ret-amber)]/40 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ret-amber)] transition-colors hover:border-[var(--ret-amber)]"
+										className="self-start border border-[var(--ret-amber)]/40 px-2.5 py-1 text-xs text-[var(--ret-amber)] transition-colors hover:border-[var(--ret-amber)]"
 									>
 										Sign In Again
 									</button>
@@ -1328,7 +1328,7 @@ export function InteractiveConsole({
 											setDetail("");
 											setRetryNonce((nonce) => nonce + 1);
 										}}
-										className="self-start border border-white/20 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70 transition-colors hover:border-white/50 hover:text-white"
+										className="self-start border border-white/20 px-2.5 py-1 text-xs text-white/70 transition-colors hover:border-white/50 hover:text-white"
 									>
 										Restart Console
 									</button>
@@ -1340,7 +1340,7 @@ export function InteractiveConsole({
 			</div>
 
 			{showFooter ? (
-				<p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-[var(--ret-text-muted)]">
+				<p className="text-xs leading-relaxed text-[var(--ret-text-muted)]">
 					Ctrl+C, arrow keys and Tab work in this console.
 				</p>
 			) : null}

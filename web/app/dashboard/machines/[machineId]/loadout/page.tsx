@@ -90,9 +90,7 @@ function AbilityList({
 	return (
 		<ReticleFrame>
 			<div className="border-b border-[var(--ret-border)] px-5 py-3">
-				<p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
-					{title}
-				</p>
+				<ReticleLabel>{title}</ReticleLabel>
 			</div>
 			{items.length === 0 ? (
 				<div className="px-5 py-6 text-center text-[12px] text-[var(--ret-text-muted)]">

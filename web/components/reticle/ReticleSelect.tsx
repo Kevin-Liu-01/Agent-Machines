@@ -100,7 +100,7 @@ export function ReticleSelect({
 					{groups.map((g) => (
 						<div key={g.group ?? "_"}>
 							{g.group ? (
-								<p className="border-b border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+								<p className="border-b border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--ret-text-muted)]">
 									{g.group}
 								</p>
 							) : null}

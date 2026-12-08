@@ -87,9 +87,9 @@ function ThinkingCard({
 				<span className={cn("flex h-4 w-4 shrink-0 items-center justify-center font-mono text-[10px]", active ? "text-[var(--ret-purple)]" : "text-[var(--ret-text-muted)]")}>
 					{active ? <BrailleSpinner name="breathe" className="text-[11px]" /> : <Brain className="h-3 w-3" strokeWidth={1.75} />}
 				</span>
-				<span className="flex-1 font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--ret-text-muted)]">
+				<span className="flex-1 text-xs text-[var(--ret-text-muted)]">
 					Thinking
-					{duration ? <span className="ml-2 normal-case tracking-normal">{formatMs(duration)}</span> : null}
+					{duration ? <span className="ml-2 tabular-nums">{formatMs(duration)}</span> : null}
 				</span>
 				<span className={cn("text-[var(--ret-text-muted)] transition-transform", isExpanded ? "rotate-90" : "rotate-0")}><ChevronRight className="h-3 w-3" strokeWidth={1.75} /></span>
 			</button>
@@ -146,7 +146,7 @@ function ToolCallCard({
 				<div className="flex flex-col gap-2 border-t border-[var(--ret-border)] px-3 py-2.5">
 					{parsedArgs && parsedArgs !== "{}" ? (
 						<div>
-							<p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">Arguments</p>
+							<p className="text-xs text-[var(--ret-text-muted)]">Arguments</p>
 							<pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap border border-[var(--ret-border)] bg-[var(--ret-bg)] px-2 py-1.5 font-mono text-[11px] text-[var(--ret-text-dim)]">{parsedArgs}</pre>
 						</div>
 					) : null}
@@ -177,7 +177,7 @@ function FileEditCard({
 			<button type="button" onClick={() => setExpanded((v) => !v)} className="flex w-full items-center gap-2.5 px-3 py-2 text-left">
 				<span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ret-green)]"><FilePenLine className="h-3 w-3" strokeWidth={1.75} /></span>
 				<span className="flex-1 truncate font-mono text-[12px] text-[var(--ret-text)]">{event.path || "File edit"}</span>
-				{event.language ? <span className="font-mono text-[9px] uppercase text-[var(--ret-text-muted)]">{event.language}</span> : null}
+				{event.language ? <span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{event.language}</span> : null}
 				<span className={cn("text-[var(--ret-text-muted)] transition-transform", isExpanded ? "rotate-90" : "rotate-0")}><ChevronRight className="h-3 w-3" strokeWidth={1.75} /></span>
 			</button>
 			{isExpanded && event.diff ? (
@@ -206,7 +206,7 @@ function FileReadCard({ event }: { event: AgentEvent & { kind: "file_read" } }) 
 		<div className="flex items-center gap-2.5 border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 py-2">
 			<span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ret-text-muted)]"><FileText className="h-3 w-3" strokeWidth={1.75} /></span>
 			<span className="flex-1 truncate font-mono text-[12px] text-[var(--ret-text)]">{event.path || "File read"}</span>
-			{event.language ? <span className="font-mono text-[9px] uppercase text-[var(--ret-text-muted)]">{event.language}</span> : null}
+			{event.language ? <span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{event.language}</span> : null}
 			{event.lineStart ? <span className="font-mono text-[9px] text-[var(--ret-text-muted)]">L{event.lineStart}{event.lineEnd ? `-${event.lineEnd}` : ""}</span> : null}
 		</div>
 	);

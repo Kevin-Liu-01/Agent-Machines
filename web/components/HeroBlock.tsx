@@ -44,13 +44,6 @@ const AGENT_HUE: Record<HeroAgent, string> = {
 	codex: "#a1a1aa",
 };
 
-const AGENT_LABEL: Record<HeroAgent, string> = {
-	hermes: "Hermes",
-	openclaw: "OpenClaw",
-	"claude-code": "Claude Code",
-	codex: "Codex CLI",
-};
-
 const PUBLIC_NATIVE_MARKS = new Set<CompositeMark>([
 	"agent",
 	"nous",
@@ -255,14 +248,14 @@ const SUBSTRATES: ReadonlyArray<{
 
 /**
  * The registry wall, grouped by the job each cluster does. Every group renders
- * as a row of brand marks with a flat "[" bracket + mono verb beneath it (see
+ * as a row of brand marks with a flat "[" bracket + label beneath it (see
  * `ToolGroupBracket`), so the colorful logo wall doubles as a legend of what
  * the platform reaches: Switch · Automate · Code · Data · Observe · Browse ·
  * Render · Sell.
  */
 type ToolGroup = {
 	id: string;
-	/** Terse verb shown under the cluster's bracket. */
+	/** Short label shown under the cluster's bracket. */
 	label: string;
 	/** Accent for the bracket + label + hover border. Walks a violet→rose
 	 *  spectrum across the row so the wall scans as a color-coded legend. */
@@ -322,8 +315,8 @@ function GroupIcon({ item, size = 14 }: { item: GroupItem; size?: number }) {
 
 /**
  * A flat "[" laid on its side — a hairline spine with end ticks rising toward
- * the cluster (a ⎵ bracket) plus a terse mono verb. Annotates what a group of
- * brand marks does, like a dimension line on an instrument panel.
+ * the cluster (a ⎵ bracket) plus a short label. Names what a group of brand
+ * marks does.
  *
  * Carries the group's accent (`--grp`, set on the parent `group/reg`): a faint
  * tint at rest — `color-mix`ed toward the hairline/muted tokens so it stays
@@ -342,7 +335,7 @@ function ToolGroupBracket({ label }: { label: string }) {
 				<span className={cn("absolute bottom-0 left-0 h-2 w-px", line)} />
 				<span className={cn("absolute bottom-0 right-0 h-2 w-px", line)} />
 			</div>
-			<span className="text-center font-mono text-[8px] uppercase tracking-[0.18em] text-[color:color-mix(in_oklab,var(--grp)_62%,var(--ret-text-dim))] transition-colors duration-300 group-hover/reg:text-[color:var(--grp)]">
+			<span className="text-center text-xs text-[color:color-mix(in_oklab,var(--grp)_62%,var(--ret-text-dim))] transition-colors duration-300 group-hover/reg:text-[color:var(--grp)]">
 				{label}
 			</span>
 		</div>
@@ -514,7 +507,7 @@ function HoverDiagram({
 			className="ret-pressable group relative flex h-full items-center justify-center overflow-hidden rounded-lg border border-[var(--ret-border)] bg-[var(--ret-bg)] px-2 py-3 hover:bg-[var(--ret-surface)]"
 		>
 			<CircuitArt slug={slug} variant="reveal" />
-			<span className="pointer-events-none relative z-10 translate-y-1 font-mono text-[9px] uppercase tracking-[0.24em] text-[var(--ret-text-muted)] opacity-0 transition-[transform,opacity,color] duration-[var(--ret-duration-hover)] [transition-timing-function:var(--ret-ease-out)] group-hover:translate-y-0 group-hover:text-[var(--ret-text)] group-hover:opacity-100">
+			<span className="pointer-events-none relative z-10 translate-y-1 text-xs text-[var(--ret-text-muted)] opacity-0 transition-[transform,opacity,color] duration-[var(--ret-duration-hover)] [transition-timing-function:var(--ret-ease-out)] group-hover:translate-y-0 group-hover:text-[var(--ret-text)] group-hover:opacity-100">
 				{label}
 			</span>
 		</a>
@@ -645,17 +638,6 @@ export function HeroBlock() {
 						{/* dissolve the wheels into the heading on the far left only */}
 						<div className="absolute inset-0 bg-[linear-gradient(to_right,var(--ret-bg)_0%,var(--ret-bg)_13%,transparent_45%)]" />
 					</div>
-					{/* readouts pinned over the galaxy */}
-					<span
-						className="pointer-events-none absolute right-4 top-3 z-20 hidden font-mono text-[9px] uppercase tracking-[0.22em] transition-colors md:block"
-						style={{ color: activeSubstrate.hue }}
-					>
-						{activeSubstrate.label}
-					</span>
-					<span className="pointer-events-none absolute bottom-3 right-4 z-20 hidden font-mono text-[9px] uppercase tracking-[0.22em] text-[var(--ret-text-muted)] md:block">
-						{isCursor ? "Cursor" : AGENT_LABEL[agent]}
-					</span>
-
 					{/* Heading — left, layered above the galaxy */}
 					<div className="relative z-10 flex h-full min-h-[420px] flex-col justify-center gap-6 px-6 py-14 md:max-w-[58%] md:min-h-0 md:px-9 md:py-24">
 						<h1 className="ret-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.96] tracking-tight">
@@ -706,7 +688,7 @@ export function HeroBlock() {
 				<Cell className="col-span-1 border-b border-r md:col-span-2">
 					<CircuitArt slug="agents" variant="feature" fit="contain" />
 					<div className="relative z-10 flex h-full flex-col gap-3 p-4">
-						<span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text-dim)]">
+						<span className="text-sm font-medium text-[var(--ret-text)]">
 							Agents
 						</span>
 						<div className="flex flex-1 flex-wrap content-center items-center gap-2">
@@ -742,7 +724,7 @@ export function HeroBlock() {
 				<Cell className="col-span-1 border-r md:col-span-2">
 					<CircuitArt slug="machines" variant="feature" fit="contain" />
 					<div className="relative z-10 flex h-full flex-col gap-3 p-4">
-						<span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text-dim)]">
+						<span className="text-sm font-medium text-[var(--ret-text)]">
 							Providers
 						</span>
 						<div className="flex flex-1 flex-wrap content-center items-center gap-2">
@@ -777,7 +759,7 @@ export function HeroBlock() {
 					<CircuitArt slug="registry" variant="panel" />
 					<div className="relative z-10 flex h-full flex-col gap-3 p-4">
 						<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-							<span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text)]">
+							<span className="text-sm font-medium text-[var(--ret-text)]">
 								Tools in the catalog
 							</span>
 						</div>

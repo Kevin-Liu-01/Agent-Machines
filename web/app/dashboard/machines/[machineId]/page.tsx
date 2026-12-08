@@ -327,7 +327,7 @@ export default function MachineOverviewPage() {
 								Open the terminal to work with {AGENT_LABEL[machine.agentKind]} on {PROVIDER_LABEL[machine.providerKind]}.
 							</p>
 						</div>
-						<Link href={`/dashboard/machines/${encodeURIComponent(machineId)}/terminal`} className="inline-flex shrink-0 items-center gap-1 border border-[var(--ret-purple)]/40 px-2.5 py-1.5 text-xs uppercase tracking-[0.16em] text-[var(--ret-purple)] hover:bg-[var(--ret-purple)]/10">
+						<Link href={`/dashboard/machines/${encodeURIComponent(machineId)}/terminal`} className="inline-flex shrink-0 items-center gap-1 border border-[var(--ret-purple)]/40 px-2.5 py-1.5 text-xs text-[var(--ret-purple)] hover:bg-[var(--ret-purple)]/10">
 							Open Terminal <SquareTerminal size={16} />
 						</Link>
 					</div>

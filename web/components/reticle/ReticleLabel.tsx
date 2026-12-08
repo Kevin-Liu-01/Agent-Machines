@@ -7,12 +7,12 @@ type Props = {
 	className?: string;
 };
 
-/** Uppercase mono section label. Used like a kicker above headings. */
+/** Small panel or field label in the body face, sentence case. */
 export function ReticleLabel({ children, className }: Props) {
 	return (
 		<p
 			className={cn(
-				"text-[11px] uppercase tracking-[0.2em] text-[var(--ret-text-dim)]",
+				"text-xs font-medium text-[var(--ret-text-dim)]",
 				className,
 			)}
 		>

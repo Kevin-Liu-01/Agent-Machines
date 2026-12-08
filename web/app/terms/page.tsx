@@ -18,20 +18,14 @@ export const metadata = buildPageMetadata({
 export default function TermsPage() {
 	return (
 		<PublicDocPage
-			kicker="TERMS"
 			title="Terms of Service"
 			description="These terms cover the public site, dashboard, CLI, and hosted Agent Machines workflows. The short version: bring keys you are allowed to use, do not abuse the machine, and understand which providers actually run each layer."
 			badge={`effective ${LEGAL_EFFECTIVE_DATE}`}
 			aside={
-				<div className="space-y-3">
-					<p className="uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
-						current status
-					</p>
-					<p>
-						Daytona, E2B Sandbox, Sprites.dev, and Vercel Sandbox are supported
-						providers. Availability and capabilities depend on the selected service.
-					</p>
-				</div>
+				<p>
+					Daytona, E2B Sandbox, Sprites.dev, and Vercel Sandbox are supported
+					providers. Availability and capabilities depend on the selected service.
+				</p>
 			}
 		>
 			<div className="mx-auto max-w-[920px]">

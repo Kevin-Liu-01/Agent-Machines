@@ -35,8 +35,8 @@ export function FleetStreamCard({
 		>
 			<FleetCardBody card={card} delaySec={delaySec} live={live} />
 			<div className="flex items-center justify-end border-t border-[var(--ret-border)] px-3 py-1.5">
-				<span className="text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)] opacity-0 transition-opacity group-hover:opacity-100">
-					<span style={{ color }}>→</span> {external ? "docs" : "open"}
+				<span className="text-[11px] text-[var(--ret-text-muted)] opacity-0 transition-opacity group-hover:opacity-100">
+					<span style={{ color }}>→</span> {external ? "Docs" : "Open"}
 				</span>
 			</div>
 		</Wrapper>

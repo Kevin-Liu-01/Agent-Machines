@@ -123,7 +123,7 @@ describe("actual allocation presentation", () => {
 		tree = await refresh(tree);
 		expect(values(tree)).toEqual(["—", "— GiB", "— GiB"]);
 		const panel = elements(tree).find((node) => node.props.title === "Actual allocation")!;
-		expect(elements(panel).find((node) => node.props.rows)?.props.rows).toContainEqual(["requested sizing", "1v · 2.0G · 10G"]);
+		expect(elements(panel).find((node) => node.props.rows)?.props.rows).toContainEqual(["Requested sizing", "1v · 2.0G · 10G"]);
 	});
 
 	it("the scoped overview polls actual axes and clears them on a failed response", async () => {

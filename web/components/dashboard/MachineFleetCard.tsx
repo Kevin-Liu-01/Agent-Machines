@@ -96,7 +96,7 @@ function StateBadge({ state }: { state: string }) {
 					? "border-[var(--ret-purple)]/40 bg-[var(--ret-purple-glow)] text-[var(--ret-purple)]"
 					: "border-[var(--ret-border)] text-[var(--ret-text-muted)]";
 	return (
-		<span className={cn("inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[12px] uppercase tracking-[0.06em]", toneClass)}>
+		<span className={cn("inline-flex items-center gap-1.5 border px-2 py-1 text-xs capitalize", toneClass)}>
 			<span className={cn("h-1 w-1 rounded-full bg-current")} />
 			{state}
 		</span>

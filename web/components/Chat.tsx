@@ -718,7 +718,7 @@ function StarterGrid({
 					)}
 					type="button"
 				>
-					<p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)] transition-colors group-hover:text-[var(--ret-purple)]">
+					<p className="text-sm font-medium text-[var(--ret-text)] transition-colors group-hover:text-[var(--ret-purple)]">
 						{s.label}
 					</p>
 					<p className="mt-2 text-sm text-[var(--ret-text-dim)]">{s.prompt}</p>
@@ -752,7 +752,7 @@ function MessageRow({
 				"flex items-center gap-2",
 				isUser ? "flex-row-reverse" : "flex-row",
 			)}>
-				<span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
+				<span className="text-xs text-[var(--ret-text-muted)]">
 					{isUser ? "You" : "Agent"}
 				</span>
 				{message.durationMs && !isStreaming ? (
@@ -817,7 +817,7 @@ function EventsTimeline({
 				<button
 					type="button"
 					onClick={() => setExpandAll((v) => !v)}
-					className="mb-1 self-start font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)] transition-colors hover:text-[var(--ret-purple)]"
+					className="mb-1 self-start text-xs text-[var(--ret-text-muted)] transition-colors hover:text-[var(--ret-purple)]"
 				>
 					{expandAll ? "Collapse All" : `${events.length} events · Expand All`}
 				</button>
@@ -906,10 +906,10 @@ function ThinkingCard({
 						<Brain className="h-3 w-3" strokeWidth={1.75} />
 					)}
 				</span>
-				<span className="flex-1 font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--ret-text-muted)]">
+				<span className="flex-1 text-xs text-[var(--ret-text-muted)]">
 					Thinking
 					{thinking.completedAt ? (
-						<span className="ml-2 normal-case tracking-normal text-[var(--ret-text-muted)]">
+						<span className="ml-2 tabular-nums text-[var(--ret-text-muted)]">
 							{formatMs(thinking.completedAt - thinking.startedAt)}
 						</span>
 					) : null}
@@ -1029,7 +1029,7 @@ function ToolCallCard({
 				<div className="flex flex-col gap-2 border-t border-[var(--ret-border)] px-3 py-2.5">
 					{parsedArgs && parsedArgs !== "{}" ? (
 						<div>
-							<p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
+							<p className="text-xs text-[var(--ret-text-muted)]">
 								Arguments
 							</p>
 							<pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap border border-[var(--ret-border)] bg-[var(--ret-bg)] px-2 py-1.5 font-mono text-[11px] text-[var(--ret-text-dim)]">
@@ -1039,7 +1039,7 @@ function ToolCallCard({
 					) : null}
 					{toolCall.result ? (
 						<div>
-							<p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
+							<p className="text-xs text-[var(--ret-text-muted)]">
 								Result
 							</p>
 							<pre className="mt-1 max-h-60 overflow-auto whitespace-pre-wrap border border-[var(--ret-border)] bg-[var(--ret-bg)] px-2 py-1.5 font-mono text-[11px] text-[var(--ret-text-dim)]">

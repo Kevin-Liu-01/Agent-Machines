@@ -827,21 +827,21 @@ export function AgentViewScreen() {
 						<KeyGrid
 							rows={[
 								[
-									"api host",
+									"API host",
 									runtimeProfile.routesThroughGateway
 										? (snapshot.gateway?.apiHost ?? machine.apiUrl ?? "Not set")
 										: "Not used",
 								],
 								[
-									"api key",
+									"API key",
 									runtimeProfile.routesThroughGateway
 										? machine.hasApiKey
 											? "Saved"
 											: "Missing"
 										: "Provider key",
 								],
-								["active", isActive ? "Yes" : "No"],
-								["error", runtimeProfile.routesThroughGateway ? (snapshot.gatewayError ?? "None") : "None"],
+								["Active", isActive ? "Yes" : "No"],
+								["Error", runtimeProfile.routesThroughGateway ? (snapshot.gatewayError ?? "None") : "None"],
 							]}
 						/>
 					</Panel>
@@ -849,11 +849,11 @@ export function AgentViewScreen() {
 					<Panel title="Runtime" icon={<Bot size={13} />}>
 						<KeyGrid
 							rows={[
-								["version", snapshot.introspection?.agentVersion ?? "Unknown"],
-								["home", runtimeProfile.home],
-								["config", snapshot.introspection?.configPath ?? runtimeProfile.configPath],
-								["sandbox", snapshot.introspection?.sandboxMode ?? "Unknown"],
-								["approval", snapshot.introspection?.approvalPolicy ?? "Unknown"],
+								["Version", snapshot.introspection?.agentVersion ?? "Unknown"],
+								["Home", runtimeProfile.home],
+								["Config", snapshot.introspection?.configPath ?? runtimeProfile.configPath],
+								["Sandbox", snapshot.introspection?.sandboxMode ?? "Unknown"],
+								["Approval", snapshot.introspection?.approvalPolicy ?? "Unknown"],
 							]}
 						/>
 					</Panel>
@@ -876,13 +876,13 @@ export function AgentViewScreen() {
 						</div>
 						<KeyGrid
 							rows={[
-								["machine id", machineId],
-								["requested sizing", compactSpec(machine.spec)],
-								["provider", PROVIDER_LABEL[machine.providerKind]],
-								["setup", bootstrapPhaseLabel(machine.bootstrapState.phase)],
-								["env profile", machine.environmentProfileId ?? "None"],
-								["gateway profile", machine.gatewayProfileId ?? "None"],
-								["created", formatDate(machine.createdAt)],
+								["Machine ID", machineId],
+								["Requested sizing", compactSpec(machine.spec)],
+								["Provider", PROVIDER_LABEL[machine.providerKind]],
+								["Setup", bootstrapPhaseLabel(machine.bootstrapState.phase)],
+								["Env profile", machine.environmentProfileId ?? "None"],
+								["Gateway profile", machine.gatewayProfileId ?? "None"],
+								["Created", formatDate(machine.createdAt)],
 							]}
 						/>
 					</Panel>
@@ -895,11 +895,11 @@ export function AgentViewScreen() {
 						</div>
 						<div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_280px]">
 							<div className="border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-3">
-								<ReticleLabel className="text-[9px]">Phase changes</ReticleLabel>
+								<ReticleLabel>Phase changes</ReticleLabel>
 								<TransitionList transitions={snapshot.usage?.transitions ?? []} />
 							</div>
 							<div className="border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-3">
-								<ReticleLabel className="text-[9px]">Sampling</ReticleLabel>
+								<ReticleLabel>Sampling</ReticleLabel>
 								<p className="mt-2 text-[12px] text-[var(--ret-text)]">
 									{collectFootnote(collectState)}
 								</p>
@@ -926,10 +926,10 @@ export function AgentViewScreen() {
 							</div>
 							<KeyGrid
 								rows={[
-									["agent", agentDisplay],
-									["model", activeModel],
-									["gateway", routeValue],
-									["logs", logStatus === "degraded" ? "Incomplete" : "OK"],
+									["Agent", agentDisplay],
+									["Model", activeModel],
+									["Gateway", routeValue],
+									["Logs", logStatus === "degraded" ? "Incomplete" : "OK"],
 								]}
 							/>
 						</div>
@@ -1014,20 +1014,20 @@ function AgentLauncherPanel({
 				? bootstrapPhaseLabel(bootstrapPhase)
 				: null;
 	const runRows = [
-		{ label: "command", value: command ?? "No interactive CLI", copy: command },
-		{ label: "terminal", value: launchTerminalHref, href: launchTerminalHref },
+		{ label: "Command", value: command ?? "No interactive CLI", copy: command },
+		{ label: "Terminal", value: launchTerminalHref, href: launchTerminalHref },
 		{
-			label: "gateway",
+			label: "Gateway",
 			value: routeValue,
 			copy: runtimeProfile.routesThroughGateway ? (apiHost ?? undefined) : undefined,
 		},
-		{ label: "home", value: runtimeProfile.home, copy: runtimeProfile.home },
-		{ label: "config", value: configPath ?? runtimeProfile.configPath, copy: configPath ?? runtimeProfile.configPath },
-		{ label: "model", value: model, copy: model },
-		{ label: "machine", value: machineId, copy: machineId },
-		{ label: "configure", value: `${base}/agents`, href: `${base}/agents` },
-		{ label: "logs", value: `${base}/logs`, href: `${base}/logs` },
-		{ label: "artifacts", value: `${base}/artifacts`, href: `${base}/artifacts` },
+		{ label: "Home", value: runtimeProfile.home, copy: runtimeProfile.home },
+		{ label: "Config", value: configPath ?? runtimeProfile.configPath, copy: configPath ?? runtimeProfile.configPath },
+		{ label: "Model", value: model, copy: model },
+		{ label: "Machine", value: machineId, copy: machineId },
+		{ label: "Configure", value: `${base}/agents`, href: `${base}/agents` },
+		{ label: "Logs", value: `${base}/logs`, href: `${base}/logs` },
+		{ label: "Artifacts", value: `${base}/artifacts`, href: `${base}/artifacts` },
 	];
 
 	return (
@@ -1107,10 +1107,10 @@ function AgentLauncherPanel({
 
 				<div className="grid gap-3">
 					<div className="grid gap-3 border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-3">
-						<div className="grid grid-cols-3 gap-px border border-[var(--ret-border)] bg-[var(--ret-border)] font-mono text-[10px]">
-							<MiniDatum label="agent" value={agentName} />
-							<MiniDatum label="model route" value={runtimeProfile.routesThroughGateway ? "Gateway" : "Direct"} />
-							<MiniDatum label="provider" value={provider} />
+						<div className="grid grid-cols-3 gap-px border border-[var(--ret-border)] bg-[var(--ret-border)] text-xs">
+							<MiniDatum label="Agent" value={agentName} />
+							<MiniDatum label="Model route" value={runtimeProfile.routesThroughGateway ? "Gateway" : "Direct"} />
+							<MiniDatum label="Provider" value={provider} />
 						</div>
 						<RunSheet rows={runRows} />
 					</div>
@@ -1120,7 +1120,7 @@ function AgentLauncherPanel({
 			{consoleVisible ? (
 				<div className="border border-[var(--ret-border)] bg-[var(--ret-bg)]">
 					<div className="flex items-center justify-between gap-3 border-b border-[var(--ret-border)] px-3 py-2">
-						<ReticleLabel className="text-[9px]">
+						<ReticleLabel>
 							{consoleAutoLaunch ? `Starting ${agentName}` : "Console"}
 						</ReticleLabel>
 					</div>
@@ -1144,13 +1144,13 @@ function LaunchStepRow({ step }: { step: LaunchStep }) {
 			<div className="flex h-full items-center justify-center border-r border-[var(--ret-border)] text-[var(--ret-text-muted)]">
 				<LaunchStatusIcon status={step.status} />
 			</div>
-			<div className="border-r border-[var(--ret-border)] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+			<div className="border-r border-[var(--ret-border)] px-3 py-2 text-xs text-[var(--ret-text-muted)]">
 				{step.label}
 			</div>
 			<div className="truncate px-3 py-2 font-mono text-[11px] text-[var(--ret-text-dim)]">
 				{step.detail}
 			</div>
-			<div className={cn("px-3 py-2 text-right font-mono text-[10px] uppercase tracking-[0.16em]", launchStatusClass(step.status))}>
+			<div className={cn("px-3 py-2 text-right text-xs", launchStatusClass(step.status))}>
 				{LAUNCH_STATUS_LABEL[step.status]}
 			</div>
 		</div>
@@ -1170,7 +1170,7 @@ function LaunchStatusIcon({ status }: { status: LaunchStatus }) {
 function MiniDatum({ label, value }: { label: string; value: string }) {
 	return (
 		<div className="bg-[var(--ret-bg)] px-2 py-2">
-			<p className="uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+			<p className="text-[var(--ret-text-muted)]">
 				{label}
 			</p>
 			<p className="mt-1 truncate text-[var(--ret-text)]">{value}</p>
@@ -1190,7 +1190,7 @@ function RunSheet({
 					key={row.label}
 					className="grid grid-cols-[88px_minmax(0,1fr)_40px] items-center bg-[var(--ret-bg)]"
 				>
-					<div className="border-r border-[var(--ret-border)] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+					<div className="border-r border-[var(--ret-border)] px-3 py-2 text-[11px] text-[var(--ret-text-muted)]">
 						{row.label}
 					</div>
 					<div className="min-w-0 px-3 py-2 font-mono text-[11px] text-[var(--ret-text-dim)]">
@@ -1267,31 +1267,31 @@ function defaultLaunchSteps(): LaunchStep[] {
 	return [
 		{
 			id: "activate",
-			label: "activate",
+			label: "Activate",
 			detail: "Make this the active machine",
 			status: "idle",
 		},
 		{
 			id: "wake",
-			label: "wake",
+			label: "Wake",
 			detail: "Wake the machine",
 			status: "idle",
 		},
 		{
 			id: "bootstrap",
-			label: "setup",
+			label: "Setup",
 			detail: "Check the runtime files",
 			status: "idle",
 		},
 		{
 			id: "terminal",
-			label: "terminal",
+			label: "Terminal",
 			detail: "Open the console",
 			status: "idle",
 		},
 		{
 			id: "agent",
-			label: "agent",
+			label: "Agent",
 			detail: "Start the agent CLI",
 			status: "idle",
 		},
@@ -1357,7 +1357,7 @@ function SurfaceGrid({ surfaces }: { surfaces: ObservabilitySurface[] }) {
 					className="min-h-[112px] border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-3 transition-colors hover:border-[var(--ret-border-hover)]"
 				>
 					<div className="flex items-center justify-between gap-3">
-						<ReticleLabel className="flex items-center gap-1.5 text-[9px]">
+						<ReticleLabel className="flex items-center gap-1.5">
 							<span className="text-[var(--ret-text-muted)]">{surface.icon}</span>
 							{surface.label}
 						</ReticleLabel>
@@ -1404,7 +1404,7 @@ function SignalTile({
 		<ReticleFrame>
 			<div className="flex min-h-[104px] flex-col justify-between px-4 py-3">
 				<div className="flex items-center justify-between gap-3">
-					<ReticleLabel className="flex items-center gap-1.5 text-[9px]">
+					<ReticleLabel className="flex items-center gap-1.5">
 						<span className="text-[var(--ret-text-muted)]">{icon}</span>
 						{label}
 					</ReticleLabel>
@@ -1448,7 +1448,7 @@ function Panel({
 	return (
 		<ReticleFrame>
 			<div className="flex items-center justify-between gap-3 border-b border-[var(--ret-border)] px-4 py-3">
-				<h2 className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+				<h2 className="flex items-center gap-2 text-xs font-medium text-[var(--ret-text-dim)]">
 					{icon}
 					{title}
 				</h2>
@@ -1470,7 +1470,7 @@ function Metric({
 }) {
 	return (
 		<div className="border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-3">
-			<ReticleLabel className="flex items-center gap-1.5 text-[9px]">
+			<ReticleLabel className="flex items-center gap-1.5">
 				{icon ? <span>{icon}</span> : null}
 				{label}
 			</ReticleLabel>
@@ -1489,7 +1489,7 @@ function KeyGrid({ rows }: { rows: Array<[string, string]> }) {
 					key={label}
 					className="grid grid-cols-[116px_minmax(0,1fr)] bg-[var(--ret-bg-soft)]"
 				>
-					<div className="border-r border-[var(--ret-border)] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+					<div className="border-r border-[var(--ret-border)] px-3 py-2 text-[11px] text-[var(--ret-text-muted)]">
 						{label}
 					</div>
 					<div className="truncate px-3 py-2 font-mono text-[11px] text-[var(--ret-text-dim)]">
@@ -1564,7 +1564,7 @@ function AgentStateGrid({ data }: { data: MachineIntrospection }) {
 					key={row.label}
 					className="min-h-[96px] border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-3"
 				>
-					<ReticleLabel className="flex items-center gap-1.5 text-[9px]">
+					<ReticleLabel className="flex items-center gap-1.5">
 						{row.icon}
 						{row.label}
 					</ReticleLabel>
@@ -1641,7 +1641,7 @@ function LogTable({ lines }: { lines: LogLine[] }) {
 							</td>
 							<td
 								className={cn(
-									"w-[70px] px-3 py-2 align-top uppercase tracking-[0.16em]",
+									"w-[70px] px-3 py-2 align-top",
 									line.level === "error" && "text-[var(--ret-red)]",
 									line.level === "warn" && "text-[var(--ret-amber)]",
 									line.level === "info" && "text-[var(--ret-text)]",

@@ -13,7 +13,6 @@ import { LANDING_INSET, LANDING_SECTION_SPACE } from "@/lib/marketing/layout";
 import { cn } from "@/lib/cn";
 
 type PublicDocPageProps = {
-	kicker?: string;
 	title: string;
 	description: string;
 	badge?: string;
@@ -22,7 +21,6 @@ type PublicDocPageProps = {
 };
 
 export function PublicDocPage({
-	kicker,
 	title,
 	description,
 	badge,
@@ -36,7 +34,7 @@ export function PublicDocPage({
 				githubLink={<GitHubStarLink repo={SITE.githubRepo} />}
 			/>
 			<main id="top">
-				<MarketingHero kicker={kicker} title={title} description={description} badges={badge ? [badge] : []} aside={aside ? <aside className="p-6 text-sm leading-6 text-[var(--ret-text-dim)]">{aside}</aside> : undefined} />
+				<MarketingHero title={title} description={description} badges={badge ? [badge] : []} aside={aside ? <aside className="p-6 text-sm leading-6 text-[var(--ret-text-dim)]">{aside}</aside> : undefined} />
 				<ReticleSpacer />
 				<ReticleSection contentClassName={cn(LANDING_INSET, LANDING_SECTION_SPACE)}>
 					{children}

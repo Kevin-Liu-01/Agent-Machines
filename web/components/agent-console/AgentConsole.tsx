@@ -619,7 +619,7 @@ function TranscriptActions({
 
 	return (
 		<div className="flex shrink-0 items-center gap-1.5 border-b border-[var(--ret-border)] px-3 py-1.5">
-			<span className="mr-auto font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
+			<span className="mr-auto text-[11px] text-[var(--ret-text-muted)]">
 				{turns.length} {turns.length === 1 ? "message" : "messages"}
 			</span>
 			<ToolbarButton label={copied ? "Copied" : "Copy"} onClick={() => void copy()} disabled={empty} />
@@ -660,7 +660,7 @@ function ToolbarButton({
 			type="button"
 			onClick={onClick}
 			disabled={disabled}
-			className="border border-[var(--ret-border)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.15em] text-[var(--ret-text-muted)] transition-colors hover:border-[var(--ret-border-hover)] hover:text-[var(--ret-text)] disabled:cursor-not-allowed disabled:opacity-40"
+			className="border border-[var(--ret-border)] px-2 py-0.5 text-[11px] text-[var(--ret-text-muted)] transition-colors hover:border-[var(--ret-border-hover)] hover:text-[var(--ret-text)] disabled:cursor-not-allowed disabled:opacity-40"
 		>
 			{label}
 		</button>

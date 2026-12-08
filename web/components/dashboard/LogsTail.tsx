@@ -194,7 +194,7 @@ export function LogsTail() {
 									</td>
 									<td
 										className={cn(
-											"w-[60px] px-2 py-1.5 align-top uppercase tracking-[0.18em]",
+											"w-[60px] px-2 py-1.5 align-top",
 											LEVEL_COLOR[line.level],
 										)}
 									>

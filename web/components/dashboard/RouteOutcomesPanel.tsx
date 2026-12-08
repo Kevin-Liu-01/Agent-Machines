@@ -207,7 +207,7 @@ function RateCell({
 }
 
 const HEAD_CLASS =
-	"px-3 py-2 text-left font-mono text-[9px] font-normal uppercase tracking-[0.18em] text-[var(--ret-text-muted)]";
+	"px-3 py-2 text-left text-xs font-medium text-[var(--ret-text-muted)]";
 
 type Props = {
 	/** Scope to one machine. Omitted reports every machine on the account. */

@@ -11,8 +11,8 @@ description: >-
 # Reticle / Sigil Aesthetic
 
 The Agent Machines landing page is an **engineering instrument panel** —
-hairline borders, hatched margin rails, corner cross marks, monospaced
-readouts, and agent-colored hover overlays on a near-black (dark) or white
+hairline borders, hatched margin rails, corner cross marks, and
+agent-colored hover overlays on a near-black (dark) or white
 (light) ground. Animation budget is minimal: hand-rolled React timers, CSS
 keyframes, and R3F wireframes. No GSAP, no Framer Motion.
 
@@ -48,8 +48,8 @@ for backgrounds/borders/text — always resolve through tokens.
 - **Body/UI:** Nacelle (`--font-sans`) — 14px base, `font-feature-settings: "ss01", "cv11", "tnum"`
 - **Headlines:** `.ret-display` — `font-weight: 600; letter-spacing: -0.02em; line-height: 1.05`
 - **Editorial serif:** `.ret-serif` — Instrument Serif italic, reserved moments only
-- **Labels:** `ReticleLabel` — 11px, uppercase, `tracking-[0.2em]`, `--ret-text-muted`
-- **Mono:** `--font-mono` — Geist Mono / JetBrains Mono stack
+- **Labels:** `ReticleLabel` — 12px Nacelle, medium weight, sentence case, `--ret-text-dim`; no uppercase, no letter spacing
+- **Mono:** `--font-mono` — Geist Mono / JetBrains Mono stack, only for text a person types or copies: code, commands, paths and keys
 - **Fluid headings:** `text-[clamp(2rem,5.5vw,4.5rem)]`
 
 ## Layout Constants
@@ -96,7 +96,7 @@ Every grid cell — even empty decorative ones — wraps in `Cell`:
 
 ```tsx
 <Cell
-  action="provisioning VM..."   // monospaced action label
+  action="provisioning VM..."   // action label
   agent={agent}                 // current active agent
   hue={hue}                     // current agent color
   hoverVisual={<HoverGlow color={hue} />}
@@ -114,7 +114,7 @@ Every grid cell — even empty decorative ones — wraps in `Cell`:
   - Visual effect fills the overlay
   - Pulsing dot: top-right, `animate-pulse`, agent hue + `boxShadow`
   - Agent label: bottom-left (logo + service/tool icon)
-  - Action string: bottom-right, `font-mono text-[8px]`, agent hue
+  - Action string: bottom-right, `text-[11px]` in the body face, agent hue
 
 **Border deduplication:**
 - Last column: `!border-r-0`
@@ -315,31 +315,6 @@ Viewport edge
 
 All tinted in the active agent's hue — they shift color as the agent cycles.
 
-## Spec Readout Cells
-
-Small instrument-readout cells:
-
-```tsx
-<div className="flex h-full flex-col items-center justify-center px-2 py-4">
-  <span className="text-[7px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">BOOT</span>
-  <span className="mt-1 text-[13px] font-medium tabular-nums text-[var(--ret-text-dim)]">~30s</span>
-</div>
-```
-
-## Capability Chips
-
-Agent-hue-tinted pills:
-
-```tsx
-<span
-  className="inline-flex items-center gap-1 border px-2 py-0.5 text-[10px] uppercase tracking-[0.15em] text-[var(--ret-text-muted)] transition-colors"
-  style={{ borderColor: `${hue}33`, background: `${hue}08` }}
->
-  <span className="h-1 w-1 rounded-full" style={{ background: hue }} />
-  {cap}
-</span>
-```
-
 ## Corner Crosshair Marks
 
 Used on banners, 3D viewports, spacers:
@@ -386,3 +361,4 @@ No GSAP. No Framer Motion. No scroll hijacking.
 - Use border-radius on outer grid structure (only inner cards get `rounded-lg`)
 - Import animation libraries (budget is timers + CSS + useFrame)
 - Use gradients/shadows on backgrounds (ground is flat token color + subtle grain)
+- Put an eyebrow label above a heading, or set a label in mono or uppercase

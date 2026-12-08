@@ -139,7 +139,7 @@ export function SubstrateMoveMenu({
 				onClick={() => setOpen((prev) => !prev)}
 				disabled={migrating || bootstrapRunning}
 				className={cn(
-					"inline-flex items-center gap-1 border border-transparent px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-purple)] transition-colors hover:bg-[var(--ret-purple)]/10",
+					"inline-flex items-center gap-1 border border-transparent px-1.5 py-0.5 text-xs text-[var(--ret-purple)] transition-colors hover:bg-[var(--ret-purple)]/10",
 					(migrating || bootstrapRunning) && "opacity-50",
 				)}
 				title={
@@ -153,7 +153,7 @@ export function SubstrateMoveMenu({
 			</button>
 			{open ? (
 				<div className="absolute right-0 z-30 mt-1 w-80 max-w-[calc(100vw-24px)] border border-[var(--ret-border)] bg-[var(--ret-bg)] shadow-lg">
-					<p className="border-b border-[var(--ret-border)] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ret-text-muted)]">
+					<p className="border-b border-[var(--ret-border)] px-3 py-2 text-xs font-medium text-[var(--ret-text-muted)]">
 						Move to another provider
 					</p>
 					{!info ? (
@@ -172,7 +172,7 @@ export function SubstrateMoveMenu({
 										className="flex w-full items-baseline justify-between gap-2 border-b border-[var(--ret-border)] px-3 py-2 text-left text-[12px] text-[var(--ret-text)] transition-colors hover:bg-[var(--ret-surface)]"
 									>
 										<span>{PROVIDER_LABEL[lane.substrate]}</span>
-										<span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--ret-text-muted)]">
+										<span className="text-[11px] text-[var(--ret-text-muted)]">
 											Credentials saved
 										</span>
 									</button>
@@ -216,10 +216,10 @@ export function SubstrateMoveMenu({
 								) : null}
 							</div>
 							<div className="mt-2 space-y-1">
-								<p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ret-text-muted)]">
+								<p className="text-[11px] font-medium text-[var(--ret-text-muted)]">
 									Method
 								</p>
-								<label className="flex items-start gap-2 font-mono text-[10px] text-[var(--ret-text)]">
+								<label className="flex items-start gap-2 text-[11px] text-[var(--ret-text)]">
 									<input
 										type="radio"
 										name="am-migrate-mode"
@@ -228,7 +228,7 @@ export function SubstrateMoveMenu({
 									/>
 									<span>Live (recommended). Waits for managed runs to finish, then copies the final changes.</span>
 								</label>
-								<label className="flex items-start gap-2 font-mono text-[10px] text-[var(--ret-text)]">
+								<label className="flex items-start gap-2 text-[11px] text-[var(--ret-text)]">
 									<input
 										type="radio"
 										name="am-migrate-mode"
@@ -239,7 +239,7 @@ export function SubstrateMoveMenu({
 								</label>
 							</div>
 							<div className="mt-2 space-y-1">
-								<p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ret-text-muted)]">
+								<p className="text-[11px] font-medium text-[var(--ret-text-muted)]">
 									Old sandbox
 								</p>
 								{(["destroy", "park", "keep"] as const).map((option) => {
@@ -248,7 +248,7 @@ export function SubstrateMoveMenu({
 										<label
 											key={option}
 											className={cn(
-												"flex items-center gap-2 font-mono text-[10px] text-[var(--ret-text)]",
+												"flex items-center gap-2 text-[11px] text-[var(--ret-text)]",
 												parkUnsupported && "opacity-50",
 											)}
 											title={
@@ -283,7 +283,7 @@ export function SubstrateMoveMenu({
 									type="button"
 									onClick={() => setTarget(null)}
 									disabled={pending}
-									className="px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)] hover:bg-[var(--ret-surface)]"
+									className="px-1.5 py-0.5 text-xs text-[var(--ret-text-muted)] hover:bg-[var(--ret-surface)]"
 								>
 									Back
 								</button>
@@ -291,7 +291,7 @@ export function SubstrateMoveMenu({
 									type="button"
 									onClick={() => void confirm()}
 									disabled={pending}
-									className="inline-flex items-center gap-1 border border-[var(--ret-purple)]/40 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-purple)] hover:bg-[var(--ret-purple)]/10"
+									className="inline-flex items-center gap-1 border border-[var(--ret-purple)]/40 px-1.5 py-0.5 text-xs text-[var(--ret-purple)] hover:bg-[var(--ret-purple)]/10"
 								>
 									{pending ? <BrailleSpinner name="braille" className="text-[10px]" /> : null}
 									Move
@@ -314,7 +314,7 @@ const SOURCE_OPTION_LABEL: Record<"destroy" | "park" | "keep", string> = {
 function ContractList({ label, items }: { label: string; items: string[] }) {
 	return (
 		<div>
-			<p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ret-text-muted)]">
+			<p className="text-[11px] font-medium text-[var(--ret-text-muted)]">
 				{label}
 			</p>
 			<ul className="mt-0.5 list-disc pl-4">

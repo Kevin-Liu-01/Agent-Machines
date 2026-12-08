@@ -18,6 +18,7 @@ import { ReticleButton } from "@/components/reticle/ReticleButton";
 import { ToolIcon } from "@/components/ToolIcon";
 import { BrailleSpinner } from "@/components/ui/BrailleSpinner";
 import { cn } from "@/lib/cn";
+import { AGENT_LABEL, type AgentKind } from "@/lib/user-config/schema";
 import type { ConversationSummary } from "@/lib/agents/protocol";
 import type { AgentProfile, MachineIntrospection } from "@/lib/agents/machine-introspection";
 
@@ -75,7 +76,7 @@ export function ConversationList({
 							type="button"
 							onClick={() => { setView(v.id); setSearch(""); }}
 							className={cn(
-								"flex-1 bg-[var(--ret-bg)] px-1.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.15em] transition-colors",
+								"flex-1 bg-[var(--ret-bg)] px-1.5 py-1.5 text-[11px] transition-colors",
 								view === v.id
 									? "text-[var(--ret-purple)]"
 									: "text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]",
@@ -303,8 +304,8 @@ function MachineGroup({
 					{machineId === "unassigned" ? "Local" : machineId.slice(0, 14)}
 				</span>
 				{agentKind ? (
-					<span className="font-mono text-[8px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
-						{agentKind}
+					<span className="text-[11px] text-[var(--ret-text-muted)]">
+						{AGENT_LABEL[agentKind as AgentKind] ?? agentKind}
 					</span>
 				) : null}
 				<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">
@@ -394,7 +395,7 @@ function SessionCard({
 						</span>
 					) : null}
 					{streaming ? (
-						<span className="font-mono text-[8px] uppercase tracking-[0.15em] text-[var(--ret-green)]">
+						<span className="text-[11px] text-[var(--ret-green)]">
 							Running
 						</span>
 					) : null}
@@ -409,7 +410,7 @@ function SessionCard({
 						e.stopPropagation();
 						if (window.confirm("Delete this session and its messages?")) onDelete(conversation.id);
 					}}
-					className="border border-[var(--ret-border)] bg-[var(--ret-bg)] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.15em] text-[var(--ret-text-muted)] hover:border-[var(--ret-red)]/50 hover:text-[var(--ret-red)]"
+					className="border border-[var(--ret-border)] bg-[var(--ret-bg)] px-1.5 py-0.5 text-[11px] text-[var(--ret-text-muted)] hover:border-[var(--ret-red)]/50 hover:text-[var(--ret-red)]"
 				>
 					Delete
 				</button>
@@ -421,11 +422,11 @@ function SessionCard({
 function SectionHeader({ label, count }: { label: string; count?: number }) {
 	return (
 		<div className="flex items-center gap-2 border-b border-[var(--ret-border)] px-3 py-1.5">
-			<span className="font-mono text-[9px] uppercase tracking-[0.22em] text-[var(--ret-text-muted)]">
+			<span className="text-[11px] font-medium text-[var(--ret-text-muted)]">
 				{label}
 			</span>
 			{count !== undefined ? (
-				<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{count}</span>
+				<span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">{count}</span>
 			) : null}
 		</div>
 	);
@@ -467,7 +468,7 @@ function LoadoutView({
 	}
 
 	const kindIcons = { skill: "skill", tool: "task", mcp: "delegate" } as const;
-	const kindLabels: Record<string, string> = { skill: "Skills", tool: "Tools", mcp: "MCP Servers" };
+	const kindLabels: Record<string, string> = { skill: "Skills", tool: "Tools", mcp: "MCP servers" };
 
 	return (
 		<div>
@@ -651,7 +652,7 @@ function AgentIntrospectionView({
 					) : null}
 					{data.skills.pinned.length > 0 ? (
 						<div className="mt-1">
-							<span className="font-mono text-[8px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">Pinned</span>
+							<span className="text-[11px] text-[var(--ret-text-muted)]">Pinned</span>
 							<div className="mt-0.5 flex flex-wrap gap-1">
 								{data.skills.pinned.map((s) => (
 									<span key={s} className="border border-[var(--ret-amber)]/40 px-1 py-0.5 font-mono text-[8px] text-[var(--ret-amber)]">{s}</span>
@@ -863,20 +864,13 @@ function MetaRow({
 }
 
 function ProfileCard({ profile }: { profile: AgentProfile }) {
-	const kindBadge: Record<string, string> = {
-		hermes: "H",
-		openclaw: "OC",
-		"claude-code": "CC",
-		codex: "CX",
-	};
-
 	return (
 		<div className="border-b border-[var(--ret-border)]/30 px-3 py-2.5 hover:bg-[var(--ret-surface)]">
 			<div className="flex items-center gap-2">
-				<span className="border border-[var(--ret-border)] px-1 py-0.5 font-mono text-[7px] uppercase text-[var(--ret-text-muted)]">
-					{kindBadge[profile.agentKind] ?? "?"}
+				<span className="shrink-0 border border-[var(--ret-border)] px-1 py-0.5 text-[11px] leading-none text-[var(--ret-text-muted)]">
+					{AGENT_LABEL[profile.agentKind as AgentKind] ?? profile.agentKind}
 				</span>
-				<span className="font-mono text-[12px] text-[var(--ret-text)]">{profile.name}</span>
+				<span className="min-w-0 truncate font-mono text-[12px] text-[var(--ret-text)]">{profile.name}</span>
 				{profile.hasGateway ? (
 					<span className="h-1.5 w-1.5 rounded-full bg-[var(--ret-green)]" title="Gateway active" />
 				) : null}

@@ -95,19 +95,19 @@ export default async function AgentTemplatePage({ params }: Params) {
 							</div>
 							<div className="text-sm leading-6 text-[var(--ret-text-dim)]">
 								<div className="grid grid-cols-[128px_minmax(0,1fr)] border-b border-[var(--ret-border)] last:border-b-0">
-									<span className="border-r border-[var(--ret-border)] px-4 py-3 uppercase tracking-[0.16em] text-[var(--ret-text-muted)]">
+									<span className="border-r border-[var(--ret-border)] px-4 py-3 text-[var(--ret-text-muted)]">
 										Runtime
 									</span>
 									<span className="min-w-0 break-words px-4 py-3 text-[var(--ret-text)]">{agent.runtime}</span>
 								</div>
 								<div className="grid grid-cols-[128px_minmax(0,1fr)] border-b border-[var(--ret-border)] last:border-b-0">
-									<span className="border-r border-[var(--ret-border)] px-4 py-3 uppercase tracking-[0.16em] text-[var(--ret-text-muted)]">
+									<span className="border-r border-[var(--ret-border)] px-4 py-3 text-[var(--ret-text-muted)]">
 										Model
 									</span>
 									<span className="min-w-0 break-words px-4 py-3 text-[var(--ret-text)]">{agent.modelPath}</span>
 								</div>
 								<div className="grid grid-cols-[128px_minmax(0,1fr)] border-b border-[var(--ret-border)] last:border-b-0">
-									<span className="border-r border-[var(--ret-border)] px-4 py-3 uppercase tracking-[0.16em] text-[var(--ret-text-muted)]">
+									<span className="border-r border-[var(--ret-border)] px-4 py-3 text-[var(--ret-text-muted)]">
 										Provider
 									</span>
 									<span className="min-w-0 break-words px-4 py-3 text-[var(--ret-text)]">{agent.providerLane}</span>

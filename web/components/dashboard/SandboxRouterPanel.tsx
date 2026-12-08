@@ -88,7 +88,7 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 									</span>
 									<span
 										className={cn(
-											"border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em]",
+											"border px-1.5 py-0.5 text-[11px] leading-none",
 											isPrimary
 												? "border-[var(--ret-text)] text-[var(--ret-text)]"
 												: "border-[var(--ret-border)] text-[var(--ret-text-muted)]",
@@ -114,7 +114,7 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 
 			{skipped.length > 0 ? (
 				<div className="border-t border-[var(--ret-border)] px-4 py-3">
-					<div className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+					<div className="text-xs text-[var(--ret-text-muted)]">
 						Skipped
 					</div>
 					<ul className="mt-2 grid gap-1.5">

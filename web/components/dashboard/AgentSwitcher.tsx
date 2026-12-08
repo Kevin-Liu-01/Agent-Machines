@@ -275,7 +275,7 @@ export function AgentSwitcher({
 					className={cn(
 						headerControlKicker,
 						sidebar
-							? "w-[58px] shrink-0 tracking-[0.16em]"
+							? "w-[58px] shrink-0"
 							: "hidden md:inline",
 					)}
 				>
@@ -319,7 +319,7 @@ export function AgentSwitcher({
 							: "w-72",
 					)}
 				>
-					<li className={cn(headerPopoverTitle, "list-none uppercase tracking-[0.12em]")}>
+					<li className={cn(headerPopoverTitle, "list-none")}>
 						Choose a runtime
 					</li>
 						{AGENT_KINDS.map((kind) => {
@@ -349,7 +349,7 @@ export function AgentSwitcher({
 											<span className="shrink-0 font-mono text-[12px] text-[var(--ret-text)]">
 												{LABEL[kind]}
 											</span>
-											<span className="min-w-0 truncate font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+											<span className="min-w-0 truncate text-[11px] text-[var(--ret-text-muted)]">
 												by {SOURCE[kind]}
 											</span>
 										</span>
@@ -359,13 +359,13 @@ export function AgentSwitcher({
 											</span>
 										) : null}
 										{targetMachine ? (
-											<span className="mt-1 block truncate font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--ret-text-muted)]">
+											<span className="mt-1 block truncate text-[11px] text-[var(--ret-text-muted)]">
 												Opens {targetMachine.name ?? targetMachine.id}
 											</span>
 										) : null}
 									</span>
 									{selected ? (
-										<span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-purple)]">
+										<span className="shrink-0 text-[11px] text-[var(--ret-purple)]">
 											Active
 										</span>
 									) : null}
@@ -394,7 +394,7 @@ export function AgentSwitcher({
 												onClick={() => void switchHere(kind)}
 												disabled={anyPending}
 												className={cn(
-													"border border-[var(--ret-purple)]/40 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ret-purple)] transition-colors hover:bg-[var(--ret-purple)]/10",
+													"border border-[var(--ret-purple)]/40 px-1.5 py-0.5 text-[11px] text-[var(--ret-purple)] transition-colors hover:bg-[var(--ret-purple)]/10",
 													anyPending && "opacity-50",
 												)}
 												title={`Install ${LABEL[kind]} on this machine and switch to it. The sandbox and files stay the same. The current runtime stays installed, so you can switch back.`}

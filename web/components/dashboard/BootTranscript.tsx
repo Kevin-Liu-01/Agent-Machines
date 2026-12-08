@@ -304,7 +304,7 @@ export function BootTranscript({
 				<div className="flex items-center gap-2">
 					<ReticleLabel>Setup log</ReticleLabel>
 					{active ? (
-						<span className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+						<span className="flex items-center gap-1 text-[11px] text-[var(--ret-text-muted)]">
 							<BrailleSpinner className="text-[var(--ret-purple)]" />
 							Live
 						</span>
@@ -312,7 +312,7 @@ export function BootTranscript({
 						<ReticleBadge variant="success">Stopped</ReticleBadge>
 					)}
 				</div>
-				<div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+				<div className="flex flex-wrap items-center gap-2 text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 					{counts.error > 0 ? (
 						<span className="text-[var(--ret-red)]">! {counts.error} {counts.error === 1 ? "error" : "errors"}</span>
 					) : null}
@@ -328,7 +328,7 @@ export function BootTranscript({
 				style={{ maxHeight }}
 			>
 				{entries.length === 0 ? (
-					<p className="py-3 text-center text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
+					<p className="py-3 text-center font-sans text-xs text-[var(--ret-text-muted)]">
 						Waiting for the first event
 					</p>
 				) : (
@@ -378,7 +378,7 @@ function TranscriptRow({ entry }: { entry: Entry }) {
 			>
 				{formatTime(entry.at)}
 			</time>
-			<span className="shrink-0 text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+			<span className="shrink-0 text-[10px] text-[var(--ret-text-muted)]">
 				{entry.source}
 			</span>
 			<p className={cn("min-w-0 break-words", messageTone)}>

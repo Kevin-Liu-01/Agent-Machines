@@ -459,7 +459,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 						{worker.lastMachineId ? (
 							<Link
 								href={`/dashboard/machines/${encodeURIComponent(worker.lastMachineId)}`}
-								className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ret-accent)] hover:underline"
+								className="text-xs text-[var(--ret-accent)] hover:underline"
 							>
 								Open machine
 							</Link>
@@ -499,7 +499,7 @@ export function WorkerDetail({ workerId }: { workerId: string }) {
 								{operations.slice(0, 8).map((operation) => (
 									<div key={operation.id} className="flex flex-wrap items-center gap-2 px-3 py-2.5">
 										<ReticleBadge variant={operationVariant(operation.status)}>{OPERATION_STATUS_LABEL[operation.status] ?? operation.status}</ReticleBadge>
-										<span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ret-text-dim)]">
+										<span className="text-xs text-[var(--ret-text-dim)]">
 											{OPERATION_TYPE_LABEL[operation.payload.type] ?? operation.payload.type}
 										</span>
 										<span className="min-w-0 flex-1 truncate font-mono text-[9px] text-[var(--ret-text-muted)]">
@@ -536,7 +536,7 @@ function operationVariant(status: OperationView["status"]): "default" | "accent"
 function SectionLabel({ label }: { label: string }) {
 	return (
 		<div className="flex items-baseline justify-between gap-2 border-b border-[var(--ret-border)] pb-1.5">
-			<span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--ret-text-muted)]">{label}</span>
+			<span className="text-xs font-medium text-[var(--ret-text-dim)]">{label}</span>
 		</div>
 	);
 }
@@ -544,7 +544,7 @@ function SectionLabel({ label }: { label: string }) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
 	return (
 		<div>
-			<label className="mb-1 block font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">{label}</label>
+			<label className="mb-1 block text-xs text-[var(--ret-text-muted)]">{label}</label>
 			{children}
 		</div>
 	);

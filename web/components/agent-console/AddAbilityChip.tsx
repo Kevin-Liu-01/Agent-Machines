@@ -57,7 +57,7 @@ export function AddAbilityChip({ suggestion, onAccept, disabled }: Props) {
 					target="_blank"
 					rel="noreferrer"
 					onClick={(e) => e.stopPropagation()}
-					className="hidden shrink-0 font-mono text-[9px] uppercase tracking-wider text-[var(--ret-text-muted)] hover:text-[var(--ret-purple)] sm:inline"
+					className="hidden shrink-0 text-[11px] text-[var(--ret-text-muted)] hover:text-[var(--ret-purple)] sm:inline"
 				>
 					Docs
 				</a>
