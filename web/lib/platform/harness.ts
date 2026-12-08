@@ -13,7 +13,6 @@ import { AGENTS } from "@/lib/agents";
 import {
 	BUILTIN_TOOLS,
 	SERVICES,
-	TASKS,
 	TRUSTED_ADDONS,
 	type TrustedAddOnKind,
 } from "@/lib/dashboard/loadout";
@@ -29,10 +28,6 @@ export const PRODUCT = {
 	tagline: "Open-source building blocks for agent harnesses.",
 	summary:
 		"Agent Machines is a set of open-source building blocks for agent harnesses. It installs Claude Code, Codex, Hermes or OpenClaw on a cloud machine and opens the agent's own CLI in your browser. You can start from a template or build your own setup, then manage every agent from one dashboard. The source is MIT licensed, and you can change any part of it.",
-	analogies: {
-		primary:
-			"Agent Machines borrows the shadcn idea for agent harnesses. You start from working source that you can read and change",
-	},
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -74,7 +69,6 @@ export const HARNESS = {
 	mcpServerCount: mcpCatalog.servers.length,
 	mcpTiers: mcpTierCounts(),
 	serviceRouteCount: SERVICES.length,
-	taskRouteCount: TASKS.length,
 	rigToolSurfaceCount: BUILTIN_TOOLS.length,
 	trustedAddonCount: TRUSTED_ADDONS.length,
 	cliCount: countAddons("cli"),

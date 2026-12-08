@@ -10,28 +10,17 @@ export type { AgentKind } from "@/lib/user-config/schema";
 
 export type AgentOperationModel = "autonomous" | "task-driven";
 
-export type ProviderOption = {
-	key: string;
-	label: string;
-	hint?: string;
-};
-
 export type AgentMeta = {
 	id: AgentKind;
 	name: string;
 	by: string;
 	operationModel: AgentOperationModel;
-	tagline: string;
 	capabilities: string;
 	/** Primary provider key(s) shown by default. */
 	providerKeys: string[];
-	/** All accepted provider options -- direct APIs, gateways, subscriptions. */
-	providerOptions: ProviderOption[];
-	installCmd: string;
 	runCmd: string;
 	headlessCmd?: string;
 	docsUrl: string;
-	githubUrl: string;
 	logoMark: CompositeMark;
 	serviceSlug: ServiceSlug | null;
 	/**

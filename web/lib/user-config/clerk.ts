@@ -39,7 +39,6 @@ import {
 	DEFAULT_USER_CONFIG,
 	INITIAL_BOOTSTRAP_STATE,
 	OPENROUTER_GATEWAY_PROFILE,
-	activeMachine,
 	AGENT_KINDS,
 	PROVIDER_KINDS,
 	VERCEL_AI_GATEWAY_PROFILE,
@@ -1383,75 +1382,5 @@ export async function setOperationalUserConfigById(
 		workers,
 		activeMachineId,
 		metricsEnabled: true,
-	};
-}
-
-/* ------------------------------------------------------------------ */
-/* Resolvers used by API routes                                       */
-/* ------------------------------------------------------------------ */
-
-/**
- * Resolve the env-shape needed to talk to a specific machine's
- * Dedalus host. Only Dedalus machines have a Dedalus API call surface;
- * E2B + Sprites use their own SDKs so this throws if you call
- * it on a non-Dedalus machine. The caller picks the right API per kind.
- */
-export async function getDedalusEnvForMachine(machine: MachineRef): Promise<{
-	apiKey: string;
-	baseUrl: string;
-	machineId: string;
-}> {
-	throw new Error(`The provider for legacy machine ${machine.id} is retired. Existing records have not been moved or deleted.`);
-}
-
-/**
- * Convenience wrapper -- resolve env for the user's currently-active
- * machine. Most dashboard read paths call this.
- */
-export async function getDedalusEnvForUser(): Promise<{
-	apiKey: string;
-	baseUrl: string;
-	machineId: string;
-}> {
-	const config = await getUserConfig();
-	const machine = activeMachine(config);
-	if (!machine) {
-		throw new Error(
-			"No machine selected. Launch one from Quickstart or choose one in Workspaces.",
-		);
-	}
-	return getDedalusEnvForMachine(machine);
-}
-
-/**
- * Resolve the gateway env (URL + bearer + model) for the user's
- * currently-active machine. Used by the chat route + gateway probe.
- */
-export async function getGatewayEnvForUser(): Promise<{
-	apiUrl: string;
-	apiKey: string;
-	model: string;
-}> {
-	const config = await getUserConfig();
-	const machine = activeMachine(config);
-	if (!machine) {
-		throw new Error(
-			"No machine selected. Choose one in Workspaces or launch one from Quickstart.",
-		);
-	}
-	if (!machine.apiUrl) {
-		throw new Error(
-			`Machine ${machine.id} has no gateway URL yet. Finish runtime setup first.`,
-		);
-	}
-	if (!machine.apiKey) {
-		throw new Error(
-			`Machine ${machine.id} has no gateway token on file. Add one in Workspaces.`,
-		);
-	}
-	return {
-		apiUrl: machine.apiUrl.replace(/\/$/, ""),
-		apiKey: machine.apiKey,
-		model: machine.model,
 	};
 }

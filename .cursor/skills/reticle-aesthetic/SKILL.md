@@ -363,7 +363,7 @@ For larger viewport marks (2px borders, h-2 w-2), used on the 3D card.
 | Technique | Use case |
 |-----------|----------|
 | React `useState` + `setTimeout` | Typewriter, brand mark cycle |
-| CSS `@keyframes` | `ret-caret`, `ret-panel-in`, `ret-skeleton-shimmer`, `fleet-wire-travel` |
+| CSS `@keyframes` | `ret-caret`, `ret-skeleton-shimmer`, `fleet-wire-travel` |
 | Three.js `useFrame` | Continuous 3D rotation + camera lerp |
 | CSS `transition-*` | Hover states (200–400ms) |
 | `animate-pulse` | Status dots |
