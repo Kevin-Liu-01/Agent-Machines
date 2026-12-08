@@ -221,7 +221,7 @@ function NameModal({
 				<ReticleButton variant="primary" size="sm" disabled={!name.trim() || busy} onClick={() => onSubmit(name.trim())}>
 					{busy ? "Creating…" : "Create"}
 				</ReticleButton>
-				<button type="button" disabled={busy} onClick={onCancel} className="font-mono text-[13px] text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]">
+				<button type="button" disabled={busy} onClick={onCancel} className="text-[13px] text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]">
 					Cancel
 				</button>
 			</div>
@@ -263,7 +263,7 @@ function ImportModal({
 				<ReticleButton variant="primary" size="sm" disabled={!text.trim() || busy} onClick={() => onSubmit(name.trim(), text)}>
 					{busy ? "Importing…" : "Import"}
 				</ReticleButton>
-				<button type="button" disabled={busy} onClick={onCancel} className="font-mono text-[13px] text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]">
+				<button type="button" disabled={busy} onClick={onCancel} className="text-[13px] text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]">
 					Cancel
 				</button>
 			</div>

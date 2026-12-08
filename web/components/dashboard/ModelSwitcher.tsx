@@ -218,7 +218,7 @@ export function ModelSwitcher({ activeMachineId, surface = "header" }: Props) {
 				<span
 					className={cn(
 						headerControlKicker,
-						sidebar && "w-[58px] shrink-0 tracking-[0.16em]",
+						sidebar && "w-[58px] shrink-0",
 					)}
 				>
 					Model
@@ -256,7 +256,7 @@ export function ModelSwitcher({ activeMachineId, surface = "header" }: Props) {
 					<ul className="max-h-[min(420px,55dvh)] overflow-y-auto py-1">
 						{groups.map(({ group, label, models }) => (
 							<li key={group}>
-								<p className="px-3 pb-1 pt-2 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--ret-text-muted)]">
+								<p className="px-3 pb-1 pt-2 text-[11px] font-medium text-[var(--ret-text-muted)]">
 									{label}
 								</p>
 								<ul>

@@ -634,7 +634,7 @@ export function Chat({
 					className="flex max-h-[70dvh] min-h-[480px] flex-col gap-6 overflow-y-auto p-5 md:p-7"
 				>
 					{effectiveDisabled && effectiveDisabledReason ? (
-						<div className="border border-[var(--ret-amber)]/40 bg-[var(--ret-amber)]/5 p-4 font-mono text-[12px] text-[var(--ret-amber)]">
+						<div className="border border-[var(--ret-amber)]/40 bg-[var(--ret-amber)]/5 p-4 text-[13px] text-[var(--ret-amber)]">
 							{effectiveDisabledReason}
 						</div>
 					) : null}
@@ -652,7 +652,7 @@ export function Chat({
 						/>
 					))}
 					{errorMessage ? (
-						<div className="border border-[var(--ret-red)]/30 bg-[var(--ret-red)]/10 px-4 py-3 font-mono text-xs text-[var(--ret-red)]">
+						<div className="border border-[var(--ret-red)]/30 bg-[var(--ret-red)]/10 px-4 py-3 text-[13px] text-[var(--ret-red)]">
 							Error: {errorMessage}
 						</div>
 					) : null}
@@ -669,7 +669,6 @@ export function Chat({
 							"px-3 py-2.5 text-sm text-[var(--ret-text)]",
 							"placeholder:text-[var(--ret-text-muted)]",
 							"focus:border-[var(--ret-purple)] focus:outline-none",
-							"font-mono",
 						)}
 						placeholder={
 							effectiveDisabled
@@ -718,7 +717,7 @@ function StarterGrid({
 					)}
 					type="button"
 				>
-					<p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)] transition-colors group-hover:text-[var(--ret-purple)]">
+					<p className="text-sm font-medium text-[var(--ret-text)] transition-colors group-hover:text-[var(--ret-purple)]">
 						{s.label}
 					</p>
 					<p className="mt-2 text-sm text-[var(--ret-text-dim)]">{s.prompt}</p>
@@ -752,11 +751,11 @@ function MessageRow({
 				"flex items-center gap-2",
 				isUser ? "flex-row-reverse" : "flex-row",
 			)}>
-				<span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
+				<span className="text-xs text-[var(--ret-text-muted)]">
 					{isUser ? "You" : "Agent"}
 				</span>
 				{message.durationMs && !isStreaming ? (
-					<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
+					<span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 						{formatMs(message.durationMs)}
 					</span>
 				) : null}
@@ -817,7 +816,7 @@ function EventsTimeline({
 				<button
 					type="button"
 					onClick={() => setExpandAll((v) => !v)}
-					className="mb-1 self-start font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)] transition-colors hover:text-[var(--ret-purple)]"
+					className="mb-1 self-start text-xs text-[var(--ret-text-muted)] transition-colors hover:text-[var(--ret-purple)]"
 				>
 					{expandAll ? "Collapse All" : `${events.length} events · Expand All`}
 				</button>
@@ -897,7 +896,7 @@ function ThinkingCard({
 				className="flex w-full items-center gap-2.5 px-3 py-2 text-left"
 			>
 				<span className={cn(
-					"flex h-4 w-4 shrink-0 items-center justify-center font-mono text-[10px]",
+					"flex h-4 w-4 shrink-0 items-center justify-center text-[10px]",
 					active ? "text-[var(--ret-purple)]" : "text-[var(--ret-text-muted)]",
 				)}>
 					{active ? (
@@ -906,17 +905,17 @@ function ThinkingCard({
 						<Brain className="h-3 w-3" strokeWidth={1.75} />
 					)}
 				</span>
-				<span className="flex-1 font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--ret-text-muted)]">
+				<span className="flex-1 text-xs text-[var(--ret-text-muted)]">
 					Thinking
 					{thinking.completedAt ? (
-						<span className="ml-2 normal-case tracking-normal text-[var(--ret-text-muted)]">
+						<span className="ml-2 tabular-nums text-[var(--ret-text-muted)]">
 							{formatMs(thinking.completedAt - thinking.startedAt)}
 						</span>
 					) : null}
 				</span>
 				<span
 					className={cn(
-						"font-mono text-[11px] text-[var(--ret-text-muted)] transition-transform",
+						"text-[11px] text-[var(--ret-text-muted)] transition-transform",
 						isExpanded ? "rotate-90" : "rotate-0",
 					)}
 				>
@@ -925,13 +924,13 @@ function ThinkingCard({
 			</button>
 			{isExpanded ? (
 				<div className="border-t border-[var(--ret-border)] px-3 py-2.5">
-					<pre className="max-h-60 overflow-auto whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-[var(--ret-text-dim)]">
+					<div className="max-h-60 overflow-auto whitespace-pre-wrap text-[12px] leading-relaxed text-[var(--ret-text-dim)]">
 						{thinking.content}
-					</pre>
+					</div>
 				</div>
 			) : thinking.content ? (
 				<div className="border-t border-[var(--ret-border)]/50 px-3 py-2">
-					<p className="line-clamp-2 font-mono text-[11px] text-[var(--ret-text-muted)] opacity-70">
+					<p className="line-clamp-2 text-[12px] text-[var(--ret-text-muted)] opacity-70">
 						{preview}
 						{hasMore && !isExpanded ? "..." : ""}
 					</p>
@@ -996,7 +995,7 @@ function ToolCallCard({
 				className="flex w-full items-center gap-2.5 px-3 py-2 text-left"
 			>
 				<span className={cn(
-					"flex h-4 w-4 shrink-0 items-center justify-center font-mono text-[10px]",
+					"flex h-4 w-4 shrink-0 items-center justify-center text-[10px]",
 					statusColor,
 				)}>
 					{active ? (
@@ -1008,17 +1007,17 @@ function ToolCallCard({
 				<span className="flex-1 truncate font-mono text-[12px] text-[var(--ret-text)]">
 					{toolCall.name}
 					{active ? (
-						<span className="ml-2 text-[10px] text-[var(--ret-amber)]">Running</span>
+						<span className="ml-2 font-sans text-[11px] text-[var(--ret-amber)]">Running</span>
 					) : null}
 				</span>
 				{duration ? (
-					<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
+					<span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 						{formatMs(duration)}
 					</span>
 				) : null}
 				<span
 					className={cn(
-						"font-mono text-[11px] text-[var(--ret-text-muted)] transition-transform",
+						"text-[11px] text-[var(--ret-text-muted)] transition-transform",
 						isExpanded ? "rotate-90" : "rotate-0",
 					)}
 				>
@@ -1029,7 +1028,7 @@ function ToolCallCard({
 				<div className="flex flex-col gap-2 border-t border-[var(--ret-border)] px-3 py-2.5">
 					{parsedArgs && parsedArgs !== "{}" ? (
 						<div>
-							<p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
+							<p className="text-xs text-[var(--ret-text-muted)]">
 								Arguments
 							</p>
 							<pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap border border-[var(--ret-border)] bg-[var(--ret-bg)] px-2 py-1.5 font-mono text-[11px] text-[var(--ret-text-dim)]">
@@ -1039,7 +1038,7 @@ function ToolCallCard({
 					) : null}
 					{toolCall.result ? (
 						<div>
-							<p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
+							<p className="text-xs text-[var(--ret-text-muted)]">
 								Result
 							</p>
 							<pre className="mt-1 max-h-60 overflow-auto whitespace-pre-wrap border border-[var(--ret-border)] bg-[var(--ret-bg)] px-2 py-1.5 font-mono text-[11px] text-[var(--ret-text-dim)]">
@@ -1049,7 +1048,7 @@ function ToolCallCard({
 					) : active ? (
 						<div className="flex items-center gap-2 py-1">
 							<BrailleSpinner name="scan" className="text-[10px] text-[var(--ret-amber)]" />
-							<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
+							<span className="text-[11px] text-[var(--ret-text-muted)]">
 								Waiting for the result
 							</span>
 						</div>
@@ -1077,11 +1076,11 @@ function StatusPill({
 	return (
 		<div className="flex items-center gap-2 px-1 py-0.5">
 			<span className="inline-block h-1 w-1 bg-[var(--ret-text-muted)]" />
-			<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
+			<span className="text-[11px] text-[var(--ret-text-muted)]">
 				{label}
 			</span>
 			{detail ? (
-				<span className="font-mono text-[10px] text-[var(--ret-text-dim)]">
+				<span className="text-[11px] text-[var(--ret-text-dim)]">
 					{detail}
 				</span>
 			) : null}

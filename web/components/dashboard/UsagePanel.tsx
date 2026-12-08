@@ -273,7 +273,7 @@ export function UsagePanel() {
 														? `${(row.memoryGibSeconds / 3600).toFixed(1)} GiB-hrs`
 														: "–"}
 											</td>
-											<td className="px-4 py-2.5 font-mono text-[13px] text-[var(--ret-text)]">
+											<td className="px-4 py-2.5 text-[13px] tabular-nums text-[var(--ret-text)]">
 												{fmtActiveTime(row.awakeSeconds)}
 											</td>
 											<td title={row.costNote} className="px-4 py-3 text-sm text-[var(--ret-text-muted)]">

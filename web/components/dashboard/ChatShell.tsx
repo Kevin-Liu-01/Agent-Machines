@@ -286,7 +286,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 		<div className="grid gap-px bg-[var(--ret-border)] lg:grid-cols-[260px_1fr]">
 			<aside className="bg-[var(--ret-bg)] p-3">
 				<div className="flex items-center justify-between gap-2 pb-3">
-					<span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--ret-text-muted)]">
+					<span className="text-xs font-medium text-[var(--ret-text-dim)]">
 						History
 					</span>
 					<ReticleButton
@@ -358,7 +358,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 								>
 									{chat.title}
 								</p>
-									<p className="font-mono text-[10px] text-[var(--ret-text-muted)]">
+									<p className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 										{chat.messageCount} {chat.messageCount === 1 ? "message" : "messages"} · {timeAgo(chat.updatedAt)}
 									</p>
 								</button>
@@ -366,7 +366,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 									<button
 										type="button"
 										onClick={() => void deleteChat(chat.id)}
-										className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)] hover:text-[var(--ret-red)]"
+										className="text-xs text-[var(--ret-text-muted)] hover:text-[var(--ret-red)]"
 									>
 										Delete
 									</button>
@@ -378,7 +378,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 			</aside>
 
 			<section className="bg-[var(--ret-bg)] p-5">
-				<div className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ret-text-muted)]">
+				<div className="mb-3 flex flex-wrap items-center gap-2 text-sm text-[var(--ret-text-muted)]">
 					<span className="text-[var(--ret-text-dim)]">
 						{titleRef.current}
 					</span>
@@ -449,7 +449,7 @@ function BootstrapAgentPanel({
 		<ReticleFrame className="mb-3 border-[var(--ret-border)] bg-[var(--ret-bg-soft)] p-3">
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div>
-					<p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ret-text-muted)]">
+					<p className="text-xs font-medium text-[var(--ret-text-dim)]">
 						Agent gateway
 					</p>
 					<p className="mt-1 text-[12px] leading-relaxed text-[var(--ret-text-dim)]">
@@ -462,7 +462,7 @@ function BootstrapAgentPanel({
 					</p>
 				) : null}
 				{state.phase === "ok" ? (
-						<p className="mt-1 font-mono text-[10px] text-[var(--ret-green)]">
+						<p className="mt-1 text-[11px] text-[var(--ret-green)]">
 							{state.message}
 						</p>
 					) : null}

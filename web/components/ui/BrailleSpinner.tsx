@@ -80,12 +80,13 @@ export function BrailleSpinner({
 			role="status"
 			aria-label={ariaLabel}
 			className={cn(
-				"inline-flex items-center gap-1.5 font-mono leading-none tabular-nums",
+				"inline-flex items-center gap-1.5 leading-none tabular-nums",
 				className,
 			)}
 		>
-			<span aria-hidden="true">{frames[i]}</span>
-			{label ? <span>{label}</span> : null}
+			{/* Mono keeps every frame the same width, so the label never jitters. */}
+			<span aria-hidden="true" className="font-mono">{frames[i]}</span>
+			{label ? <span className="font-sans">{label}</span> : null}
 		</span>
 	);
 }

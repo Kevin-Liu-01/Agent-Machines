@@ -56,11 +56,11 @@ const SOURCE_LABEL: Record<MemoryBundleSource, string> = {
 	imported: "Imported",
 };
 
-const DOC_FIELDS: ReadonlyArray<{ key: keyof MemoryBundle["docs"]; label: string; hint: string }> = [
-	{ key: "soul", label: "Persona & voice", hint: "SOUL.md · who the agent is and how it talks" },
-	{ key: "agentDocs", label: "Operating rules & agent docs", hint: "AGENTS.md · principles, dispatch and hard rules" },
-	{ key: "memory", label: "Working memory", hint: "MEMORY.md · lasting facts, environment and context" },
-	{ key: "user", label: "Operator profile", hint: "USER.md · who you are and your preferences" },
+const DOC_FIELDS: ReadonlyArray<{ key: keyof MemoryBundle["docs"]; label: string; file: string; hint: string }> = [
+	{ key: "soul", label: "Persona & voice", file: "SOUL.md", hint: "who the agent is and how it talks" },
+	{ key: "agentDocs", label: "Operating rules & agent docs", file: "AGENTS.md", hint: "principles, dispatch and hard rules" },
+	{ key: "memory", label: "Working memory", file: "MEMORY.md", hint: "lasting facts, environment and context" },
+	{ key: "user", label: "Operator profile", file: "USER.md", hint: "who you are and your preferences" },
 ];
 
 export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
@@ -273,6 +273,7 @@ export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
 						<DocField
 							key={f.key}
 							label={f.label}
+							file={f.file}
 							hint={f.hint}
 							value={bundle.docs[f.key]}
 							onChange={(v) => setDoc(f.key, v)}
@@ -311,6 +312,7 @@ export function MemoryBundleEditor({ bundleId }: { bundleId: string }) {
 						<AbilityColumn
 							icon={<Wrench className="h-3.5 w-3.5" strokeWidth={1.75} />}
 							title="Tools"
+							titles
 							items={available.tools}
 							ids={bundle.toolIds}
 							onToggle={(id) =>
@@ -379,18 +381,20 @@ function SectionLabel({ label, hint }: { label: string; hint?: string }) {
 	return (
 		<div className="flex items-baseline justify-between gap-2 border-b border-[var(--ret-border)] pb-1.5">
 			<span className="text-xs font-medium text-[var(--ret-text-muted)]">{label}</span>
-			{hint ? <span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{hint}</span> : null}
+			{hint ? <span className="text-[11px] text-[var(--ret-text-muted)]">{hint}</span> : null}
 		</div>
 	);
 }
 
 function DocField({
 	label,
+	file,
 	hint,
 	value,
 	onChange,
 }: {
 	label: string;
+	file: string;
 	hint: string;
 	value: string;
 	onChange: (v: string) => void;
@@ -399,7 +403,9 @@ function DocField({
 		<div>
 			<div className="mb-1 flex items-baseline justify-between gap-2">
 				<span className="text-sm text-[var(--ret-text)]">{label}</span>
-				<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{hint}</span>
+				<span className="text-right text-[11px] text-[var(--ret-text-muted)]">
+					<span className="font-mono text-[10px]">{file}</span> · {hint}
+				</span>
 			</div>
 			<textarea
 				aria-label={label}
@@ -419,6 +425,7 @@ function DocField({
 function AbilityColumn({
 	icon,
 	title,
+	titles = false,
 	items,
 	ids,
 	onToggle,
@@ -426,6 +433,8 @@ function AbilityColumn({
 	emptyFromRegistry = false,
 }: {
 	icon: React.ReactNode;
+	/** Item names are display titles rather than ids, so they take the body face. */
+	titles?: boolean;
 	title: string;
 	items: Ability[];
 	ids: string[];
@@ -456,7 +465,7 @@ function AbilityColumn({
 			</div>
 			<div className="max-h-44 space-y-0.5 overflow-y-auto">
 				{items.length === 0 ? (
-					<p className="font-mono text-xs text-[var(--ret-text-muted)]">
+					<p className="text-xs text-[var(--ret-text-muted)]">
 						{emptyFromRegistry ? (
 							<>
 								None imported.{" "}
@@ -472,7 +481,7 @@ function AbilityColumn({
 					items.map((it) => (
 						<label
 							key={it.id}
-							className="flex cursor-pointer items-center gap-1.5 truncate font-mono text-xs text-[var(--ret-text-dim)]"
+							className={cn("flex cursor-pointer items-center gap-1.5 truncate text-xs text-[var(--ret-text-dim)]", !titles && "font-mono")}
 							title={it.description}
 						>
 							<input
@@ -527,7 +536,7 @@ function ExportModal({ text, filename, onClose }: { text: string; filename: stri
 						<ReticleButton variant="secondary" size="sm" onClick={download}>
 							<Download className="h-3.5 w-3.5" strokeWidth={1.75} /> Download
 						</ReticleButton>
-						<button type="button" onClick={onClose} className="font-mono text-[13px] text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]">
+						<button type="button" onClick={onClose} className="text-[13px] text-[var(--ret-text-muted)] hover:text-[var(--ret-text)]">
 							Close
 						</button>
 					</div>

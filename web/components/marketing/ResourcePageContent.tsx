@@ -5,9 +5,9 @@ import { ReticleButton } from "@/components/reticle/ReticleButton";
 import { SITE } from "@/lib/seo/config";
 import type { ResourcePage } from "@/lib/marketing/public-site";
 
-type Props = { page: ResourcePage; terminalLines?: ReadonlyArray<string>; terminalTitle?: string };
+type Props = { page: ResourcePage; terminalLines?: ReadonlyArray<string>; terminalTitle?: string; terminalCode?: boolean };
 
-export function ResourcePageContent({ page, terminalLines = [], terminalTitle = "Setup steps" }: Props) {
+export function ResourcePageContent({ page, terminalLines = [], terminalTitle = "Setup steps", terminalCode = false }: Props) {
 	const isContact = page.slug === "contact";
 	const isBlog = page.slug === "blog";
 	const isApi = page.slug === "api-reference";
@@ -17,7 +17,7 @@ export function ResourcePageContent({ page, terminalLines = [], terminalTitle = 
 				<ReticleButton as="a" href={isApi ? "/dashboard/settings" : "/dashboard/setup"} size="lg">{isApi ? "Manage API Keys" : "Open Setup"}</ReticleButton>
 				<ReticleButton as="a" href={`${SITE.githubUrl}#readme`} target="_blank" rel="noopener noreferrer" variant="secondary" size="lg">Read the README</ReticleButton>
 			</>}
-			aside={isContact ? <div className="p-6"><MessageSquare className="mb-4 size-6" aria-hidden="true" /><h2 className="text-lg font-semibold">What to include</h2><ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-[var(--ret-text-dim)]"><li>What you expected and what happened.</li><li>The runtime, provider and steps to reproduce.</li><li>A screenshot or a redacted error message.</li></ul><p className="mt-5 border-t border-[var(--ret-border)]/40 pt-4 text-sm leading-6 text-[var(--ret-text-dim)]">GitHub issues are public. Do not include API keys, private files or sensitive security details.</p></div> : isBlog ? <div className="p-6"><Newspaper className="mb-4 size-6 text-[var(--ret-text-muted)]" aria-hidden="true" /><h2 className="text-lg font-semibold">No posts yet</h2><p className="mt-3 text-sm leading-6 text-[var(--ret-text-dim)]">Read the docs, the product pages or the architecture whitepaper below.</p></div> : <TerminalPanel title={terminalTitle} lines={terminalLines} className="h-full rounded-none border-0" />}
+			aside={isContact ? <div className="p-6"><MessageSquare className="mb-4 size-6" aria-hidden="true" /><h2 className="text-lg font-semibold">What to include</h2><ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-[var(--ret-text-dim)]"><li>What you expected and what happened.</li><li>The runtime, provider and steps to reproduce.</li><li>A screenshot or a redacted error message.</li></ul><p className="mt-5 border-t border-[var(--ret-border)]/40 pt-4 text-sm leading-6 text-[var(--ret-text-dim)]">GitHub issues are public. Do not include API keys, private files or sensitive security details.</p></div> : isBlog ? <div className="p-6"><Newspaper className="mb-4 size-6 text-[var(--ret-text-muted)]" aria-hidden="true" /><h2 className="text-lg font-semibold">No posts yet</h2><p className="mt-3 text-sm leading-6 text-[var(--ret-text-dim)]">Read the docs, the product pages or the architecture whitepaper below.</p></div> : <TerminalPanel title={terminalTitle} lines={terminalLines} code={terminalCode} className="h-full rounded-none border-0" />}
 		/>
 		<ReticleSpacer />
 		{isBlog ? <SectionBand title="Docs and guides"><div className="grid gap-4 md:grid-cols-3"><LinkCard href="/docs" title="Documentation" description="Read the setup steps, configuration and current limits." icon="book" /><LinkCard href="/product" title="Product overview" description="See the workspace and the controls each provider supports." icon="layers" /><LinkCard href={`${SITE.githubUrl}/blob/main/docs/WHITEPAPER.md`} title="Architecture whitepaper" description="Read about the Worker model, its replaceable parts and the product direction." icon="file" /></div></SectionBand> : <>

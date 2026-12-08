@@ -17,6 +17,7 @@ export default function ApiReferencePage() {
 		<ResourcePageContent
 			page={page}
 			terminalTitle="Example hosted endpoints"
+			terminalCode
 			terminalLines={[
 				"POST /api/dashboard/control-plane/workers",
 				"GET /api/dashboard/machines",
