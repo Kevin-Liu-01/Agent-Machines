@@ -5,12 +5,18 @@ import { useState } from "react";
 
 import { LiveDataView } from "@/components/dashboard/LiveDataView";
 import { Logo } from "@/components/Logo";
+import { ChevronRight } from "@/components/ui/icons";
 import { useOptionalMachineContext } from "@/components/dashboard/MachineProvider";
 import { cn } from "@/lib/cn";
 import { formatAge, formatDuration } from "@/lib/dashboard/format";
 import type { CursorRun, CursorRunsPayload } from "@/lib/dashboard/types";
 
 const MACHINE_PATH_RE = /^\/dashboard\/machines\/([^/]+)/;
+
+const KIND_LABEL: Record<CursorRun["kind"], string> = {
+	one_shot: "One-shot",
+	resume: "Resumed",
+};
 
 const STATUS_COLOR: Record<string, string> = {
 	completed: "text-[var(--ret-green)]",
@@ -42,14 +48,14 @@ export function CursorRunsList() {
 			offlineHint={"# The dashboard reads this file:\ncat ~/.agent-machines/cursor-runs.jsonl"}
 			render={(data, fetchedAt) => (
 				<div className="flex flex-col gap-5 px-[var(--dashboard-gutter,20px)] py-8">
-					<div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-mono text-[13px] text-[var(--ret-text-dim)]">
-						<span>
+					<div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 text-[13px] text-[var(--ret-text-dim)]">
+						<span className="tabular-nums">
 							<span className="text-[var(--ret-text-muted)]">Total</span>{" "}
 							{data.totalRuns}
 						</span>
 						<span>
 							<span className="text-[var(--ret-text-muted)]">Log</span>{" "}
-							{data.logPath}
+							<span className="font-mono text-[12px]">{data.logPath}</span>
 						</span>
 						<span className="ml-auto text-[var(--ret-text-muted)]">
 							Refreshed {formatAge(fetchedAt)}
@@ -89,8 +95,8 @@ function RunCard({ run }: { run: CursorRun }) {
 				<Logo mark="cursor" size={22} />
 				<div className="min-w-0 flex-1">
 					<div className="flex flex-wrap items-baseline gap-2">
-						<p className="font-mono text-[13px] text-[var(--ret-text)]">
-							{run.kind}
+						<p className="text-[13px] text-[var(--ret-text)]">
+							{KIND_LABEL[run.kind] ?? run.kind}
 						</p>
 						<p className="font-mono text-[13px] text-[var(--ret-text-muted)]">
 							{run.runId.slice(0, 24)}...
@@ -103,8 +109,8 @@ function RunCard({ run }: { run: CursorRun }) {
 						{run.prompt}
 					</p>
 				</div>
-				<div className="hidden shrink-0 flex-col items-end gap-1 font-mono text-[13px] md:flex">
-					<span className={cn("font-sans capitalize", statusClass)}>
+				<div className="hidden shrink-0 flex-col items-end gap-1 text-[13px] tabular-nums md:flex">
+					<span className={cn("capitalize", statusClass)}>
 						{run.status}
 					</span>
 					<span className="text-[var(--ret-text-muted)]">
@@ -114,31 +120,32 @@ function RunCard({ run }: { run: CursorRun }) {
 				<span
 					aria-hidden="true"
 					className={cn(
-						"font-mono text-[14px] text-[var(--ret-text-muted)] transition-transform",
+						"text-[var(--ret-text-muted)] transition-transform",
 						open ? "rotate-90" : "rotate-0",
 					)}
 				>
-					{">"}
+					<ChevronRight className="h-3.5 w-3.5" strokeWidth={1.75} />
 				</span>
 			</button>
 			{open ? (
 				<div className="grid gap-3 border-t border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-5 py-4 text-sm md:grid-cols-2">
-					<RunMeta label="Agent ID" value={run.agentId} />
-					<RunMeta label="Working directory" value={run.workingDir} />
+					<RunMeta label="Agent ID" value={run.agentId} code />
+					<RunMeta label="Working directory" value={run.workingDir} code />
 					<RunMeta label="Status" value={run.status} />
 					<RunMeta label="Logged" value={run.loggedAt} />
 					<RunMeta
 						label="Loaded skills"
 						value={run.loadedSkills.length > 0 ? run.loadedSkills.join(", ") : "None"}
+						code={run.loadedSkills.length > 0}
 					/>
 					<RunMeta label="Duration" value={formatDuration(run.durationMs)} />
 					<div className="md:col-span-2">
 						<p className="text-xs font-medium text-[var(--ret-text-muted)]">
 							Prompt
 						</p>
-						<pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 py-2 font-mono text-sm text-[var(--ret-text)]">
+						<div className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap break-words border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 py-2 text-sm text-[var(--ret-text)]">
 							{run.prompt}
-						</pre>
+						</div>
 					</div>
 					{run.finalText ? (
 						<div className="md:col-span-2">
@@ -156,13 +163,13 @@ function RunCard({ run }: { run: CursorRun }) {
 	);
 }
 
-function RunMeta({ label, value }: { label: string; value: string }) {
+function RunMeta({ label, value, code = false }: { label: string; value: string; code?: boolean }) {
 	return (
 		<div className="flex items-baseline gap-3">
 			<span className="text-xs font-medium text-[var(--ret-text-muted)]">
 				{label}
 			</span>
-			<span className="break-all font-mono text-[var(--ret-text-dim)]">{value}</span>
+			<span className={cn("text-[var(--ret-text-dim)]", code ? "break-all font-mono" : "break-words")}>{value}</span>
 		</div>
 	);
 }

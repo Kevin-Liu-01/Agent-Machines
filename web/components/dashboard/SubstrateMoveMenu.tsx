@@ -157,7 +157,7 @@ export function SubstrateMoveMenu({
 						Move to another provider
 					</p>
 					{!info ? (
-						<p className="px-3 py-3 font-mono text-[10px] text-[var(--ret-text-muted)]">
+						<p className="px-3 py-3 text-[11px] text-[var(--ret-text-muted)]">
 							Loading providers…
 						</p>
 					) : target === null ? (
@@ -185,13 +185,13 @@ export function SubstrateMoveMenu({
 									title={`Needs ${lane.missing.join(", ")}`}
 								>
 									<span>{PROVIDER_LABEL[lane.substrate]}</span>
-									<span className="min-w-0 truncate font-mono text-[9px] text-[var(--ret-text-muted)]">
-										Needs {lane.missing.join(", ")}
+									<span className="min-w-0 truncate text-[11px] text-[var(--ret-text-muted)]">
+										Needs <span className="font-mono text-[10px]">{lane.missing.join(", ")}</span>
 									</span>
 								</li>
 							))}
 							{info.lanes.length === 0 && info.skipped.length === 0 ? (
-								<li className="px-3 py-2 font-mono text-[10px] text-[var(--ret-text-muted)]">
+								<li className="px-3 py-2 text-[11px] text-[var(--ret-text-muted)]">
 									No other providers available.
 								</li>
 							) : null}
@@ -273,7 +273,7 @@ export function SubstrateMoveMenu({
 							{error ? (
 								<p
 									role="alert"
-									className="mt-2 break-words font-mono text-[10px] text-[var(--ret-red)]"
+									className="mt-2 break-words text-[11px] text-[var(--ret-red)]"
 								>
 									{error}
 								</p>

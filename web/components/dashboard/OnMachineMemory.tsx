@@ -111,9 +111,9 @@ export function OnMachineMemory({
 									: "differs";
 						return (
 							<div key={row.key} className="flex items-center justify-between gap-2">
-								<span className="font-mono text-xs text-[var(--ret-text)]">{row.label}</span>
+								<span className="text-xs text-[var(--ret-text)]">{row.label}</span>
 								<div className="flex items-center gap-2">
-									<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{onMachine.length} chars</span>
+									<span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">{onMachine.length} chars</span>
 									<span
 										className={cn(
 											"text-xs font-medium",

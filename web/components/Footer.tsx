@@ -168,7 +168,7 @@ function FooterLink({
 		>
 			<span>{label}</span>
 			<span
-				className="font-mono text-[10px] text-[var(--ret-text-muted)] transition-transform duration-[var(--ret-duration-hover)] group-hover:translate-x-0.5"
+				className="text-[11px] text-[var(--ret-text-muted)] transition-transform duration-[var(--ret-duration-hover)] group-hover:translate-x-0.5"
 				aria-hidden="true"
 			>
 				/

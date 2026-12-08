@@ -167,7 +167,7 @@ export function MachineFleetCard({
 
 				<div className={cn("mt-4 grid gap-px overflow-hidden border border-[var(--ret-border)] bg-[var(--ret-border)] sm:grid-cols-3")}>
 					<InfoCell icon={Cpu} label="actual allocation" value={compactSpec(reportedMachineSpec(machine.live))} />
-					<InfoCell icon={Network} label="Connection" value={connection} />
+					<InfoCell icon={Network} label="Connection" value={connection} code={Boolean(machine.apiUrl)} />
 					<InfoCell icon={Clock3} label="Activity" value={card.lastActivityLabel ?? card.uptime} />
 				</div>
 
@@ -182,7 +182,7 @@ export function MachineFleetCard({
 				<div className={cn("mt-4 flex min-w-0 items-center gap-2 border-t border-[var(--ret-border)] pt-3")}>
 					{modelMark ? <Logo mark={modelMark} size={16} /> : <Brain aria-hidden="true" size={16} className={cn("shrink-0 text-[var(--ret-text-muted)]")} strokeWidth={1.75} />}
 					<span className={cn("min-w-0 flex-1 truncate font-mono text-[13px] text-[var(--ret-text-muted)]")} title={machine.model}>{machine.model}</span>
-					<span className={cn("font-mono text-[12px] text-[var(--ret-text-muted)]")}>{card.region}</span>
+					<span className={cn("text-[12px] text-[var(--ret-text-muted)]")}>{card.region}</span>
 				</div>
 			</div>
 
@@ -248,13 +248,13 @@ export function MachineFleetCard({
 	);
 }
 
-function InfoCell({ icon: Icon, label, value }: { icon: typeof Cpu; label: string; value: string }) {
+function InfoCell({ icon: Icon, label, value, code = false }: { icon: typeof Cpu; label: string; value: string; code?: boolean }) {
 	return (
 		<div className={cn("min-w-0 bg-[var(--ret-bg-soft)] px-3 py-3")}>
 			<p className={cn("flex items-center gap-1.5 text-[12px] text-[var(--ret-text-muted)]")}>
 				<Icon aria-hidden="true" size={14} className={cn("shrink-0")} strokeWidth={1.75} /> {label.charAt(0).toUpperCase() + label.slice(1)}
 			</p>
-			<p className={cn("mt-2 break-words font-mono text-[13px] leading-relaxed text-[var(--ret-text)]")} title={value}>{value}</p>
+			<p className={cn("mt-2 break-words leading-relaxed text-[var(--ret-text)]", code ? "font-mono text-[13px]" : "text-[14px] tabular-nums")} title={value}>{value}</p>
 		</div>
 	);
 }

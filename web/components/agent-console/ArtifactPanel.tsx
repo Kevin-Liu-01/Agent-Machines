@@ -113,7 +113,7 @@ function FilesTab({
 	const fileTree = useMemo(() => buildFileTree(artifacts), [artifacts]);
 	if (artifacts.length === 0) {
 		return (
-			<div className="flex h-full items-center justify-center p-6 font-mono text-[11px] text-[var(--ret-text-muted)]">
+			<div className="flex h-full items-center justify-center p-6 text-[12px] text-[var(--ret-text-muted)]">
 				No file changes yet. Diffs appear here when the agent edits files.
 			</div>
 		);
@@ -162,6 +162,13 @@ type FileTreeEntry = {
 	kind: "diff" | "file";
 	indicator: "M" | "A" | "D" | "?";
 	artifact: ConversationArtifact;
+};
+
+const INDICATOR_LABEL: Record<FileTreeEntry["indicator"], string> = {
+	M: "Modified",
+	A: "Added",
+	D: "Deleted",
+	"?": "Unknown change",
 };
 
 function buildFileTree(artifacts: ConversationArtifact[]): FileTreeEntry[] {
@@ -221,7 +228,7 @@ function FileTreeNode({
 				) : null}
 				{node.name}
 			</span>
-			<span className={cn("shrink-0 font-mono text-[9px] font-bold", indicatorColor)}>
+			<span className={cn("shrink-0 text-[11px] font-semibold", indicatorColor)} title={INDICATOR_LABEL[node.indicator]}>
 				{node.indicator}
 			</span>
 		</button>
@@ -233,7 +240,7 @@ function FileTreeNode({
 function TerminalTab({ artifacts }: { artifacts: ConversationArtifact[] }) {
 	if (artifacts.length === 0) {
 		return (
-			<div className="flex h-full items-center justify-center p-6 font-mono text-[11px] text-[var(--ret-text-muted)]">
+			<div className="flex h-full items-center justify-center p-6 text-[12px] text-[var(--ret-text-muted)]">
 				No terminal output yet. Commands the agent runs appear here.
 			</div>
 		);
@@ -261,7 +268,7 @@ function TerminalTab({ artifacts }: { artifacts: ConversationArtifact[] }) {
 function BrowserTab({ artifacts }: { artifacts: ConversationArtifact[] }) {
 	if (artifacts.length === 0) {
 		return (
-			<div className="flex h-full items-center justify-center p-6 font-mono text-[11px] text-[var(--ret-text-muted)]">
+			<div className="flex h-full items-center justify-center p-6 text-[12px] text-[var(--ret-text-muted)]">
 				No browser captures yet. Screenshots appear here.
 			</div>
 		);
@@ -272,7 +279,7 @@ function BrowserTab({ artifacts }: { artifacts: ConversationArtifact[] }) {
 			{artifacts.map((a) => (
 				<div key={a.id} className="mb-4 border border-[var(--ret-border)]">
 					<div className="border-b border-[var(--ret-border)] bg-[var(--ret-surface)] px-3 py-1.5">
-						<p className="font-mono text-[10px] text-[var(--ret-text-muted)]">{a.title}</p>
+						<p className="text-[11px] text-[var(--ret-text-muted)]">{a.title}</p>
 					</div>
 					{a.content.startsWith("http") || a.content.startsWith("data:") ? (
 						// eslint-disable-next-line @next/next/no-img-element
@@ -310,7 +317,7 @@ function ScratchpadTab({
 				placeholder="Paste notes, results or context"
 				className={cn(
 					"flex-1 resize-none bg-[var(--ret-bg)] p-4",
-					"font-mono text-[12px] leading-relaxed text-[var(--ret-text)]",
+					"text-[13px] leading-relaxed text-[var(--ret-text)]",
 					"placeholder:text-[var(--ret-text-muted)]",
 					"focus:outline-none",
 				)}
@@ -351,8 +358,8 @@ function DiffViewer({ artifact }: { artifact: ConversationArtifact }) {
 					) : null}
 				</div>
 				<div className="flex items-center gap-2">
-					<span className="font-mono text-[10px] text-[var(--ret-green)]">+{stats.adds}</span>
-					<span className="font-mono text-[10px] text-[var(--ret-red)]">-{stats.dels}</span>
+					<span className="text-[11px] tabular-nums text-[var(--ret-green)]">+{stats.adds}</span>
+					<span className="text-[11px] tabular-nums text-[var(--ret-red)]">−{stats.dels}</span>
 				</div>
 			</div>
 

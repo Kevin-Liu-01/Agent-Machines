@@ -340,8 +340,8 @@ export function BootTranscript({
 				)}
 			</div>
 			{error ? (
-				<div className="border-t border-[var(--ret-border)] bg-[var(--ret-red)]/5 px-3 py-1.5 font-mono text-[10px] text-[var(--ret-red)]">
-					! {error}
+				<div className="border-t border-[var(--ret-border)] bg-[var(--ret-red)]/5 px-3 py-1.5 text-[12px] text-[var(--ret-red)]">
+					{error}
 				</div>
 			) : null}
 		</section>

@@ -66,12 +66,13 @@ export function FlowSteps({ steps }: { steps: ReadonlyArray<MarketingStep> }) {
 	</ol>;
 }
 
-export function TerminalPanel({ title, lines, className }: { title: string; lines: ReadonlyArray<string>; className?: string }) {
+/** Set `code` only when the lines are literal commands or endpoints a reader copies. */
+export function TerminalPanel({ title, lines, className, code = false }: { title: string; lines: ReadonlyArray<string>; className?: string; code?: boolean }) {
 	return <figure className={cn("min-w-0 overflow-hidden rounded-lg border border-[var(--ret-border)]/40 bg-[var(--ret-bg)]", className)}>
 		<figcaption className="flex items-start gap-2 border-b border-[var(--ret-border)]/35 px-5 py-4 text-sm text-[var(--ret-text-dim)]">
 			<TerminalIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{title}
 		</figcaption>
-		<ol className="m-0 list-none space-y-3 p-5 font-mono text-[13px] leading-6 text-[var(--ret-text-dim)]">
+		<ol className={cn("m-0 list-none space-y-3 p-5 leading-6 text-[var(--ret-text-dim)]", code ? "font-mono text-[13px]" : "text-sm")}>
 			{lines.map((line, index) => <li key={`${index}-${line}`} className="grid grid-cols-[20px_minmax(0,1fr)] gap-3">
 				<span aria-hidden="true" className="select-none text-xs text-[var(--ret-text-muted)]/65">{index + 1}</span>
 				<span className="min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]">{line}</span>

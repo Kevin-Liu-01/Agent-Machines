@@ -157,7 +157,7 @@ export function AddSkillPanel({ customSkills, onAdded }: Props) {
 										setResult(null);
 									}}
 									className={cn(
-										"px-3 py-1.5 font-mono text-[13px] transition-colors",
+										"px-3 py-1.5 text-[13px] transition-colors",
 										tab === id
 											? "bg-[var(--ret-purple-glow)] text-[var(--ret-purple)]"
 											: "bg-[var(--ret-bg)] text-[var(--ret-text-dim)] hover:text-[var(--ret-text)]",
@@ -266,8 +266,8 @@ export function AddSkillPanel({ customSkills, onAdded }: Props) {
 										</ReticleBadge>
 										{result.installOk !== true ? <p className={cn("text-sm leading-6 text-[var(--ret-text-muted)]")}>Your input is still here. Start or select a running machine, fix any error below and submit again. Nothing is queued to install later.</p> : null}
 										{result.skill ? (
-											<p className={cn("font-mono text-sm text-[var(--ret-text-dim)]")}>
-												{result.skill.name} · {result.installOk === true ? "Installed path" : "Intended path"}: {result.skill.path}
+											<p className={cn("break-words text-sm text-[var(--ret-text-dim)]")}>
+												<span className={cn("font-mono")}>{result.skill.name}</span> · {result.installOk === true ? "Installed path" : "Intended path"}: <span className={cn("break-all font-mono")}>{result.skill.path}</span>
 											</p>
 										) : null}
 									</>

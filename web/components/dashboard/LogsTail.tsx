@@ -132,7 +132,7 @@ export function LogsTail() {
 	return (
 		<div className="flex flex-col gap-5 px-[var(--dashboard-gutter,20px)] py-8">
 			<div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-				<div className="font-mono text-[13px] text-[var(--ret-text-dim)]">
+				<div className="text-[13px] tabular-nums text-[var(--ret-text-dim)]">
 					<span className="text-[var(--ret-text-muted)]">Files</span>{" "}
 					{files.length}
 					<span className="ml-3 text-[var(--ret-text-muted)]">Tail</span>{" "}
@@ -167,7 +167,7 @@ export function LogsTail() {
 			</div>
 
 			{status === "degraded" && message ? (
-				<div className="border border-[var(--ret-amber)]/30 bg-[var(--ret-amber)]/5 px-4 py-2 font-mono text-xs text-[var(--ret-amber)]">
+				<div className="border border-[var(--ret-amber)]/30 bg-[var(--ret-amber)]/5 px-4 py-2 text-[13px] text-[var(--ret-amber)]">
 					{message}
 				</div>
 			) : null}
@@ -211,13 +211,13 @@ export function LogsTail() {
 			</div>
 
 			{files.length > 0 ? (
-				<div className="font-mono text-[13px] text-[var(--ret-text-muted)]">
+				<div className="text-[13px] text-[var(--ret-text-muted)]">
 					<span>Files: </span>
 					{files.map((file, idx) => (
 						<span key={file.path}>
 							{idx > 0 ? " · " : null}
-							<span className="text-[var(--ret-text-dim)]">{file.path}</span>{" "}
-							<span>({formatBytes(file.bytes)})</span>
+							<span className="font-mono text-[12px] text-[var(--ret-text-dim)]">{file.path}</span>{" "}
+							<span className="tabular-nums">({formatBytes(file.bytes)})</span>
 						</span>
 					))}
 				</div>

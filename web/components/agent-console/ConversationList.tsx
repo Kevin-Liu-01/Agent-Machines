@@ -99,7 +99,7 @@ export function ConversationList({
 							placeholder={view === "sessions" ? "Search sessions" : "Filter loadout"}
 							className={cn(
 								"min-w-0 flex-1 border border-[var(--ret-border)] bg-[var(--ret-bg)]",
-								"px-2 py-1 font-mono text-[11px] text-[var(--ret-text)]",
+								"px-2 py-1 text-[11px] text-[var(--ret-text)]",
 								"placeholder:text-[var(--ret-text-muted)]",
 								"focus:border-[var(--ret-purple)] focus:outline-none",
 							)}
@@ -194,7 +194,7 @@ function SessionsView({
 
 	if (filtered.length === 0) {
 		return (
-			<div className="p-3 font-mono text-[11px] text-[var(--ret-text-muted)]">
+			<div className="p-3 text-[11px] text-[var(--ret-text-muted)]">
 				{search ? "No matching sessions." : "No saved sessions yet."}
 			</div>
 		);
@@ -300,7 +300,10 @@ function MachineGroup({
 				)}>
 					<ChevronRight className="h-3 w-3" strokeWidth={1.75} />
 				</span>
-				<span className="flex-1 truncate font-mono text-[11px] text-[var(--ret-text)]">
+				<span className={cn(
+					"flex-1 truncate text-[11px] text-[var(--ret-text)]",
+					machineId !== "unassigned" && "font-mono",
+				)}>
 					{machineId === "unassigned" ? "Local" : machineId.slice(0, 14)}
 				</span>
 				{agentKind ? (
@@ -308,7 +311,7 @@ function MachineGroup({
 						{AGENT_LABEL[agentKind as AgentKind] ?? agentKind}
 					</span>
 				) : null}
-				<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">
+				<span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 					{conversations.length}
 				</span>
 				{runningCount > 0 ? (
@@ -367,7 +370,7 @@ function SessionCard({
 						<CircleDot className="h-2.5 w-2.5 shrink-0 text-[var(--ret-amber)]" strokeWidth={2} aria-hidden />
 					) : null}
 					<p className={cn(
-						"flex-1 truncate font-mono text-[12px]",
+						"flex-1 truncate text-[12px]",
 						active ? "text-[var(--ret-purple)]" : "text-[var(--ret-text)]",
 					)}>
 						{conversation.title}
@@ -383,10 +386,10 @@ function SessionCard({
 
 				{/* Meta row */}
 				<div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-					<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">
+					<span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 						{conversation.turnCount} {conversation.turnCount === 1 ? "message" : "messages"}
 					</span>
-					<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">
+					<span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 						{timeAgo(conversation.updatedAt)}
 					</span>
 					{conversation.model ? (
@@ -461,7 +464,7 @@ function LoadoutView({
 
 	if (filtered.length === 0) {
 		return (
-			<div className="p-3 font-mono text-[11px] text-[var(--ret-text-muted)]">
+			<div className="p-3 text-[11px] text-[var(--ret-text-muted)]">
 				{search ? "No matching items." : "No loadout items yet."}
 			</div>
 		);
@@ -484,7 +487,7 @@ function LoadoutView({
 								<ToolIcon name={kindIcons[item.kind]} size={11} />
 							</span>
 							<div className="min-w-0 flex-1">
-								<p className="truncate font-mono text-[11px] text-[var(--ret-text)]">{item.name}</p>
+								<p className={cn("truncate text-[11px] text-[var(--ret-text)]", item.kind !== "tool" && "font-mono")}>{item.name}</p>
 								<p className="mt-0.5 truncate text-[9px] text-[var(--ret-text-dim)]">{item.description}</p>
 							</div>
 						</div>
@@ -543,7 +546,7 @@ function AgentIntrospectionView({
 
 	if (!machineOk) {
 		return (
-			<div className="p-3 font-mono text-[11px] text-[var(--ret-text-muted)]">
+			<div className="p-3 text-[11px] text-[var(--ret-text-muted)]">
 				The machine is offline.
 			</div>
 		);
@@ -560,11 +563,11 @@ function AgentIntrospectionView({
 	if (error && !data) {
 		return (
 			<div className="p-3">
-				<p className="font-mono text-[10px] text-[var(--ret-red)]">{error}</p>
+				<p className="text-[11px] text-[var(--ret-red)]">{error}</p>
 				<button
 					type="button"
 					onClick={() => void fetchIntrospection()}
-					className="mt-2 font-mono text-[10px] text-[var(--ret-purple)] underline"
+					className="mt-2 text-[11px] text-[var(--ret-purple)] underline"
 				>
 					Try Again
 				</button>
@@ -588,7 +591,7 @@ function AgentIntrospectionView({
 			<div className="flex items-center justify-between border-b border-[var(--ret-border)] px-3 py-2">
 				<div className="flex items-center gap-2">
 					<span className="h-2 w-2 rounded-full bg-[var(--ret-green)]" />
-					<span className="font-mono text-[11px] text-[var(--ret-text)]">
+					<span className="text-[11px] text-[var(--ret-text)]">
 						{agentLabels[data.detectedAgent] ?? data.detectedAgent}
 					</span>
 				</div>
@@ -598,7 +601,7 @@ function AgentIntrospectionView({
 			</div>
 			{data.model ? (
 				<div className="border-b border-[var(--ret-border)]/50 px-3 py-1.5">
-					<MetaRow label="Model" value={data.model} />
+					<MetaRow label="Model" value={data.model} code />
 				</div>
 			) : null}
 
@@ -610,7 +613,7 @@ function AgentIntrospectionView({
 						{data.identity.map((f) => (
 							<div key={f.path} className="flex items-center justify-between py-0.5">
 								<span className="font-mono text-[10px] text-[var(--ret-text)]">{f.name}</span>
-								<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{f.chars} chars</span>
+								<span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">{f.chars} chars</span>
 							</div>
 						))}
 					</div>
@@ -699,7 +702,7 @@ function AgentIntrospectionView({
 					<SectionHeader label="Heartbeat" />
 					<div className="px-3 py-2">
 						<MetaRow label="Interval" value={data.heartbeat.intervalMinutes ? `${data.heartbeat.intervalMinutes}m` : "Default"} />
-						<MetaRow label="Checklist" value={data.heartbeat.hasChecklist ? "HEARTBEAT.md found" : "None"} />
+						<MetaRow label="Checklist" value={data.heartbeat.hasChecklist ? "HEARTBEAT.md" : "None"} code={data.heartbeat.hasChecklist} />
 					</div>
 				</>
 			) : null}
@@ -711,7 +714,7 @@ function AgentIntrospectionView({
 					<div className="px-3 py-2">
 						<MetaRow label="Indexed files" value={String(data.vectorMemory.indexedFiles)} />
 						{data.vectorMemory.embeddingProvider ? (
-							<MetaRow label="Provider" value={data.vectorMemory.embeddingProvider} />
+							<MetaRow label="Provider" value={data.vectorMemory.embeddingProvider} code />
 						) : null}
 					</div>
 				</>
@@ -728,7 +731,7 @@ function AgentIntrospectionView({
 									"h-1.5 w-1.5 rounded-full",
 									ch.connected ? "bg-[var(--ret-green)]" : "bg-[var(--ret-text-muted)]",
 								)} />
-								<span className="font-mono text-[10px] text-[var(--ret-text)]">{ch.name}</span>
+								<span className="text-[11px] text-[var(--ret-text)]">{CHANNEL_LABEL[ch.name] ?? ch.name}</span>
 							</div>
 						))}
 					</div>
@@ -751,8 +754,8 @@ function AgentIntrospectionView({
 				<>
 					<SectionHeader label="Security" />
 					<div className="px-3 py-2">
-						{data.sandboxMode ? <MetaRow label="Sandbox" value={data.sandboxMode} /> : null}
-						{data.approvalPolicy ? <MetaRow label="Approval" value={data.approvalPolicy} /> : null}
+						{data.sandboxMode ? <MetaRow label="Sandbox" value={data.sandboxMode} code /> : null}
+						{data.approvalPolicy ? <MetaRow label="Approval" value={data.approvalPolicy} code /> : null}
 					</div>
 				</>
 			) : null}
@@ -796,7 +799,7 @@ function AgentIntrospectionView({
 					type="button"
 					onClick={() => void fetchIntrospection()}
 					disabled={loading}
-					className="font-mono text-[9px] text-[var(--ret-text-muted)] hover:text-[var(--ret-purple)]"
+					className="text-[11px] text-[var(--ret-text-muted)] hover:text-[var(--ret-purple)]"
 				>
 					{loading ? "Refreshing…" : "↻ Refresh"}
 				</button>
@@ -825,7 +828,7 @@ function CapacityBar({
 		<div className="mb-2">
 			<div className="flex items-center justify-between">
 				<span className="font-mono text-[10px] text-[var(--ret-text)]">{label}</span>
-				<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">
+				<span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 					{current}/{max} chars ({percent}%)
 				</span>
 			</div>
@@ -844,17 +847,20 @@ function MetaRow({
 	value,
 	warn,
 	good,
+	code,
 }: {
 	label: string;
 	value: string;
 	warn?: boolean;
 	good?: boolean;
+	/** Set for values a person copies into config: model ids, sandbox and approval modes. */
+	code?: boolean;
 }) {
 	return (
-		<div className="flex items-center justify-between">
-			<span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{label}</span>
+		<div className="flex items-center justify-between gap-2">
+			<span className="text-[11px] text-[var(--ret-text-muted)]">{label}</span>
 			<span className={cn(
-				"font-mono text-[10px]",
+				code ? "font-mono text-[10px]" : "text-[11px] tabular-nums",
 				warn ? "text-[var(--ret-amber)]" : good ? "text-[var(--ret-green)]" : "text-[var(--ret-text)]",
 			)}>
 				{value}
@@ -874,35 +880,43 @@ function ProfileCard({ profile }: { profile: AgentProfile }) {
 				{profile.hasGateway ? (
 					<span className="h-1.5 w-1.5 rounded-full bg-[var(--ret-green)]" title="Gateway active" />
 				) : null}
-				{profile.hasTelegram ? (
-					<span className="font-mono text-[8px] text-[var(--ret-text-muted)]">TG</span>
-				) : null}
-				{profile.hasHeartbeat ? (
-					<span className="font-mono text-[8px] text-[var(--ret-amber)]">♥</span>
-				) : null}
 			</div>
 			{profile.model ? (
 				<p className="mt-0.5 truncate font-mono text-[9px] text-[var(--ret-text-muted)]">{profile.model}</p>
 			) : null}
 			{profile.sandboxMode ? (
-				<p className="mt-0.5 font-mono text-[8px] text-[var(--ret-text-muted)]">
-					Sandbox: {profile.sandboxMode}
-					{profile.approvalPolicy ? ` · Approval: ${profile.approvalPolicy}` : ""}
+				<p className="mt-0.5 text-[11px] text-[var(--ret-text-muted)]">
+					Sandbox: <span className="font-mono text-[10px]">{profile.sandboxMode}</span>
+					{profile.approvalPolicy ? (
+						<>
+							{" · "}Approval: <span className="font-mono text-[10px]">{profile.approvalPolicy}</span>
+						</>
+					) : null}
 				</p>
 			) : null}
 			{profile.soulPreview ? (
 				<p className="mt-0.5 line-clamp-2 text-[9px] leading-snug text-[var(--ret-text-dim)]">{profile.soulPreview}</p>
 			) : null}
-			<div className="mt-1 flex gap-2">
+			<div className="mt-1 flex flex-wrap gap-x-2 text-[11px] text-[var(--ret-text-muted)]">
 				{profile.skillCount > 0 ? (
-					<span className="font-mono text-[8px] text-[var(--ret-text-muted)]">{profile.skillCount} skills</span>
+					<span className="tabular-nums">{profile.skillCount} skills</span>
 				) : null}
+				{profile.hasTelegram ? <span>Telegram</span> : null}
+				{profile.hasHeartbeat ? <span className="text-[var(--ret-amber)]">Heartbeat</span> : null}
 			</div>
 		</div>
 	);
 }
 
 /* ── Utils ─────────────────────────────────────────────────────────── */
+
+const CHANNEL_LABEL: Record<string, string> = {
+	telegram: "Telegram",
+	whatsapp: "WhatsApp",
+	discord: "Discord",
+	slack: "Slack",
+	signal: "Signal",
+};
 
 function timeAgo(iso: string): string {
 	const then = new Date(iso).getTime();

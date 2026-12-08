@@ -734,6 +734,7 @@ export function AgentViewScreen() {
 						value={routeValue}
 						tone={routeTone}
 						footnote={routeFootnote}
+						footnoteCode={gatewayOk && Boolean(snapshot.gateway?.apiHost)}
 						loading={loading && !snapshot.gateway && !snapshot.gatewayError}
 					/>
 					<SignalTile
@@ -831,6 +832,7 @@ export function AgentViewScreen() {
 									runtimeProfile.routesThroughGateway
 										? (snapshot.gateway?.apiHost ?? machine.apiUrl ?? "Not set")
 										: "Not used",
+									Boolean(runtimeProfile.routesThroughGateway && (snapshot.gateway?.apiHost ?? machine.apiUrl)),
 								],
 								[
 									"API key",
@@ -849,11 +851,11 @@ export function AgentViewScreen() {
 					<Panel title="Runtime" icon={<Bot size={13} />}>
 						<KeyGrid
 							rows={[
-								["Version", snapshot.introspection?.agentVersion ?? "Unknown"],
-								["Home", runtimeProfile.home],
-								["Config", snapshot.introspection?.configPath ?? runtimeProfile.configPath],
-								["Sandbox", snapshot.introspection?.sandboxMode ?? "Unknown"],
-								["Approval", snapshot.introspection?.approvalPolicy ?? "Unknown"],
+								["Version", snapshot.introspection?.agentVersion ?? "Unknown", Boolean(snapshot.introspection?.agentVersion)],
+								["Home", runtimeProfile.home, true],
+								["Config", snapshot.introspection?.configPath ?? runtimeProfile.configPath, true],
+								["Sandbox", snapshot.introspection?.sandboxMode ?? "Unknown", Boolean(snapshot.introspection?.sandboxMode)],
+								["Approval", snapshot.introspection?.approvalPolicy ?? "Unknown", Boolean(snapshot.introspection?.approvalPolicy)],
 							]}
 						/>
 					</Panel>
@@ -876,12 +878,12 @@ export function AgentViewScreen() {
 						</div>
 						<KeyGrid
 							rows={[
-								["Machine ID", machineId],
+								["Machine ID", machineId, true],
 								["Requested sizing", compactSpec(machine.spec)],
 								["Provider", PROVIDER_LABEL[machine.providerKind]],
 								["Setup", bootstrapPhaseLabel(machine.bootstrapState.phase)],
-								["Env profile", machine.environmentProfileId ?? "None"],
-								["Gateway profile", machine.gatewayProfileId ?? "None"],
+								["Env profile", machine.environmentProfileId ?? "None", Boolean(machine.environmentProfileId)],
+								["Gateway profile", machine.gatewayProfileId ?? "None", Boolean(machine.gatewayProfileId)],
 								["Created", formatDate(machine.createdAt)],
 							]}
 						/>
@@ -903,7 +905,7 @@ export function AgentViewScreen() {
 								<p className="mt-2 text-[12px] text-[var(--ret-text)]">
 									{collectFootnote(collectState)}
 								</p>
-								<p className="mt-2 font-mono text-[10px] text-[var(--ret-text-muted)]">
+								<p className="mt-2 text-[11px] text-[var(--ret-text-muted)]">
 									Refreshed {formatAge(snapshot.fetchedAt)}
 								</p>
 							</div>
@@ -920,14 +922,14 @@ export function AgentViewScreen() {
 								<p className="text-[13px] text-[var(--ret-amber)]">
 									Could not read the agent state on this machine.
 								</p>
-								<p className="mt-2 font-mono text-[10px] text-[var(--ret-text-muted)]">
+								<p className="mt-2 text-[12px] text-[var(--ret-text-muted)]">
 									{snapshot.introspectionError}
 								</p>
 							</div>
 							<KeyGrid
 								rows={[
 									["Agent", agentDisplay],
-									["Model", activeModel],
+									["Model", activeModel, true],
 									["Gateway", routeValue],
 									["Logs", logStatus === "degraded" ? "Incomplete" : "OK"],
 								]}
@@ -1050,7 +1052,7 @@ function AgentLauncherPanel({
 						))}
 					</div>
 					{launchError ? (
-						<div className="border border-[var(--ret-red)]/30 bg-[var(--ret-red)]/5 px-3 py-2 font-mono text-[10px] text-[var(--ret-red)]">
+						<div className="border border-[var(--ret-red)]/30 bg-[var(--ret-red)]/5 px-3 py-2 text-[12px] text-[var(--ret-red)]">
 							{launchError}
 						</div>
 					) : null}
@@ -1147,7 +1149,7 @@ function LaunchStepRow({ step }: { step: LaunchStep }) {
 			<div className="border-r border-[var(--ret-border)] px-3 py-2 text-xs text-[var(--ret-text-muted)]">
 				{step.label}
 			</div>
-			<div className="truncate px-3 py-2 font-mono text-[11px] text-[var(--ret-text-dim)]">
+			<div className="truncate px-3 py-2 text-[12px] text-[var(--ret-text-dim)]">
 				{step.detail}
 			</div>
 			<div className={cn("px-3 py-2 text-right text-xs", launchStatusClass(step.status))}>
@@ -1390,6 +1392,7 @@ function SignalTile({
 	label,
 	value,
 	footnote,
+	footnoteCode,
 	tone,
 	loading,
 }: {
@@ -1397,6 +1400,8 @@ function SignalTile({
 	label: string;
 	value: string;
 	footnote: string;
+	/** Set when the footnote is a host or path a person copies. */
+	footnoteCode?: boolean;
 	tone: "good" | "warn" | "muted";
 	loading?: boolean;
 }) {
@@ -1424,7 +1429,7 @@ function SignalTile({
 						<p className="truncate text-[22px] font-semibold tracking-tight text-[var(--ret-text)]">
 							{value}
 						</p>
-						<p className="mt-1 truncate font-mono text-[10px] text-[var(--ret-text-muted)]">
+						<p className={cn("mt-1 truncate text-[var(--ret-text-muted)]", footnoteCode ? "font-mono text-[10px]" : "text-[11px]")}>
 							{footnote}
 						</p>
 					</div>
@@ -1481,10 +1486,11 @@ function Metric({
 	);
 }
 
-function KeyGrid({ rows }: { rows: Array<[string, string]> }) {
+/** Rows are [label, value, code]. Set code when the value is something a person copies. */
+function KeyGrid({ rows }: { rows: Array<[string, string, boolean?]> }) {
 	return (
 		<div className="grid gap-px overflow-hidden border border-[var(--ret-border)] bg-[var(--ret-border)]">
-			{rows.map(([label, value]) => (
+			{rows.map(([label, value, code]) => (
 				<div
 					key={label}
 					className="grid grid-cols-[116px_minmax(0,1fr)] bg-[var(--ret-bg-soft)]"
@@ -1492,7 +1498,7 @@ function KeyGrid({ rows }: { rows: Array<[string, string]> }) {
 					<div className="border-r border-[var(--ret-border)] px-3 py-2 text-[11px] text-[var(--ret-text-muted)]">
 						{label}
 					</div>
-					<div className="truncate px-3 py-2 font-mono text-[11px] text-[var(--ret-text-dim)]">
+					<div className={cn("truncate px-3 py-2 text-[var(--ret-text-dim)]", code ? "font-mono text-[11px]" : "text-[12px]")}>
 						{value}
 					</div>
 				</div>
@@ -1504,11 +1510,19 @@ function KeyGrid({ rows }: { rows: Array<[string, string]> }) {
 function AgentStateGrid({ data }: { data: MachineIntrospection }) {
 	const memoryChars = data.memory.reduce((sum, file) => sum + file.chars, 0);
 	const channels = data.channels.filter((channel) => channel.connected).length;
-	const stateRows = [
+	const stateRows: Array<{
+		label: string;
+		value: string;
+		footnote: string;
+		/** Set when the footnote lists file names. */
+		footnoteCode?: boolean;
+		icon: ReactNode;
+	}> = [
 		{
 			label: "Identity",
 			value: String(data.identity.length),
 			footnote: data.identity.map((f) => f.name).join(", ") || "None",
+			footnoteCode: data.identity.length > 0,
 			icon: <FileText size={14} />,
 		},
 		{
@@ -1571,7 +1585,7 @@ function AgentStateGrid({ data }: { data: MachineIntrospection }) {
 					<p className="mt-2 text-[18px] font-semibold text-[var(--ret-text)]">
 						{row.value}
 					</p>
-					<p className="mt-1 truncate font-mono text-[10px] text-[var(--ret-text-muted)]">
+					<p className={cn("mt-1 truncate text-[var(--ret-text-muted)]", row.footnoteCode ? "font-mono text-[10px]" : "text-[11px]")}>
 						{row.footnote}
 					</p>
 				</div>
@@ -1609,7 +1623,7 @@ function TransitionList({
 						<p className="truncate text-[12px] text-[var(--ret-text)]">
 							{transition.label}
 						</p>
-						<p className="mt-0.5 font-mono text-[10px] text-[var(--ret-text-muted)]">
+						<p className="mt-0.5 text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 							{formatDate(transition.timestamp)}
 						</p>
 					</div>

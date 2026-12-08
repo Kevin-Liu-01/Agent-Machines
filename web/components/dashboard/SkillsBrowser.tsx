@@ -226,13 +226,13 @@ function SkillCard({ skill }: { skill: SkillSummary }) {
 				{skill.tags.slice(0, 4).map((t) => (
 					<span
 						key={t}
-						className="border border-[var(--ret-border)] bg-[var(--ret-surface)] px-1.5 py-0.5 font-mono text-xs text-[var(--ret-text-dim)]"
+						className="border border-[var(--ret-border)] bg-[var(--ret-surface)] px-1.5 py-0.5 text-xs text-[var(--ret-text-dim)]"
 					>
 						{t}
 					</span>
 				))}
 			</div>
-			<div className="mt-auto pt-4 font-mono text-xs text-[var(--ret-text-muted)]">
+			<div className="mt-auto pt-4 text-xs tabular-nums text-[var(--ret-text-muted)]">
 				{(skill.bytes / 1024).toFixed(1)} KiB
 			</div>
 		</Link>

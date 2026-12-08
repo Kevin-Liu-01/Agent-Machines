@@ -50,8 +50,12 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 		<div className={cn("border border-[var(--ret-border)]", className)}>
 			<div className="flex items-baseline justify-between border-b border-[var(--ret-border)] px-4 py-3">
 				<ReticleLabel>Sandbox router</ReticleLabel>
-				<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
-					{route.length > 0 ? route.join(" → ") : "No provider has credentials"}
+				<span className="text-[11px] text-[var(--ret-text-muted)]">
+					{route.length > 0
+						? route
+								.map((kind) => SUBSTRATE_CAPABILITIES.find((item) => item.kind === kind)?.label ?? kind)
+								.join(" → ")
+						: "No provider has credentials"}
 				</span>
 			</div>
 
@@ -59,11 +63,11 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 				<div className="flex items-center gap-2 border-b border-[var(--ret-border)] px-4 py-3 text-[12px]">
 					<Logo mark={HARNESS_MARK[harness.kind]} size={14} />
 					<span className="font-medium text-[var(--ret-text)]">{harness.label}</span>
-					<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
+					<span className="text-[11px] text-[var(--ret-text-muted)]">
 						{harness.wireFormat}
 					</span>
 					{harness.heavyInstall ? (
-						<span className="ml-auto font-mono text-[10px] text-[var(--ret-text-muted)]">
+						<span className="ml-auto text-[11px] text-[var(--ret-text-muted)]">
 							Prebuilt template recommended
 						</span>
 					) : null}
@@ -97,12 +101,12 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 										{isPrimary ? "Primary" : "Backup"}
 									</span>
 								</div>
-								<div className="mt-1 font-mono text-[10px] text-[var(--ret-text-muted)]">
+								<div className="mt-1 text-[11px] text-[var(--ret-text-muted)]">
 									PTY {cap.pty} · {cap.persistence} ·{" "}
 									{cap.streamingExec ? "Streaming exec" : "Batch exec"}
 								</div>
 							</div>
-							<span className="text-right font-mono text-[10px] text-[var(--ret-text-muted)]">
+							<span className="text-right text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 								{cap.measured.execMs === null
 									? "Not measured"
 									: `Exec ${cap.measured.execMs} ms`}
@@ -128,8 +132,8 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 										(item) => item.kind === entry.substrate,
 									)?.label ?? entry.substrate}
 								</span>
-								<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
-									Needs {entry.missing.join(", ")}
+								<span className="text-[11px] text-[var(--ret-text-muted)]">
+									Needs <span className="font-mono text-[10px]">{entry.missing.join(", ")}</span>
 								</span>
 							</li>
 						))}
@@ -138,7 +142,7 @@ export function SandboxRouterPanel({ route, skipped = [], agent, className }: Pr
 			) : null}
 
 			{backups.length === 0 && route.length > 0 ? (
-				<div className="border-t border-[var(--ret-border)] px-4 py-2.5 font-mono text-[10px] text-[var(--ret-text-muted)]">
+				<div className="border-t border-[var(--ret-border)] px-4 py-2.5 text-[11px] text-[var(--ret-text-muted)]">
 					No backup provider. A failed placement cannot fail over.
 				</div>
 			) : null}

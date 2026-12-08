@@ -346,7 +346,7 @@ export function AgentSwitcher({
 									<Logo mark={MARK[kind]} size={20} className="mt-0.5 shrink-0" />
 									<span className="min-w-0 flex-1">
 										<span className="flex min-w-0 items-center gap-2">
-											<span className="shrink-0 font-mono text-[12px] text-[var(--ret-text)]">
+											<span className="shrink-0 text-[13px] text-[var(--ret-text)]">
 												{LABEL[kind]}
 											</span>
 											<span className="min-w-0 truncate text-[11px] text-[var(--ret-text-muted)]">
@@ -354,7 +354,7 @@ export function AgentSwitcher({
 											</span>
 										</span>
 										{inFlight || switchInFlight ? (
-											<span className="mt-0.5 block truncate font-mono text-[10px] text-[var(--ret-text-muted)]">
+											<span className="mt-0.5 block truncate text-[11px] text-[var(--ret-text-muted)]">
 												{inFlight ? "Switching…" : "Installing…"}
 											</span>
 										) : null}
@@ -409,7 +409,7 @@ export function AgentSwitcher({
 					{message ? (
 						<li
 							className={cn(
-								"break-words border-t px-3 py-1.5 font-mono text-[10px]",
+								"break-words border-t px-3 py-1.5 text-[11px]",
 								message.tone === "error"
 									? "border-[var(--ret-red)]/40 bg-[var(--ret-red)]/10 text-[var(--ret-red)]"
 									: "border-[var(--ret-border)] bg-[var(--ret-surface)] text-[var(--ret-text-muted)]",
@@ -418,7 +418,7 @@ export function AgentSwitcher({
 							{message.text}
 						</li>
 					) : null}
-					<li className="break-words border-t border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-1.5 font-mono text-[10px] leading-relaxed text-[var(--ret-text-muted)]">
+					<li className="break-words border-t border-[var(--ret-border)] bg-[var(--ret-bg-soft)] px-3 py-1.5 text-[11px] leading-relaxed text-[var(--ret-text-muted)]">
 						{activeMachineId
 							? "Choosing a runtime opens a machine that already runs it. Switch This Machine installs it here and keeps the current runtime installed."
 							: "Sets the runtime for your next machine."}

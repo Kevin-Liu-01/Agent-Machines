@@ -259,7 +259,7 @@ export default function MachineOverviewPage() {
 						<MigrationPhaseBadge state={migration} />
 						{migration.phase === "succeeded" && migration.report ? (
 							<>
-								<span className="font-mono text-sm text-[var(--ret-text-dim)]">
+								<span className="text-sm text-[var(--ret-text-dim)]">
 									Moved to {PROVIDER_LABEL[migration.report.to.providerKind]}. Copied{" "}
 									{migration.report.state.moved.length} paths,{" "}
 									{(migration.report.state.bytes / 1024).toFixed(0)} KB. Old sandbox{" "}
@@ -277,7 +277,7 @@ export default function MachineOverviewPage() {
 						) : null}
 						{migration.phase === "failed" && migration.lastError ? (
 							<span
-								className="min-w-0 truncate font-mono text-sm text-[var(--ret-red)]"
+								className="min-w-0 truncate text-sm text-[var(--ret-red)]"
 								title={migration.lastError}
 							>
 								{migration.lastError}

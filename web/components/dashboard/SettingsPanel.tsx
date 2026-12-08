@@ -1015,6 +1015,8 @@ function DeveloperApiKey() {
 	const working = action !== null;
 	const needsSignIn = phase === "auth-required";
 	const status = phase === "loading" ? "Checking…" : needsSignIn ? "Sign-in required" : phase === "error" ? "Status unavailable" : key ? `${key.prefix}••••${key.lastFour}` : "No key yet";
+	// Only the masked key is set in mono; the other states are labels.
+	const showsKey = phase !== "loading" && !needsSignIn && phase !== "error" && Boolean(key);
 
 	return (
 		<Section
@@ -1029,7 +1031,7 @@ function DeveloperApiKey() {
 							<p className={cn("text-sm font-medium text-[var(--ret-text-muted)]")}>
 								API key
 							</p>
-							<p className={cn("mt-1 font-mono text-sm text-[var(--ret-text)]")}>
+							<p className={cn("mt-1 text-sm text-[var(--ret-text)]", showsKey && "font-mono")}>
 								{status}
 							</p>
 						</div>

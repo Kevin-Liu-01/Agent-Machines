@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/dashboard/PageHeader";
 import { ReticleBadge } from "@/components/reticle/ReticleBadge";
 import { ReticleFrame } from "@/components/reticle/ReticleFrame";
 import { ReticleLabel } from "@/components/reticle/ReticleLabel";
+import { cn } from "@/lib/cn";
 import { buildPool } from "@/lib/dashboard/pool";
 import { resolveAbilities } from "@/lib/memory/abilities";
 import { defaultMemoryBundle, resolveBundle } from "@/lib/memory/bundle";
@@ -48,8 +49,8 @@ export default async function MachineLoadoutPage({
 							<ReticleBadge variant={worker.source === "default" ? "default" : "accent"}>
 								{worker.source === "default" ? "Default" : "Custom"}
 							</ReticleBadge>
-							<span className="font-mono text-[11px] text-[var(--ret-text-muted)]">
-								{AGENT_LABEL[worker.agentKind]} · {worker.model}
+							<span className="text-[12px] text-[var(--ret-text-muted)]">
+								{AGENT_LABEL[worker.agentKind]} · <span className="font-mono text-[11px]">{worker.model}</span>
 							</span>
 						</div>
 					</div>
@@ -63,7 +64,7 @@ export default async function MachineLoadoutPage({
 						</div>
 						<Link
 							href={`/dashboard/memory/${memory.id}`}
-							className="border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 py-1.5 font-mono text-[11px] text-[var(--ret-text-dim)] transition-colors hover:border-[var(--ret-purple)]/40 hover:text-[var(--ret-text)]"
+							className="border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 py-1.5 text-[12px] text-[var(--ret-text-dim)] transition-colors hover:border-[var(--ret-purple)]/40 hover:text-[var(--ret-text)]"
 						>
 							Edit Memory
 						</Link>
@@ -72,7 +73,7 @@ export default async function MachineLoadoutPage({
 
 				<AbilityList title={`Skills · ${abilities.skills.length}`} items={abilities.skills} emptyHref />
 				<AbilityList title={`MCP servers · ${abilities.mcps.length}`} items={abilities.mcps} emptyHref />
-				<AbilityList title={`Built-in tools · ${abilities.tools.length}`} items={abilities.tools} />
+				<AbilityList title={`Built-in tools · ${abilities.tools.length}`} items={abilities.tools} titles />
 			</div>
 		</div>
 	);
@@ -82,10 +83,13 @@ function AbilityList({
 	title,
 	items,
 	emptyHref = false,
+	titles = false,
 }: {
 	title: string;
 	items: Array<{ id: string; name: string; description: string }>;
 	emptyHref?: boolean;
+	/** Names are display titles rather than ids, so they take the body face. */
+	titles?: boolean;
 }) {
 	return (
 		<ReticleFrame>
@@ -105,7 +109,7 @@ function AbilityList({
 				<ul className="grid gap-x-6 gap-y-1 px-5 py-4 md:grid-cols-2">
 					{items.map((item) => (
 						<li key={item.id} className="flex items-baseline gap-2 py-0.5">
-							<span className="font-mono text-[12px] text-[var(--ret-text)]">{item.name}</span>
+							<span className={cn("text-[var(--ret-text)]", titles ? "text-[13px]" : "font-mono text-[12px]")}>{item.name}</span>
 							<span className="truncate text-[11px] text-[var(--ret-text-muted)]">
 								{item.description}
 							</span>

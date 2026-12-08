@@ -45,7 +45,7 @@ const GAP_LABEL: Record<string, string> = {
 function Unknown({ reason }: { reason: UnavailableReason }) {
 	return (
 		<span
-			className="font-mono text-[13px] text-[var(--ret-text-muted)]"
+			className="text-[13px] text-[var(--ret-text-muted)]"
 			title={REASON_COPY[reason]}
 		>
 			Unknown
@@ -55,7 +55,7 @@ function Unknown({ reason }: { reason: UnavailableReason }) {
 
 function Hint({ children }: { children: ReactNode }) {
 	return (
-		<span className="mt-0.5 block font-mono text-[9px] text-[var(--ret-text-muted)]">
+		<span className="mt-0.5 block text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 			{children}
 		</span>
 	);
@@ -97,7 +97,7 @@ function RouteAxis({ route }: { route: RouteOutcome }) {
 		<div className="flex items-center gap-2 whitespace-nowrap">
 			{agentMark ? <Logo mark={agentMark} size={13} /> : null}
 			<span className="text-sm font-medium text-[var(--ret-text)]">{agentLabel}</span>
-			<span className="font-mono text-xs text-[var(--ret-text-muted)]">on</span>
+			<span className="text-xs text-[var(--ret-text-muted)]">on</span>
 			{substrateMark ? <Logo mark={substrateMark} size={13} /> : null}
 			<span className="text-sm font-medium text-[var(--ret-text)]">
 				{substrateLabel}
@@ -125,7 +125,7 @@ function SuccessCell({ metric }: { metric: RouteOutcome["taskSuccess"] }) {
 				: "text-[var(--ret-red)]";
 	return (
 		<>
-			<span className={cn("font-mono text-sm tabular-nums", tone)}>
+			<span className={cn("text-sm tabular-nums", tone)}>
 				{(rate * 100).toFixed(0)}%
 			</span>
 			<Hint>
@@ -140,7 +140,7 @@ function FirstOutputCell({ route }: { route: RouteOutcome }) {
 	return (
 		<>
 			{route.timeToFirstOutput.status === "available" ? (
-				<span className="font-mono text-sm tabular-nums text-[var(--ret-text)]">
+				<span className="text-sm tabular-nums text-[var(--ret-text)]">
 					{formatDuration(route.timeToFirstOutput.value.p50Ms)}
 				</span>
 			) : (
@@ -159,7 +159,7 @@ function CostCell({ cost }: { cost: RouteOutcome["cost"] }) {
 	return (
 		<>
 			{cost.total.status === "available" ? (
-				<span className="font-mono text-sm tabular-nums text-[var(--ret-text)]">
+				<span className="text-sm tabular-nums text-[var(--ret-text)]">
 					{formatCost(cost.total.value.meanMillicents)}
 				</span>
 			) : (
@@ -196,7 +196,7 @@ function RateCell({
 			: "text-[var(--ret-text)]";
 	return (
 		<>
-			<span className={cn("font-mono text-sm tabular-nums", tone)}>
+			<span className={cn("text-sm tabular-nums", tone)}>
 				{(rate * 100).toFixed(0)}%
 			</span>
 			<Hint>
@@ -267,7 +267,7 @@ export function RouteOutcomesPanel({ machineId, days = 30, className }: Props) {
 		<div className={cn("border border-[var(--ret-border)] bg-[var(--ret-bg)]", className)}>
 			<div className="flex items-baseline justify-between gap-3 border-b border-[var(--ret-border)] px-4 py-3">
 				<ReticleLabel>Route outcomes</ReticleLabel>
-				<span className="font-mono text-xs text-[var(--ret-text-muted)]">
+				<span className="text-xs tabular-nums text-[var(--ret-text-muted)]">
 					{report ? `${report.totalRuns} traced runs · last ${days}d` : `Last ${days}d`}
 				</span>
 			</div>
@@ -305,7 +305,7 @@ export function RouteOutcomesPanel({ machineId, days = 30, className }: Props) {
 										<RouteAxis route={route} />
 									</Cell>
 									<Cell>
-										<span className="font-mono text-sm tabular-nums text-[var(--ret-text-dim)]">
+										<span className="text-sm tabular-nums text-[var(--ret-text-dim)]">
 											{route.runs}
 										</span>
 									</Cell>
@@ -345,7 +345,7 @@ export function RouteOutcomesPanel({ machineId, days = 30, className }: Props) {
 								<span className="font-medium text-[var(--ret-text-secondary)]">
 									{GAP_LABEL[gap.metric] ?? gap.metric}
 								</span>
-								<span className="font-mono text-xs text-[var(--ret-text-muted)]">
+								<span className="text-xs text-[var(--ret-text-muted)]">
 									{gap.reasons.map((reason) => REASON_COPY[reason]).join(" ")}
 								</span>
 							</li>

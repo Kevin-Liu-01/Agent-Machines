@@ -358,7 +358,7 @@ export function ChatShell({ activeMachineId, model }: Props) {
 								>
 									{chat.title}
 								</p>
-									<p className="font-mono text-[10px] text-[var(--ret-text-muted)]">
+									<p className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 										{chat.messageCount} {chat.messageCount === 1 ? "message" : "messages"} · {timeAgo(chat.updatedAt)}
 									</p>
 								</button>
@@ -462,7 +462,7 @@ function BootstrapAgentPanel({
 					</p>
 				) : null}
 				{state.phase === "ok" ? (
-						<p className="mt-1 font-mono text-[10px] text-[var(--ret-green)]">
+						<p className="mt-1 text-[11px] text-[var(--ret-green)]">
 							{state.message}
 						</p>
 					) : null}

@@ -84,7 +84,7 @@ function ThinkingCard({
 			active ? "border-[var(--ret-purple)]/40 shadow-[0_0_12px_rgba(var(--ret-purple-rgb),0.08)]" : "border-[var(--ret-border)]",
 		)}>
 			<button type="button" onClick={() => setExpanded((v) => !v)} className="flex w-full items-center gap-2.5 px-3 py-2 text-left">
-				<span className={cn("flex h-4 w-4 shrink-0 items-center justify-center font-mono text-[10px]", active ? "text-[var(--ret-purple)]" : "text-[var(--ret-text-muted)]")}>
+				<span className={cn("flex h-4 w-4 shrink-0 items-center justify-center text-[10px]", active ? "text-[var(--ret-purple)]" : "text-[var(--ret-text-muted)]")}>
 					{active ? <BrailleSpinner name="breathe" className="text-[11px]" /> : <Brain className="h-3 w-3" strokeWidth={1.75} />}
 				</span>
 				<span className="flex-1 text-xs text-[var(--ret-text-muted)]">
@@ -95,11 +95,11 @@ function ThinkingCard({
 			</button>
 			{isExpanded ? (
 				<div className="border-t border-[var(--ret-border)] px-3 py-2.5">
-					<pre className="max-h-60 overflow-auto whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-[var(--ret-text-dim)]">{event.content}</pre>
+					<div className="max-h-60 overflow-auto whitespace-pre-wrap text-[12px] leading-relaxed text-[var(--ret-text-dim)]">{event.content}</div>
 				</div>
 			) : event.content ? (
 				<div className="border-t border-[var(--ret-border)]/50 px-3 py-2">
-					<p className="line-clamp-2 font-mono text-[11px] text-[var(--ret-text-muted)] opacity-70">
+					<p className="line-clamp-2 text-[12px] text-[var(--ret-text-muted)] opacity-70">
 						{preview}{hasMore ? "..." : ""}
 					</p>
 				</div>
@@ -132,14 +132,14 @@ function ToolCallCard({
 			active ? "border-[var(--ret-amber)]/40 bg-[var(--ret-amber)]/5" : event.status === "error" ? "border-[var(--ret-red)]/30 bg-[var(--ret-red)]/5" : "border-[var(--ret-border)] bg-[var(--ret-bg)]",
 		)}>
 			<button type="button" onClick={() => setExpanded((v) => !v)} className="flex w-full items-center gap-2.5 px-3 py-2 text-left">
-				<span className={cn("flex h-4 w-4 shrink-0 items-center justify-center font-mono text-[10px]", statusColor)}>
+				<span className={cn("flex h-4 w-4 shrink-0 items-center justify-center text-[10px]", statusColor)}>
 					{active ? <BrailleSpinner name="cascade" className="text-[11px]" /> : <StatusGlyph status={status} size={11} />}
 				</span>
 				<span className="flex-1 truncate font-mono text-[12px] text-[var(--ret-text)]">
 					{event.name}
-					{active ? <span className="ml-2 text-[10px] text-[var(--ret-amber)]">Running</span> : null}
+					{active ? <span className="ml-2 font-sans text-[11px] text-[var(--ret-amber)]">Running</span> : null}
 				</span>
-				{duration ? <span className="font-mono text-[10px] text-[var(--ret-text-muted)]">{formatMs(duration)}</span> : null}
+				{duration ? <span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">{formatMs(duration)}</span> : null}
 				<span className={cn("text-[var(--ret-text-muted)] transition-transform", isExpanded ? "rotate-90" : "rotate-0")}><ChevronRight className="h-3 w-3" strokeWidth={1.75} /></span>
 			</button>
 			{isExpanded ? (
@@ -153,7 +153,7 @@ function ToolCallCard({
 					{active ? (
 						<div className="flex items-center gap-2 py-1">
 							<BrailleSpinner name="scan" className="text-[10px] text-[var(--ret-amber)]" />
-							<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">Waiting for the result</span>
+							<span className="text-[11px] text-[var(--ret-text-muted)]">Waiting for the result</span>
 						</div>
 					) : null}
 				</div>
@@ -176,7 +176,7 @@ function FileEditCard({
 		<div className="group border border-[var(--ret-border)] bg-[var(--ret-bg)]">
 			<button type="button" onClick={() => setExpanded((v) => !v)} className="flex w-full items-center gap-2.5 px-3 py-2 text-left">
 				<span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ret-green)]"><FilePenLine className="h-3 w-3" strokeWidth={1.75} /></span>
-				<span className="flex-1 truncate font-mono text-[12px] text-[var(--ret-text)]">{event.path || "File edit"}</span>
+				<span className={cn("flex-1 truncate text-[12px] text-[var(--ret-text)]", event.path && "font-mono")}>{event.path || "File edit"}</span>
 				{event.language ? <span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{event.language}</span> : null}
 				<span className={cn("text-[var(--ret-text-muted)] transition-transform", isExpanded ? "rotate-90" : "rotate-0")}><ChevronRight className="h-3 w-3" strokeWidth={1.75} /></span>
 			</button>
@@ -205,9 +205,9 @@ function FileReadCard({ event }: { event: AgentEvent & { kind: "file_read" } }) 
 	return (
 		<div className="flex items-center gap-2.5 border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 py-2">
 			<span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ret-text-muted)]"><FileText className="h-3 w-3" strokeWidth={1.75} /></span>
-			<span className="flex-1 truncate font-mono text-[12px] text-[var(--ret-text)]">{event.path || "File read"}</span>
+			<span className={cn("flex-1 truncate text-[12px] text-[var(--ret-text)]", event.path && "font-mono")}>{event.path || "File read"}</span>
 			{event.language ? <span className="font-mono text-[9px] text-[var(--ret-text-muted)]">{event.language}</span> : null}
-			{event.lineStart ? <span className="font-mono text-[9px] text-[var(--ret-text-muted)]">L{event.lineStart}{event.lineEnd ? `-${event.lineEnd}` : ""}</span> : null}
+			{event.lineStart ? <span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">{event.lineEnd ? `Lines ${event.lineStart}–${event.lineEnd}` : `Line ${event.lineStart}`}</span> : null}
 		</div>
 	);
 }
@@ -233,18 +233,18 @@ function ShellExecCard({
 			active ? "border-[var(--ret-amber)]/40 bg-[var(--ret-amber)]/5" : "border-[var(--ret-border)] bg-[var(--ret-bg)]",
 		)}>
 			<button type="button" onClick={() => setExpanded((v) => !v)} className="flex w-full items-center gap-2.5 px-3 py-2 text-left">
-				<span className={cn("flex h-4 w-4 shrink-0 items-center justify-center font-mono text-[10px]", statusColor)}>
+				<span className={cn("flex h-4 w-4 shrink-0 items-center justify-center text-[10px]", statusColor)}>
 					{active ? <BrailleSpinner name="cascade" className="text-[11px]" /> : <SquareTerminal className="h-3 w-3" strokeWidth={1.75} />}
 				</span>
 				<span className="flex-1 truncate font-mono text-[12px] text-[var(--ret-text)]">
 					{event.command.length > 60 ? event.command.slice(0, 60) + "..." : event.command}
 				</span>
 				{event.exitCode !== undefined ? (
-					<span className={cn("font-mono text-[10px]", event.exitCode === 0 ? "text-[var(--ret-green)]" : "text-[var(--ret-red)]")}>
+					<span className={cn("text-[11px] tabular-nums", event.exitCode === 0 ? "text-[var(--ret-green)]" : "text-[var(--ret-red)]")}>
 						Exit {event.exitCode}
 					</span>
 				) : null}
-				{duration ? <span className="font-mono text-[10px] text-[var(--ret-text-muted)]">{formatMs(duration)}</span> : null}
+				{duration ? <span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">{formatMs(duration)}</span> : null}
 				{hasOutput ? <span className={cn("text-[var(--ret-text-muted)] transition-transform", isExpanded ? "rotate-90" : "rotate-0")}><ChevronRight className="h-3 w-3" strokeWidth={1.75} /></span> : null}
 			</button>
 			{isExpanded && hasOutput ? (
@@ -268,7 +268,7 @@ function ShellExecCard({
 function BrowserActionCard({ event }: { event: AgentEvent & { kind: "browser_action" } }) {
 	return (
 		<div className="flex items-center gap-2.5 border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 py-2">
-			<span className="flex h-4 w-4 shrink-0 items-center justify-center font-mono text-[10px] text-[var(--ret-purple)]">◎</span>
+			<span className="flex h-4 w-4 shrink-0 items-center justify-center text-[10px] text-[var(--ret-purple)]">◎</span>
 			<span className="font-mono text-[12px] text-[var(--ret-text)]">{event.action}</span>
 			{event.url ? <span className="truncate font-mono text-[10px] text-[var(--ret-text-muted)]">{event.url}</span> : null}
 		</div>
@@ -279,16 +279,16 @@ function StatusPill({ event }: { event: AgentEvent & { kind: "status" } }) {
 	return (
 		<div className="flex items-center gap-2 px-1 py-0.5">
 			<span className="inline-block h-1 w-1 bg-[var(--ret-text-muted)]" />
-			<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">{event.label}</span>
-			{event.detail ? <span className="font-mono text-[10px] text-[var(--ret-text-dim)]">{event.detail}</span> : null}
+			<span className="text-[11px] text-[var(--ret-text-muted)]">{event.label}</span>
+			{event.detail ? <span className="text-[11px] text-[var(--ret-text-dim)]">{event.detail}</span> : null}
 		</div>
 	);
 }
 
 function ErrorBanner({ event }: { event: AgentEvent & { kind: "error" } }) {
 	return (
-		<div className="border border-[var(--ret-red)]/30 bg-[var(--ret-red)]/10 px-3 py-2 font-mono text-[11px] text-[var(--ret-red)]">
-			{event.code ? <span className="mr-2 uppercase">[{event.code}]</span> : null}
+		<div className="border border-[var(--ret-red)]/30 bg-[var(--ret-red)]/10 px-3 py-2 text-[12px] text-[var(--ret-red)]">
+			{event.code ? <code className="mr-2 font-mono text-[11px]">{event.code}</code> : null}
 			{event.message}
 		</div>
 	);

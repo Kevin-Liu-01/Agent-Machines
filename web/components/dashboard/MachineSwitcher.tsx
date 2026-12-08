@@ -309,22 +309,22 @@ export function MachineSwitcher({
 									>
 										<StateDot state={stateName} className="mt-1" />
 										<div className="min-w-0 flex-1">
-											<p className="flex min-w-0 items-center gap-1.5 font-mono text-[12px] text-[var(--ret-text)]">
+											<p className="flex min-w-0 items-center gap-1.5 text-[13px] text-[var(--ret-text)]">
 												<span className="min-w-0 truncate" title={machine.name}>
 													{machine.name}
 												</span>
 												{isViewing ? (
-													<span className="shrink-0 border border-[var(--ret-purple)]/45 bg-[var(--ret-purple-glow)] px-1 font-sans text-[11px] text-[var(--ret-purple)]">
+													<span className="shrink-0 border border-[var(--ret-purple)]/45 bg-[var(--ret-purple-glow)] px-1 text-[11px] text-[var(--ret-purple)]">
 														Viewing
 													</span>
 												) : null}
 												{isActive && !isViewing ? (
-													<span className="shrink-0 border border-[var(--ret-purple)]/45 bg-[var(--ret-purple-glow)] px-1 font-sans text-[11px] text-[var(--ret-purple)]">
+													<span className="shrink-0 border border-[var(--ret-purple)]/45 bg-[var(--ret-purple-glow)] px-1 text-[11px] text-[var(--ret-purple)]">
 														Active
 													</span>
 												) : null}
 											</p>
-											<p className="mt-0.5 flex min-w-0 items-center gap-1.5 font-mono text-[10px] text-[var(--ret-text-muted)]">
+											<p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] text-[var(--ret-text-muted)]">
 												<Logo
 													mark={AGENT_MARK[machine.agentKind]}
 													size={10}

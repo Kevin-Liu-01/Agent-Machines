@@ -271,7 +271,7 @@ export function WorkersLibrary({ presets, initialPresetId }: { presets: Preset[]
 
 const fieldCls = cn(
 	"min-h-10 w-full border border-[var(--ret-border)] bg-[var(--ret-bg)] px-3 py-2",
-	"font-mono text-[16px] text-[var(--ret-text)] placeholder:text-[var(--ret-text-muted)]",
+	"text-[16px] text-[var(--ret-text)] placeholder:text-[var(--ret-text-muted)]",
 	"focus:border-[var(--ret-accent)] focus:outline-none",
 );
 
@@ -333,7 +333,7 @@ function CreateWorkerModal({
 					<label htmlFor="create-worker-model" className={cn("mt-2 text-[14px] text-[var(--ret-text-muted)]")}>Model ID (optional)</label>
 					<input
 						id="create-worker-model"
-						className={cn(fieldCls)}
+						className={cn(fieldCls, "font-mono")}
 						value={model}
 						onChange={(event) => setModel(event.target.value)}
 						placeholder={nativeUpstream ? "Runtime default model" : "Automatic for supported providers"}

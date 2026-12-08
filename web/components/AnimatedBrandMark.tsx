@@ -90,7 +90,7 @@ export function AnimatedBrandMark({
 			onMouseLeave={() => setHovered(false)}
 		>
 			<Logo mark="am" size={Math.round(size * 1.2)} />
-			<span className="font-mono text-[0.7em] text-[var(--ret-text-muted)]">
+			<span className="text-[0.7em] text-[var(--ret-text-muted)]">
 				{"\u00d7"}
 			</span>
 			<span

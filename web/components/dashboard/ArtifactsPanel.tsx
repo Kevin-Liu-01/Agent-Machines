@@ -454,7 +454,7 @@ function ArtifactCard({
 			</div>
 			{artifact.sourcePath ? <p title={artifact.sourcePath} className="truncate px-3 pb-2 text-xs text-[var(--ret-text-muted)]">{artifact.sourcePath}</p> : null}
 			<div className="flex items-center justify-between gap-2 border-t border-[var(--ret-border)] px-3 py-2">
-				<span className="font-mono text-xs text-[var(--ret-text-muted)]">
+				<span className="text-xs tabular-nums text-[var(--ret-text-muted)]">
 					{new Date(artifact.createdAt).toLocaleString()}
 				</span>
 				<div className="flex items-center gap-2">

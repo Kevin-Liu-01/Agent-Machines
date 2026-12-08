@@ -39,8 +39,8 @@ export function DashboardErrorState({
 					Try again or go back to the overview.
 				</p>
 				{error.digest ? (
-					<p className={cn("max-w-full break-all font-mono text-xs text-[var(--ret-text-muted)]")}>
-						Reference: {error.digest}
+					<p className={cn("max-w-full break-all text-xs text-[var(--ret-text-muted)]")}>
+						Reference: <span className={cn("font-mono")}>{error.digest}</span>
 					</p>
 				) : null}
 				{process.env.NODE_ENV !== "production" && error.message ? (

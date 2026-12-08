@@ -218,7 +218,7 @@ export function ActivityStream({
 				) : null}
 
 				{disabled && !streaming ? (
-					<div className="border border-[var(--ret-amber)]/40 bg-[var(--ret-amber)]/5 p-4 font-mono text-[12px] text-[var(--ret-amber)]">
+					<div className="border border-[var(--ret-amber)]/40 bg-[var(--ret-amber)]/5 p-4 text-[13px] text-[var(--ret-amber)]">
 						{!activeMachineId
 							? "No active machine. Choose or create one in Workspaces."
 							: storageError ?? health?.message ?? "Checking the Worker's runtime and conversation storage…"}
@@ -240,7 +240,7 @@ export function ActivityStream({
 				})}
 
 				{error ? (
-					<div className="mt-4 border border-[var(--ret-red)]/30 bg-[var(--ret-red)]/10 px-4 py-3 font-mono text-xs text-[var(--ret-red)]">
+					<div className="mt-4 border border-[var(--ret-red)]/30 bg-[var(--ret-red)]/10 px-4 py-3 text-[13px] text-[var(--ret-red)]">
 						{error}
 					</div>
 				) : null}
@@ -259,7 +259,7 @@ export function ActivityStream({
 							return (
 								<span
 									key={id}
-									className="inline-flex items-center gap-1.5 rounded-full border border-[var(--ret-purple)]/30 bg-[var(--ret-purple-glow)] px-2 py-0.5 font-mono text-[10px] text-[var(--ret-text)]"
+									className="inline-flex items-center gap-1.5 rounded-full border border-[var(--ret-purple)]/30 bg-[var(--ret-purple-glow)] px-2 py-0.5 text-[11px] text-[var(--ret-text)]"
 								>
 									{pkg.name}
 									{onRemoveSessionPackage ? (
@@ -296,7 +296,6 @@ export function ActivityStream({
 						"px-3 py-2.5 text-sm text-[var(--ret-text)]",
 						"placeholder:text-[var(--ret-text-muted)]",
 						"focus:border-[var(--ret-purple)] focus:outline-none",
-						"font-mono",
 					)}
 					placeholder={
 						disabled
@@ -344,7 +343,7 @@ function TurnBlock({
 					{isUser ? "You" : "Agent"}
 				</span>
 				{turn.durationMs && !streaming ? (
-					<span className="font-mono text-[10px] text-[var(--ret-text-muted)]">
+					<span className="text-[11px] tabular-nums text-[var(--ret-text-muted)]">
 						{formatMs(turn.durationMs)}
 					</span>
 				) : null}

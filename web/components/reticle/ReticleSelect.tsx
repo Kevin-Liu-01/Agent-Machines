@@ -74,7 +74,7 @@ export function ReticleSelect({
 				onClick={() => setOpen((o) => !o)}
 				className={cn(
 					"flex min-h-10 w-full items-center justify-between gap-2 border bg-[var(--ret-bg)] px-2.5 py-1.5",
-					"ret-pressable font-mono text-[12px] text-[var(--ret-text)]",
+					"ret-pressable text-[13px] text-[var(--ret-text)]",
 					open
 						? "border-[var(--ret-accent)]"
 						: "border-[var(--ret-border)] hover:border-[var(--ret-border-hover)]",
@@ -120,7 +120,7 @@ export function ReticleSelect({
 											setOpen(false);
 										}}
 										className={cn(
-											"ret-pressable block min-h-10 w-full truncate px-2.5 py-2 text-left font-mono text-[12px]",
+											"ret-pressable block min-h-10 w-full truncate px-2.5 py-2 text-left text-[13px]",
 											opt.disabled
 												? "cursor-not-allowed text-[var(--ret-text-muted)] opacity-60"
 												: active

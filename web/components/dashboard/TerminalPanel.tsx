@@ -815,7 +815,7 @@ function EntryRow({ entry }: { entry: Entry }) {
 								<button
 									type="button"
 									onClick={() => setShowAll(true)}
-									className="mt-1 font-mono text-[10px] text-[var(--ret-purple)] hover:underline"
+									className="mt-1 font-sans text-[11px] text-[var(--ret-purple)] hover:underline"
 								>
 									Show {outputLines.length - OUTPUT_COLLAPSE_LINES} More Lines
 								</button>
