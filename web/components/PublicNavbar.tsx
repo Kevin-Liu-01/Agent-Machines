@@ -163,23 +163,30 @@ export function PublicNavbar({
 	return (
 		<ReticleNavbar className="z-50">
 			<div className="relative">
-				<div className="relative flex h-14 items-center gap-2 px-3 sm:gap-3 md:px-4 lg:px-5">
-					<BrandHomeLockup density="navbar" className="relative z-10 shrink-0" />
+				{/* Logo, nav and actions in three columns. The nav sits on the page
+				    center when both sides fit half the bar, and moves left when the
+				    actions need more room, so it never runs under them. Below lg the
+				    three do not fit in one row, so the nav and actions move into
+				    the menu. */}
+				<div className="relative grid h-14 grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] items-center gap-2 px-3 sm:gap-3 md:px-4 lg:px-5">
+					<BrandHomeLockup density="navbar" className="relative z-10 shrink-0 justify-self-start" />
 
 					<nav
 						aria-label="Marketing navigation"
-						className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-px border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] md:flex"
+						className="hidden items-center gap-px border border-[var(--ret-border)] bg-[var(--ret-bg-soft)] lg:flex"
 					>
 						{MENU_GROUPS.map((group) => (
 							<details
 								key={group.id}
 								name="marketing-nav"
-								className="group/nav relative"
+								className="group/nav"
 							>
 								<summary className="ret-nav-trigger inline-flex h-8 cursor-pointer list-none items-center gap-1.5 px-2.5 text-[12px] font-medium text-[var(--ret-text-dim)] hover:bg-[var(--ret-surface-hover)] hover:text-[var(--ret-text)] group-open/nav:bg-[var(--ret-surface-hover)] group-open/nav:text-[var(--ret-text)]">
 									<span>{group.label}</span>
 									<ChevronDown className="h-3.5 w-3.5 transition-transform duration-[var(--ret-duration-hover)] [transition-timing-function:var(--ret-ease-out)] group-open/nav:rotate-180" aria-hidden="true" />
 								</summary>
+								{/* Positioned against the bar, not the trigger, so every panel
+								    centers on the page and stays on screen. */}
 								<div className="absolute left-1/2 top-full z-50 w-[min(960px,calc(100vw-32px))] -translate-x-1/2 pt-2">
 									<MegaMenu group={group} githubRepo={githubRepo} />
 								</div>
@@ -193,7 +200,7 @@ export function PublicNavbar({
 						</Link>
 					</nav>
 
-					<div className="relative z-10 ml-auto hidden shrink-0 items-center gap-2 md:flex">
+					<div className="relative z-10 col-start-3 hidden shrink-0 items-center gap-2 justify-self-end lg:flex">
 						{githubLink ?? (
 							<a
 								href={`https://github.com/${githubRepo}`}
@@ -218,7 +225,7 @@ export function PublicNavbar({
 						</ReticleButton>
 					</div>
 
-					<details className="group/mobile ml-auto md:hidden">
+					<details className="group/mobile col-start-3 justify-self-end lg:hidden">
 						<summary aria-label="Toggle navigation" className="ret-pressable inline-flex h-9 w-9 cursor-pointer list-none items-center justify-center border border-[var(--ret-border)] text-[var(--ret-text)]">
 							<ChevronDown className="h-5 w-5 transition-transform duration-[var(--ret-duration-hover)] group-open/mobile:rotate-180" />
 						</summary>

@@ -639,9 +639,13 @@ export function HeroBlock() {
 						{/* dissolve the wheels into the heading on the far left only */}
 						<div className="absolute inset-0 bg-[linear-gradient(to_right,var(--ret-bg)_0%,var(--ret-bg)_13%,transparent_45%)]" />
 					</div>
-					{/* Heading — left, layered above the galaxy */}
-					<div className="relative z-10 flex h-full min-h-[420px] flex-col justify-center gap-6 px-6 py-14 md:max-w-[58%] md:min-h-0 md:px-9 md:py-24">
-						<h1 className="ret-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.96] tracking-tight">
+					{/* Heading on the left, layered above the galaxy. The headline is sized
+					    from this column's width: its widest line, "on cloud machines.", is
+					    8.65em, so 11.5cqi fills the column. Between md and lg the chip the
+					    gears park at 9 o'clock sits closer (53% of the cell at 768px), so
+					    the headline steps down to 10.5cqi there to stay clear of it. */}
+					<div className="@container relative z-10 flex h-full min-h-[420px] flex-col justify-center gap-6 px-6 py-14 md:max-w-[58%] md:min-h-0 md:px-9 md:py-24">
+						<h1 className="ret-display text-[length:min(11.5cqi,3rem)] leading-[0.96] tracking-tight md:text-[length:10.5cqi] lg:text-[length:min(11.5cqi,5.5rem)]">
 							<span className="-mx-6 flex items-center whitespace-nowrap md:-mx-9">
 								<span className="mr-3 h-px w-3 shrink-0 border-t border-dashed border-[var(--ret-border)] md:mr-2 md:w-7" />
 								<span>
