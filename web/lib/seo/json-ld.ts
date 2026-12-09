@@ -33,7 +33,8 @@ export type JsonLdGraph = {
 const ID = {
 	site: `${SITE.url}/#site`,
 	org: `${SITE.url}/#organization`,
-	person: `${SITE.url}/#author`,
+	// the Person every Kevin Liu site shares, so search engines read one author across them
+	person: "https://www.kevinliu.studio/#kevin",
 	app: `${SITE.url}/#product`,
 	faq: `${SITE.url}/#faq`,
 	breadcrumb: `${SITE.url}/#breadcrumb`,
@@ -50,7 +51,7 @@ export function buildRootJsonLd(): JsonLdGraph {
 				url: SITE.url,
 				logo: `${SITE.url}/icon.png`,
 				description: SITE.description,
-				sameAs: [SITE.githubUrl, SITE.authorUrl],
+				sameAs: [SITE.githubUrl],
 				founder: { "@id": ID.person },
 				knowsAbout: SITE.keywords as unknown as ReadonlyArray<JsonLdValue>,
 			},
@@ -59,7 +60,7 @@ export function buildRootJsonLd(): JsonLdGraph {
 				"@id": ID.person,
 				name: SITE.authorName,
 				url: SITE.authorUrl,
-				sameAs: [SITE.authorUrl, "https://twitter.com/kevin_liu_01"],
+				sameAs: SITE.authorSameAs,
 			},
 			{
 				"@type": "WebSite",
@@ -69,6 +70,8 @@ export function buildRootJsonLd(): JsonLdGraph {
 				description: SITE.description,
 				inLanguage: "en-US",
 				publisher: { "@id": ID.org },
+				author: { "@id": ID.person },
+				creator: { "@id": ID.person },
 				potentialAction: {
 					"@type": "SearchAction",
 					target: {

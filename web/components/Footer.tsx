@@ -81,10 +81,8 @@ export function Footer({ separated = false }: { separated?: boolean }) {
 							<BrandMark size={30} gap="tight" withLabel={false} />
 						</div>
 						<a
-							href="https://kevin-liu.tech"
-							target="_blank"
-							rel="noreferrer"
-							className="mt-8 inline-flex w-fit items-center border border-[var(--ret-border)] px-3 py-2 text-sm text-[var(--ret-text-dim)] transition-colors hover:border-[var(--ret-border-strong)] hover:text-[var(--ret-text)]"
+							href="https://www.kevinliu.studio"
+							className="mt-8 w-fit text-sm text-[var(--ret-text-dim)] transition-colors hover:text-[var(--ret-text)]"
 						>
 							Kevin Liu
 						</a>

@@ -27,9 +27,11 @@ export const SITE = {
 	ogImageAlt:
 		"An agent, a sandbox and a model route combine into one Agent Machines Worker.",
 	aiSummary: PRODUCT.summary,
-	twitterHandle: "@kevin_liu_01",
+	twitterHandle: "@kevskgs",
 	authorName: "Kevin Liu",
-	authorUrl: "https://github.com/Kevin-Liu-01",
+	authorUrl: "https://www.kevinliu.studio",
+	// the profiles Kevin's portfolio (www.kevinliu.studio) lists, for the JSON-LD Person
+	authorSameAs: ["https://github.com/Kevin-Liu-01", "https://x.com/kevskgs", "https://www.linkedin.com/in/kevin-liu-princeton"],
 	githubRepo: "Kevin-Liu-01/agent-machines",
 	githubUrl: "https://github.com/Kevin-Liu-01/agent-machines",
 	keywords: [
