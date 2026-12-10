@@ -1,6 +1,12 @@
 ---
 name: agent-reach
-description: "Internet access for AI agents — read and search Twitter/X, Reddit, YouTube, GitHub, LinkedIn, RSS, and web pages. Zero API fees, CLI-based, fully local. Use when the user asks to research a topic across the internet, fetch live social media posts, get YouTube transcripts, search Reddit threads, read web pages, monitor RSS feeds, or when the user says \"search Twitter\", \"what are people saying about\", \"research this topic\", \"get the latest on\", \"read this tweet\", \"YouTube transcript\", \"Reddit discussion\", or \"check GitHub repos for\". Based on Panniantong/Agent-Reach (16K+ GitHub stars)."
+description: >-
+  Read and search Twitter/X, Reddit, YouTube, GitHub, LinkedIn, Bilibili, Weibo, RSS and web pages
+  through local CLIs with no API fees. Use when researching a topic online, fetching posts,
+  YouTube transcripts or Reddit threads, or reading a shared URL.
+origin: personal
+source_repo: Panniantong/Agent-Reach
+source_slug: agent-reach
 ---
 
 # Agent Reach — Internet Access for Agents
@@ -39,9 +45,9 @@ gh repo view owner/repo
 gh search repos "LLM framework" --sort stars
 gh issue list -R owner/repo
 
-# Reddit — search and read
-rdt search "query"
-rdt read POST_ID
+# Reddit: no CLI. rdt-cli was declined on 2026-12-10: it copies Reddit cookies
+# out of every browser, and Agent-Reach 1.6.0 dropped it for that. Read a
+# thread through the r.jina.ai reader below.
 
 # RSS — parse any feed
 python3 -c "import feedparser; f=feedparser.parse('URL'); print([e.title for e in f.entries[:10]])"
@@ -65,16 +71,26 @@ agent-reach configure twitter-cookies "COOKIE_STRING"
 
 ## Multi-Platform Research Pattern
 
-When asked to research a topic, combine platforms:
+For research, pick the platforms the question needs:
 
-1. `twitter search "topic" -n 10` — real-time discussion and sentiment
-2. `yt-dlp --dump-json URL` — deep-dive video transcripts
-3. `gh search repos "topic" --sort stars` — implementations and tools
-4. `rdt search "topic"` — community discussions and troubleshooting
-5. `mcporter call 'exa.web_search_exa(query: "topic")'` — semantic web search
-6. `curl -s "https://r.jina.ai/URL"` — read specific articles (fallback: `npx defuddle parse URL --markdown`)
+- `twitter search "topic" -n 10` — real-time discussion and sentiment
+- `yt-dlp --dump-json URL` — deep-dive video transcripts
+- `gh search repos "topic" --sort stars` — implementations and tools
+- `mcporter call 'exa.web_search_exa(query: "topic")'` — semantic web search
+- `curl -s "https://r.jina.ai/URL"` — read specific articles (fallback: `npx defuddle parse URL --markdown`)
 
-Synthesize across all sources for a comprehensive answer.
+### Username OSINT (handle → platforms)
+
+When the task is "where does this username exist?" rather than "what are people saying?", use Sherlock:
+
+```bash
+pipx install sherlock-project
+sherlock handle --csv
+```
+
+400+ sites. Complements Twitter/GitHub search in agent-reach. See [[sherlock]] in wiki.
+
+Synthesize across all sources for an answer that covers the evidence.
 
 ## Web Page Fallback Chain
 
@@ -100,3 +116,11 @@ agent-reach watch     # Quick health + update check
 - Use dedicated/secondary accounts for cookie-based platforms
 - All upstream tools are open source and auditable
 - `--safe` mode previews without installing; `--dry-run` shows operations
+
+<!-- folded-skills:auto:start -->
+## Folded Skill References
+
+These former standalone skills are bundled here as references. Load only the one that matches the user's exact product, framework or failure mode, from `references/skills/<slug>/SKILL.md`. Where a reference disagrees with this skill, this skill wins.
+
+- `claude-agent-reach`: Give your AI agent eyes to see the entire internet. 17 platforms via CLI, MCP, curl, and Python scripts. Zero config for 8 channels.
+<!-- folded-skills:auto:end -->

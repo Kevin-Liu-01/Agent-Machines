@@ -1,11 +1,14 @@
 ---
 name: vercel-react-best-practices
-description: React and Next.js performance optimization with 69 prioritized rules across 8 categories. Use when writing React components, implementing data fetching, reviewing code for performance, refactoring React/Next.js code, optimizing bundle size, or when the user says "React performance", "optimize React", "Next.js best practices", "bundle size", or "waterfall." Based on vercel-labs/agent-skills (291K weekly installs).
+description: React and Next.js performance optimization with 70 prioritized rules across 8 categories. Use when writing React components, implementing data fetching, reviewing code for performance, refactoring React/Next.js code, optimizing bundle size, or when the user says "React performance", "optimize React", "Next.js best practices", "bundle size", or "waterfall." Based on vercel-labs/agent-skills.
+origin: personal
+source_repo: vercel-labs/agent-skills
+source_slug: vercel-react-best-practices
 ---
 
 # Vercel React Best Practices
 
-Performance optimization guide for React and Next.js, maintained by Vercel. 69 rules across 8 categories, prioritized by impact.
+Performance optimization guide for React and Next.js, maintained by Vercel. 70 rules across 8 categories, prioritized by impact.
 
 ## When to Apply
 
@@ -40,6 +43,7 @@ Performance optimization guide for React and Next.js, maintained by Vercel. 69 r
 ## 2. Bundle Size Optimization (CRITICAL)
 
 - `bundle-barrel-imports` — Import directly, avoid barrel files
+- `bundle-analyzable-paths` — Prefer statically analyzable import and file-system paths to avoid broad bundles and traces
 - `bundle-dynamic-imports` — Use next/dynamic for heavy components
 - `bundle-defer-third-party` — Load analytics/logging after hydration
 - `bundle-conditional` — Load modules only when feature is activated

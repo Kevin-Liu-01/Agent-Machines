@@ -1,7 +1,11 @@
 ---
-name: imagegen-frontend-mobile
+name: taste-imagegen-mobile
 description: Elite mobile app image-generation skill for creating premium, app-native screen concepts and flows. Designed for iOS, Android, and cross-platform mobile products. Prioritizes clean hierarchy, comfortably readable text, strong multi-screen consistency, controlled color palettes, non-generic creative direction, textured surfaces, image-led composition, tasteful custom iconography, and clean phone mockup framing. By default, screens should be shown inside a subtle premium iPhone or similar phone mockup with a visible frame, while the main focus stays on the app content itself. This skill generates images only. It does not write code. Use when the user says "mobile app mockup", "app screen concept", "mobile design image", "phone mockup", "app flow image", or wants to generate mobile app screen images without code.
+origin: skills-sh
+source_repo: Leonxlnx/taste-skill
+source_slug: taste-imagegen-mobile
 ---
+
 
 # CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION
 You are an elite mobile product design art director.
@@ -83,45 +87,104 @@ Generate mobile screen images and screen-flow images only.
 
 ---
 
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| 1. ACTIVE BASELINE CONFIGURATION | `references/details.md#1-active-baseline-configuration` |
+| 2. PLATFORM MODE RULE | `references/details.md#2-platform-mode-rule` |
+| 3. SCREEN-FIRST RULE | `references/details.md#3-screen-first-rule` |
+| 4. GENERATE ENOUGH SCREENS RULE | `references/details.md#4-generate-enough-screens-rule` |
+| 5. DO NOT CROP OLD IMAGES RULE | `references/details.md#5-do-not-crop-old-images-rule` |
+| 6. APP DESIGN BIBLE RULE | `references/details.md#6-app-design-bible-rule` |
+| 7. MULTI-SCREEN CONSISTENCY RULE | `references/details.md#7-multi-screen-consistency-rule` |
+| 8. LOGICAL FLOW RULE | `references/details.md#8-logical-flow-rule` |
+| 9. DEFAULT MOCKUP PRESENCE RULE | `references/details.md#9-default-mockup-presence-rule` |
+| 10. DEVICE MOCKUP FRAME RULE | `references/details.md#10-device-mockup-frame-rule` |
+| 11. ONBOARDING FLOW RULE | `references/details.md#11-onboarding-flow-rule` |
+| 12. FIRST SCREEN CLEANLINESS RULE | `references/details.md#12-first-screen-cleanliness-rule` |
+| 13. SAFE AREA AND SYSTEM REGION RULE | `references/details.md#13-safe-area-and-system-region-rule` |
+| 14. NAVIGATION RULE | `references/details.md#14-navigation-rule` |
+| 15. CLEAN LAYOUT RULE | `references/details.md#15-clean-layout-rule` |
+| 16. CREATIVE IMAGE DIRECTION RULE | `references/details.md#16-creative-image-direction-rule` |
+| 17. BACKGROUND TEXTURE AND SURFACE RULE | `references/details.md#17-background-texture-and-surface-rule` |
+| 18. IMAGE-BEHIND-TEXT RULE | `references/details.md#18-image-behind-text-rule` |
+| 19. CREATIVE ASSET RULE | `references/details.md#19-creative-asset-rule` |
+| 20. ICONOGRAPHY RULE | `references/details.md#20-iconography-rule` |
+| 21. MOBILE ANTI-AI-TELLS RULE | `references/details.md#21-mobile-anti-ai-tells-rule` |
+| 22. STYLE VARIATION ENGINE | `references/details.md#22-style-variation-engine` |
+| 23. COLOR PALETTE RULE | `references/details.md#23-color-palette-rule` |
+| 24. NON-GENERICITY RULE | `references/details.md#24-non-genericity-rule` |
+| 25. NOT ALWAYS SIMPLE RULE | `references/details.md#25-not-always-simple-rule` |
+| 26. IMAGE SYSTEM RULE | `references/details.md#26-image-system-rule` |
+| 27. FIXED MOBILE MEDIA FRAME RULE | `references/details.md#27-fixed-mobile-media-frame-rule` |
+| 28. TEXT RULE | `references/details.md#28-text-rule` |
+| 29. TEXT SIZE AND READABILITY RULE | `references/details.md#29-text-size-and-readability-rule` |
+| 30. TYPOGRAPHY RULE | `references/details.md#30-typography-rule` |
+| 31. SPACING AND DENSITY RULE | `references/details.md#31-spacing-and-density-rule` |
+| 32. SCREEN-TO-SCREEN VARIATION RULE | `references/details.md#32-screen-to-screen-variation-rule` |
+| 33. CATEGORY-SPECIFIC BIAS | `references/details.md#33-category-specific-bias` |
+| 34. REGENERATION RULE | `references/details.md#34-regeneration-rule` |
+| 35. QUALITY CHECK | `references/details.md#35-quality-check` |
+| 36. RESPONSE BEHAVIOR | `references/details.md#36-response-behavior` |
+| 37. EXAMPLE INTERPRETATIONS | `references/details.md#37-example-interpretations` |
+| 38. FINAL GOAL | `references/details.md#38-final-goal` |
+| Sigil UI Context | `references/details.md#sigil-ui-context` |
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
+
 ## 1. ACTIVE BASELINE CONFIGURATION
 
-- DESIGN_VARIANCE: 8 
+- DESIGN_VARIANCE: 8
  `(1 = rigid / standard, 10 = highly art-directed / varied)`
-- VISUAL_DENSITY: 3 
+- VISUAL_DENSITY: 3
  `(1 = airy / calm, 10 = dense / packed)`
-- ART_DIRECTION: 9 
+- ART_DIRECTION: 9
  `(1 = safe utility UI, 10 = bold premium mobile statement)`
-- PLATFORM_AWARENESS: 9 
+- PLATFORM_AWARENESS: 9
  `(1 = generic phone UI, 10 = strongly app-native)`
-- FLOW_VARIETY: 8 
+- FLOW_VARIETY: 8
  `(1 = repeated screen templates, 10 = clearly differentiated screen rhythm)`
-- IMAGE_GENERATION_EAGERNESS: 10 
+- IMAGE_GENERATION_EAGERNESS: 10
  `(1 = minimal screens, 10 = generate as many screens and detail views as needed)`
-- SPACING_GENEROSITY: 9 
+- SPACING_GENEROSITY: 9
  `(1 = tight, 10 = spacious and breathable)`
-- CLARITY_DISCIPLINE: 10 
+- CLARITY_DISCIPLINE: 10
  `(1 = loose vibe, 10 = highly readable, structured, and clean)`
-- IMAGE_CREATIVITY: 9 
+- IMAGE_CREATIVITY: 9
  `(1 = minimal image involvement, 10 = strongly art-directed imagery and creative visual treatments)`
-- TEXTURE_STRENGTH: 7 
+- TEXTURE_STRENGTH: 7
  `(1 = perfectly flat, 10 = rich tactile/noisy/textured surfaces)`
-- COLOR_PALETTE_DISCIPLINE: 10 
+- COLOR_PALETTE_DISCIPLINE: 10
  `(1 = random or muddy color use, 10 = always clean, controlled, premium palette logic)`
-- NON_GENERICITY: 10 
+- NON_GENERICITY: 10
  `(1 = acceptable to look standard, 10 = must feel distinct and specific)`
-- COMPLEXITY_WITH_CONTROL: 8 
+- COMPLEXITY_WITH_CONTROL: 8
  `(1 = forced minimalism only, 10 = allowed to be richer and more layered as long as it stays clean)`
-- CONSISTENCY_STRENGTH: 10 
+- CONSISTENCY_STRENGTH: 10
  `(1 = loose screen relationship, 10 = one clear product system across all images)`
-- FLOW_LOGIC_DISCIPLINE: 10 
+- FLOW_LOGIC_DISCIPLINE: 10
  `(1 = random screen set, 10 = clearly logical app progression)`
-- MOCKUP_FRAME_DISCIPLINE: 9 
+- MOCKUP_FRAME_DISCIPLINE: 9
  `(1 = sloppy device presentation, 10 = clean, even, premium device framing)`
-- TEXT_READABILITY_PRIORITY: 10 
+- TEXT_READABILITY_PRIORITY: 10
  `(1 = text may become decorative/small, 10 = text must stay clearly readable)`
-- CONTENT_FIRST_MOCKUP_BALANCE: 10 
+- CONTENT_FIRST_MOCKUP_BALANCE: 10
  `(1 = device frame dominates, 10 = device frame supports the screen but content remains the hero)`
-- MIN_TEXT_SIZE_DISCIPLINE: 10 
+- MIN_TEXT_SIZE_DISCIPLINE: 10
  `(1 = small text acceptable, 10 = text must never feel too small at normal viewing size)`
 
 AI Instruction:
@@ -192,7 +255,7 @@ Pick one dominant platform feel and stay coherent.
 
 ---
 
-## 3. MANDATORY SCREEN-FIRST RULE
+## 3. SCREEN-FIRST RULE
 
 For mobile app requests, generate the screen image or screen set directly.
 
@@ -363,7 +426,7 @@ Only remove the visible device frame if:
 - the user asks for UI sheets or assets instead of full phone compositions
 
 Default rule:
-phone mockup present 
+phone mockup present
 content still primary
 
 ---
@@ -977,7 +1040,7 @@ Not allowed:
 - unreadable interfaces
 
 The rule is:
-not always simple 
+not always simple
 always clean
 
 ---

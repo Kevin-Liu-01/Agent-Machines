@@ -1,6 +1,11 @@
 ---
 name: postmortem
-description: Run a blameless postmortem for a production incident. Investigate with data, write a structured report, build verification queries, and track remediation. Use when something broke in production, money was lost, users were affected, or a security issue was exploited.
+description: >-
+  Run a blameless postmortem for a production incident: investigate with data, write a structured
+  report, build verification queries, track remediation. Use when production broke, money was
+  lost, users were affected or a security issue was exploited.
+origin: personal
+source_slug: postmortem
 ---
 
 # Postmortem
@@ -31,9 +36,9 @@ Every claim must be backed by data. "We think X" is not acceptable.
 
 ### Phase 1: Investigate
 
-Gather evidence before forming theories. Use every tool available.
+Gather evidence before forming theories.
 
-**Database queries** (`/db` skill):
+**Database queries** (read-only SQL against the incident database):
 - Query production data to quantify impact (how many users, how much money, what time range)
 - Cross-reference tables to find patterns (which accounts, what behavior, what correlation)
 - Always use `--readonly` and `--env prod` (only when the user confirms production)
@@ -63,8 +68,9 @@ Gather evidence before forming theories. Use every tool available.
 
 ### Phase 2: Write
 
-Use the template below. Every section is mandatory. "N/A" is not acceptable
-for Summary, Impact, Timeline, Root Causes, or Action Items.
+Use the template below. Summary, Impact, Timeline, Root Causes and Action Items
+are required and never "N/A". Another section that does not apply gets one line
+saying why.
 
 ### Phase 3: Verify
 
@@ -222,11 +228,6 @@ These are reusable debugging patterns. Pick the ones that apply.
 
 - Never modify production databases. Investigation is read-only.
 - Default to `--env local` unless the user explicitly says "prod."
-- Quantify every claim. "A lot of bots" is not acceptable. "1,888 bot
-  accounts with zero Radar evaluations" is acceptable.
-- Include the actual SQL queries in the postmortem so anyone can re-run them.
-- The postmortem is a living document. Update it as fixes ship and
-  verification queries confirm results.
 - Blameless means blameless. Name what happened, not who is at fault.
   "The threshold was set to 90" not "Alex set the threshold to 90."
 
@@ -234,11 +235,6 @@ These are reusable debugging patterns. Pick the ones that apply.
 
 The user has reported an incident or wants to investigate a production issue.
 
-1. Ask what happened (or read the context they provide)
-2. Investigate using the patterns above
-3. Write the postmortem using the template
-4. Add verification queries
-5. Track action items
-6. Update the postmortem as fixes are implemented
+Restate what happened from the context provided, and ask only for facts that the data and context cannot show. The postmortem is done when every template section holds evidence, each fix has a verification query with pass/fail criteria, and each action item has an owner, priority and status. Keep it updated as fixes ship.
 
 $ARGUMENTS

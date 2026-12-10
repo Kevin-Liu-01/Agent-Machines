@@ -1,7 +1,11 @@
 ---
 name: react-three-fiber
 description: Build declarative 3D scenes with React Three Fiber (R3F) - a React renderer for Three.js. Use when building interactive 3D experiences in React applications with component-based architecture, state management, and reusable abstractions. Ideal for product configurators, portfolios, games, data visualization, and immersive web experiences.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: react-three-fiber
 ---
+
 
 # React Three Fiber
 
@@ -27,6 +31,34 @@ React Three Fiber (R3F) is a React renderer for Three.js that brings declarative
 - **TypeScript Support**: Full type safety for Three.js objects
 
 ---
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration with Drei Helpers | `references/details.md#integration-with-drei-helpers` |
+| Integration with Other Libraries | `references/details.md#integration-with-other-libraries` |
+| Performance Optimization | `references/details.md#performance-optimization` |
+| Common Pitfalls & Solutions | `references/details.md#common-pitfalls-solutions` |
+| Best Practices | `references/details.md#best-practices` |
+| Resources | `references/details.md#resources` |
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# React Three Fiber Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 

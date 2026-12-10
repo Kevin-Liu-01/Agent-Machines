@@ -1,15 +1,48 @@
 ---
 name: babylonjs-engine
 description: Comprehensive skill for Babylon.js 3D web rendering engine. Use this skill when building real-time 3D experiences, browser-based games, interactive visualizations, or immersive web applications. Triggers on tasks involving Babylon.js, 3D scenes, WebGL/WebGPU rendering, entity-component systems, physics simulations, PBR materials, shadow mapping, or 3D model loading. Alternative to Three.js with built-in editor integration and game engine features.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: babylonjs-engine
 ---
 
+
 # Babylon.js Engine Skill
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Performance Optimization | `references/details.md#performance-optimization` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Advanced Topics | `references/details.md#advanced-topics` |
+| Debugging | `references/details.md#debugging` |
+| Resources | `references/details.md#resources` |
+| Version Notes | `references/details.md#version-notes` |
 
 ## Related Skills
 - threejs-webgl: Alternative 3D engine
 - react-three-fiber: React integration for 3D
 - gsap-scrolltrigger: Animation library
 - motion-framer: UI animations
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# Babylon.js Engine Skill Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 

@@ -1,6 +1,8 @@
 ---
 name: column-aligned-fields
 description: Enforce column-aligned inline comments on dataclass and enum fields. Use when writing or reviewing Python dataclasses, enums, TypedDicts, or any structured type with inline field comments.
+origin: personal
+source_slug: column-aligned-fields
 ---
 
 # Column-Aligned Field Comments

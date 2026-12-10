@@ -1,6 +1,8 @@
 ---
 name: stripe-webhook-hardening
-description: Harden Stripe webhook handlers against three failure-prone invariants — raw-body signature verification, negative-lifecycle handling, and idempotent side effects. Use when reviewing, implementing, or hardening Stripe webhook routes, or when the user says "stripe webhooks", "webhook hardening", "signature verification", "idempotent webhooks", or "webhook review."
+description: Harden Stripe webhook handlers against three failure-prone invariants — raw-body signature verification, negative-lifecycle handling, and idempotent side effects. Use when reviewing, implementing, or hardening Stripe webhook routes, including signature verification and idempotency reviews.
+origin: personal
+source_slug: stripe-webhook-hardening
 ---
 
 # Stripe Webhook Hardening
@@ -11,19 +13,19 @@ Harden Stripe webhook handlers against the three ways generated webhook code mos
 
 ### 1. Raw-Body Signature Verification
 
-The route MUST read the raw request body and verify `stripe-signature` before any JSON parsing. `stripe.webhooks.constructEvent(rawBody, sig, secret)` is the only valid entry point.
+The route must read the raw request body and verify `stripe-signature` before any JSON parsing. `stripe.webhooks.constructEvent(rawBody, sig, secret)` is the only valid entry point.
 
 **Failure mode:** parsing JSON before `constructEvent` makes signature verification impossible — the signature covers the raw bytes, not the parsed object.
 
 ### 2. Negative-Lifecycle Handling
 
-Failure and cancellation events (`invoice.payment_failed`, `customer.subscription.deleted`) MUST change real product state, not just log.
+Failure and cancellation events (`invoice.payment_failed`, `customer.subscription.deleted`) must change real product state, not just log.
 
 **Failure mode:** treating these as log-only events means users keep access after payment failure or cancellation.
 
 ### 3. Idempotent Side Effects
 
-Every side effect MUST be replay-safe. Stripe retries and may deliver the same event more than once.
+Every side effect must be replay-safe. Stripe retries and may deliver the same event more than once.
 
 **Implementation options (all valid):**
 - Store processed event IDs (good default)
@@ -42,6 +44,12 @@ The stronger invariant is that the mutation itself must be replay-safe.
 ## Architecture
 
 Webhook routes should be thin ingress adapters. Shared billing helpers own verification, dispatch, idempotency, and state transitions. One shared billing path handles all billing mutations.
+
+## Example Layout
+
+- `app/api/webhooks/stripe/route.ts`: fail-closed ingress that verifies the signature and hands off
+- `services/billing/webhooks/payment-handlers.ts`: `invoice.payment_failed` state update and a checkout idempotency key
+- `services/billing/webhooks/subscription-handlers.ts`: `customer.subscription.deleted` downgrades the account to the free plan
 
 ## Verification Workflow
 

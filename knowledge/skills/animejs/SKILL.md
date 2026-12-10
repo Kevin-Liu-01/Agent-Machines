@@ -1,7 +1,14 @@
 ---
 name: animejs
-description: Versatile JavaScript animation engine for DOM, CSS, SVG, and JavaScript objects. Use when creating timeline-based animations, stagger effects, SVG morphing, keyframe sequences, or complex choreographed animations. Triggers on tasks involving Anime.js, timeline animations, staggered sequences, SVG path animations, morphing, or multi-step animation choreography. Alternative to GSAP for SVG-heavy animations and React-independent projects.
+description: >-
+  Animate DOM, CSS, SVG and JavaScript objects with Anime.js: timelines, staggers, keyframes, SVG
+  path animation and morphing. Use when building choreographed or SVG-heavy animation, or as a
+  GSAP alternative outside React.
+origin: personal
+source_repo: freshtechbro/claudedesignskills
+source_slug: animejs
 ---
+
 
 # Anime.js
 
@@ -16,6 +23,7 @@ Anime.js (pronounced "Anime JS") is a versatile animation engine that works with
 - Staggered animations across multiple elements
 - SVG path morphing and drawing animations
 - Keyframe animations with percentage-based timing
+- Text reveal/scramble effects with `scrambleText()`
 - Framework-agnostic animation (works with React, Vue, vanilla JS)
 - Complex easing functions (spring, steps, cubic-bezier)
 
@@ -23,9 +31,49 @@ Anime.js (pronounced "Anime JS") is a versatile animation engine that works with
 - Timeline sequencing with relative positioning
 - Powerful stagger utilities (grid, from center, easing)
 - SVG morphing and path animations
+- Built-in text splitting and `scrambleText()` for character-level text reveals
 - Built-in spring physics easing
 - Keyframe support with flexible timing
 - Small bundle size (~9KB gzipped)
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Text Effects | `references/details.md#text-effects` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Advanced Techniques | `references/details.md#advanced-techniques` |
+| Performance Optimization | `references/details.md#performance-optimization` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Resources | `references/details.md#resources` |
+
+## Related Skills
+
+- **gsap-scrolltrigger** - More powerful timeline features and scroll integration
+- **motion-framer** - React-specific declarative animations
+- **react-spring-physics** - Physics-based spring animations
+- **lightweight-3d-effects** - Simple 3D effects (Zdog, Vanta.js)
+
+**Anime.js vs GSAP**: Use Anime.js for SVG-heavy animations, simpler projects, or when bundle size matters. Use GSAP for complex scroll-driven experiences, advanced timelines, and professional-grade control.
+
+**Anime.js vs Framer Motion**: Use Anime.js for framework-agnostic projects or when working outside React. Use Framer Motion for React-specific declarative animations with gesture integration.
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# Anime.js Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 
@@ -249,6 +297,28 @@ window.addEventListener('scroll', () => {
   animation.seek(animation.duration * scrollPercent)
 })
 ```
+
+## Text Effects
+
+### Scramble Text Reveal
+
+Use `scrambleText()` when the product calls for terminal text reveals, randomized copy transitions, or cursor-led character reveal. In Anime.js 4.x it is imported from `animejs` or `animejs/text` and applied to `innerHTML`, because it returns a function-based tween value for HTML content.
+
+```javascript
+import { animate, scrambleText } from 'animejs'
+
+animate('.headline', {
+  innerHTML: scrambleText({
+    from: 'left',
+    cursor: '_',
+    perturbation: 0.35,
+  }),
+  duration: 900,
+  ease: 'out(3)',
+})
+```
+
+Use `from` to control reveal direction (`left`, `center`, `right`, `random`, or an index), `cursor` for terminal-style leading edge, and `perturbation` for less uniform timing. Keep the target string static or sanitized; writing animated content through `innerHTML` is still an XSS boundary.
 
 ## Integration Patterns
 
@@ -498,6 +568,10 @@ anime({
 }
 ```
 
+### 7. Applying ScrambleText To User-Controlled HTML
+
+`scrambleText()` animates `innerHTML`. Do not pass unsanitized user strings into that path. For user-controlled text, sanitize first or avoid HTML-based reveal effects.
+
 ## Resources
 
 ### Scripts
@@ -512,14 +586,3 @@ anime({
 ### Assets
 - `starter_animejs/` - Vanilla JS + Vite template with examples
 - `examples/` - Real-world patterns (SVG morphing, stagger grids, timelines)
-
-## Related Skills
-
-- **gsap-scrolltrigger** - More powerful timeline features and scroll integration
-- **motion-framer** - React-specific declarative animations
-- **react-spring-physics** - Physics-based spring animations
-- **lightweight-3d-effects** - Simple 3D effects (Zdog, Vanta.js)
-
-**Anime.js vs GSAP**: Use Anime.js for SVG-heavy animations, simpler projects, or when bundle size matters. Use GSAP for complex scroll-driven experiences, advanced timelines, and professional-grade control.
-
-**Anime.js vs Framer Motion**: Use Anime.js for framework-agnostic projects or when working outside React. Use Framer Motion for React-specific declarative animations with gesture integration.

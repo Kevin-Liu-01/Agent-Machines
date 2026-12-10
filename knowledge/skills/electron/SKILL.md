@@ -1,6 +1,9 @@
 ---
 name: electron
 description: Automate Electron desktop apps (VS Code, Slack, Discord, Figma, Notion, Spotify, etc.) using agent-browser via Chrome DevTools Protocol. Use when the user needs to interact with an Electron app, automate a desktop app, connect to a running app, control a native app, or test an Electron application. Triggers include "automate Slack app", "control VS Code", "interact with Discord app", "test this Electron app", "connect to desktop app", or any task requiring automation of a native Electron application.
+origin: skills-sh
+source_repo: vercel-labs/agent-browser
+source_slug: electron
 allowed-tools: Bash(agent-browser:*), Bash(npx agent-browser:*)
 ---
 

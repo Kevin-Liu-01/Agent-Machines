@@ -1,6 +1,9 @@
 ---
 name: copywriting
 description: Marketing copy for homepages, landing pages, pricing pages, and conversion-focused web pages. Use when writing headlines, CTAs, landing page copy, pricing page copy, feature pages, or when the user says "write copy", "landing page", "homepage copy", "CTA", "headline", "conversion copy", or "marketing copy." Based on coreyhaines31/marketingskills (60K weekly installs).
+origin: personal
+source_repo: coreyhaines31/marketingskills
+source_slug: copywriting
 ---
 
 # Copywriting
@@ -87,3 +90,11 @@ Gather context:
 - `seo-audit` — Technical SEO for the page
 - `seo-geo-optimization` — AI search optimization
 - `frontend-design` — Visual design for the page
+
+<!-- folded-skills:auto:start -->
+## Folded Skill References
+
+These former standalone skills are bundled here as references. Load only the one that matches the user's exact product, framework or failure mode, from `references/skills/<slug>/SKILL.md`. Where a reference disagrees with this skill, this skill wins.
+
+- `claude-copywriting`: When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages…
+<!-- folded-skills:auto:end -->

@@ -4,6 +4,9 @@ description: >-
   Runs the rest of a /shell request as a literal shell command. Use only when
   the user explicitly invokes /shell and wants the following text executed
   directly in the terminal.
+origin: cursor-plugin
+source_repo: cursor/skills-cursor
+source_slug: shell
 disable-model-invocation: true
 ---
 # Run Shell Commands

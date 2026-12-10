@@ -1,6 +1,12 @@
 ---
 name: frontend-design-taste
-description: Build distinctive frontends that avoid generic AI aesthetics. Provides anti-slop enforcement, variance dials, art direction archetypes, creative arsenal, and performance guardrails. Use when creating new landing pages, UI components, design systems, or when the user says "make it look good", "design direction", "avoid generic", "art direction", or "design taste."
+description: >-
+  Build distinctive frontends without generic AI aesthetics: anti-slop rules, art direction
+  archetypes, icon-system choice, performance guardrails. Use for landing pages, UI components or
+  design systems, or on "make it look good" or "replace Lucide".
+origin: personal
+source_repo: Leonxlnx/taste-skill
+source_slug: frontend-design-taste
 ---
 
 # Frontend Design Taste — Anti-Slop Framework
@@ -26,11 +32,11 @@ VISUAL_DENSITY:   4  (1=Art Gallery, 10=Cockpit)
 - **1-3**: Flexbox `justify-center`, strict 12-column symmetrical grids, equal paddings.
 - **4-7**: Overlapping margins (`-mt-8`), varied image aspect ratios, left-aligned headers over center-aligned data.
 - **8-10**: Masonry, CSS Grid with fractional units (`2fr 1fr 1fr`), massive empty zones (`pl-[20vw]`).
-- **MOBILE OVERRIDE**: Levels 4-10 MUST collapse to single-column (`w-full px-4 py-8`) below `md:`.
+- **Mobile override**: Levels 4-10 collapse to single-column (`w-full px-4 py-8`) below `md:`.
 
 ### MOTION_INTENSITY
 - **1-3**: No automatic animations. CSS `:hover` and `:active` only.
-- **4-7**: Fluid CSS transitions with `cubic-bezier(0.16, 1, 0.3, 1)`. Cascade `animation-delay` for load-ins. Only `transform` and `opacity`.
+- **4-7**: Fluid CSS transitions on interaction, about 120 to 240 ms, with `cubic-bezier(0.16, 1, 0.3, 1)`. Only `transform` and `opacity`.
 - **8-10**: Scroll-triggered reveals, parallax, spring physics via Motion hooks. Never `window.addEventListener('scroll')`.
 
 ### VISUAL_DENSITY
@@ -40,9 +46,8 @@ VISUAL_DENSITY:   4  (1=Art Gallery, 10=Cockpit)
 
 ## Before Generating UI
 
-1. Choose an archetype (see below) before writing any component code
-2. Lock the six style variables
-3. If in a Sigil project: read `.cursor/rules/taste-enforcement.mdc`
+- For a new surface, choose an archetype (see below) and lock the six style variables before writing component code. An existing UI keeps its own system.
+- In a Sigil project only, read `.cursor/rules/taste-enforcement.mdc`.
 
 ## Five Archetypes
 
@@ -74,6 +79,8 @@ Mood: blunt, memorable, anti-corporate, loud. Palette: black/white + one aggress
 
 ## Banned Patterns (Hard Failures)
 
+`ui-smells` explains why generated pages share these patterns and ships a scan that finds most of them.
+
 ### Visual & Layout
 - Centered hero + blur blobs (when DESIGN_VARIANCE > 4)
 - 3 equal cards in a row for feature sections
@@ -104,7 +111,32 @@ Mood: blunt, memorable, anti-corporate, loud. Palette: black/white + one aggress
 - Lorem ipsum in visible UI
 - Emojis in code, markup, headings, or alt text
 - Unsplash links — use `picsum.photos/seed/{context}/W/H`
-- Generic Lucide/Feather icons — use Phosphor (Bold/Fill) or Radix
+- Generic or mixed icon imports with no recorded family/style decision. Preserve
+  a coherent incumbent, or admit a challenger through the product coverage,
+  license, wrapper, accessibility, and bundle gate below.
+
+## Icon-System Gate
+
+Before implementing or recommending an icon-library change, read the project's
+existing icon imports.
+
+1. Name the incumbent failure. "Lucide is common" is not enough; use missing
+   concepts, wrong optical voice, weak state grammar, framework mismatch,
+   license, or measured bundle cost.
+2. Render 20–30 actual product concepts at 16, 20, and 24px, including
+   direction, destructive action, status, empty/error, and domain nouns.
+3. Select one family and one style. Record exact package/source revision,
+   license, grid, size/stroke/fill tokens, missing concepts, and the rollback.
+4. Centralize direct named imports behind an `AppIcon` wrapper and semantic map.
+   No wildcard imports, runtime package-wide lookup, or cross-pack mixing without
+   measured output proof.
+5. Verify decorative/meaningful semantics, accessible names, RTL, high contrast,
+   and every interaction state at the smallest shipping size.
+6. Keep the incumbent and record a no-change receipt when the challenger does
+   not materially improve the product.
+
+Use [[thesvg]] for brand/company marks. That is a different job from interface
+glyphs.
 
 ## Required UI States
 
@@ -131,7 +163,7 @@ Every interactive component must implement:
 - In Sigil: all colors via `var(--s-*)` tokens, OKLCH authored.
 
 ### Materiality & Shadows
-- Cards ONLY when elevation communicates hierarchy. When shadow is used, tint it to background hue.
+- Cards only when elevation communicates hierarchy. When shadow is used, tint it to background hue.
 - For VISUAL_DENSITY > 7: cards banned. Use `border-t`, `divide-y`, or negative space.
 
 ### Forms
@@ -143,71 +175,26 @@ Every interactive component must implement:
 Beyond `backdrop-blur`: add `border-white/10` inner border + `shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]` for physical edge refraction.
 
 ### Magnetic Hover (MOTION_INTENSITY > 5)
-Buttons pull toward cursor. NEVER use `useState`. Use Motion `useMotionValue` + `useTransform` outside the React render cycle.
+Buttons pull toward cursor. Use Motion `useMotionValue` + `useTransform` outside the React render cycle, not `useState`, which re-renders on every pointer move.
 
-### Perpetual Micro-Interactions (MOTION_INTENSITY > 5)
-Breathing status dots, typewriter effects, float animations, shimmer, carousels. Spring physics always: `type: "spring", stiffness: 100, damping: 20`.
+### Signature Motion (MOTION_INTENSITY > 5)
+A page gets at most one motion that runs without the person moving, its signature, as `less-is-more-web` allows; everything else moves only in answer to input. Typewriter, float and shimmer loops are not signatures, and status dots or badges that pulse forever read as fake telemetry (`ui-smells`). Interaction feedback uses springs: `type: "spring", stiffness: 100, damping: 20`.
 
 ### Layout Transitions
 Use Motion `layout` and `layoutId` for smooth reordering, resizing, shared element transitions.
 
 ### Staggered Orchestration
-Never mount lists or grids instantly. `staggerChildren` (Motion) or CSS `animation-delay: calc(var(--index) * 80ms)`. Parent variants and children MUST be in the same Client Component tree.
+Lists and grids appear at once, because a stagger holds back content the person is waiting for. A stagger belongs only to the page's signature entrance, finished within about 300 ms: `staggerChildren` (Motion) or CSS `animation-delay: calc(var(--index) * 30ms)`. Parent variants and children must be in the same Client Component tree.
 
-## Creative Arsenal
+## Component Sources
 
-Pull from these when building — never default to generic UI.
-
-### Hero Variants
-- Asymmetric: text left/right, background with stylistic fade
-- Split screen 50/50
-- Curtain reveal on scroll
-- Text mask reveal (typography as window to video background)
-
-### Navigation
-- Mac OS Dock magnification
-- Magnetic buttons
-- Dynamic Island (pill that morphs for status)
-- Mega menu reveal with stagger-fade
-- Contextual radial menu at click coordinates
-
-### Layout & Grids
-- Bento Grid (asymmetric tiles)
-- Masonry (staggered, no fixed row heights)
-- Split screen scroll (halves sliding opposite on scroll)
-- Horizontal scroll hijack
-
-### Cards & Containers
-- Parallax tilt card (3D tracking mouse)
-- Spotlight border card (border illuminates under cursor)
-- Holographic foil card (iridescent reflections on hover)
-- Morphing modal (button expands into dialog)
-
-### Scroll Animations
-- Sticky scroll stack (cards stack over each other)
-- Zoom parallax (background zooms with scroll)
-- Scroll progress path (SVG draws as user scrolls)
-- Locomotive scroll sequence (framerate tied to scrollbar)
-
-### Typography Effects
-- Kinetic marquee (text bands reverse on scroll)
-- Text scramble effect (Matrix-style decode on load/hover)
-- Circular text path (spinning)
-- Gradient stroke animation
-
-### Micro-Interactions
-- Particle explosion button on success
-- Skeleton shimmer loading
-- Directional hover-aware button fill
-- Ripple click effect
-- Animated SVG line drawing
-- Mesh gradient background
+Before inventing a component or animation pattern, consult the `animated-component-libraries` skill. Prefer a proven, editable source such as shadcn/ui, Skiper UI, Cult UI, Magic UI, or React Bits when it fits the direction.
 
 ## Performance Guardrails
 
 - **Hardware acceleration only.** Animate `transform` and `opacity`. Never `top`, `left`, `width`, `height`.
 - **Grain/noise** on `fixed inset-0 pointer-events-none`, never scrolling containers.
-- **Perpetual animations** isolated in `React.memo` `"use client"` leaf components.
+- **The signature animation** runs in a `React.memo` `"use client"` leaf component.
 - **`will-change: transform`** only on active animations, removed after.
 - **Z-index**: systemic layers only (navbar, modal, overlay).
 - **useEffect cleanup**: every animation effect returns a cleanup function.
@@ -216,7 +203,7 @@ Pull from these when building — never default to generic UI.
 
 ## Dependency Verification
 
-Before importing ANY library, check `package.json`. If missing, output the install command before providing code.
+Import only packages that are installed (listed in `package.json`). When a package is missing, say so and give the install command with the code.
 
 ## RSC Safety
 
@@ -227,15 +214,7 @@ Before importing ANY library, check `package.json`. If missing, output the insta
 
 ## Output Completeness
 
-Every generation is production-critical. Banned:
-- `// ...`, `// rest of code`, `// TODO`, `// implement here`
-- "Let me know if you want me to continue", "for brevity"
-- Skeletons when full implementation was requested
-
-When approaching limits, write at full quality to a clean breakpoint:
-```
-[PAUSED — X of Y complete. Send "continue" to resume from: next section]
-```
+Write the full implementation: no placeholder stubs (`// ...`, `// rest of code`, `// TODO`, `// implement here`), "for brevity" cuts, or skeletons where a full build was asked for.
 
 ## Token Architecture (for Sigil projects)
 
@@ -243,7 +222,7 @@ Three layers: **primitive** (`color.gray.950`, `space.4`), **semantic** (`color.
 
 Transport: Tailwind CSS v4 `@theme` + runtime CSS variables + OKLCH.
 
-All visual properties MUST reference `var(--s-*)` tokens. Hardcoded hex, px, font names, shadow classes, and duration values are banned.
+All visual properties reference `var(--s-*)` tokens. Hardcoded hex, px, font names, shadow classes, and duration values are banned.
 
 ## Frontier Stack 2026
 
@@ -256,15 +235,6 @@ All visual properties MUST reference `var(--s-*)` tokens. Hardcoded hex, px, fon
 | Shader-first | OGL, custom GLSL/WGSL |
 | App transitions | React `startTransition`, `<ViewTransition>` |
 
-## Workflow
-
-1. Choose archetype from the five above
-2. Lock the six style variables
-3. Set variance dials (or accept defaults: 8, 6, 4)
-4. Define/verify tokens (primitive → semantic → component)
-5. Provide: archetype name, token file, 2-3 reference URLs, explicit anti-patterns
-6. Build components. The direction compounds.
-
 ## Pre-Flight Taste Check
 
 - [ ] No banned visual patterns
@@ -272,9 +242,9 @@ All visual properties MUST reference `var(--s-*)` tokens. Hardcoded hex, px, fon
 - [ ] No AI copywriting clichés
 - [ ] Loading, empty, and error states implemented
 - [ ] Spring physics for interactive animations
-- [ ] Staggered reveals on lists and grids
+- [ ] Lists and grids appear at once; a stagger only on the signature entrance
 - [ ] Interactive animations isolated in leaf components
 - [ ] Mobile collapse for high-variance layouts
 - [ ] No `h-screen` — only `min-h-[100dvh]`
 - [ ] Token variables used throughout
-- [ ] Dependency verification done
+- [ ] Every import is an installed package

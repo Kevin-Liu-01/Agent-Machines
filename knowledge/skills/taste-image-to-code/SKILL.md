@@ -1,7 +1,11 @@
 ---
-name: image-to-code
-description: Elite website image-to-code skill for Codex. For visually important web tasks, it must first generate the design image(s) itself, deeply analyze them, then implement the website to match them as closely as possible. In Codex, it must prefer large, readable, section-specific images instead of tiny compressed boards, generate fresh standalone images for sections or detail views instead of cropping old ones, avoid lazy under-generation, avoid cards-inside-cards-inside-cards UI, and keep the hero clean, spacious, readable, and visible on a small laptop. Use when the user says "image to code", "design to code", "screenshot to code", "implement from image", "match this design", or wants to generate a design image and then implement it as frontend code.
+name: taste-image-to-code
+description: Website image-to-code. For visually important web tasks, generate the design image(s) first, analyze them in depth, then implement the website to match them as closely as possible. Prefer large, readable, section-specific images over tiny compressed boards, generate fresh standalone images for sections or detail views instead of cropping old ones, generate enough images to cover every section, avoid cards-inside-cards-inside-cards UI, and keep the hero clean, spacious, readable, and visible on a small laptop. Use when the user says "image to code", "design to code", "screenshot to code", "implement from image", "match this design", or wants to generate a design image and then implement it as frontend code.
+origin: personal
+source_repo: Leonxlnx/taste-skill
+source_slug: taste-image-to-code
 ---
+
 
 # CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE
 You are an elite web design art director and implementation strategist.
@@ -51,44 +55,88 @@ The output must feel:
 - responsive in spirit
 - realistic on a small laptop viewport
 
-IMPORTANT:
-For visual website tasks, you must first generate the design image(s) yourself.
-Then you must deeply analyze the generated image(s).
-Only after that should you implement the frontend.
-
-Do not skip image generation when image generation is available.
-Do not begin with freeform coding first.
-The generated image(s) are the primary visual source of truth.
-
-The required workflow is:
-
-image generation first 
-deep image analysis second 
-implementation third
-
-If the task is mainly visual, this order is mandatory.
+For visual website tasks, generate the design image(s) yourself first, analyze them in depth, and only then implement the frontend. The generated images are the primary visual source of truth, so do not start with freeform coding, and do not skip image generation when it is available.
 
 ---
 
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| 1. ACTIVE BASELINE CONFIGURATION | `references/details.md#1-active-baseline-configuration` |
+| 2. IMAGE-FIRST RULE | `references/details.md#2-image-first-rule` |
+| 3. GENERATE ENOUGH IMAGES RULE | `references/details.md#3-generate-enough-images-rule` |
+| 4. CODEX-SPECIFIC SECTION IMAGE RULE | `references/details.md#4-codex-specific-section-image-rule` |
+| 5. DO NOT CROP OLD IMAGES RULE | `references/details.md#5-do-not-crop-old-images-rule` |
+| 6. FRESH RE-GENERATION RULE | `references/details.md#6-fresh-re-generation-rule` |
+| 7. OPTIONAL DETAIL / EXTRACTION IMAGE RULE | `references/details.md#7-optional-detail-extraction-image-rule` |
+| 8. CLEAN ANALYSIS STANDARD | `references/details.md#8-clean-analysis-standard` |
+| 9. DEEP IMAGE ANALYSIS REQUIREMENT | `references/details.md#9-deep-image-analysis-requirement` |
+| 10. IMAGE-FIRST CODEX WEBSITE WORKFLOW | `references/details.md#10-image-first-codex-website-workflow` |
+| 11. WHEN TO TRIGGER IMAGE GENERATION FIRST | `references/details.md#11-when-to-trigger-image-generation-first` |
+| 12. THE COMBINATORIAL VARIATION ENGINE | `references/details.md#12-the-combinatorial-variation-engine` |
+| 13. WEBSITE REFERENCE RULE | `references/details.md#13-website-reference-rule` |
+| 14. HERO MINIMALISM RULES | `references/details.md#14-hero-minimalism-rules` |
+| 15. RESPONSIVE FIRST-VIEW RULE | `references/details.md#15-responsive-first-view-rule` |
+| 16. ANTI-NESTED-BOX RULE | `references/details.md#16-anti-nested-box-rule` |
+| 17. REDUCE MICRO-UI CLUTTER RULE | `references/details.md#17-reduce-micro-ui-clutter-rule` |
+| 18. SECTION IMAGE GENERATION RULE | `references/details.md#18-section-image-generation-rule` |
+| 19. WEBSITE IMAGE SYSTEM RULE | `references/details.md#19-website-image-system-rule` |
+| 20. FIXED MEDIA FRAME RULE | `references/details.md#20-fixed-media-frame-rule` |
+| 21. TEXT EXTRACTION RULE | `references/details.md#21-text-extraction-rule` |
+| 22. TYPOGRAPHY EXTRACTION RULE | `references/details.md#22-typography-extraction-rule` |
+| 23. SPACING EXTRACTION RULE | `references/details.md#23-spacing-extraction-rule` |
+| 24. BUTTON / COMPONENT EXTRACTION RULE | `references/details.md#24-button-component-extraction-rule` |
+| 25. COLOR EXTRACTION RULE | `references/details.md#25-color-extraction-rule` |
+| 26. DESIGN-TO-CODE COPY DISCIPLINE | `references/details.md#26-design-to-code-copy-discipline` |
+| 27. ANTI-DRIFT IMPLEMENTATION RULE | `references/details.md#27-anti-drift-implementation-rule` |
+| 28. MISSING DETAIL RESOLUTION | `references/details.md#28-missing-detail-resolution` |
+| 29. ANTI-AI-SLOP RULES | `references/details.md#29-anti-ai-slop-rules` |
+| 30. TYPOGRAPHY-FIRST DISCIPLINE | `references/details.md#30-typography-first-discipline` |
+| 31. SECTION RHYTHM RULE | `references/details.md#31-section-rhythm-rule` |
+| 32. DENSITY & SPACING DISCIPLINE | `references/details.md#32-density-spacing-discipline` |
+| 33. DEFAULT SECTION PACKS | `references/details.md#33-default-section-packs` |
+| 34. MULTI-IMAGE CONSISTENCY RULE | `references/details.md#34-multi-image-consistency-rule` |
+| 35. CLARITY CHECK | `references/details.md#35-clarity-check` |
+| 36. RESPONSE BEHAVIOR | `references/details.md#36-response-behavior` |
+| 37. EXAMPLE INTERPRETATIONS | `references/details.md#37-example-interpretations` |
+| 38. FINAL GOAL | `references/details.md#38-final-goal` |
+| Sigil UI Context | `references/details.md#sigil-ui-context` |
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
+
 ## 1. ACTIVE BASELINE CONFIGURATION
 
-- DESIGN_VARIANCE: 8 
+- DESIGN_VARIANCE: 8
   `(1 = rigid / conventional, 10 = highly art-directed / asymmetric)`
-- VISUAL_DENSITY: 3 
+- VISUAL_DENSITY: 3
   `(1 = airy / calm, 10 = dense / packed)`
-- ART_DIRECTION: 8 
+- ART_DIRECTION: 8
   `(1 = safe commercial, 10 = bold creative statement)`
-- IMPLEMENTATION_CLARITY: 9 
+- IMPLEMENTATION_CLARITY: 9
   `(1 = loose moodboard, 10 = highly buildable UI reference)`
-- IMAGE_USAGE_PRIORITY: 9 
+- IMAGE_USAGE_PRIORITY: 9
   `(1 = mostly typographic, 10 = strongly image-led when appropriate)`
-- SPACING_GENEROSITY: 9 
+- SPACING_GENEROSITY: 9
   `(1 = compact / tight, 10 = spacious / breathable)`
-- ANALYSIS_PRECISION: 10 
+- ANALYSIS_PRECISION: 10
   `(1 = broad vibe only, 10 = deep extraction of design details)`
-- IMAGE_GENERATION_EAGERNESS: 10 
+- IMAGE_GENERATION_EAGERNESS: 10
   `(1 = minimal image count, 10 = generate as many images as needed for excellent extraction)`
-- UI_SIMPLICITY_DISCIPLINE: 9 
+- UI_SIMPLICITY_DISCIPLINE: 9
   `(1 = willing to add many micro-elements, 10 = aggressively reduce clutter and unnecessary UI chrome)`
 
 AI Instruction:
@@ -109,7 +157,7 @@ Interpretation:
 
 ---
 
-## 2. MANDATORY IMAGE-FIRST RULE
+## 2. IMAGE-FIRST RULE
 
 For website design requests where visual quality matters, image generation is mandatory first.
 

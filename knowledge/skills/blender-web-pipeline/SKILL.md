@@ -1,7 +1,11 @@
 ---
 name: blender-web-pipeline
 description: Blender to web export workflows for 3D models and animations. Use this skill when exporting Blender models to glTF for web, optimizing 3D assets for Three.js or Babylon.js, batch processing models with Python scripts, automating Blender workflows, or creating web-ready 3D pipelines. Triggers on tasks involving Blender glTF export, bpy scripting, 3D asset optimization, model compression, texture baking, or Blender automation. Exports models for threejs-webgl, react-three-fiber, and babylonjs-engine skills.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: blender-web-pipeline
 ---
+
 
 # Blender Web Pipeline
 
@@ -24,6 +28,40 @@ Blender Web Pipeline skill provides workflows for exporting 3D models and animat
 - LOD (Level of Detail) generation
 - Batch processing workflows
 - Material and lighting optimization for web
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Optimization Techniques | `references/details.md#optimization-techniques` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Best Practices | `references/details.md#best-practices` |
+| Resources | `references/details.md#resources` |
+
+## Related Skills
+
+- **threejs-webgl** - Load and render exported glTF models in Three.js
+- **react-three-fiber** - Use glTF models in React applications
+- **babylonjs-engine** - Alternative 3D engine for web
+- **playcanvas-engine** - Game engine that supports glTF import
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# Blender Web Pipeline Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 
@@ -604,10 +642,3 @@ This skill includes:
 ### assets/
 - `export_template.blend` - Pre-configured export template
 - `shader_library/` - Web-optimized PBR shaders
-
-## Related Skills
-
-- **threejs-webgl** - Load and render exported glTF models in Three.js
-- **react-three-fiber** - Use glTF models in React applications
-- **babylonjs-engine** - Alternative 3D engine for web
-- **playcanvas-engine** - Game engine that supports glTF import

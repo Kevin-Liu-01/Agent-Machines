@@ -1,7 +1,14 @@
 ---
 name: scroll-reveal-libraries
-description: Simple scroll-triggered reveal animations using AOS (Animate On Scroll). Use this skill when building marketing pages, landing pages, or content-heavy sites requiring basic fade/slide effects without complex animation orchestration. Triggers on tasks involving scroll animations, scroll-triggered reveals, AOS, simple animations, or basic scroll effects. Alternative to GSAP ScrollTrigger and Locomotive Scroll for simpler use cases. Compare with motion-framer for React-specific animations.
+description: >-
+  Add simple scroll-triggered fade and slide reveals with AOS (Animate On Scroll). Use for
+  marketing, landing or content pages that need basic scroll effects; prefer GSAP ScrollTrigger,
+  Locomotive Scroll or motion-framer for complex or React work.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: scroll-reveal-libraries
 ---
+
 
 # Scroll Reveal Libraries
 
@@ -27,6 +34,42 @@ This skill covers AOS (Animate On Scroll), a lightweight CSS-driven library for 
 - Physics-based animations → Use React Spring or Framer Motion
 - Precise scroll-synced animations → Use GSAP ScrollTrigger
 - Heavy interactive animations → Use Framer Motion
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Performance Optimization | `references/details.md#performance-optimization` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Built-in Animations | `references/details.md#built-in-animations` |
+| Custom Animations | `references/details.md#custom-animations` |
+| Comparison with Alternatives | `references/details.md#comparison-with-alternatives` |
+| Resources | `references/details.md#resources` |
+
+## Related Skills
+
+- **gsap-scrolltrigger**: For complex scroll-driven animations
+- **motion-framer**: For React-specific animations with physics
+- **locomotive-scroll**: For smooth scrolling with parallax
+- **animated-component-libraries**: For pre-built animated React components
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# Scroll Reveal Libraries Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 
@@ -811,10 +854,3 @@ Create custom animations with CSS:
 ### Starter Assets
 - `assets/starter_aos/` - Complete AOS starter template
 - `assets/examples/` - Production-ready patterns
-
-## Related Skills
-
-- **gsap-scrolltrigger**: For complex scroll-driven animations
-- **motion-framer**: For React-specific animations with physics
-- **locomotive-scroll**: For smooth scrolling with parallax
-- **animated-component-libraries**: For pre-built animated React components

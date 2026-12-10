@@ -1,6 +1,12 @@
 ---
 name: skill-auditor
-description: Security auditor for agent skills. Run before installing any new skill from skills.sh, GitHub, or any source. 6-step vetting protocol covering typosquatting, permissions, dependencies, prompt injection, network exfiltration, and content red flags. Use when about to install a skill, reviewing a SKILL.md, auditing existing skills, or when a skill update changes permissions. Triggers on "install skill", "add skill", "npx skills add", "vet this skill", "audit skill", or "is this skill safe." Based on useai-pro/openclaw-skills-security. MUST be invoked before any skill installation — this is part of the quality gate.
+description: >-
+  Vet an agent skill with a 6-step security check: typosquatting, permissions, dependencies,
+  prompt injection, network exfiltration and red flags. Must run before any skill install, on "npx
+  skills add" or "vet this skill", and when auditing skills.
+origin: personal
+source_repo: useai-pro/openclaw-skills-security
+source_slug: skill-auditor
 ---
 
 # Skill Auditor
@@ -143,28 +149,23 @@ RED FLAGS: <count>
 RECOMMENDATION: install / review further / do not install
 ```
 
-## Integration with Brin
-
-Cross-reference the skill's source repo with Brin for supply-chain scoring:
-
-```bash
-curl https://api.brin.sh/skill/<owner>/<repo>
-curl https://api.brin.sh/repo/<owner>/<repo>
-```
-
-If Brin verdict is `suspicious` or `dangerous`, do not install regardless of audit results.
-
 ## Integration with Quality Gates
 
-This skill is part of the quality gate chain defined in `AGENTS.md`:
-1. **Brin** — blocks dangerous repos/packages at API level
-2. **Skill Auditor** — 6-step vetting before skill installation
-3. **skills.sh badges** — Gen Agent Trust Hub, Socket, Snyk audit status
+This skill is one of two gates before a skill install:
+1. **Skill Auditor** — 6-step vetting before skill installation
+2. **skills.sh badges** — Gen Agent Trust Hub, Socket, Snyk audit status
 
-All three must pass before installing a new skill.
+Both must pass before installing a new skill.
 
 ## Related Skills
 
 - `find-skills` — discover skills on skills.sh
 - `skill-creator` — create and improve skills (wiki-aware)
-- `brin-agent-security` — supply chain safety for packages/repos/MCP
+
+<!-- folded-skills:auto:start -->
+## Folded Skill References
+
+These former standalone skills are bundled here as references. Load only the one that matches the user's exact product, framework or failure mode, from `references/skills/<slug>/SKILL.md`. Where a reference disagrees with this skill, this skill wins.
+
+- `claude-skill-auditor`: Comprehensive security auditor for OpenClaw skills.
+<!-- folded-skills:auto:end -->

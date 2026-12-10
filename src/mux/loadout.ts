@@ -32,7 +32,7 @@
  *   against the manifest we wrote last time, so a user's own skills and
  *   anything another tool put in the tree survive.
  *
- *   Bounded. 126 skills is 1.3 MB of SKILL.md. Written one exec per file that
+ *   Bounded. 126 skills is 1.4 MB of SKILL.md. Written one exec per file that
  *   is 126 round trips; here it is ONE writeFile plus ONE exec regardless of
  *   loadout size, because the whole tree ships as a single gzipped tar written
  *   as base64 text (the pattern in src/lib/upload.ts, and the reason

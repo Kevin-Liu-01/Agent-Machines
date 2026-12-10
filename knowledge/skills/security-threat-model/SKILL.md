@@ -1,6 +1,12 @@
 ---
-name: "security-threat-model"
-description: "Repository-grounded threat modeling that enumerates trust boundaries, assets, attacker capabilities, abuse paths, and mitigations, and writes a concise Markdown threat model. Trigger only when the user explicitly asks to threat model a codebase or path, enumerate threats/abuse paths, or perform AppSec threat modeling. Do not trigger for general architecture summaries, code review, or non-security design work."
+name: security-threat-model
+description: >-
+  Write a repository-grounded threat model in Markdown: trust boundaries, assets, attacker
+  capabilities, abuse paths, mitigations. Use only when the user explicitly asks to threat model a
+  codebase or path, not for architecture summaries or code review.
+origin: personal
+source_repo: openai/skills
+source_slug: security-threat-model
 ---
 
 # Threat Model Source Code Repo
@@ -13,8 +19,6 @@ Deliver an actionable AppSec-grade threat model that is specific to the reposito
 - Repo root path and any in-scope paths.
 - Intended usage, deployment model, internet exposure, and auth expectations (if known).
 - Any existing repository summary or architecture spec.
-- Use prompts in `references/prompt-template.md` to generate a repository summary.
-- Follow the required output contract in `references/prompt-template.md`. Use it verbatim when possible.
 
 ## Workflow
 
@@ -25,13 +29,12 @@ Deliver an actionable AppSec-grade threat model that is specific to the reposito
 - Map the in-scope locations to those components and exclude out-of-scope items explicitly.
 - Do not claim components, flows, or controls without evidence.
 
-### 2) Derive boundaries, assets, and entry points
+### 2) Derive boundaries and entry points
 - Enumerate trust boundaries as concrete edges between components, noting protocol, auth, encryption, validation, and rate limiting.
-- List assets that drive risk (data, credentials, models, config, compute resources, audit logs).
 - Identify entry points (endpoints, upload surfaces, parsers/decoders, job triggers, admin tooling, logging/error sinks).
 
 ### 3) Calibrate assets and attacker capabilities
-- List the assets that drive risk (credentials, PII, integrity-critical state, availability-critical components, build artifacts).
+- List the assets that drive risk (data, credentials, PII, models, config, integrity-critical state, availability-critical components, compute resources, build artifacts, audit logs).
 - Describe realistic attacker capabilities based on exposure and intended usage.
 - Explicitly note non-capabilities to avoid inflated severity.
 
@@ -64,7 +67,6 @@ Deliver an actionable AppSec-grade threat model that is specific to the reposito
 - Confirm runtime vs CI/dev separation.
 - Confirm user clarifications (or explicit non-responses) are reflected.
 - Confirm assumptions and open questions are explicit.
-- Confirm that the format of the report matches closely the required output format defined in prompt template: `references/prompt-template.md`
 - Write the final Markdown to a file named `<repo-or-dir-name>-threat-model.md` (use the basename of the repo root, or the in-scope directory if you were asked to model a subpath).
 
 
@@ -73,9 +75,4 @@ Deliver an actionable AppSec-grade threat model that is specific to the reposito
 - Medium: targeted DoS of critical components, partial data exposure, rate-limit bypass with measurable impact, log/metrics poisoning that affects detection.
 - Low: low-sensitivity info leaks, noisy DoS with easy mitigation, issues requiring unlikely preconditions.
 
-## References
-
-- Output contract and full prompt template: `references/prompt-template.md`
-- Optional controls/asset list: `references/security-controls-and-assets.md`
-
-Only load the reference files you need. Keep the final result concise, grounded, and reviewable.
+Keep the final result concise, grounded, and reviewable.

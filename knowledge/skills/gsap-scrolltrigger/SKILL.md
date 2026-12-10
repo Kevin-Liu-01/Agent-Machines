@@ -1,13 +1,64 @@
 ---
 name: gsap-scrolltrigger
-description: Comprehensive skill for GSAP (GreenSock Animation Platform) and ScrollTrigger plugin. Use this skill when creating web animations, scroll-driven experiences, timelines, tweens, scroll-triggered animations, pinning, scrubbing, parallax effects, or animating DOM elements, SVG, Canvas, WebGL, or Three.js. Triggers on tasks involving GSAP, ScrollTrigger, smooth animations, scroll effects, or animation sequencing.
+description: >-
+  Animate the web with GSAP and ScrollTrigger: timelines, tweens, pinning, scrubbing and parallax
+  for DOM, SVG, Canvas or WebGL. Use when building scroll-driven or sequenced animation.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: gsap-scrolltrigger
 ---
+
 
 # GSAP & ScrollTrigger Development
 
 ## Overview
 
 GSAP (GreenSock Animation Platform) is the industry-leading JavaScript animation library for creating high-performance, production-quality animations. ScrollTrigger is GSAP's powerful plugin for scroll-driven animations. Together, they enable everything from simple UI transitions to complex scroll-based storytelling experiences.
+
+## When to Use This Skill
+
+Use this skill when:
+- Creating smooth web animations
+- Building scroll-driven experiences
+- Implementing parallax effects
+- Sequencing complex animations
+- Animating DOM, SVG, Canvas, or WebGL
+- Integrating animations with Three.js or React
+- Building scrollytelling websites
+- Creating interactive UI transitions
+
+For Three.js-specific animations, also reference the **threejs-webgl** skill.
+For React components with built-in animations, reference the **motion-framer** skill.
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| ScrollTrigger Fundamentals | `references/details.md#scrolltrigger-fundamentals` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Advanced Techniques | `references/details.md#advanced-techniques` |
+| Performance Best Practices | `references/details.md#performance-best-practices` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Easing Reference | `references/details.md#easing-reference` |
+| ScrollTrigger Methods | `references/details.md#scrolltrigger-methods` |
+| Resources | `references/details.md#resources` |
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# GSAP & ScrollTrigger Development Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 
@@ -748,18 +799,3 @@ This skill includes bundled resources:
 - `starter_scroll/`: Complete scroll-driven site template
 - `easings/`: Easing visualization HTML tool
 - `examples/`: Real-world ScrollTrigger examples
-
-## When to Use This Skill
-
-Use this skill when:
-- Creating smooth web animations
-- Building scroll-driven experiences
-- Implementing parallax effects
-- Sequencing complex animations
-- Animating DOM, SVG, Canvas, or WebGL
-- Integrating animations with Three.js or React
-- Building scrollytelling websites
-- Creating interactive UI transitions
-
-For Three.js-specific animations, also reference the **threejs-webgl** skill.
-For React components with built-in animations, reference the **motion-framer** skill.

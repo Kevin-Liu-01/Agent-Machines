@@ -1,89 +1,124 @@
 ---
 name: pr
-description: Create a pull request from the repository's PR template. Injects git state, commit history, and diff stats automatically.
-allowed-tools: Bash(git *), Bash(gh *), Bash(awk *), Bash(sort *), Read
+description: >-
+  Create or update a pull request using the target repository's own conventions, with a neutral
+  fallback when the project has no template. Use when the user asks to open, update or describe a
+  pull request.
+origin: personal
+source_slug: pr
+allowed-tools: Bash(git *), Bash(gh *), Bash(awk *), Bash(sort *), Bash(date *), Read
 argument-hint: "[base-branch] [--branch <source-branch>]"
 ---
 
-## Context (auto-detected from HEAD)
+# Pull Request
+
+Create a reviewable PR that looks native to the target project. Repository-local
+instructions outrank personal or employer-specific conventions.
+
+## Context
 
 - Current branch: !`git branch --show-current`
-- Remote status: !`git status -sb | head -1`
+- Status: !`git status -sb | head -1`
+- Remotes: !`git remote -v`
 
-## PR Template
+## Template Resolution
 
-Read `.github/PULL_REQUEST_TEMPLATE.md` and fill every section. The template is mandatory.
-Do not free-form the PR body.
+Resolve the PR format in this order:
 
-## Rules
+1. Read the target repository's `AGENTS.md`, `CONTRIBUTING.md`, and equivalent
+   contribution instructions when present.
+2. Use the repository's configured PR template:
+   `.github/PULL_REQUEST_TEMPLATE.md`, `.github/pull_request_template.md`,
+   `docs/PULL_REQUEST_TEMPLATE.md`, or the relevant file under
+   `.github/PULL_REQUEST_TEMPLATE/`.
+3. If no template exists, inspect 3–5 recent merged PRs from the same repository.
+   Reuse stable section names and level of detail, but do not copy bot-injected
+   badges, reviewer comments, or change-specific boilerplate.
+4. If the repository has no clear convention, use
+   [`references/default-pr-template.md`](references/default-pr-template.md).
 
-- PR title: `type(scope): description` (conventional commit format, under 70 chars)
-- Target branch: first positional arg from `$ARGUMENTS` if provided, otherwise `dev`
-- Source branch: if `--branch <name>` is in `$ARGUMENTS`, use that branch for diff/log
-  commands instead of HEAD. This is needed when the PR branch lives in a different worktree
-  or the main repo checkout.
-- Push with `-u` if needed
-- Use `gh pr create` with `--body "$(cat <<'EOF' ... EOF)"` for correct formatting
-- LOC check: if diff exceeds 200 changed lines (excluding generated files), warn the user
-  and suggest splitting into stacked PRs
+Never import a template from a different company or repository merely because it
+is available in the agent's global instructions. In particular, do not add a
+Linear section, reviewer roster, changelog block, line-count gate, or screenshot
+section unless the target project requests it or the change genuinely needs it.
 
-## Reviewer Resolution
+## Repository-Specific Decisions
 
-Before filling the Reviewers section, resolve ownership from CODEOWNERS and git history.
+- Detect the default base branch from the target repository. Use an explicit
+  user-supplied base when provided; otherwise use the repository default, not a
+  hard-coded `main` or `dev`.
+- Follow the project's observed title style. Use Conventional Commits only when
+  repository instructions or recent PRs establish that convention.
+- Resolve owners from the target repository's CODEOWNERS and history only when
+  reviewers must be suggested or requested. Do not paste a private handle map
+  into public OSS PR bodies.
+- Preserve issue-closing syntax used by the project (`Fixes`, `Closes`, or a plain
+  link). Do not invent a tracker requirement. Linear is required only when the
+  target repository explicitly requires Linear.
+- Classify draft vs ready from the actual verification state and the project's
+  convention. Do not mark a PR ready when required CI-only proof is still pending.
+- For UI changes, follow the repository's screenshot or showcase convention. If
+  none exists, include visual proof when it materially helps review; do not add an
+  empty screenshot section to non-visual work.
 
-### Step 1: CODEOWNERS lookup
+## Body Quality
 
-Run this to find owners for every changed file:
+The body should explain the reviewer-relevant delta, not narrate agent process.
 
-```bash
-git diff --name-only upstream/dev..<source-branch> | while read -r file; do
-  owner=""
-  while IFS= read -r line; do
-    line="${line%%#*}"                      # strip comments
-    [ -z "$(echo "$line" | tr -d '[:space:]')" ] && continue
-    pattern=$(echo "$line" | awk '{print $1}')
-    owners=$(echo "$line" | awk '{$1=""; print $0}' | xargs)
-    # convert CODEOWNERS glob to regex: /foo/ matches foo/anything, *.rs matches *.rs
-    case "$file" in
-      ${pattern#/}*) owner="$owners" ;;
-    esac
-  done < .github/CODEOWNERS
-  echo "$owner"
-done | tr ' ' '\n' | grep '^@' | sort | uniq -c | sort -rn
-```
+- State the problem or motivation.
+- Describe the implementation or changes at the right level for the diff.
+- List exact verification performed and any proof that still depends on CI or a
+  platform unavailable locally.
+- Call out risks, migrations, compatibility constraints, or follow-ups only when
+  they exist.
+- Link the issue when applicable.
+- Keep the body proportional to the change. A small documentation fix should not
+  receive an enterprise release checklist.
 
-The top results are the CODEOWNERS-designated reviewers.
+## Workflow
 
-### Step 2: blame-based context reviewers
+1. Determine target repository, source branch, and default base branch.
+2. Read local contribution instructions and resolve the PR template using the
+   hierarchy above.
+3. Inspect `git status`, commits, diff, and changed files against the base.
+4. Confirm the branch contains only the intended change and is pushed.
+5. Draft a project-native title and body with no unresolved placeholders.
+6. Create or edit the PR with `gh pr create` / `gh pr edit`.
+7. Re-read the rendered PR and verify the base, head, draft state, issue links,
+   and body formatting.
 
-Run this to find who recently touched the changed files (excluding the PR author):
+## Guardrails
 
-```bash
-author=$(git config user.name)
-git diff --name-only upstream/dev..<source-branch> | head -20 | while read -r file; do
-  [ -f "$file" ] && git log --format='%aN' --since='3 months' -- "$file"
-done | sort | uniq -c | sort -rn | grep -v "$author" | head -5
-```
+- Do not overwrite an existing PR body without preserving useful human-authored
+  context, checklists, reviewer feedback, and every existing media block. Keep
+  image/video URLs, Markdown or HTML wrappers, captions, ordering, and source
+  markup byte-for-byte unless the user explicitly asks to replace that media.
+  A generated refresh may rewrite prose around media but must not silently drop
+  screenshots, recordings, or comparison artifacts.
+- Do not copy bot-added sections such as Stage badges from another PR; integrations
+  will add their own metadata.
+- Do not claim tests, screenshots, or platform verification that did not happen.
+- Do not request reviewers or apply labels unless authorized and supported by the
+  target project's normal workflow.
 
-### Step 3: fill reviewers
+---
 
-Map names to GitHub handles using the repository's AGENTS.md or CODEOWNERS.
+The files this skill links are appended below, each under its path.
 
-- **Domain reviewer**: highest-ranked CODEOWNERS match (excluding the PR author).
-- **Readability reviewer**: highest-ranked blame-based contributor who is NOT the domain reviewer
-  and NOT the PR author. If no one qualifies, pick a second CODEOWNERS match.
-- Always tag two distinct people. Never tag the PR author as a reviewer.
-- If both slots would be the same person, pick the next-ranked candidate for readability.
+---
 
-## Task
+## Appendix: references/default-pr-template.md
 
-1. Determine the source branch: use `--branch` value if provided, otherwise current HEAD
-2. Gather context by running:
-   - `git log --oneline upstream/dev..<source-branch>` (commits for this PR)
-   - `git diff --stat upstream/dev..<source-branch>` (diff stats)
-   - `git diff --name-only upstream/dev..<source-branch>` (changed files)
-3. Resolve reviewers per the Reviewer Resolution steps above
-4. Push the branch if needed
-5. Read the PR template
-6. Create the PR with every template section filled, including resolved reviewers
-7. Return the PR URL
+## Problem
+
+<!-- What problem does this solve, or why is the change needed? -->
+
+## Changes
+
+<!-- Summarize the reviewer-relevant implementation or documentation changes. -->
+
+## Verification
+
+<!-- List exact checks performed and any validation that still depends on CI. -->
+
+<!-- Add risks, compatibility notes, screenshots, or an issue-closing link only when relevant. -->

@@ -1,6 +1,11 @@
 ---
 name: project-briefing
-description: Generate an executive briefing of the last 24 hours of commits for the current project or a specified directory. Use when the user asks for a project update, daily briefing, commit summary, "what changed today," or wants to stay up-to-date with recent work.
+description: >-
+  Generate an executive briefing of the last 24 hours of commits for the current project or a
+  given directory. Use when the user asks for a project update, daily briefing, commit summary or
+  "what changed today".
+origin: personal
+source_slug: project-briefing
 ---
 
 # Project Briefing
@@ -54,7 +59,7 @@ Use this structure:
 ```markdown
 Here's the last 24h brief for <directory>:
 
-*Narrative walkthrough with owners; grouped by workstream.*
+*Goal: <the user's current goal for this project, in one sentence>*
 
 ---
 
@@ -75,7 +80,7 @@ Here's the last 24h brief for <directory>:
 **Formatting rules:**
 
 - H1 for workstream sections
-- Italics for the subtitle
+- Italics for the goal line
 - Horizontal rules between sections
 - Bold author names in bullet points
 - PR links inline
@@ -88,4 +93,4 @@ Here's the last 24h brief for <directory>:
 
 - Only include changes within the scoped directory
 - Only include the last 24 hours
-- Write narratives in plain language explaining *what changed and why*
+- Write narratives in plain language explaining *what changed, why, and which goal it moved*

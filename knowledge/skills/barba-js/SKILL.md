@@ -1,7 +1,13 @@
 ---
 name: barba-js
-description: Page transitions library for creating fluid, smooth transitions between website pages. Use this skill when implementing page transitions, creating SPA-like experiences, adding animated route changes, or building websites with smooth navigation. Triggers on tasks involving Barba.js, page transitions, routing, view management, transition hooks, GSAP integration, or smooth page navigation. Works with gsap-scrolltrigger for transition animations.
+description: >-
+  Add fluid page transitions with Barba.js: SPA-like route changes, views, transition hooks and
+  GSAP integration. Use when implementing animated navigation between website pages.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: barba-js
 ---
+
 
 # Barba.js
 
@@ -19,6 +25,38 @@ Barba.js is a lightweight (7kb minified and compressed) JavaScript library that 
 - Extensible plugin system
 - Small footprint and high performance
 - Framework-agnostic (works with vanilla JS, GSAP, anime.js, etc.)
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Performance Optimization | `references/details.md#performance-optimization` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Resources | `references/details.md#resources` |
+
+## Related Skills
+
+- **gsap-scrolltrigger** - For advanced GSAP animations in transitions
+- **locomotive-scroll** - Can be combined with Barba for smooth scrolling between pages
+- **motion-framer** - Alternative approach for React-based page transitions
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# Barba.js Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 
@@ -863,9 +901,3 @@ Detailed documentation:
 Templates and starter projects:
 - `starter_barba/` - Complete Barba.js + GSAP starter template
 - `examples/` - Real-world transition implementations
-
-## Related Skills
-
-- **gsap-scrolltrigger** - For advanced GSAP animations in transitions
-- **locomotive-scroll** - Can be combined with Barba for smooth scrolling between pages
-- **motion-framer** - Alternative approach for React-based page transitions

@@ -1,6 +1,12 @@
 ---
 name: find-skills
-description: Discover and install agent skills from skills.sh — the definitive open skills registry. Use when the user asks "how do I do X", "find a skill for X", "is there a skill for X", wants to extend agent capabilities, or when a task might benefit from a specialized skill you don't already have. Based on vercel-labs/skills (900K+ weekly installs).
+description: >-
+  Discover and install agent skills from the skills.sh registry. Use when the user asks "how do I
+  do X", "find a skill for X" or "is there a skill for X", or when a task might need a specialized
+  skill you do not have.
+origin: personal
+source_repo: vercel-labs/skills
+source_slug: find-skills
 ---
 
 # Find Skills
@@ -30,12 +36,7 @@ Browse the registry: https://skills.sh/
 
 ## How to Find the Right Skill
 
-### 1. Understand the Need
-
-Identify the domain (React, testing, design, deployment) and the specific task
-(writing tests, creating animations, reviewing PRs).
-
-### 2. Check the Leaderboard
+### 1. Check the Leaderboard
 
 Visit [skills.sh](https://skills.sh/) for the ranked leaderboard by total installs. Top
 ecosystem sources:
@@ -51,7 +52,7 @@ ecosystem sources:
 | `pbakaus/impeccable` | Design polish, critique, copywriting |
 | `superagent-ai/skills` | Security, browser automation |
 
-### 3. Search by Keyword
+### 2. Search by Keyword
 
 ```bash
 npx skills find react performance
@@ -60,7 +61,7 @@ npx skills find changelog
 npx skills find seo
 ```
 
-### 4. Verify Quality Before Recommending
+### 3. Verify Quality Before Recommending
 
 | Signal | Threshold |
 |---|---|
@@ -69,12 +70,16 @@ npx skills find seo
 | GitHub stars | Under 100 stars = treat with skepticism |
 | Security audits | Check the Gen Agent Trust Hub badge on skills.sh |
 
-### 5. Present to User
+### 4. Present to User
 
-Always show: skill name, what it does, install count, source, install command,
+Show: skill name, what it does, install count, source, install command,
 and a link to the skills.sh page for review.
 
-### 6. Install
+### 5. Install
+
+Vet the skill with `skill-auditor` before installing it. A skill is instructions and
+scripts an agent will follow, so the audit checks it for typosquatting, prompt
+injection and network exfiltration first.
 
 ```bash
 npx skills add <owner/repo> --skill <skill-name> -g -y
@@ -85,6 +90,7 @@ The `-g` flag installs globally (user-level), `-y` skips confirmation prompts.
 ## Installed Skills
 
 On an Agent Machine, installed skills live at `~/.agent-machines/skills/<name>/SKILL.md`.
+After install, update the wiki if the skill represents a new capability worth documenting.
 
 ## Common Skill Categories
 
@@ -102,12 +108,20 @@ On an Agent Machine, installed skills live at `~/.agent-machines/skills/<name>/S
 ## When No Skill Exists
 
 1. Acknowledge no existing skill was found
-2. Offer to help with the task directly
-3. If it's a recurring need, suggest creating a custom skill
+2. Do the task directly with the general tools
+3. If it's a recurring need, suggest creating a custom skill in the right `skills/<category>/` folder
 
 ## Related Skills
 
-- `seo-audit` — comprehensive SEO auditing
+- `seo-audit` — technical SEO auditing
 - `seo-geo-optimization` — AI search engine optimization
 - `content-strategy` — content planning and publishing
 - `ultracite` — zero-config linting and formatting
+
+<!-- folded-skills:auto:start -->
+## Folded Skill References
+
+These former standalone skills are bundled here as references. Load only the one that matches the user's exact product, framework or failure mode, from `references/skills/<slug>/SKILL.md`. Where a reference disagrees with this skill, this skill wins.
+
+- `claude-find-skills`: Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or…
+<!-- folded-skills:auto:end -->

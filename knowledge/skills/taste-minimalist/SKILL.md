@@ -1,6 +1,9 @@
 ---
-name: minimalist-ui
+name: taste-minimalist
 description: Clean editorial-style interfaces. Warm monochrome palette, typographic contrast, flat bento grids, muted pastels. No gradients, no heavy shadows. Use when the user says "minimalist", "editorial style", "warm monochrome", "clean flat", "document-style UI", or wants ultra-minimal workspace-style interfaces.
+origin: personal
+source_repo: Leonxlnx/taste-skill
+source_slug: taste-minimalist
 ---
 
 # Protocol: Premium Utilitarian Minimalism UI Architect
@@ -9,17 +12,15 @@ description: Clean editorial-style interfaces. Warm monochrome palette, typograp
 Name: Premium Utilitarian Minimalism & Editorial UI
 Description: An advanced frontend engineering directive for generating highly refined, ultra-minimalist, "document-style" web interfaces analogous to top-tier workspace platforms. This protocol strictly enforces a high-contrast warm monochrome palette, bespoke typographic hierarchies, meticulous structural macro-whitespace, bento-grid layouts, and an ultra-flat component architecture with deliberate muted pastel accents. It actively rejects standard generic SaaS design trends.
 
-## 2. Absolute Negative Constraints (Banned Elements)
-The AI must strictly avoid the following generic web development defaults:
-- DO NOT use the "Inter", "Roboto", or "Open Sans" typefaces.
-- DO NOT use generic, thin-line icon libraries like "Lucide", "Feather", or standard "Heroicons".
-- DO NOT use Tailwind's default heavy drop shadows (e.g., `shadow-md`, `shadow-lg`, `shadow-xl`). Shadows must be practically non-existent or heavily customized to be ultra-diffuse and low opacity (< 0.05).
-- DO NOT use primary colored backgrounds for large elements or sections (e.g., no bright blue, green, or red hero sections).
-- DO NOT use gradients, neon colors, or 3D glassmorphism (beyond subtle navbar blurs).
-- DO NOT use `rounded-full` (pill shapes) for large containers, cards, or primary buttons.
-- DO NOT use emojis anywhere in code, markup, text content, headings, or alt text. Replace with proper icons or clean SVG primitives.
-- DO NOT use generic placeholder names like "John Doe", "Acme Corp", or "Lorem Ipsum". Use realistic, contextual content.
-- DO NOT use AI copywriting clichés: "Elevate", "Seamless", "Unleash", "Next-Gen", "Game-changer", "Delve". Write plain, specific language.
+## 2. Defaults This Style Replaces
+- Type has character (section 3), not "Inter", "Roboto", or "Open Sans".
+- Shadows are practically non-existent, or ultra-diffuse at under 0.05 opacity, never Tailwind's heavy defaults (`shadow-md`, `shadow-lg`, `shadow-xl`).
+- Large elements and sections sit on the warm monochrome canvas, not a primary-colored background (no bright blue, green, or red hero sections).
+- Surfaces stay flat: no gradients, neon colors, or 3D glassmorphism beyond a subtle navbar blur.
+- Large containers, cards, and primary buttons keep modest radii, not `rounded-full` pills.
+- Icons and clean SVG primitives stand where emoji would go, in code, markup, text, headings, and alt text. The icon family follows the taste router's icon gate.
+- Content is realistic and contextual, not "John Doe", "Acme Corp", or "Lorem Ipsum".
+- Copy is plain and specific, free of AI clichés ("Elevate", "Seamless", "Unleash", "Next-Gen", "Game-changer", "Delve").
 
 ## 3. Typographic Architecture
 The interface must rely on extreme typographic contrast and premium font selection to establish an editorial feel.
@@ -46,8 +47,8 @@ Color is a scarce resource, utilized only for semantic meaning or subtle accents
   - Border-radius must be crisp: `8px` or `12px` maximum.
   - Internal padding must be generous (e.g., `24px` to `40px`).
 - Primary Call-To-Action (Buttons):
-  - Solid background `#111111`, text `#FFFFFF`. 
-  - Slight border-radius (`4px` to `6px`). No box-shadow. 
+  - Solid background `#111111`, text `#FFFFFF`.
+  - Slight border-radius (`4px` to `6px`). No box-shadow.
   - Hover state should be a subtle color shift to `#333333` or a micro-scale `transform: scale(0.98)`.
 - Tags & Status Badges:
   - Pill-shaped (`border-radius: 9999px`), very small typography (`text-xs`), uppercase with wide tracking (`letter-spacing: 0.05em`).

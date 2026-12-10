@@ -1,14 +1,11 @@
 ---
 name: deepsec
 description: >-
-  Run vercel-labs/deepsec — an agent-powered vulnerability scanner — against
-  any local codebase. Use when the user says "deepsec", "security scan", "scan
-  this repo for vulns", "find security bugs in <repo>", "audit <project> for
-  vulnerabilities", "production security review", or before shipping a new
-  service. Performs a regex pre-scan, dispatches Opus 4.7 / GPT 5.5 at max
-  reasoning to investigate each candidate, revalidates to cut false positives,
-  and exports actionable findings. Cost-aware: always run a `--limit 50`
-  calibration before a full scan.
+  Run vercel-labs/deepsec, an agent-powered vulnerability scanner, on a local codebase, with a
+  --limit 50 calibration before any full scan. Use when the user says "deepsec", "security scan" or
+  "scan this repo for vulns", or before shipping a new service.
+origin: personal
+source_slug: deepsec
 ---
 
 # deepsec — Agent-Powered Vulnerability Scanner
@@ -26,14 +23,15 @@ coding agents to investigate security-sensitive files at maximum thinking.
   "run a security review on <path>"
 - Before shipping a new service or backend to production
 - After a CVE drops in a peer/customer codebase
-- Customer / open-source repo due diligence (the user reviewing partner repos
+- Customer / open-source repo due diligence (reviewing partner repos
   the way Vercel did with dub.co and Unkey)
 - Periodic deep audit on any repo the user owns
 
 ## Cost discipline (read this before running anything)
 
-deepsec uses Opus 4.7 / GPT 5.5 at **max reasoning**. Full scans cost real
-money:
+deepsec uses high-reasoning agents and can spend heavily. Model names and prices
+change; do not copy a historical default from this skill into a run. Full scans
+cost real money:
 
 | Files | Approx cost | Approx wall time |
 |-------|-------------|------------------|
@@ -43,8 +41,8 @@ money:
 
 **Iron rule: never run a full `process` without explicit confirmation from the user
 of the expected dollar amount.** Always start with `--limit 50` to calibrate.
-For repos > 1,000 files, propose Vercel Sandbox fanout or Codex/GPT 5.5 as a
-cheaper backend before suggesting a default Opus run.
+For repos > 1,000 files, compare the current `value` and `budget` profiles and
+propose Vercel Sandbox fanout before suggesting a full `best` run.
 
 ## Prerequisites
 
@@ -52,8 +50,8 @@ cheaper backend before suggesting a default Opus run.
 - `pnpm` available (deepsec scaffold uses pnpm; npm/yarn work but pnpm is
   the documented path)
 - One of:
-  - Logged-in `claude` CLI subscription (default — non-sandbox runs reuse it)
-  - Logged-in `codex` CLI subscription
+  - Logged-in `codex` CLI subscription (the reviewed upstream default backend)
+  - Logged-in `claude` CLI subscription
   - `AI_GATEWAY_API_KEY=vck_...` (Vercel AI Gateway — covers both Claude and
     Codex with one token)
   - Or explicit `ANTHROPIC_AUTH_TOKEN` / `OPENAI_API_KEY`
@@ -91,7 +89,7 @@ This creates `.deepsec/` with:
 - `AGENTS.md`, `.env.local`, `.gitignore`
 
 Open `.env.local` and fill in `AI_GATEWAY_API_KEY` (or rely on logged-in
-`claude` / `codex`). The usual setup: rely on an existing Claude
+`claude` / `codex`). A typical setup relies on an existing Claude
 subscription unless this is a CI run.
 
 ### Phase 2 — Fill `INFO.md` (project-aware context)
@@ -138,7 +136,27 @@ pnpm deepsec status
 Shows files scanned, files pending AI investigation, count of candidate
 sites. **Report this to the user before proceeding to process.**
 
-### Phase 4 — Calibrate before full process
+### Phase 4 — Select a model profile, then calibrate
+
+Deepsec's setup reads the current DeepSecBench results and supports three
+headless profiles:
+
+- `best`: highest compatible score;
+- `value`: highest score within 2.5× the cheapest recommendation;
+- `budget`: cheapest compatible recommended combination.
+
+For a new setup, preserve the JSON output as run evidence:
+
+```bash
+npx deepsec init --yes --model-profile value --output jsonl
+```
+
+Use `best` for a one-time baseline only when the projected cost is approved.
+Use `value` as the default comparison point and `budget` for broad calibration.
+Direct OpenAI/Anthropic credentials restrict compatible harnesses; alternate
+models run through the Pi backend. Social benchmark claims are snapshots, not
+permanent defaults. Record the selected model, harness, reasoning level,
+benchmark timestamp, price route, and zero-data-retention policy.
 
 Always start with a limit:
 
@@ -146,15 +164,14 @@ Always start with a limit:
 pnpm deepsec process --limit 50 --concurrency 5
 ```
 
-Defaults: Claude Opus, 5 files per batch, 5 batches in parallel. With
-`--limit 50` you'll see real cost per file on this codebase. Multiply
-out, **show the user the projected total cost**, get explicit approval
-before lifting the limit.
+The persisted setup supplies the selected backend/model. With `--limit 50`
+you'll see real cost per file on this codebase. Multiply out, **show the user the
+projected total cost**, get explicit approval before lifting the limit.
 
-For a cheaper backend:
+For an explicit alternate route:
 
 ```bash
-pnpm deepsec process --agent codex --model gpt-5.5 --limit 50
+pnpm deepsec process --agent pi --model zai/glm-5.2 --limit 50
 ```
 
 ### Phase 5 — Full process (only after the user approves cost)
@@ -220,7 +237,7 @@ Requires `AI_GATEWAY_API_KEY` and a Vercel account. See
 
 After a first scan, ask the agent to write project-specific matchers:
 
-> Inspect previous deepsec runs against `./my-app`. Are there custom matchers
+> Inspect previous deepsec runs against `<repo>/my-app`. Are there custom matchers
 > we should add to find more candidates for vulnerabilities? Look at the
 > auth model, data layer, and team conventions.
 
@@ -230,10 +247,10 @@ scanner.
 
 See [docs/writing-matchers.md](https://github.com/vercel-labs/deepsec/blob/main/docs/writing-matchers.md).
 
-## Triaging the output for the user
+## Triaging the output
 
 deepsec has a 10–20% false positive rate (per Vercel; revalidate cuts it).
-When presenting findings to the user:
+When presenting findings:
 
 1. Lead with **CRITICAL** and **HIGH** (after revalidate).
 2. For each: cite file:line, the bug class (auth bypass / SSRI / SQLi /
@@ -252,7 +269,7 @@ When presenting findings to the user:
   calibrate.
 - **Never run a full process without the user's explicit cost approval.**
   Show projected dollar amount, await approval.
-- **Verify every CRITICAL and HIGH yourself** before presenting to the user.
+- **Verify every CRITICAL and HIGH yourself** before presenting findings.
 - **Don't fix bugs during the audit.** Report only. The user decides what to
   fix and when.
 - **Treat deepsec like a coding agent with full shell access.** If running
@@ -262,14 +279,14 @@ When presenting findings to the user:
 
 ## Codifying back into the wiki
 
-After a scan that surfaces new patterns:
+After a scan that surfaces new patterns, record them in the wiki:
 
 1. If the matcher set was extended, document the new matcher in
    `wiki/tools/deepsec.md` under "Custom matchers used".
 2. If a postmortem-worthy bug was found, draft a page in
    `wiki/postmortems/`.
 3. If a new security pattern was learned, add to the appropriate concept
-   page (e.g., `wiki/concepts/auth-condition-edge-cases.md`).
+   page under `wiki/concepts/`.
 4. Append the scan to `wiki/log.md`:
    `## [YYYY-MM-DD] security-scan | <repo> — N findings (C: x, H: y, M: z)`
 
@@ -288,7 +305,7 @@ After a scan that surfaces new patterns:
 ## Related skills
 
 - [[bugs]] — adversarial CTF-style audit using subagents (complementary:
-  use bugs for surgical attack-surface review, deepsec for comprehensive
+  use bugs for surgical attack-surface review, deepsec for broad
   scan)
 - [[skill-auditor]] — vet skills before installation
 - [[security-best-practices]] — language/framework-specific review

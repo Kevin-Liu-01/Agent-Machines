@@ -1,6 +1,8 @@
 ---
 name: minimal-first-implementation
 description: Build the smallest correct version first. Name every case, implement only what has a real consumer, return typed errors for the rest. Use when designing new systems, extracting shared packages, or deciding how much to build before shipping.
+origin: personal
+source_slug: minimal-first-implementation
 ---
 
 # Minimal-First Implementation
@@ -60,7 +62,7 @@ If a pattern emerges after the second consumer, extract it then.
 
 ### 5. Shared packages only after the core stabilizes
 
-A shared package (`packages/go/...`) is justified only when:
+A shared package (`packages/<name>`) is justified only when:
 - the core mechanics are stable and tested
 - there are at least two real consumers (or one consumer plus an obvious
   adjacent second consumer)
@@ -94,25 +96,25 @@ execution is partial. The errors are explicit. The tests are real.
 
 ## Reference Examples
 
-- `resize_strategy.go`: three named strategies (hotplug, live migration,
-  cold migration), exhaustive resolver, tested with table-driven cases.
-- `workspace-schema/resize.rs`: three named `ResizeAction` variants with
-  serde round-trip tests. No execution logic in the schema crate.
-- `packages/go/capacity`: started as a pure planning kernel. Only
-  extracted to a shared package after the API stabilized and compaction
-  became a second consumer.
-- `packages/go/compaction`: started as a feasibility kernel. Kept the
-  packing heuristic simple (scalar best-fit-decreasing) because vector
-  demand is not a real need yet.
+- A resize resolver: three named strategies (hotplug, live migration,
+  cold migration), an exhaustive resolver, tested with table-driven cases.
+- A schema crate: three named `ResizeAction` variants with serde
+  round-trip tests and no execution logic.
+- A capacity planner: started as a pure planning kernel inside one
+  service and moved to a shared package only after its API stabilized and
+  a second consumer needed it.
+- A bin-packing kernel: kept the heuristic simple (scalar
+  best-fit-decreasing) because no consumer needs vector demand yet.
 
 ## Anti-Patterns
 
-- building a migration orchestrator before proving the CH primitives work
-- adding a `packages/go/resize` module before the controlplane resize
-  path has a real second consumer
+- building a migration orchestrator before the primitives it drives are
+  proven
+- adding a shared `resize` package before the resize path has a real
+  second consumer
 - implementing `ColdMigration` execution before any primary path has
   failed in production
-- adding a CRD for migration intent before the simplest annotation-based
-  approach has been tried
-- writing a compaction controller for sleeping workspaces when the
-  codebase already releases `AssignedHost` on sleep convergence
+- adding a new resource type for an intent before the simplest
+  annotation or flag has been tried
+- writing a cleanup controller for state the system already releases on
+  its own

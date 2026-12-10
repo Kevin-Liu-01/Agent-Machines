@@ -1,6 +1,9 @@
 ---
 name: dogfood
 description: Systematically explore and test a web application to find bugs, UX issues, and other problems. Use when asked to "dogfood", "QA", "exploratory test", "find issues", "bug hunt", "test this app/site/platform", or review the quality of a web application. Produces a structured report with full reproduction evidence -- step-by-step screenshots, repro videos, and detailed repro steps for every issue -- so findings can be handed directly to the responsible teams.
+origin: personal
+source_repo: vercel-labs/agent-browser
+source_slug: dogfood
 allowed-tools: Bash(agent-browser:*), Bash(npx agent-browser:*)
 ---
 
@@ -197,7 +200,7 @@ agent-browser --session {SESSION} close
 - **Use the right snapshot command.**
   - `snapshot -i` — for finding clickable/fillable elements (buttons, inputs, links)
   - `snapshot` (no flag) — for reading page content (text, headings, data lists)
-- **Be thorough but use judgment.** You are not following a test script -- you are exploring like a real user would. If something feels off, investigate.
+- **Explore with judgment.** You are not following a test script -- you are exploring like a real user would. If something feels off, investigate.
 - **Write findings incrementally.** Append each issue to the report as you discover it. If the session is interrupted, findings are preserved. Never batch all issues for the end.
 - **Never delete output files.** Do not `rm` screenshots, videos, or the report mid-session. Do not close the session and restart. Work forward, not backward.
 - **Never read the target app's source code.** You are testing as a user, not auditing code. Do not read HTML, JS, or config files of the app under test. All findings must come from what you observe in the browser.
@@ -218,3 +221,99 @@ agent-browser --session {SESSION} close
 | Template | Purpose |
 |----------|---------|
 | [templates/dogfood-report-template.md](templates/dogfood-report-template.md) | Copy into output directory as the report file |
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/issue-taxonomy.md
+
+# Dogfood Issue Taxonomy
+
+What to look for, how to rate it, and the exploration checklist. Read this at the
+start of a session to calibrate what counts as an issue.
+
+## Categories
+
+- **functional** — a feature does not work: broken action, wrong result, dead
+  button, failed submit, data loss.
+- **ux** — it works but confuses: unclear next step, missing feedback, no
+  loading / empty / error state, awkward flow.
+- **visual** — layout, alignment, spacing, overflow / clipping, responsive
+  breakpoints, contrast, typos, placeholder text left in.
+- **console** — JavaScript errors, failed network requests, 4xx/5xx, CSP/CORS
+  warnings. Check the console on every page.
+- **performance** — slow loads, jank, layout shift, oversized assets, long tasks.
+- **content** — copy errors, broken links, stale data, wrong labels.
+
+## Severity (user impact, not fix size)
+
+- **critical** — blocks a core task or loses data; no workaround. Fix before anything ships.
+- **high** — major feature broken or badly confusing; workaround exists but painful.
+- **medium** — noticeable problem on a secondary path; does not block.
+- **low** — cosmetic / polish: typos, minor misalignment.
+
+## Evidence level (match it to the issue)
+
+- **Interactive / behavioral** (functional, ux, console-on-action) — full repro:
+  start a video, walk the steps at human pace with a screenshot at each, capture
+  the broken state, stop the video.
+- **Static / visible-on-load** (typos, clipping, misalignment, console-on-load) —
+  a single annotated screenshot is enough; set **Repro Video = N/A**.
+
+Always verify an issue reproduces (at least one retry) before collecting evidence.
+
+## Exploration checklist
+
+- Start from the main nav; visit every top-level section.
+- In each section, exercise interactive elements: buttons, forms, dropdowns, modals.
+- Edge cases: empty states (zero data), error handling, boundary / invalid input.
+- Realistic end-to-end workflows: create -> edit -> delete.
+- Check the browser console on each page (many issues are invisible in the UI).
+- Back button, refresh mid-flow, deep-link directly into a sub-page.
+- Spend more time on core features, less on peripheral pages; dig in where issues cluster.
+
+---
+
+## Appendix: templates/dogfood-report-template.md
+
+# Dogfood Report — {TARGET_URL}
+
+- Goal:        {the user's goal for this test, in one sentence}
+- Target URL:  {TARGET_URL}
+- Session:     {SESSION}
+- Output dir:  {OUTPUT_DIR}
+- Scope:       {full app | focus area}
+- Auth:        {none | user@example.com}
+- Date:        {YYYY-MM-DD}
+
+## Summary
+
+| Severity | Count |
+| --- | --- |
+| critical | 0 |
+| high | 0 |
+| medium | 0 |
+| low | 0 |
+
+> Update these counts at wrap-up so they match the `### ISSUE-` blocks below.
+> Every issue block must be reflected in the totals.
+
+## Issues
+
+<!-- Append each issue as you find it (repro-first). Do not batch for the end. -->
+
+### ISSUE-001 — {one-line title}
+
+- Severity:    critical | high | medium | low
+- Category:    functional | ux | visual | console | performance | content
+- Location:    {page name / URL}
+- Repro steps:
+  1. {action} (screenshots/issue-001-step-1.png)
+  2. {action} (screenshots/issue-001-step-2.png)
+- Expected:    {what should happen}
+- Actual:      {what happened} (screenshots/issue-001-result.png)
+- Evidence:    {annotated screenshot path}
+- Repro video: videos/issue-001-repro.webm   (set to N/A for static / visible-on-load issues)

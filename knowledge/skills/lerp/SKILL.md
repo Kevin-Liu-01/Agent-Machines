@@ -5,6 +5,8 @@ description: >-
   for jargon, unexplained acronyms, and assumed context. Rewrites for
   the least experienced reader. Use after writing docs, READMEs, or any
   prose that will be read by someone who did not write the code.
+origin: personal
+source_slug: lerp
 allowed-tools: Read, Grep, Glob, Edit
 ---
 
@@ -75,7 +77,7 @@ without it. The good version explains the consequence.
 ### 3. State the "otherwise what"
 
 When you say something is important, necessary, or correct, finish
-the thought. What happens if we did not do this? What breaks? What
+the thought, or cut the claim. What happens if we did not do this? What breaks? What
 gets worse? The reader needs the consequence to understand the weight
 of the statement.
 
@@ -136,15 +138,11 @@ each one.
 
 ## Applying this skill
 
-1. Read the target file (README, doc comment, module doc, PR body).
-2. For every sentence, apply rules 1-6 above.
-3. Rewrite violations in place. Do not add "LERP:" labels or meta
-   commentary. Just write clearer prose.
-4. Do not change code, test assertions, or technical accuracy. This
-   skill only touches prose.
-5. Do not add information that is not already present or clearly
-   implied. If a sentence is unclear because context is genuinely
-   missing, flag it as a question rather than inventing an answer.
+Rewrite violations in place as clearer prose, with no "LERP:" labels or
+meta commentary. The skill touches prose only: code, test assertions and
+technical accuracy stay as they are. Add no information the text does not
+already state or clearly imply. When a sentence is unclear because context
+is missing, flag it as a question rather than inventing an answer.
 
 ## Scope
 

@@ -1,13 +1,85 @@
 ---
 name: threejs-webgl
-description: Comprehensive skill for Three.js 3D web development. Use this skill when building interactive 3D scenes, WebGL/WebGPU applications, product configurators, 3D visualizations, or immersive web experiences. Triggers on tasks involving Three.js, 3D rendering, scenes, cameras, meshes, materials, lights, animations, textures, or WebGL/WebGPU rendering.
+description: >-
+  Build 3D for the web with Three.js, React Three Fiber, Babylon.js, PlayCanvas, A-Frame or
+  Spline, plus Blender and Substance exports, procedural scenes and image-to-Three.js models. Use
+  for any 3D scene, WebGL or WebGPU work.
+origin: personal
+source_repo: freshtechbro/claudedesignskills
+source_slug: threejs-webgl
 ---
+
 
 # Three.js WebGL/WebGPU Development
 
 ## Overview
 
-Three.js is the industry-standard JavaScript library for creating 3D graphics in web browsers using WebGL and WebGPU. This skill provides comprehensive guidance for building performant, interactive 3D experiences including scenes, cameras, renderers, geometries, materials, lights, textures, and animations.
+Three.js is the industry-standard JavaScript library for creating 3D graphics in web browsers using WebGL and WebGPU. This skill provides practical guidance for building performant, interactive 3D experiences including scenes, cameras, renderers, geometries, materials, lights, textures, and animations.
+
+## When to Use This Skill
+
+Use this skill when:
+- Building interactive 3D web experiences
+- Creating product configurators or visualizers
+- Implementing WebGL/WebGPU rendering
+- Working with 3D models, scenes, or animations
+- Optimizing Three.js performance
+- Integrating Three.js with other libraries (GSAP, React, etc.)
+- Debugging Three.js rendering issues
+
+For React integration, use the **react-three-fiber** skill.
+For animation, combine with the **gsap-scrolltrigger** skill.
+For UI animations, use the **motion-framer** skill.
+For game feel in a 3D game (coyote time, hitstop, impact frames, juice), use the **game-feel** skill.
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Quick Start Pattern | `references/details.md#quick-start-pattern` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Performance Optimization | `references/details.md#performance-optimization` |
+| Best Practices | `references/details.md#best-practices` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Resources | `references/details.md#resources` |
+| Advanced Topics | `references/details.md#advanced-topics` |
+
+<!-- folded-skills:auto:start -->
+## Folded Skill References
+
+These former standalone skills are bundled here as references. Load only the one that matches the user's exact product, framework or failure mode, from `references/skills/<slug>/SKILL.md`. Where a reference disagrees with this skill, this skill wins.
+
+- `aframe-webxr`: Declarative web framework for building browser-based 3D, VR, and AR experiences using HTML and entity-component architecture.
+- `babylonjs-engine`: Comprehensive skill for Babylon.js 3D web rendering engine.
+- `blender-web-pipeline`: Blender to web export workflows for 3D models and animations.
+- `img2threejs`: Turn an object or character reference image into a quality-gated, animation-ready procedural Three.js model built in code.
+- `lightweight-3d-effects`: Lightweight 3D effects for decorative elements and micro-interactions using Zdog, Vanta.js, and Vanilla-Tilt.js.
+- `playcanvas-engine`: Lightweight WebGL/WebGPU game engine with entity-component architecture and visual editor integration.
+- `react-three-fiber`: Build declarative 3D scenes with React Three Fiber (R3F) - a React renderer for Three.js.
+- `spline-interactive`: Browser-based 3D design tool with visual editor, animation, and web export.
+- `substance-3d-texturing`: Comprehensive skill for Adobe Substance 3D Painter texturing and material creation workflow.
+- `threejs-landscape`: Build a live Three.js landscape that stays quiet behind a subject — a noise heightfield on a polar grid so resolution follows the lens, ground…
+- `threejs-towers`: Generate architecture procedurally in Three.js and film it assembling — a small geometry vocabulary that builds pagodas, castles, domes and spires…
+- `threejs-weather`: Put weather into a Three.js scene that reads as weather — rain anchored inside the frustum, a storm that is the rain leaned on rather than a second…
+- `web3d-integration-patterns`: Meta-skill for combining Three.js, GSAP ScrollTrigger, React Three Fiber, Motion, and React Spring for complex 3D web experiences.
+<!-- folded-skills:auto:end -->
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# Three.js WebGL/WebGPU Development Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 
@@ -564,18 +636,3 @@ const material = new THREE.MeshBasicMaterial({
 
 ### GPU Computation (GPGPU)
 Use `GPUComputationRenderer` for particle simulations, cloth physics, etc.
-
-## When to Use This Skill
-
-Use this skill when:
-- Building interactive 3D web experiences
-- Creating product configurators or visualizers
-- Implementing WebGL/WebGPU rendering
-- Working with 3D models, scenes, or animations
-- Optimizing Three.js performance
-- Integrating Three.js with other libraries (GSAP, React, etc.)
-- Debugging Three.js rendering issues
-
-For React integration, use the **react-three-fiber** skill.
-For animation, combine with the **gsap-scrolltrigger** skill.
-For UI animations, use the **motion-framer** skill.

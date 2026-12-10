@@ -1,80 +1,52 @@
 ---
-name: "playwright"
-description: "Use when the task requires automating a real browser from the terminal (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging) via `playwright-cli` or the bundled wrapper script."
+name: playwright
+description: >-
+  Write and run committed Playwright regression tests, existing suites, CI browser gates and
+  traces for reproducible failures. Use for Playwright test files only; route ordinary browsing,
+  scraping, forms, screenshots and localhost QA to agent-browser.
+origin: personal
+source_repo: openai/skills
+source_slug: playwright
 ---
 
 
 # Playwright CLI Skill
 
-Drive a real browser from the terminal using `playwright-cli`. Prefer the bundled wrapper script so the CLI works even when it is not globally installed.
-Treat this skill as CLI-first automation. Do not pivot to `@playwright/test` unless the user explicitly asks for test files.
+Use Playwright as the regression ratchet: codified tests, CI gates, and reproducible traces. Prefer [[agent-browser]] for interactive agent browser work such as browsing, scraping, filling forms, screenshots, visual checks, and localhost QA.
 
-## Prerequisite check (required)
+If this skill triggers because the user said "use Playwright" for generic browsing, first check whether they asked for committed test files. If not, use `agent-browser` and explain that Playwright is reserved for durable tests.
 
-Before proposing commands, check whether `npx` is available (the wrapper depends on it):
+## Prerequisite
 
-```bash
-command -v npx >/dev/null 2>&1
-```
+Check that `npx` is available with `command -v npx`. If it is missing, ask the user to install Node.js and npm.
 
-If it is not available, pause and ask the user to install Node.js/npm (which provides `npx`). Provide these steps verbatim:
+## Playwright CLI
 
-```bash
-# Verify Node/npm are installed
-node --version
-npm --version
+The examples below call `playwright-cli`. Without a global install (`npm install -g @playwright/cli@latest`), run it as `npx --package @playwright/cli playwright-cli`. Prefer whatever the repository already standardizes on.
 
-# If missing, install Node.js/npm, then:
-npm install -g @playwright/cli@latest
-playwright-cli --help
-```
-
-Once `npx` is present, proceed with the wrapper script. A global install of `playwright-cli` is optional.
-
-## Skill path (set once)
+Use the CLI when you are running an existing suite or collecting a reproducible trace:
 
 ```bash
-export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-export PWCLI="$CODEX_HOME/skills/playwright/scripts/playwright_cli.sh"
-```
-
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
-
-## Quick start
-
-Use the wrapper script:
-
-```bash
-"$PWCLI" open https://playwright.dev --headed
-"$PWCLI" snapshot
-"$PWCLI" click e15
-"$PWCLI" type "Playwright"
-"$PWCLI" press Enter
-"$PWCLI" screenshot
-```
-
-If the user prefers a global install, this is also valid:
-
-```bash
-npm install -g @playwright/cli@latest
-playwright-cli --help
+playwright-cli open https://playwright.dev --headed
+playwright-cli snapshot
+playwright-cli click e15
+playwright-cli type "Playwright"
+playwright-cli press Enter
+playwright-cli screenshot
 ```
 
 ## Core workflow
 
-1. Open the page.
-2. Snapshot to get stable element refs.
-3. Interact using refs from the latest snapshot.
-4. Re-snapshot after navigation or significant DOM changes.
-5. Capture artifacts (screenshot, pdf, traces) when useful.
+1. Identify the repo's Playwright config or existing suite.
+2. Run the smallest relevant test or reproduce with a trace.
+3. If the issue was discovered through agent-browser, convert the behavior into a stable assertion.
+4. Keep screenshots/traces only when they are useful review artifacts.
 
-Minimal loop:
+Minimal existing-suite loop:
 
 ```bash
-"$PWCLI" open https://example.com
-"$PWCLI" snapshot
-"$PWCLI" click e3
-"$PWCLI" snapshot
+npx playwright test --list
+npx playwright test path/to/spec.ts --trace on
 ```
 
 ## When to snapshot again
@@ -90,58 +62,41 @@ Refs can go stale. When a command fails due to a missing ref, snapshot again.
 
 ## Recommended patterns
 
-### Form fill and submit
+### Convert an agent-browser finding into a test
 
 ```bash
-"$PWCLI" open https://example.com/form
-"$PWCLI" snapshot
-"$PWCLI" fill e1 "user@example.com"
-"$PWCLI" fill e2 "password123"
-"$PWCLI" click e3
-"$PWCLI" snapshot
+npx playwright codegen http://localhost:3000
+npx playwright test path/to/new.spec.ts --trace on
 ```
 
 ### Debug a UI flow with traces
 
 ```bash
-"$PWCLI" open https://example.com --headed
-"$PWCLI" tracing-start
+playwright-cli open https://example.com --headed
+playwright-cli tracing-start
 # ...interactions...
-"$PWCLI" tracing-stop
+playwright-cli tracing-stop
 ```
 
 ### Multi-tab work
 
 ```bash
-"$PWCLI" tab-new https://example.com
-"$PWCLI" tab-list
-"$PWCLI" tab-select 0
-"$PWCLI" snapshot
+playwright-cli tab-new https://example.com
+playwright-cli tab-list
+playwright-cli tab-select 0
+playwright-cli snapshot
 ```
-
-## Wrapper script
-
-The wrapper script uses `npx --package @playwright/cli playwright-cli` so the CLI can run without a global install:
-
-```bash
-"$PWCLI" --help
-```
-
-Prefer the wrapper unless the repository already standardizes on a global install.
-
-## References
-
-Open only what you need:
-
-- CLI command reference: `references/cli.md`
-- Practical workflows and troubleshooting: `references/workflows.md`
 
 ## Guardrails
 
-- Always snapshot before referencing element ids like `e12`.
-- Re-snapshot when refs seem stale.
-- Prefer explicit commands over `eval` and `run-code` unless needed.
-- When you do not have a fresh snapshot, use placeholder refs like `eX` and say why; do not bypass refs with `run-code`.
-- Use `--headed` when a visual check will help.
+- Do not use this skill for ad-hoc browsing, scraping, form fills, screenshots, or local UI QA. Use `agent-browser`.
+- Do not add Playwright tests for speculative behavior. Add them when a user-facing behavior should gate every PR.
+- Prefer existing repo scripts/config over standalone CLI commands.
+- Use `--headed` or `--trace on` when reproducibility matters.
 - When capturing artifacts in this repo, use `output/playwright/` and avoid introducing new top-level artifact folders.
-- Default to CLI commands and workflows, not Playwright test specs.
+
+## Measurement traps
+
+- `context.route` or `page.route` turns off the HTTP cache for as long as a route is active, so cache, repeat-view and speed numbers taken with routing on are wrong. Block files through CDP `Network.setBlockedURLs` instead.
+- Any DevTools or CDP session disables Chromium prerendering (`PrerenderingDisabledByDevTools`), so a run with a CDP session attached cannot prove speculation rules work.
+- Playwright launches Chromium with `--disable-back-forward-cache`. To test the back/forward cache, drop that flag with `ignoreDefaultArgs`.

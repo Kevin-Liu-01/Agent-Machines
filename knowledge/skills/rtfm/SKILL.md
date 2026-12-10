@@ -1,9 +1,11 @@
 ---
 name: rtfm
 description: >-
-  Verify claims against primary sources before writing code or docs.
-  Read the actual API, run the actual command, check the actual docs.
-  Do not guess. Do not assume. Do not ship until verified.
+  Verify claims against primary sources: read the actual API, run the actual command, check the
+  actual docs, and never guess. Use before writing code or docs that depend on an API, command or
+  library you have not checked.
+origin: personal
+source_slug: rtfm
 ---
 
 # RTFM
@@ -25,6 +27,9 @@ Every time you:
 
 ## Procedure
 
+Before claiming a limit, read the primary source or run it. Work down the
+sources below in order and stop at the first one that settles the claim.
+
 ### 1. Read the primary source
 
 The actual code, API docs, or type signature. Not a summary. Not a
@@ -40,7 +45,8 @@ blog post. Not your memory.
 
 ### 2. Read the secondary source
 
-Official examples, changelogs, migration guides.
+When the primary source is silent or unclear: official examples, changelogs,
+migration guides.
 
 - README examples in the upstream repo
 - CHANGELOG entries for the version you are using
@@ -49,8 +55,8 @@ Official examples, changelogs, migration guides.
 
 ### 3. Read the tertiary source
 
-Community evidence that people are doing the thing you think is
-impossible.
+When the first two leave it open: community evidence that people are doing
+the thing you think is impossible.
 
 - GitHub issues and PRs mentioning the feature
 - Stack Overflow answers with working code
@@ -60,16 +66,15 @@ impossible.
 ### 4. Run it
 
 If the claim is about runtime behavior, write a minimal test. Five
-lines. Compile it. Run it. See what happens. Do not theorize about
-what the compiler, runtime, or service will do. Ask it.
+lines. Write down the result that would settle the claim, then compile
+it and run it. Do not theorize about what the compiler, runtime, or
+service will do. Ask it.
 
 ### 5. Only then decide
 
-After steps 1-4, you may say "X doesn't support Y." Not before.
-
-If you skipped any step, go back. The five minutes you spend reading
-docs saves the five hours you spend building and debugging a
-workaround for a limitation that does not exist.
+Say "X doesn't support Y" only once a primary source or a run settles it.
+The five minutes you spend reading docs saves the five hours you spend
+building and debugging a workaround for a limitation that does not exist.
 
 ## The rule
 

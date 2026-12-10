@@ -1,11 +1,10 @@
 ---
 name: perf
 description: >-
-  Discipline for performance investigations. Ramp up from cheap
-  experiments to expensive ones. Profile before patching. Isolate
-  hypotheses with standalone probes before touching production code.
-  Numbers gate every decision. Use when the user says `/perf`, asks
-  to speed up code, or asks why something is slow.
+  Investigate performance by evidence: cheap experiments first, profile before patching, isolate
+  hypotheses with standalone probes, and let numbers gate every decision. Use when the user says
+  /perf, asks to speed up code or asks why something is slow.
+source_slug: perf
 ---
 
 # /perf
@@ -75,6 +74,22 @@ almost never where you first guess. Numbers gate every decision.
   that says "this should be 4× faster" is worthless until an
   isolated probe measures 4× on the same libraries.
 
+## Named sweeps
+
+When profiling points at a class of cost rather than one function, sweep
+for that one defect across the codebase, one defect per pass, and keep
+each fix small enough to review alone:
+
+- Sequential `await`s on hot paths whose calls do not depend on each other.
+- Queries that load whole rows to read a few columns.
+- Regexes compiled or URLs parsed inside functions and loops.
+- Hot reads of one key from a large `jsonb` column; promote it to a column.
+- Hash tables that could be flat arrays indexed by integers; arrays of
+  structs that should be structs of arrays; bool arrays that should be bitsets.
+- Caches added to hide a slow design. Redesign and delete the cache.
+
+Measure before and after each pass, as in the ladder above.
+
 ## Output template
 
 When an investigation completes, report in the `/simple` shape:
@@ -131,7 +146,7 @@ the probe earns a spot in regular CI.
 
 ## Worked example: create-path investigation
 
-Baseline: a network filesystem's 1K seq creates = 470 ms vs ext4 18 ms (26×).
+Baseline: a FUSE filesystem 1K seq creates = 470 ms vs ext4 18 ms (26×).
 
 Concurrency sweep: par=1 → 532 ms, par=4 → 311 ms, par=16 → 251 ms,
 par=64 → 262 ms. Floor at ~260 ms. Serial penalty ~270 ms, parallel

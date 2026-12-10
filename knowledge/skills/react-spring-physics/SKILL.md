@@ -1,6 +1,12 @@
 ---
 name: react-spring-physics
-description: Physics-based animation library combining React Spring (spring dynamics, gesture integration, 60fps animations) and Popmotion (low-level composable animation utilities, reactive streams). Use when building fluid, natural-feeling UI animations, gesture-driven interfaces, physics simulations, or spring-loaded interactions. Triggers on tasks involving React Spring hooks, spring physics, inertia scrolling, physics-based motion, animation composition, or natural UI movements. Alternative physics approach to motion-framer for more physically accurate animations.
+description: >-
+  Build physics-based animation with React Spring and Popmotion: springs, gestures, inertia and
+  composable streams. Use for natural-feeling UI motion, gesture-driven interfaces or spring
+  physics, as a more physical alternative to motion-framer.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: react-spring-physics
 ---
 
 # React Spring Physics
@@ -438,21 +444,6 @@ const springs = useSpring({ transform: 'translateX(100px) rotate(45deg)' })
 const springs = useSpring({ x: 100, rotation: 45 })
 // Then combine: transform: `translateX(${x}px) rotate(${rotation}deg)`
 ```
-
-## Resources
-
-### Scripts
-- `spring_generator.py` - Generate React Spring boilerplate code
-- `physics_calculator.py` - Calculate optimal spring physics parameters
-
-### References
-- `react_spring_api.md` - Complete React Spring hooks and API reference
-- `popmotion_api.md` - Popmotion functions and reactive streams
-- `physics_guide.md` - Spring physics deep dive with tuning guide
-
-### Assets
-- `starter_spring/` - React + Vite template with React Spring examples
-- `examples/` - Real-world patterns (gestures, scroll, 3D integration)
 
 ## Related Skills
 

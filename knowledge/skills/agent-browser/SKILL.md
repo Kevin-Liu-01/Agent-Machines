@@ -1,11 +1,25 @@
 ---
 name: agent-browser
-description: Fast, persistent browser automation with session continuity. Use when automating browsers, scraping websites, filling forms, taking screenshots, testing UIs, extracting data, or when the user says "open browser", "scrape", "screenshot", "fill form", "browser automation", or "test this page." Based on vercel-labs/agent-browser (164K weekly installs).
+description: >-
+  Default browser automation and browser QA for agents: open, scrape and test sites, fill
+  forms, take screenshots, debug localhost, drive Electron or cloud browsers. Use for any browser
+  task; use Playwright only for committed regression tests.
+origin: personal
+source_repo: vercel-labs/agent-browser
+source_slug: agent-browser
 ---
 
 # Browser Automation with agent-browser
 
-CLI browser automation via Chrome/Chromium CDP. Install: `npm i -g agent-browser`. Run `agent-browser install` to download Chrome.
+CLI browser automation via Chrome/Chromium CDP. This is the default for agent-driven browser work: browsing, scraping, screenshots, form fills, logged-in Chrome flows, local UI QA, React/perf checks, and quick visual proof. Install: `npm i -g agent-browser`. Run `agent-browser install` to download Chrome.
+
+## Routing Contract
+
+- Use agent-browser first for interactive browser automation.
+- Use a Chrome profile, `--auto-connect`, or state files for logged-in flows.
+- Use Playwright only when creating or running committed regression tests, or when an existing repo test suite already owns the surface.
+- Use Puppeteer only for legacy repos or vendor browser-rendering substrates that require it.
+- Use browser-harness only for screenshot-first self-healing real-Chrome flows that agent-browser cannot handle.
 
 ## Core Workflow
 
@@ -26,7 +40,7 @@ agent-browser snapshot -i
 
 ## Batch Execution
 
-ALWAYS use `batch` for 2+ sequential commands:
+Use `batch` for two or more sequential commands; each batch saves a round trip per command:
 
 ```bash
 agent-browser batch "open https://example.com" "snapshot -i"
@@ -143,6 +157,21 @@ EVALEOF
 
 ## Related Skills
 
-- `playwright` — Playwright-based browser automation (alternative)
+- `playwright` — committed regression tests and existing Playwright suites
 - `seo-audit` — SEO auditing (uses browser for schema detection)
 - `web-design-guidelines` — UI compliance checking
+
+<!-- folded-skills:auto:start -->
+## Folded Skill References
+
+These former standalone skills are bundled here as references. Load only the one that matches the user's exact product, framework or failure mode, from `references/skills/<slug>/SKILL.md`. Where a reference disagrees with this skill, this skill wins.
+
+- `agentcore`: Run agent-browser on AWS Bedrock AgentCore cloud browsers.
+- `beta-dx-walk`: Agent-led beta DX/UX readiness walk.
+- `browser-use`: Automates browser interactions for web testing, form filling, screenshots, and data extraction.
+- `dogfood`: Systematically explore and test a web application to find bugs, UX issues, and other problems.
+- `electron`: Automate Electron desktop apps (VS Code, Slack, Discord, Figma, Notion, Spotify, etc.) using agent-browser via Chrome DevTools Protocol.
+- `gstack-qa`: QA lead with real browser testing. Tests your app, finds bugs, fixes them with atomic commits, generates regression tests.
+- `webapp-testing`: Toolkit for interacting with and testing local web applications using Playwright.
+- `webwright`: Solve a user-specified web task code-as-action style by driving a local Playwright browser through one bash command at a time, saving screenshots and…
+<!-- folded-skills:auto:end -->

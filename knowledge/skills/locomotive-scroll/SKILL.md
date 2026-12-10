@@ -1,11 +1,17 @@
 ---
 name: locomotive-scroll
-description: Comprehensive skill for Locomotive Scroll smooth scrolling library with parallax effects, viewport detection, and scroll-driven animations. Use this skill when implementing smooth scrolling experiences, creating parallax effects, building scroll-triggered animations, or developing immersive scrolling websites. Triggers on tasks involving Locomotive Scroll, smooth scrolling, parallax, scroll detection, scroll events, sticky elements, horizontal scrolling, or GSAP ScrollTrigger integration. Integrates with GSAP for advanced scroll-driven animations.
+description: >-
+  Add smooth scrolling with Locomotive Scroll: parallax, viewport detection, sticky and horizontal
+  scrolling, scroll events and GSAP ScrollTrigger integration. Use when building immersive
+  smooth-scrolling or parallax sites.
+origin: personal
+source_repo: freshtechbro/claudedesignskills
+source_slug: locomotive-scroll
 ---
 
 # Locomotive Scroll
 
-Comprehensive guide for implementing smooth scrolling, parallax effects, and scroll-driven animations using Locomotive Scroll.
+Guide for implementing smooth scrolling, parallax effects, and scroll-driven animations using Locomotive Scroll.
 
 ## Overview
 
@@ -472,9 +478,3 @@ useEffect(() => {
 - **scroll-reveal-libraries**: Simpler alternative for basic fade-in effects
 - **react-three-fiber**: Scroll-driven 3D scenes (sync with Locomotive events)
 - **motion-framer**: Alternative scroll animations in React
-
-## Resources
-
-- **Scripts**: `generate_config.py` - Configuration generator, `integration_helper.py` - GSAP integration code
-- **References**: `api_reference.md` - Complete API, `gsap_integration.md` - GSAP ScrollTrigger patterns
-- **Assets**: `starter_locomotive/` - Complete starter template with examples

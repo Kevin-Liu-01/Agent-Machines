@@ -1,6 +1,8 @@
 ---
 name: generate-interface
 description: Define or refactor subsystem interfaces into small, explicit contracts with clear ownership, narrow scope, stable semantics, and README-first documentation. Use when designing a new API, collapsing ad hoc module boundaries into a few coherent interfaces, hardening internal contracts, or rewriting subsystem docs so engineers can understand the system by reading README.md files, docstrings, and code only.
+origin: personal
+source_slug: generate-interface
 ---
 
 # Generate Interface

@@ -1,6 +1,11 @@
 ---
 name: font-switcher-dev-tool
-description: Build a floating font selector dev tool for any Next.js app. Copies font files, generates @font-face CSS, creates a FontProvider context with localStorage persistence, and builds a floating selector UI. Use when evaluating candidate typefaces across an app, adding font preview capability, or when the user says "font switcher", "try fonts", "compare fonts", or "add a font selector."
+description: >-
+  Build a floating font selector dev tool for a Next.js app with copied font files, generated
+  @font-face CSS and a localStorage-backed FontProvider. Use when comparing typefaces across an
+  app, or on "font switcher", "try fonts" or "compare fonts".
+origin: personal
+source_slug: font-switcher-dev-tool
 ---
 
 # Font Switcher Dev Tool

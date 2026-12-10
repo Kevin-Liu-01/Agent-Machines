@@ -1,7 +1,11 @@
 ---
 name: playcanvas-engine
 description: Lightweight WebGL/WebGPU game engine with entity-component architecture and visual editor integration. Use this skill when building browser-based games, interactive 3D applications, or performance-critical web experiences. Triggers on tasks involving PlayCanvas, entity-component systems, game engine development, WebGL games, 3D browser applications, editor-first workflows, or real-time 3D rendering. Alternative to Three.js with game-specific features and integrated development environment.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: playcanvas-engine
 ---
+
 
 # PlayCanvas Engine Skill
 
@@ -26,6 +30,33 @@ Compare with:
 - Use PlayCanvas for: Game projects, editor-first workflow, performance-critical apps
 
 ---
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Performance Optimization | `references/details.md#performance-optimization` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Resources | `references/details.md#resources` |
+| Quick Reference | `references/details.md#quick-reference` |
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# PlayCanvas Engine Skill Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 

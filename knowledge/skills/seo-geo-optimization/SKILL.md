@@ -1,13 +1,14 @@
 ---
 name: seo-geo-optimization
 description: Optimize websites for AI search engines (ChatGPT, Perplexity, Gemini, Copilot, Claude) and traditional search. Covers GEO methods, schema markup, entity engineering, and platform-specific strategies. Use when optimizing for AI citations, implementing schema, running GEO audits, or when the user says "GEO", "AI search", "optimize for ChatGPT", "schema markup", "AI citability", "generative engine optimization", or "optimize for Perplexity." Based on resciencelab/opc-skills.
+origin: personal
+source_repo: resciencelab/opc-skills
+source_slug: seo-geo-optimization
 ---
 
 # SEO/GEO Optimization
 
 GEO = Generative Engine Optimization. AI search engines don't rank pages — they **cite sources**. Being cited is the new "ranking #1."
-
-Read `wiki/tools/seo-geo.md` for the full playbook if available.
 
 ## The 9 Princeton GEO Methods
 
@@ -44,9 +45,11 @@ curl -s "https://example.com/sitemap.xml" | head -50
 
 **Verify AI bot access in robots.txt:**
 - Googlebot, Bingbot (required)
-- GPTBot, ChatGPT-User (OpenAI/ChatGPT)
-- ClaudeBot, anthropic-ai (Claude)
-- PerplexityBot (Perplexity)
+- OAI-SearchBot, ChatGPT-User (ChatGPT search and user fetches)
+- Claude-SearchBot, Claude-User (Claude search and user fetches)
+- PerplexityBot, Perplexity-User (Perplexity)
+
+GPTBot, ClaudeBot and Google-Extended are training controls, not search inclusion; the `ai-seo` reference's bot table has the split.
 
 Blocking Google-Extended is not the same as blocking Googlebot. If the goal is AI visibility, blanket AI-bot blocking is self-sabotage.
 
@@ -272,7 +275,7 @@ causing Twitter to cache images against the wrong origin.
 
 ## Related Skills
 
-- `seo-audit` — comprehensive technical SEO auditing
+- `seo-audit` — technical SEO auditing
 - `og-metadata-audit` — OpenGraph/Twitter card audit and DRY patterns
 - `content-strategy` — content planning and publishing rhythm
 - `social-draft` — platform-optimized content drafting

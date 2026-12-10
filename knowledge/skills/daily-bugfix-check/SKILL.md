@@ -1,6 +1,11 @@
 ---
 name: daily-bugfix-check
-description: Check the current author's commits from the last 24 hours and proactively find and fix any bugs they introduced. Use when the user asks for a daily bugfix check, wants to review today's commits for issues, or asks to "check my recent code for bugs." Combines commit review with the recent-code-bugfix workflow.
+description: >-
+  Review the current author's commits from the last 24 hours and fix any bugs they introduced,
+  using the recent-code-bugfix workflow. Use when the user asks for a daily bugfix check or says
+  "check my recent code for bugs".
+origin: personal
+source_slug: daily-bugfix-check
 ---
 
 # Daily Bugfix Check
@@ -24,7 +29,7 @@ Collect the list of files touched in the last 24 hours by the current author.
 
 For each changed file:
 
-- Run ReadLints to check for linter errors
+- Run the project's linter on it (ReadLints in Cursor)
 - Read the recent diffs to look for:
   - Undefined variable or function references
   - Missing imports after refactoring

@@ -1,6 +1,9 @@
 ---
-name: industrial-brutalist-ui
+name: taste-brutalist
 description: Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics. Rigid grids, extreme type scale contrast, utilitarian color, analog degradation effects. For data-heavy dashboards, portfolios, or editorial sites that need to feel like declassified blueprints. Use when the user says "brutalist", "mechanical UI", "terminal aesthetic", "declassified", "industrial UI", "tactical", or wants raw, utilitarian interface design.
+origin: personal
+source_repo: Leonxlnx/taste-skill
+source_slug: taste-brutalist
 ---
 
 # SKILL: Industrial Brutalism & Tactical Telemetry UI
@@ -49,7 +52,7 @@ Typography is the primary structural and decorative infrastructure. Imagery is s
 ## 4. Color System
 The color architecture is uncompromising. Gradients, soft drop shadows, and modern translucency are strictly prohibited. Colors simulate physical media or primitive emissive displays.
 
-**CRITICAL: Choose ONE substrate palette per project and use it consistently. Never mix light and dark substrates within the same interface.**
+**Choose one substrate palette per project and use it consistently. Never mix light and dark substrates within the same interface.**
 
 ### If Swiss Industrial Print (Light):
 * **Background:** `#F4F4F0` or `#EAE8E3` (Matte, unbleached documentation paper).

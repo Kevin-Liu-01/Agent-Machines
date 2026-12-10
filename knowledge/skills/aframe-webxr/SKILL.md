@@ -1,7 +1,11 @@
 ---
 name: aframe-webxr
 description: Declarative web framework for building browser-based 3D, VR, and AR experiences using HTML and entity-component architecture. Use this skill when creating WebXR applications, VR experiences, AR experiences, 360-degree media viewers, or immersive web content with minimal JavaScript. Triggers on tasks involving A-Frame, WebXR, VR development, AR development, entity-component-system, declarative 3D, or HTML-based 3D scenes. Built on Three.js with accessible HTML-first approach.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: aframe-webxr
 ---
+
 
 # A-Frame WebXR Skill
 
@@ -13,6 +17,39 @@ description: Declarative web framework for building browser-based 3D, VR, and AR
 - Add 3D content to web pages declaratively
 - Build 360° image/video experiences
 - Develop AR experiences with hit testing
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Performance Best Practices | `references/details.md#performance-best-practices` |
+| Common Pitfalls and Solutions | `references/details.md#common-pitfalls-and-solutions` |
+| Resources | `references/details.md#resources` |
+
+## Related Skills
+
+- **threejs-webgl**: For advanced Three.js control beyond A-Frame's declarative API
+- **babylonjs-engine**: Alternative 3D engine with different architecture
+- **gsap-scrolltrigger**: For animating A-Frame entities with GSAP
+- **react-three-fiber**: React approach to Three.js (compare with A-Frame's HTML approach)
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# A-Frame WebXR Skill Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 
@@ -1067,10 +1104,3 @@ img.addEventListener('error', () => {
 - [A-Frame Community Components](https://github.com/c-frame)
 - [WebXR Device API](https://www.w3.org/TR/webxr/)
 - [Three.js Documentation](https://threejs.org/docs/) (A-Frame built on Three.js)
-
-## Related Skills
-
-- **threejs-webgl**: For advanced Three.js control beyond A-Frame's declarative API
-- **babylonjs-engine**: Alternative 3D engine with different architecture
-- **gsap-scrolltrigger**: For animating A-Frame entities with GSAP
-- **react-three-fiber**: React approach to Three.js (compare with A-Frame's HTML approach)

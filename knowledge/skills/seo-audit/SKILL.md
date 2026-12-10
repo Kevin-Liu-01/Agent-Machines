@@ -1,6 +1,12 @@
 ---
 name: seo-audit
-description: Comprehensive SEO auditing covering crawlability, indexation, speed, on-page optimization, and content quality. Use when auditing a website's SEO, reviewing technical SEO foundations, checking meta tags, analyzing page speed, or when the user says "SEO audit", "check SEO", "audit this site", "technical SEO", or "crawlability check." Based on coreyhaines31/marketingskills.
+description: >-
+  Audit and improve a site's search presence: technical SEO, metadata and OpenGraph cards, schema
+  markup, AI-search citations (GEO) and programmatic pages. Use when asked for an SEO audit, OG
+  tags or AI search, or why a site does not rank.
+origin: personal
+source_repo: coreyhaines31/marketingskills
+source_slug: seo-audit
 ---
 
 # SEO Audit
@@ -37,7 +43,7 @@ Never report "no schema found" based solely on `web_fetch` or `curl`.
 
 ### Robots.txt
 - Check for unintentional blocks, verify important pages allowed, check sitemap reference
-- Verify AI bot access: Googlebot, Bingbot, GPTBot, ChatGPT-User, ClaudeBot, PerplexityBot
+- Verify AI bot access per surface: search and user-fetch bots (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) are separate from training controls (GPTBot, ClaudeBot, Google-Extended); the `ai-seo` reference has the table
 
 ### XML Sitemap
 - Exists and accessible, submitted to Search Console
@@ -147,7 +153,7 @@ The namespace is still `twitter:`, not `x:`. The crawler has not changed.
 **Trustworthiness**: Accurate info, transparent, contact info, privacy policy, HTTPS
 
 ### Content Depth
-- Comprehensive topic coverage, answers follow-up questions
+- Topic coverage answers follow-up questions
 - Better than top-ranking competitors, updated and current
 
 ## 5. Site-Type Specific Issues
@@ -197,3 +203,16 @@ open "https://search.google.com/test/rich-results?url=https://example.com"
 - `og-metadata-audit` — OpenGraph/Twitter card audit and DRY patterns
 - `content-strategy` — content planning and publishing rhythm
 - `social-draft` — platform-optimized content drafting
+
+<!-- folded-skills:auto:start -->
+## Folded Skill References
+
+These former standalone skills are bundled here as references. Load only the one that matches the user's exact product, framework or failure mode, from `references/skills/<slug>/SKILL.md`. Where a reference disagrees with this skill, this skill wins.
+
+- `ai-seo`: When the user wants to optimize content for AI search engines, get cited by LLMs, or appear in AI-generated answers.
+- `claude-seo-audit`: When the user wants to audit, review, or diagnose SEO issues on their site.
+- `og-metadata-audit`: Audit and fix OpenGraph and Twitter card metadata in Next.js App Router projects.
+- `programmatic-seo`: When the user wants to create SEO-driven pages at scale using templates and data.
+- `seo-geo`: SEO & GEO (Generative Engine Optimization) for websites.
+- `seo-geo-optimization`: Optimize websites for AI search engines (ChatGPT, Perplexity, Gemini, Copilot, Claude) and traditional search.
+<!-- folded-skills:auto:end -->

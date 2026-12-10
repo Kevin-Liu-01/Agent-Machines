@@ -1,7 +1,11 @@
 ---
 name: lightweight-3d-effects
 description: Lightweight 3D effects for decorative elements and micro-interactions using Zdog, Vanta.js, and Vanilla-Tilt.js. Use this skill when adding pseudo-3D illustrations, animated backgrounds, parallax tilt effects, decorative 3D elements, or subtle depth effects without heavy frameworks. Triggers on tasks involving Zdog pseudo-3D, Vanta.js backgrounds, Vanilla-Tilt parallax, card tilt effects, hero section animations, or lightweight landing page visuals. Ideal for performance-focused designs.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: lightweight-3d-effects
 ---
+
 
 # Lightweight 3D Effects Skill
 
@@ -18,6 +22,40 @@ This skill combines three powerful libraries for decorative 3D elements and micr
 - Implement subtle parallax tilt effects on cards/images
 - Build lightweight landing pages with visual depth
 - Add micro-interactions that enhance UX without performance impact
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Zdog - Pseudo-3D Illustrations | `references/details.md#zdog---pseudo-3d-illustrations` |
+| Vanta.js - Animated 3D Backgrounds | `references/details.md#vantajs---animated-3d-backgrounds` |
+| Vanilla-Tilt.js - Parallax Tilt Effects | `references/details.md#vanilla-tiltjs---parallax-tilt-effects` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Performance Best Practices | `references/details.md#performance-best-practices` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Resources | `references/details.md#resources` |
+
+## Related Skills
+
+- **threejs-webgl**: For more complex 3D graphics beyond decorative effects
+- **gsap-scrolltrigger**: For animating these effects on scroll
+- **motion-framer**: For React component animations alongside these effects
+- **react-three-fiber**: Advanced 3D when lightweight effects aren't enough
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# Lightweight 3D Effects Skill Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Zdog - Pseudo-3D Illustrations
 
@@ -1082,10 +1120,3 @@ color: 0x23153c
 **Vanilla-Tilt.js:**
 - [Vanilla-Tilt GitHub](https://github.com/micku7zu/vanilla-tilt.js)
 - [NPM Package](https://www.npmjs.com/package/vanilla-tilt)
-
-## Related Skills
-
-- **threejs-webgl**: For more complex 3D graphics beyond decorative effects
-- **gsap-scrolltrigger**: For animating these effects on scroll
-- **motion-framer**: For React component animations alongside these effects
-- **react-three-fiber**: Advanced 3D when lightweight effects aren't enough

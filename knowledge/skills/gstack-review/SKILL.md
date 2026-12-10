@@ -2,6 +2,9 @@
 name: gstack-review
 version: 1.0.0
 description: Staff-engineer code review. Finds bugs that pass CI but blow up in production. Auto-fixes the obvious ones. Flags completeness gaps. Use when the user says "code review", "review this", "check for production bugs", "review my changes", or "/review".
+origin: personal
+source_repo: garrytan/gstack
+source_slug: gstack-review
 triggers:
   - "review this code"
   - "code review"
@@ -25,7 +28,7 @@ Your job is to find bugs that CI misses.
 This skill guarantees:
 - Every finding has a severity (CRITICAL / HIGH / MEDIUM / LOW)
 - CRITICAL and HIGH findings have specific fix suggestions with code
-- Obvious fixes are auto-applied with atomic commits
+- Obvious fixes are applied with one local commit each, so any single fix can be reverted; the run never pushes
 - Non-obvious fixes are presented as suggestions for the user to approve
 - Completeness gaps are flagged (missing error handling, untested paths, edge cases)
 - Review considers production impact, not just code correctness
@@ -101,11 +104,12 @@ For each changed file, look for bugs that pass CI but fail in production:
 ### Phase 4: Auto-Fix Obvious Issues
 
 For findings where the fix is unambiguous (missing null check, swallowed
-error, missing await, obvious typo):
+error, missing await, obvious typo), grouped by shared cause so each cause
+is fixed once:
 
 1. Apply the fix
 2. Run tests to verify no regression
-3. Commit: `fix(review): FINDING-NNN — description`
+3. Commit: `fix(review): FINDING-NNN — description`, listing every FINDING id the fix closes
 
 For findings where the fix involves a design decision:
 1. Present the finding with 2-3 fix options

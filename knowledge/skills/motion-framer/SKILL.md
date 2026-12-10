@@ -1,7 +1,14 @@
 ---
 name: motion-framer
-description: Modern animation library for React and JavaScript. Create smooth, production-ready animations with motion components, variants, gestures (hover/tap/drag), layout animations, AnimatePresence exit animations, spring physics, and scroll-based effects. Use when building interactive UI components, micro-interactions, page transitions, or complex animation sequences.
+description: >-
+  Animate React and JavaScript with Motion: variants, gestures, layout animations, AnimatePresence
+  exits, springs and scroll effects. Use when building interactive components, micro-interactions,
+  page transitions or animation sequences.
+origin: personal
+source_repo: freshtechbro/claudedesignskills
+source_slug: motion-framer
 ---
+
 
 # Motion & Framer Motion
 
@@ -26,6 +33,34 @@ Motion (formerly Framer Motion) is a production-ready animation library for Reac
 - Supports TypeScript
 - Works with Next.js, Vite, Remix, and all modern React frameworks
 
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Gesture Recognition | `references/details.md#gesture-recognition` |
+| Hooks | `references/details.md#hooks` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Performance Optimization | `references/details.md#performance-optimization` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Resources | `references/details.md#resources` |
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# Motion & Framer Motion Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
+
 ## Core Concepts
 
 ### 1. Motion Components
@@ -43,6 +78,8 @@ import { motion } from "framer-motion"
 ```
 
 Every motion component accepts animation props like `animate`, `initial`, `transition`, and gesture props like `whileHover`, `whileTap`, etc.
+
+For SVG path morphing, keep each animated path's topology compatible, store the target path data in state, and animate the `d` attribute on `motion.path`. Use `initial={false}` when the icon should not morph on first paint, and prefer a spring transition with tuned damping for small icon/state changes such as play/pause controls.
 
 ### 2. Animate Prop
 

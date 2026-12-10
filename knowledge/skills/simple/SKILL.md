@@ -1,6 +1,11 @@
 ---
 name: simple
-description: Frame any technical answer as a reproducible five-part diagnosis. Use when the user asks for a root-cause explanation, a fix proposal, a debugging write-up, or says "explain why", "what's the problem", "propose a fix", or invokes `/simple`. Forces the answer into: problem, evidence, proposal, mechanism, test methodology.
+description: >-
+  Frame a technical answer as a reproducible five-part diagnosis: problem, evidence, proposal,
+  mechanism, test methodology. Use for root-cause explanations, fix proposals and debugging
+  write-ups, or on "explain why", "propose a fix" or `/simple`.
+origin: personal
+source_slug: simple
 ---
 
 # Simple

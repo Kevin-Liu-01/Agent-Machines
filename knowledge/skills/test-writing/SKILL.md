@@ -1,10 +1,10 @@
 ---
 name: test-writing
 description: >-
-  Write test output, harnesses, and assertions in the terse Unix
-  tradition. Covers Rust #[test], Go testing.T, Python pytest, typed
-  CLI harnesses, and CI integration. Use when writing new tests, test
-  harnesses, CI profiles, or reviewing test output verbosity.
+  Write terse, Unix-style test output, harnesses and assertions for Rust #[test], Go testing.T,
+  Python pytest, typed CLI harnesses and CI. Use when writing new tests, test harnesses or CI
+  profiles, or reviewing test output verbosity.
+source_slug: test-writing
 allowed-tools: Read, Grep, Glob, StrReplace, Write, Shell
 ---
 

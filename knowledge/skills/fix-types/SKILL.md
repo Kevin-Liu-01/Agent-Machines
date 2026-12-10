@@ -1,6 +1,11 @@
 ---
 name: fix-types
-description: Audit code for loose types that allow semantically invalid values to compile. Introduces newtypes, checked casts, enums over booleans, and documents wire/DB discriminant contracts. Use when writing structs with bare primitives, reviewing database or protocol code, or when a function takes 2+ parameters of the same type.
+description: >-
+  Audit code for loose types that let invalid values compile; add newtypes, checked casts, enums
+  over booleans and documented wire or DB discriminants. Use when writing structs with bare
+  primitives or reviewing database or protocol code.
+origin: personal
+source_slug: fix-types
 ---
 
 # Fix Types

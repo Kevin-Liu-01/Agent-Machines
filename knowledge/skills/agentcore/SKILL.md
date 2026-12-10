@@ -1,6 +1,9 @@
 ---
 name: agentcore
 description: Run agent-browser on AWS Bedrock AgentCore cloud browsers. Use when the user wants to use AgentCore, run browser automation on AWS, use a cloud browser with AWS credentials, or needs a managed browser session backed by AWS infrastructure. Triggers include "use agentcore", "run on AWS", "cloud browser with AWS", "bedrock browser", "agentcore session", or any task requiring AWS-hosted browser automation.
+origin: skills-sh
+source_repo: vercel-labs/agent-browser
+source_slug: agentcore
 allowed-tools: Bash(agent-browser:*), Bash(npx agent-browser:*)
 ---
 

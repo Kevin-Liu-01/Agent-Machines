@@ -2,6 +2,9 @@
 name: gstack-qa
 version: 1.0.0
 description: QA lead with real browser testing. Tests your app, finds bugs, fixes them with atomic commits, generates regression tests. Use when the user says "QA", "test this", "find bugs", "exploratory test", "QA this", or "test the app".
+origin: personal
+source_repo: garrytan/gstack
+source_slug: gstack-qa
 triggers:
   - "QA this"
   - "test the app"
@@ -25,7 +28,7 @@ fix them, generate regression tests, and verify.
 This skill guarantees:
 - Real browser testing via agent-browser (Lightpanda default, Chrome for auth)
 - Every bug found has a reproduction path with screenshots
-- Fixes are atomic (one commit per bug)
+- Fixes are atomic: one local commit per bug, so any single fix can be reverted; the run never pushes
 - Every fix generates a regression test
 - Tests run and pass before the fix is committed
 - Commit format: `fix(qa): BUG-NNN — description`
@@ -82,7 +85,7 @@ Console errors: {if any}
 
 ### Phase 4: Fix Loop
 
-For each fixable bug, in severity order:
+Group fixable bugs that share a cause, then for each group, in severity order:
 
 1. **Locate source** — find the file responsible
 2. **Fix** — make the minimal change that resolves the bug
@@ -133,12 +136,9 @@ Responsive: {PASS / ISSUES at mobile / ISSUES at tablet}
 Verdict: SHIP / FIX FIRST / NEEDS DISCUSSION
 ```
 
-## Self-Regulation
+## When to stop fixing
 
-Every 5 fixes, evaluate:
-- Am I still fixing real bugs or nitpicking?
-- Have any fixes introduced new issues?
-- Is the risk level acceptable?
+Stop and report when the remaining findings are nitpicks rather than real bugs, when a fix introduces new issues, or when the risk of the next fix is more than the pass should take on.
 
 **Hard cap:** 15 bug fixes. After 15, stop and report.
 
@@ -146,7 +146,7 @@ Every 5 fixes, evaluate:
 
 - Testing without taking screenshots (no evidence)
 - Fixing bugs without regression tests
-- Bundling multiple bug fixes into one commit
+- Bundling unrelated bug fixes into one commit
 - Testing only the happy path
 - Skipping responsive testing
 - Fixing design issues in a QA pass (that's gstack-design-review's job)

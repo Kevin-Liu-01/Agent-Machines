@@ -1,6 +1,11 @@
 ---
 name: agent-activity-log
-description: Bootstrap and maintain a persistent agent memory file (memory.md) in any project. Use when setting up a new project for agent-assisted development, when the user says "add memory", "activity log", "agent memory", "track changes", "memory.md", "set up agent logging", or when starting work on any project that doesn't already have a memory.md. Also triggers on "what did I do last session" or "what's the history of this project."
+description: >-
+  Set up and maintain a persistent agent memory file (memory.md) in a project. Use when starting
+  work on a project without memory.md, or when the user says "add memory", "activity log", "agent
+  memory", "track changes" or "what did I do last session".
+origin: personal
+source_slug: agent-activity-log
 ---
 
 # Agent Activity Log
@@ -9,7 +14,6 @@ Persistent agent memory for any project. Initializes a `memory.md` file and enfo
 the read-before-act, write-after-change discipline that makes multi-session agent work
 compound instead of reset.
 
-See `wiki/concepts/agent-activity-log.md` for the full conceptual framework.
 
 ## When to Use
 
@@ -89,7 +93,7 @@ Every time you start a session in a project with `memory.md`:
 
 1. Read `memory.md` in full (or tail the last 50 entries if it's very long)
 2. Identify the most recent changes, open threads, and any active decisions
-3. Briefly tell the user: "Last session you worked on X. Open threads: Y, Z."
+3. Briefly tell the user: "Goal: G. Last session you worked on X. Open threads: Y, Z." G is the user's goal for this session, restated in one sentence.
 
 ### Write Phase
 
@@ -153,7 +157,5 @@ with downstream tooling that parses the log.
 
 ## Related Skills
 
-- `wiki/concepts/agent-activity-log.md` — the conceptual framework
-- `wiki/concepts/brain-agent-loop.md` — the read-write cycle this pattern implements
-- `create-rule` — for adding the constraint to project rules
+- the project's `CLAUDE.md` or `AGENTS.md` — for adding the constraint to project rules
 - `skill-creator` — if extending this pattern into a project-specific variant

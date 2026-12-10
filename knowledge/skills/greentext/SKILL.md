@@ -1,6 +1,11 @@
 ---
 name: greentext
-description: Explain system behavior, request flows, architecture, or implementation logic as short 4chan-style greentext lines. Use when the user asks for a step-by-step explanation, says "explain the logic", asks for "greentext", or wants terse sequential reasoning with each line starting with `>`.
+description: >-
+  Explain system behavior, request flows, architecture or code logic as terse 4chan-style
+  greentext lines. Use when the user asks for "greentext", says "explain the logic", or wants a
+  short step-by-step explanation.
+origin: skills-sh
+source_slug: greentext
 allowed-tools: Read, Grep, Glob
 ---
 

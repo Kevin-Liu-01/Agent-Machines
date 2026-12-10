@@ -1,7 +1,14 @@
 ---
 name: rive-interactive
-description: State machine-based vector animation with runtime interactivity and web integration. Use this skill when creating interactive animations, state-driven UI, animated components with logic, or designer-created animations with runtime control. Triggers on tasks involving Rive, state machines, interactive vector animations, animation with input handling, ViewModel data binding, or React Rive integration. Alternative to Lottie for animations requiring state machines and two-way interactivity.
+description: >-
+  Build interactive vector animation with Rive: state machines, inputs, ViewModel data binding and
+  React Rive. Use when an animation needs runtime state, input handling or two-way interactivity
+  that Lottie cannot give.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: rive-interactive
 ---
+
 
 # Rive Interactive - State Machine-Based Vector Animation
 
@@ -30,6 +37,41 @@ Rive is a state machine-based animation platform that enables designers to creat
 - **Lottie** (lottie-animations): For simpler timeline-based animations without state machines
 - **Framer Motion** (motion-framer): For code-first React animations with spring physics
 - **GSAP** (gsap-scrolltrigger): For timeline-based web animations with precise control
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Performance Optimization | `references/details.md#performance-optimization` |
+| Common Pitfalls and Solutions | `references/details.md#common-pitfalls-and-solutions` |
+| Resources | `references/details.md#resources` |
+| Scripts | `references/details.md#scripts` |
+| Assets | `references/details.md#assets` |
+
+## Related Skills
+
+- **lottie-animations**: For simpler timeline-based animations without state machines
+- **motion-framer**: For code-first React animations with gestures
+- **gsap-scrolltrigger**: For scroll-driven animations
+- **spline-interactive**: For 3D interactive animations
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# Rive Interactive - State Machine-Based Vector Animation Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 
@@ -559,13 +601,6 @@ const { rive } = useRive({
 - **Tutorials**: https://rive.app/learn
 - **Examples**: https://rive.app/community/files
 - **State Machine Guide**: https://rive.app/docs/state-machine
-
-## Related Skills
-
-- **lottie-animations**: For simpler timeline-based animations without state machines
-- **motion-framer**: For code-first React animations with gestures
-- **gsap-scrolltrigger**: For scroll-driven animations
-- **spline-interactive**: For 3D interactive animations
 
 ## Scripts
 

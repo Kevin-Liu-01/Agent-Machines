@@ -1,7 +1,11 @@
 ---
 name: spline-interactive
 description: Browser-based 3D design tool with visual editor, animation, and web export. Use this skill when creating 3D scenes without code, designing interactive web experiences, prototyping 3D UI, exporting to React/web, or building designer-friendly 3D content. Triggers on tasks involving Spline, no-code 3D, visual 3D editor, 3D animation, state-based interactions, React Spline integration, or scene export. Alternative to Three.js for designers who prefer visual tools over code.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: spline-interactive
 ---
+
 
 # Spline Interactive - Browser-Based 3D Design and Animation
 
@@ -30,6 +34,43 @@ Spline is a browser-based 3D design and animation platform that enables creators
 - **Three.js** (threejs-webgl): For developers who prefer code-first approach and need maximum control
 - **Babylon.js** (babylonjs-engine): For game-focused projects with built-in physics
 - **React Three Fiber** (react-three-fiber): For React developers who want to build 3D with JSX
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Performance Optimization | `references/details.md#performance-optimization` |
+| Common Pitfalls and Solutions | `references/details.md#common-pitfalls-and-solutions` |
+| Resources | `references/details.md#resources` |
+| Scripts | `references/details.md#scripts` |
+| Assets | `references/details.md#assets` |
+
+## Related Skills
+
+- **threejs-webgl**: For code-first 3D development with more control
+- **react-three-fiber**: For building 3D scenes with React and JSX
+- **babylonjs-engine**: Alternative 3D engine with editor workflow
+- **motion-framer**: For animating Spline containers and UI elements
+- **gsap-scrolltrigger**: For scroll-driven Spline animations
+- **figma-dev-mode**: For design-to-code workflow (similar visual approach)
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# Spline Interactive - Browser-Based 3D Design and Animation Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 
@@ -727,15 +768,6 @@ const Spline = dynamic(
 - USDZ (for Apple AR)
 - STL (for 3D printing)
 - Video/GIF (for marketing)
-
-## Related Skills
-
-- **threejs-webgl**: For code-first 3D development with more control
-- **react-three-fiber**: For building 3D scenes with React and JSX
-- **babylonjs-engine**: Alternative 3D engine with editor workflow
-- **motion-framer**: For animating Spline containers and UI elements
-- **gsap-scrolltrigger**: For scroll-driven Spline animations
-- **figma-dev-mode**: For design-to-code workflow (similar visual approach)
 
 ## Scripts
 

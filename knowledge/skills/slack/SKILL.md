@@ -1,6 +1,12 @@
 ---
 name: slack
-description: Interact with Slack workspaces using browser automation. Use when the user needs to check unread channels, navigate Slack, send messages, extract data, find information, search conversations, or automate any Slack task. Triggers include "check my Slack", "what channels have unreads", "send a message to", "search Slack for", "extract from Slack", "find who said", or any task requiring programmatic Slack interaction.
+description: >-
+  Drive Slack with browser automation to check unreads, read channels, search conversations,
+  extract data and send messages. Use when the user says "check my Slack", "search Slack for",
+  "send a message to" or "find who said", or needs any Slack task.
+origin: skills-sh
+source_repo: vercel-labs/agent-browser
+source_slug: slack
 allowed-tools: Bash(agent-browser:*), Bash(npx agent-browser:*)
 ---
 

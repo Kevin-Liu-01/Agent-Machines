@@ -1,56 +1,38 @@
 ---
 name: recent-code-bugfix
-description: Find and fix a bug introduced by the current author within the last week in the current working directory. Use when a user wants a proactive bugfix from their recent changes, when the prompt is empty, or when asked to triage/fix issues caused by their recent commits. Root cause must map directly to the author's own changes.
+description: >-
+  Find and fix a bug the current author introduced in this directory within the last week, with a
+  root cause that maps to their own changes. Use when the prompt is empty, or when asked for a
+  proactive bugfix or to triage issues from recent commits.
+origin: personal
+source_slug: recent-code-bugfix
 ---
 
 # Recent Code Bugfix
 
-## Overview
+Find one bug the current author introduced in this directory in the last week, fix it minimally, and verify the fix. Assume the code is local.
 
-Find a bug introduced by the current author in the last week, implement a fix, and verify it when possible. Operate in the current working directory, assume the code is local, and ensure the root cause is tied directly to the author's own edits.
+## Scope
 
-## Workflow
+- The author is `git config user.name` / `user.email`. If unset, use the current user's name from the environment or ask once.
+- `git log --since=1.week --author=<author>` lists the commits and files in scope. With an empty prompt, use this default scope without asking.
 
-### 1) Establish the recent-change scope
+## What qualifies
 
-Use Git to identify the author and changed files from the last week.
+The root cause must trace directly to the author's own recent edits, not to unrelated legacy issues. If you find only unrelated failures, stop and report that no qualifying bug was found.
 
-- Determine the author from `git config user.name` / `user.email`. If unavailable, use the current user's name from the environment or ask once.
-- Use `git log --since=1.week --author=<author>` to list recent commits and files. Focus on files touched by those commits.
-- If the user's prompt is empty, proceed directly with this default scope.
+Useful evidence: lint diagnostics on the changed files (ReadLints in Cursor, or the project's lint command), local test or CI logs, and, when nothing has failed yet, the smallest test, lint or repro that exercises the edited files.
 
-### 2) Find a concrete failure tied to recent changes
+## Fix
 
-Prioritize defects that are directly attributable to the author's edits.
+Change only the files the fix needs, following the project's conventions (its `AGENTS.md`, `CLAUDE.md` or `.cursor/rules/`). Add no extra defensive checks or unrelated refactors.
 
-- Check for linter errors in recently changed files using the ReadLints tool
-- Look for recent failures (tests, lint, runtime errors) if logs or CI outputs are available locally
-- If no failures are provided, run the smallest relevant verification (single test, file-level lint, or targeted repro) that touches the edited files
-- Look for common bug patterns in the diffs: undefined references, missing imports, type mismatches, broken function signatures, off-by-one errors, race conditions
-- Confirm the root cause is directly connected to the author's changes, not unrelated legacy issues. If only unrelated failures are found, stop and report that no qualifying bug was detected.
+## Verify
 
-### 3) Implement the fix
+Rerun the smallest check that showed the failure (targeted test, file lint or repro). If it cannot run, state what would be run and why it was not.
 
-Make a minimal fix that aligns with project conventions.
+## Report
 
-- Update only the files needed to resolve the issue
-- Avoid adding extra defensive checks or unrelated refactors
-- Keep changes consistent with local style and tests
-- Follow existing project patterns (check `.cursor/rules/` for project conventions)
-
-### 4) Verify
-
-Attempt verification when possible.
-
-- Prefer the smallest validation step (targeted test, focused lint, or direct repro command)
-- Re-run ReadLints on the fixed files to confirm linter errors are resolved
-- If verification cannot be run, state what would be run and why it wasn't executed
-
-### 5) Report
-
-Summarize:
-
-- **Root cause**: What the bug was and which commit/file introduced it
-- **Fix**: What was changed and why
-- **Verification**: What validation was performed
-- Make it explicit how the root cause ties to the author's recent changes
+- **Root cause**: the bug, the commit and file that introduced it, and how it ties to the author's recent changes
+- **Fix**: what changed and why
+- **Verification**: what ran and its result

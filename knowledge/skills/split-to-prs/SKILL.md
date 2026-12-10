@@ -3,6 +3,9 @@ name: split-to-prs
 description: >-
   Split current work into small reviewable PRs. Use when the user asks to split
   a chat, set of changes, branch, or PR.
+origin: cursor-plugin
+source_repo: cursor/skills-cursor
+source_slug: split-to-prs
 ---
 # Split to PRs
 

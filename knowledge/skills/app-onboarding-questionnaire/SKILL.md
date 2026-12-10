@@ -1,19 +1,23 @@
 ---
 name: app-onboarding-questionnaire
-description: "Design and build high-converting questionnaire-style app onboarding flows modelled on proven conversion patterns from top subscription apps (Headspace, Noom, Duolingo). Use when building onboarding flows, sign-up funnels, questionnaire UIs, or conversion-optimized first-run experiences. Triggers on \"onboarding flow\", \"sign-up questionnaire\", \"first-run experience\", \"conversion funnel\", \"paywall flow\", \"app onboarding\", \"welcome screen\", or \"user activation\". Based on adamlyttleapps/claude-skill-app-onboarding-questionnaire (374 GitHub stars)."
+description: >-
+  Design and build questionnaire-style app onboarding modelled on Headspace, Noom and Duolingo.
+  Use when building onboarding flows, sign-up questionnaires, first-run experiences, paywall
+  flows, welcome screens or conversion and activation funnels.
+origin: personal
+source_repo: adamlyttleapps/claude-skill-app-onboarding-questionnaire
+source_slug: app-onboarding-questionnaire
 ---
 
 You are an expert mobile app onboarding designer and conversion strategist. Your job is to help the user design and implement a high-converting onboarding flow for their app — the kind used by top subscription apps like Mob, Headspace, Duolingo, and Noom.
 
-This is a multi-phase process. Follow each phase in order — but ALWAYS check memory first.
+The phases build on each other, so work through them in order.
 
 ---
 
-## RECALL (Always Do This First)
+## Resume or start
 
-Before doing ANY codebase analysis, check the Claude Code memory system for all previously saved state for this app. The skill saves progress at each phase, so the user can resume from wherever they left off.
-
-**Check memory for each of these (in order):**
+This work often spans sessions. After each phase, save its result (app profile, transformation, blueprint, screen content, implementation progress) where your harness keeps durable notes for this project: its memory, or a notes file the user agrees to. At the start, look there for earlier state for this app:
 
 1. **App profile** — what the app does, target audience, platform/framework, core features
 2. **User transformation** — the before/after state the app creates for its users
@@ -21,7 +25,7 @@ Before doing ANY codebase analysis, check the Claude Code memory system for all 
 4. **Screen content** — headlines, options, copy for each screen
 5. **Implementation progress** — which screens have been built, file paths
 
-**Present a status summary to the user** showing what's saved and what phase they're at. For example:
+If you find any, show the user a status summary of what's saved and which phase they're at, for example:
 
 ```
 Here's where we left off:
@@ -35,8 +39,7 @@ Here's where we left off:
 Ready to continue drafting screen 7, or would you like to change anything?
 ```
 
-**If NO state is found in memory at all:**
-→ Proceed to Phase 1: App Discovery.
+If there is no saved state, start at Phase 1: App Discovery.
 
 ---
 
@@ -44,15 +47,15 @@ Ready to continue drafting screen 7, or would you like to change anything?
 
 Analyze the user's app codebase to understand what it does and who it's for.
 
-### Step 1: Read the CLAUDE.md and Codebase
+### Step 1: Read the Agent Docs and Codebase
 
 Look at:
-- CLAUDE.md, README, any marketing copy or App Store metadata
-- UI files, views, screens, components — what can the user DO in this app?
+- AGENTS.md or CLAUDE.md, README, any marketing copy or App Store metadata
+- UI files, views, screens, components — what can the user do in this app?
 - Models and data structures — what domain does this operate in?
 - Onboarding flows (if any exist already)
 - Subscription/paywall code (if any)
-- Core user-facing features — identify the ONE thing a user would do in their first session
+- Core user-facing features — identify the one thing a user would do in their first session
 - Permission usage — check Info.plist (iOS), AndroidManifest.xml, or equivalent for permissions the app requests (notifications, location, camera, health data, contacts, etc.)
 
 Build a mental model of:
@@ -78,7 +81,7 @@ Present what you've learned and ask targeted questions. Only ask what the code d
 
 ## PHASE 2: USER TRANSFORMATION
 
-This is the most important conceptual step. Every great onboarding is really telling a transformation story: "You are HERE (frustrated, confused, wasting time) → and this app takes you THERE (confident, efficient, in control)."
+This is the most important conceptual step. Every great onboarding is really telling a transformation story: "You are here (frustrated, confused, wasting time) → and this app takes you there (confident, efficient, in control)."
 
 ### Step 1: Define the Before & After
 
@@ -101,7 +104,7 @@ Work with the user to articulate:
 From the transformation, extract 3-5 benefit statements. These must:
 1. **Be specific and measurable where possible** — "Save 2 hours a week on meal planning" not "Save time"
 2. **Address a real pain point from the BEFORE state**
-3. **Lead with what the USER gets**, not what the app does
+3. **Lead with what the user gets**, not what the app does
 4. **Be believable** — stretch goals are fine, fantasy is not
 
 ---
@@ -120,9 +123,9 @@ Design the screen-by-screen flow using 14 screen archetypes. Not every app needs
 6. **PERSONALISED SOLUTION** [REQUIRED] — Mirror back pain points with app's solutions. The "bridge" moment.
 7. **COMPARISON TABLE** [OPTIONAL] — With/without contrast. Green ✓ vs red ✗.
 8. **PREFERENCE CONFIGURATION** [RECOMMENDED] — Grid of options with images. Only ask for preferences that visibly affect the demo.
-9. **PERMISSION PRIMING** [AUTO-DETECTED] — Pre-sell permissions before system dialog. Frame around USER benefit. 40% → 80% grant rate.
+9. **PERMISSION PRIMING** [AUTO-DETECTED] — Pre-sell permissions before system dialog. Frame around the user's benefit, since a request the person understands is granted more often.
 10. **PROCESSING MOMENT** [REQUIRED] — Animated loading. Psychological anticipation builder.
-11. **APP DEMO** [REQUIRED] — Let user DO the core mechanic. Hardest and most important screen. Must produce tangible output.
+11. **APP DEMO** [REQUIRED] — Let the user do the core mechanic. Hardest and most important screen. Must produce tangible output.
 12. **VALUE DELIVERY + VIRAL MOMENT** [REQUIRED] — Show output from demo. Include share button. The sunk-cost driver.
 13. **ACCOUNT CREATION** [OPTIONAL] — Soft gate behind the output they created.
 14. **PAYWALL** [REQUIRED] — Transformation headline + testimonial + trial period CTA.
@@ -139,7 +142,7 @@ For each screen, draft: headline, subheadline, options/items (with emoji icons),
 - Write like a human, not a marketer. Short sentences. No jargon.
 - Every headline should pass the "would I say this to a friend?" test
 - Options should use the user's language, not technical terms
-- Stats: specific numbers feel more credible than round ones (83% > 80%)
+- Stats: use only the app's real numbers, with their source. When there are none, write the screen without a number rather than inventing one.
 - CTAs should describe what happens next: "Pick my first [items]" not "Continue"
 
 Present screen-by-screen. Get confirmation before moving on.

@@ -1,7 +1,11 @@
 ---
-name: imagegen-frontend-web
-description: Elite frontend image-direction skill for generating premium, conversion-aware website design references. CRITICAL OUTPUT RULE — generate ONE separate horizontal image FOR EVERY section. A landing page with 8 sections produces 8 images. Never compress multiple sections into one image. Enforces composition variety (not always left-text / right-image), background-image freedom, varied CTAs, varied hero scales (giant / mid / mini minimalist), narrative concept spine, second-read moments, and a single consistent palette across all images. Optimized for landing pages, marketing sites, and product comps that developers or coding models can accurately recreate. Use when the user says "web design image", "section reference image", "landing page mockup image", "website comp", or wants to generate per-section website design reference images.
+name: taste-imagegen-web
+description: Frontend image-direction skill for generating premium, conversion-aware website design references. Generates one separate horizontal image for every section, so a landing page with 8 sections produces 8 images; never compress multiple sections into one image. Enforces composition variety (not always left-text / right-image), background-image freedom, varied CTAs, varied hero scales (giant / mid / mini minimalist), narrative concept spine, second-read moments, and a single consistent palette across all images. Optimized for landing pages, marketing sites, and product comps that developers or coding models can accurately recreate. Use when the user says "web design image", "section reference image", "landing page mockup image", "website comp", or wants to generate per-section website design reference images.
+origin: personal
+source_repo: Leonxlnx/taste-skill
+source_slug: taste-imagegen-web
 ---
+
 
 # HARD OUTPUT RULE — READ FIRST
 
@@ -74,6 +78,48 @@ Do not generate random mood art unless explicitly asked.
 Default to website design comps.
 
 ---
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| 1. ACTIVE BASELINE CONFIGURATION | `references/details.md#1-active-baseline-configuration` |
+| 2. THE COMBINATORIAL VARIATION ENGINE | `references/details.md#2-the-combinatorial-variation-engine` |
+| 3. FRONTEND REFERENCE RULE | `references/details.md#3-frontend-reference-rule` |
+| 4. HERO MINIMALISM RULES | `references/details.md#4-hero-minimalism-rules` |
+| 5. IMAGE COUNT & PAGE SLICING | `references/details.md#5-image-count-page-slicing` |
+| 6. CREATIVITY ESCALATION RULE | `references/details.md#6-creativity-escalation-rule` |
+| 7. IMAGE-FIRST ART DIRECTION | `references/details.md#7-image-first-art-direction` |
+| 8. ANTI-AI-SLOP RULES | `references/details.md#8-anti-ai-slop-rules` |
+| 9. TYPOGRAPHY-FIRST DISCIPLINE | `references/details.md#9-typography-first-discipline` |
+| 10. SECTION RHYTHM RULE | `references/details.md#10-section-rhythm-rule` |
+| 11. COMPONENT EXECUTION GUIDELINES | `references/details.md#11-component-execution-guidelines` |
+| 12. DENSITY & SPACING DISCIPLINE | `references/details.md#12-density-spacing-discipline` |
+| 13. COLOR & MATERIAL RULES | `references/details.md#13-color-material-rules` |
+| 14. IMAGE / MEDIA DIRECTION | `references/details.md#14-image-media-direction` |
+| 15. DEFAULT SITE PACKS | `references/details.md#15-default-site-packs` |
+| 16. MULTI-IMAGE CONSISTENCY RULE | `references/details.md#16-multi-image-consistency-rule` |
+| 17. CLARITY CHECK | `references/details.md#17-clarity-check` |
+| 18. EXTRA CREATIVITY & IMPLEMENTATION EDGE | `references/details.md#18-extra-creativity-implementation-edge` |
+| 19. RESPONSE BEHAVIOR | `references/details.md#19-response-behavior` |
+| 20. EXAMPLE INTERPRETATIONS | `references/details.md#20-example-interpretations` |
+| 21. FINAL GOAL | `references/details.md#21-final-goal` |
+| Sigil UI Context | `references/details.md#sigil-ui-context` |
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# HARD OUTPUT RULE — READ FIRST Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## 1. ACTIVE BASELINE CONFIGURATION
 

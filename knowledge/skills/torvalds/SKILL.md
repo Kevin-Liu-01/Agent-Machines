@@ -1,6 +1,8 @@
 ---
 name: torvalds
 description: Design engineering principles for removing special cases. Use when designing new systems, extracting shared packages, refactoring conditional logic, deciding whether to add a flag or change the interface, or when the user invokes "good taste" or asks for a cleaner algorithm.
+origin: personal
+source_slug: torvalds
 ---
 
 # Good Taste

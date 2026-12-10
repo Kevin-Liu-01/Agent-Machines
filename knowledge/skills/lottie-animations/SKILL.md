@@ -1,7 +1,14 @@
 ---
 name: lottie-animations
-description: After Effects animation rendering for web and React applications. Use this skill when implementing Lottie animations, JSON vector animations, interactive animated icons, micro-interactions, or loading animations. Triggers on tasks involving Lottie, lottie-web, lottie-react, dotLottie, After Effects JSON export, bodymovin, animated SVG alternatives, or designer-created animations. Complements GSAP ScrollTrigger and Framer Motion for scroll-driven and interactive animations.
+description: >-
+  Generate and play Lottie animations on the web and in React: text-to-Lottie, SVG-to-Lottie,
+  lottie-web, lottie-react, dotLottie and After Effects bodymovin JSON. Use when building animated
+  icons, micro-interactions, loaders or designer-made motion.
+origin: personal
+source_repo: freshtechbro/claudedesignskills
+source_slug: lottie-animations
 ---
+
 
 # Lottie Animations
 
@@ -11,6 +18,7 @@ Lottie is a library for rendering After Effects animations in real-time on web, 
 
 **When to use Lottie:**
 - Designer-created animations that need pixel-perfect fidelity
+- Prompt/SVG/data-driven single-scene motion assets via `text-to-lottie`
 - Complex animated icons and micro-interactions
 - Loading animations and progress indicators
 - Onboarding sequences and tutorial animations
@@ -24,6 +32,54 @@ Lottie is a library for rendering After Effects animations in real-time on web, 
 - Full designer control via After Effects
 - Cross-platform rendering consistency
 - Interactive controls (play, pause, seek, loop)
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Performance Optimization | `references/details.md#performance-optimization` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Resources | `references/details.md#resources` |
+
+## Text-to-Lottie Route
+
+When the user asks to generate Lottie JSON from a prompt, SVG, screenshot, or
+data source, the current captured route is `diffusionstudio/lottie`. Vet it with `skill-auditor`
+before installing:
+
+```bash
+npx skills add diffusionstudio/lottie
+```
+
+As of 2026-06-29, the repo exposes tag `v1.0.0` and default branch HEAD
+`39bb536f27225a198ed4c1ec92de0a4ab8665a9c`. Verify with `git ls-remote` before
+depending on upstream behavior.
+
+## Related Skills
+
+- **gsap-scrolltrigger** - For scroll-driven Lottie animations synchronized with page scroll
+- **motion-framer** - Combine with Framer Motion for layout animations wrapping Lottie
+- **animated-component-libraries** - Pre-built components that may include Lottie animations
+- **threejs-webgl** - For 3D animations beyond Lottie's 2D capabilities
+- **react-three-fiber** - Alternative for complex 3D animated scenes
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# Lottie Animations Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 
@@ -682,11 +738,3 @@ This skill includes:
 ### assets/
 - `starter_lottie/` - Complete React + Vite starter template with Lottie examples
 - `examples/` - Real-world Lottie animation patterns and use cases
-
-## Related Skills
-
-- **gsap-scrolltrigger** - For scroll-driven Lottie animations synchronized with page scroll
-- **motion-framer** - Combine with Framer Motion for layout animations wrapping Lottie
-- **animated-component-libraries** - Pre-built components that may include Lottie animations
-- **threejs-webgl** - For 3D animations beyond Lottie's 2D capabilities
-- **react-three-fiber** - Alternative for complex 3D animated scenes

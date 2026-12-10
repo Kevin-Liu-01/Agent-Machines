@@ -7,13 +7,17 @@
  * `skills/<category>/<parent>/references/skills/<slug>/SKILL.md`. The
  * `deprecated` and `in-progress` categories are never synced.
  *
- * For each skill we copy `SKILL.md` (only) into a folder named after the
- * skill slug. SKILL assets (rules/, scripts/, references/) are left
- * upstream -- the agent loads SKILL.md as a single file. Skills that need
- * sub-references can fetch them at runtime.
+ * With no arguments it refreshes the skills already in `knowledge/skills/`;
+ * name slugs to add skills to the catalog:
+ *   node scripts/sync-from-wiki.mjs            refresh the shipped set
+ *   node scripts/sync-from-wiki.mjs <slug>...  sync only these, adding new ones
  *
- * Rig-original skills are preserved unless an upstream skill of the same
- * slug overwrites them. Wiki-version wins on collision.
+ * A bundled skill is one SKILL.md. Markdown files the wiki SKILL.md links
+ * (references/details.md and the like) are appended to it, since the loadout
+ * installs nothing else. A wiki skill that runs its own scripts cannot work
+ * from one file, so its shipped copy is kept and reported instead.
+ *
+ * Skills with no wiki source (the rig originals) are left alone.
  *
  * The wiki copies name Kevin and his machine. Strip names, home paths and
  * employer content from what this writes before committing it (C379 of the
@@ -24,17 +28,15 @@
  */
 
 import {
-	cpSync,
 	existsSync,
 	mkdirSync,
 	readFileSync,
 	readdirSync,
-	rmSync,
 	statSync,
 	writeFileSync,
 } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -56,22 +58,23 @@ const DENYLIST = new Set([
 	"skill-audit",              // reads ~/.cursor transcript dirs that don't exist on VM
 ]);
 
+/** Vendored from upstream; refresh from there, not the wiki (C356). */
+const PINNED = new Set(["last30days"]);
+
 /**
- * Rig-original skills the repo shipped with. Preserved unless the wiki
- * has a same-slug version (wiki wins -- it's the canonical personal copy).
+ * The wiki copies of these are the user's own voice, accounts or wiki
+ * workflow. The shipped copy is a generic rewrite; edit it here instead.
  */
-const RIG_ORIGINALS = new Set([
-	"agent-ethos",
-	"empirical-verification",
-	"production-safety",
-	"git-workflow",
-	"plan-mode-review",
-	"security-audit",
-	"reticle-design-system",
-	"automation-cron",
-	"computer-use",
-	"dedalus-machines",
-	"cursor-coding",
+const KEEP_SHIPPED = new Set([
+	"commit",
+	"commit-and-push",
+	"content-strategy",
+	"doctor-enforcement",
+	"frontend-frontier",
+	"mintlify-mdx",
+	"skill-creator",
+	"social-content",
+	"social-draft",
 ]);
 
 function isSkillDir(dir) {
@@ -101,10 +104,54 @@ function listSkills(rootDir) {
 	return [...top, ...folded];
 }
 
+/** Files in a skill folder other than SKILL.md, leaving out folded skills. */
+function siblingFiles(dir) {
+	const out = [];
+	const walk = (current) => {
+		for (const entry of readdirSync(current, { withFileTypes: true })) {
+			const full = join(current, entry.name);
+			const rel = relative(dir, full).split(sep).join("/");
+			if (entry.isDirectory()) {
+				if (rel !== "references/skills") walk(full);
+			} else if (rel !== "SKILL.md") {
+				out.push(rel);
+			}
+		}
+	};
+	walk(dir);
+	return out.sort();
+}
+
+/** Sibling files the SKILL.md names, by path or by their folder. */
+function linkedFiles(dir, body) {
+	return siblingFiles(dir).filter((rel) => {
+		const folder = rel.includes("/") ? `${rel.slice(0, rel.lastIndexOf("/"))}/` : null;
+		return body.includes(rel) || (folder !== null && body.includes(folder));
+	});
+}
+
+/** The skill as one file, or null when it needs files a SKILL.md cannot carry. */
+function bundle(dir) {
+	const body = readFileSync(join(dir, "SKILL.md"), "utf8");
+	const linked = linkedFiles(dir, body);
+	const markdown = linked.filter((rel) => rel.endsWith(".md"));
+	const other = linked.filter((rel) => !rel.endsWith(".md"));
+	// A data file with a markdown twin (catalogs/x.json beside catalogs/x.md) is covered by the twin.
+	const needed = other.filter((rel) => !markdown.includes(rel.replace(/\.[^./]+$/, ".md")));
+	if (needed.length > 0) return { body: null, needed };
+	if (markdown.length === 0) return { body, needed };
+	const appendix = markdown.map(
+		(rel) => `\n---\n\n## Appendix: ${rel}\n\n${readFileSync(join(dir, rel), "utf8").trim()}\n`,
+	);
+	const intro = "\n---\n\nThe files this skill links are appended below, each under its path.\n";
+	return { body: `${body.trimEnd()}\n${intro}${appendix.join("")}`, needed };
+}
+
 function copyOne(slug, dir, label) {
+	const { body, needed } = bundle(dir);
+	if (body === null) return { slug, source: label, kept: needed };
 	const dest = join(SKILLS_DEST, slug, "SKILL.md");
 	mkdirSync(dirname(dest), { recursive: true });
-	const body = readFileSync(join(dir, "SKILL.md"), "utf8");
 	writeFileSync(dest, body);
 	return { slug, source: label, bytes: Buffer.byteLength(body, "utf8") };
 }
@@ -117,57 +164,54 @@ function main() {
 	}
 	mkdirSync(SKILLS_DEST, { recursive: true });
 
-	const before = new Set(
-		readdirSync(SKILLS_DEST, { withFileTypes: true })
-			.filter((entry) => entry.isDirectory())
-			.map((entry) => entry.name),
-	);
+	const shipped = readdirSync(SKILLS_DEST, { withFileTypes: true })
+		.filter((entry) => entry.isDirectory() && entry.name !== "custom")
+		.map((entry) => entry.name);
+	const named = process.argv.slice(2);
+	const wanted = new Set(named.length > 0 ? named : shipped);
 
-	// Wiki wins on slug collision with a rig original.
-	const claimed = new Set();
-	const synced = [];
-	const skippedDenylist = [];
-
+	// First category, then top-level over folded, wins a slug.
+	const sources = new Map();
 	for (const { root, label } of SOURCES) {
 		for (const { slug, dir } of listSkills(root)) {
-			if (DENYLIST.has(slug)) {
-				skippedDenylist.push(`${label}/${slug}`);
-				continue;
-			}
-			if (claimed.has(slug)) continue; // first category, then top-level over folded, wins
-			claimed.add(slug);
-			synced.push(copyOne(slug, dir, label));
+			if (!sources.has(slug)) sources.set(slug, { dir, label });
 		}
 	}
 
-	const preserved = [...before].filter(
-		(slug) => RIG_ORIGINALS.has(slug) && !claimed.has(slug),
-	);
-	const overwrittenRigOriginals = [...before].filter(
-		(slug) => RIG_ORIGINALS.has(slug) && claimed.has(slug),
-	);
+	const synced = [];
+	const kept = [];
+	const skipped = [];
+	const missing = [];
+	for (const slug of [...wanted].sort()) {
+		if (DENYLIST.has(slug) || PINNED.has(slug) || KEEP_SHIPPED.has(slug)) {
+			skipped.push(slug);
+			continue;
+		}
+		const source = sources.get(slug);
+		if (!source) {
+			missing.push(slug);
+			continue;
+		}
+		const result = copyOne(slug, source.dir, source.label);
+		if (result.kept) kept.push(result);
+		else synced.push(result);
+	}
 
 	console.log("");
-	console.log(`sync-from-wiki -> ${SKILLS_DEST}`);
+	console.log(`sync-from-wiki: ${WIKI_ROOT} -> ${SKILLS_DEST}`);
 	console.log("");
-	console.log(`  synced     ${synced.length} skills from wiki`);
-	console.log(`  preserved  ${preserved.length} rig-original skills (no wiki conflict)`);
-	if (overwrittenRigOriginals.length > 0) {
-		console.log(`  replaced   ${overwrittenRigOriginals.length} rig originals (wiki has same slug):`);
-		for (const slug of overwrittenRigOriginals) {
-			console.log(`               ${slug}`);
-		}
+	console.log(`  synced   ${synced.length}`);
+	if (kept.length > 0) {
+		console.log(`  kept     ${kept.length} shipped copies (the wiki skill needs files a SKILL.md cannot carry):`);
+		for (const { slug, kept: needed } of kept) console.log(`             ${slug}: ${needed.join(", ")}`);
 	}
-	if (skippedDenylist.length > 0) {
-		console.log(`  skipped    ${skippedDenylist.length} (denylist -- can't run on Linux VM):`);
-		for (const item of skippedDenylist) {
-			console.log(`               ${item}`);
-		}
+	if (skipped.length > 0) console.log(`  skipped  ${skipped.length} (denylisted, pinned or kept): ${skipped.join(", ")}`);
+	if (missing.length > 0) {
+		const label = named.length > 0 ? "not in the wiki" : "no wiki source (rig originals, left alone)";
+		console.log(`  ${label}: ${missing.join(", ")}`);
 	}
 	console.log("");
-	console.log(`Total skill folders: ${synced.length + preserved.length}`);
-	console.log("");
-	console.log("Next: cd web && npm run sync-skills && git add knowledge web/data/skills.json");
+	console.log("Next: strip private content (see the header), then node web/scripts/sync-data.mjs");
 }
 
 main();

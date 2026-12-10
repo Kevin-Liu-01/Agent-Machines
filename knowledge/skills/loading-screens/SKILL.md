@@ -5,6 +5,8 @@ description: >-
   placeholders. Use when adding loading indicators, replacing spinners,
   or building new loading screens. Covers component API, sizing, spinner
   selection, and anti-patterns.
+origin: personal
+source_slug: loading-screens
 allowed-tools: Read, Grep, Glob, StrReplace, Write, Shell
 ---
 
@@ -118,14 +120,16 @@ grid[0][0] = true;
 console.log(gridToBraille(grid));
 ```
 
+Keep ordinary product loading on skeletons plus `BrailleSpinner`; a
+math-curve loader is only for a branded mathematical/data/AI motion artifact.
+
 ## Anti-patterns
 
-1. **No SVG/CSS ring spinners.** Do not use `animate-spin` on `<div>` borders
-   or Lucide `Loader2`. Use `BrailleSpinner`.
+1. **No SVG/CSS ring spinners or spinning icons.** Do not use `animate-spin` on
+   `<div>` borders or on Lucide `Loader2`. Use `BrailleSpinner`. Lucide icons
+   are fine as static icons.
 2. **No spinner-only pages.** Always pair with skeletons.
 3. **No static "Loading..." text.** Use a spinner for visual feedback.
-4. **No spinning Lucide icons.** `Loader2` with `animate-spin` is banned for
-   loading states. Lucide icons are fine as static icons.
 
 ## Checklist
 

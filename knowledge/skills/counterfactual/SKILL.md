@@ -1,6 +1,8 @@
 ---
 name: counterfactual
 description: Compare the current implementation against the minimal correct algorithm. Use when debugging regressions, reviewing complex fixes, or when the user asks what should happen versus what is happening now.
+origin: personal
+source_slug: counterfactual
 ---
 
 # Counterfactual

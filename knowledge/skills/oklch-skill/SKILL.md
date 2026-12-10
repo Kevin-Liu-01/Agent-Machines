@@ -1,20 +1,17 @@
 ---
 name: oklch-skill
-description: OKLCH color space for web projects. Convert hex/rgb/hsl to oklch, generate palettes, check contrast, handle gamut boundaries, and theme with Tailwind v4. Triggers on oklch, color conversion, palette generation, contrast ratio, gamut, display p3, design tokens, hue drift, chroma, dark mode colors.
+description: >-
+  Work in the OKLCH color space: convert hex, rgb and hsl, generate palettes, check contrast,
+  handle gamut and Display P3, and theme with Tailwind v4. Use for oklch, color conversion, design
+  tokens, hue drift, chroma or dark mode colors.
+origin: skills-sh
+source_repo: jakubkrehel/oklch-skill
+source_slug: oklch-skill
 ---
 
 # OKLCH Colors
 
 OKLCH is a perceptually uniform color space where the numbers actually mean what you think they mean. Most color problems in CSS — broken palettes, failing contrast, hue drift — come from using color spaces that don't match how we see. OKLCH fixes the model so the tools work. To explore interactively, visit [oklch.fyi](https://oklch.fyi).
-
-## Quick Reference
-
-| Category | When to use | Reference |
-| --- | --- | --- |
-| Conversion | Hex/rgb/hsl to oklch | [color-conversion.md](color-conversion.md) |
-| Palettes | Generate scales, multi-hue, dark mode | [palette-generation.md](palette-generation.md) |
-| Contrast | APCA/WCAG checks, fixing failing contrast | [accessibility-contrast.md](accessibility-contrast.md) |
-| Gamut & Tailwind | P3 fallbacks, `@theme` scales, gamut clamping | [gamut-and-tailwind.md](gamut-and-tailwind.md) |
 
 ## Why OKLCH
 
@@ -81,10 +78,3 @@ This keeps feedback scannable and diff-friendly. Each row is a self-contained ch
 | Dark mode with hand-picked colors | Derive from light palette by reversing L mapping |
 | Hex in Tailwind v4 `@theme` | Convert to oklch values |
 | Alpha with comma syntax | Use slash: `oklch(L C H / alpha)` |
-
-## Reference Files
-
-- [color-conversion.md](color-conversion.md) — Supported formats, conversion examples, bulk conversion rules, what to leave alone
-- [palette-generation.md](palette-generation.md) — Scale convention, generation algorithm, multi-hue palettes, dark mode, why not HSL
-- [accessibility-contrast.md](accessibility-contrast.md) — APCA and WCAG 2 thresholds, fixing contrast with L, lightness gap guide, hue drift detection
-- [gamut-and-tailwind.md](gamut-and-tailwind.md) — sRGB vs P3, gamut clamping, CSS fallback patterns, Tailwind v4 @theme and migration

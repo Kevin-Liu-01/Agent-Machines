@@ -1,6 +1,8 @@
 ---
 name: invariant-first-coding
 description: Reason from proven invariants before coding. Use when reviewing fallback logic, narrowing types, handling conversions, deciding whether an error path is real or impossible, removing overdefensive code, or when the user questions whether code is being too theatrical, too hedged, or not fail-closed enough.
+origin: personal
+source_slug: invariant-first-coding
 ---
 
 # Invariant-First Coding

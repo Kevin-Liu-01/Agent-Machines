@@ -1,11 +1,11 @@
 ---
 name: exemplar-audit
 description: >-
-  Compare implementation against canonical open-source references.
-  Clone exemplars into /tmp, diff edge cases, error paths, and
-  protocol invariants. Use when building a new subsystem, after a
-  refactor, or when reviewing code that implements a known standard
-  (POSIX, FUSE, WAL, S3, NFS, etc.).
+  Compare an implementation against canonical open-source references cloned into /tmp, diffing
+  edge cases, error paths and protocol invariants. Use when building a subsystem, after a
+  refactor, or reviewing code for a standard such as POSIX, FUSE or S3.
+origin: personal
+source_slug: exemplar-audit
 allowed-tools: Read, Grep, Glob, Shell, WebSearch, StrReplace
 ---
 
@@ -20,7 +20,7 @@ battle-tested references before declaring it done.
 - After implementing a new subsystem (filesystem, protocol, cache)
 - After a refactor that changed invariant-bearing code
 - When reviewing code that implements a known standard
-- When the user says `/exemplar-audit` or `/refine --pass 6`
+- When the user says `/exemplar-audit`
 - When you suspect edge cases are missing but don't know which ones
 
 ## Procedure
@@ -29,7 +29,7 @@ battle-tested references before declaring it done.
 
 Check these sources in order:
 
-1. **This monorepo first.** The best reference for "how we do X" is
+1. **This repo first.** The best reference for "how we do X" is
    often another subsystem that already does X well. GitHub Actions
    workflows, Terraform modules, Rust crates, Go controllers -- scan
    for the most mature sibling before looking externally.
@@ -46,9 +46,9 @@ Examples of good exemplars by domain:
 
 | Domain | Internal exemplar | External exemplar |
 |--------|-------------------|-------------------|
-| GitHub Actions | `host-agent-rust.yml`, `host-agent-kvm.yml` | -- |
-| Terraform | `apps/cloud/apps/dcs/tf/main.tf` | checkov rules |
-| Rust CI crate | `host-agent` (same workspace) | -- |
+| GitHub Actions | the repo's most mature workflow file | -- |
+| Terraform | the repo's most mature module | checkov rules |
+| Rust CI crate | a sibling crate in the same workspace | -- |
 | FUSE filesystem | -- | `fuser` SimpleFS, FUSE memfs |
 | SQLite metadata | -- | JuiceFS `pkg/meta/sql.go` |
 | WAL replication | -- | Litestream, libSQL bottomless |
@@ -102,8 +102,8 @@ pattern must have a real consumer in our system.
   prevent bugs we'd otherwise ship.
 - Don't report "they do X and we don't" without checking if X is
   relevant to our use case.
-- Don't spend more than 30 minutes per exemplar. If the comparison
-  isn't yielding findings, move on.
+- Stop comparing an exemplar once a pass finds no difference that
+  would change the build, and move on.
 
 ## Output
 

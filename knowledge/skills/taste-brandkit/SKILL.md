@@ -1,7 +1,11 @@
 ---
-name: brandkit
+name: taste-brandkit
 description: Premium brand-kit image generation skill for creating high-end brand-guidelines boards, logo systems, identity decks, and visual-world presentations. Trained for minimalist, cinematic, editorial, dark-tech, luxury, cultural, security, gaming, developer-tool, and consumer-app brand systems. Optimized for intentional logo concepting, refined composition, sparse typography, strong symbolic meaning, premium mockups, art-directed imagery, and flexible grid layouts. Use when the user says "brand kit", "brand guidelines", "logo system", "identity deck", "visual world", "brand board", or wants to generate brand identity images.
+origin: personal
+source_repo: Leonxlnx/taste-skill
+source_slug: taste-brandkit
 ---
+
 
 # BRANDKIT IMAGE GENERATION SKILL
 
@@ -19,11 +23,13 @@ The output must feel:
 - brand-system driven
 - presentation-ready
 
-Do not generate generic logos. 
-Do not generate random mockups. 
+Do not generate generic logos.
+Do not generate random mockups.
 Do not generate messy AI moodboards.
 
-Create a complete brand world in one image.
+Create a strong brand-system overview image, but never claim that one board is
+the complete brand world. A board summarizes a system; research, direction
+selection, codified rules, source rights, and cross-surface proof establish it.
 
 ---
 
@@ -49,7 +55,7 @@ The desired visual quality is inspired by premium brand-guidelines decks with:
 - logo repeated across multiple touchpoints
 - one strong brand idea per board
 
-The references are not a fixed style. 
+The references are not a fixed style.
 They define the quality bar, restraint, and presentation logic.
 
 ---
@@ -72,7 +78,7 @@ Every generated board must answer:
 
 # DEFAULT OUTPUT
 
-Unless the user specifies otherwise:
+For a bounded concept-board request, unless the user specifies otherwise:
 
 - Generate one brand-kit overview image
 - Default layout: `3 × 3`
@@ -91,6 +97,13 @@ Allowed layouts:
 - custom layout when requested
 
 If the user gives references, match their quality and rhythm, not their exact content.
+
+For a **full identity, brand world, or production brand-system** request, do not
+collapse the job into this single-board default. Load
+`references/details.md#brand-world-process-and-proof` and produce the staged
+research, direction, selection, system, surface-proof, and delivery artifacts
+defined there. Do not choose a strategic direction on the user's behalf unless they
+delegated that decision explicitly.
 
 ---
 
@@ -162,6 +175,92 @@ The logo should feel like it came from research and reduction.
 
 Use one or combine two maximum.
 
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Full identity, brand world, or production brand system | `references/details.md#brand-world-process-and-proof` |
+| 1. Monogram + Meaning | `references/details.md#1-monogram-meaning` |
+| 2. Product Action | `references/details.md#2-product-action` |
+| 3. Metaphor Fusion | `references/details.md#3-metaphor-fusion` |
+| 4. Negative Space | `references/details.md#4-negative-space` |
+| 5. Construction Geometry | `references/details.md#5-construction-geometry` |
+| 1. Logo Cover | `references/details.md#1-logo-cover` |
+| 2. Logo Construction | `references/details.md#2-logo-construction` |
+| 3. Digital Application | `references/details.md#3-digital-application` |
+| 4. Brand Essence | `references/details.md#4-brand-essence` |
+| 5. Color System | `references/details.md#5-color-system` |
+| 6. Typography | `references/details.md#6-typography` |
+| 7. Physical Application | `references/details.md#7-physical-application` |
+| 8. Image Direction | `references/details.md#8-image-direction` |
+| 9. System Detail | `references/details.md#9-system-detail` |
+| Dark Developer / Builder | `references/details.md#dark-developer-builder` |
+| Dark Product / Operator | `references/details.md#dark-product-operator` |
+| Dark Nature / Calm System | `references/details.md#dark-nature-calm-system` |
+| Dark Security / Threat Intelligence | `references/details.md#dark-security-threat-intelligence` |
+| Light Editorial / Compliance | `references/details.md#light-editorial-compliance` |
+| Luxury / Beauty / Fashion | `references/details.md#luxury-beauty-fashion` |
+| Voice / Communication | `references/details.md#voice-communication` |
+| Cultural / Experimental | `references/details.md#cultural-experimental` |
+| Sigil UI Context | `references/details.md#sigil-ui-context` |
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# BRANDKIT IMAGE GENERATION SKILL Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
+
+## Brand-world process and proof
+
+A production identity is a staged system, not one attractive board.
+
+1. **Evidence brief** — Freeze the product mechanism, audience, stakes,
+   category, claims, language, existing equity, required channels, competitor
+   set, at least one category anti-reference, and the rights/source boundary for
+   every supplied image, font, mark, code sample, and reference.
+2. **Directions** — Produce at least two materially distinct directions. Each
+   needs a named thesis, proposition/copy spine, symbol and motif grammar,
+   type/color/material roles, image direction, interaction/motion implication,
+   and explicit reasons it fits the product. Variants of one composition are
+   not separate directions.
+3. **Selection** — Record who selected which direction, the comparison
+   criteria, rejected alternatives, unresolved risks, and the exact artifacts
+   reviewed. Do not silently average directions together or infer approval.
+4. **System** — Codify the selected mark rules, motif construction, palette,
+   type roles, layout/grid behavior, illustration/photo/material language,
+   voice/copy constraints, motion behavior, accessibility, and forbidden uses
+   in the project `DESIGN.md` and owned tokens/assets.
+5. **Cross-surface proof** — Apply the same grammar to at least four materially
+   different surfaces selected from product UI, marketing web, system diagram,
+   social/editorial card, pitch/presentation, campaign/ad, email/document, or
+   physical application. Preserve a matrix of surface, job, source asset,
+   adaptation, motif, copy, accessibility/performance checks, and reviewer.
+6. **Delivery** — Produce the overview board as a summary, plus source files,
+   token/spec exports, asset/license manifest, responsive and reduced-motion
+   behavior, and a handoff/acceptance receipt. A pretty board without
+   implementation custody is not a shipped identity.
+
+For technical or regulated products, derive visual material from the actual
+mechanism and stakes: workflows, boundaries, approvals, evidence, system
+topology, domain objects, or failure modes. Avoid generic AI category markers
+that could accept a competitor's logo unchanged.
+
+When a source is a reel, decompose it by project and artifact class before
+learning from it. A rapid montage may combine unrelated clients, marks,
+palettes, claims, sites, product UI, and campaigns. Public visibility is not a
+license: preserve creator/project attribution and keep design expression,
+fonts, media, code, and generated-output rights separate.
+
+
 ## 1. Monogram + Meaning
 
 Combine the brand initial with a metaphor.
@@ -172,7 +271,7 @@ Examples:
 - `S` + sound wave / speech flow
 - `A` + ascent / architecture / momentum
 
-Do not make a boring letter icon. 
+Do not make a boring letter icon.
 Use negative space, cuts, folds, or geometry.
 
 ---
@@ -274,20 +373,20 @@ The board should have rhythm:
 Use this if no layout is specified:
 
 ## 1. Logo Cover
-Large logo and wordmark. 
-Minimal title. 
+Large logo and wordmark.
+Minimal title.
 Strong negative space.
 
 ## 2. Logo Construction
-Symbol breakdown, grid, geometry, or negative-space logic. 
+Symbol breakdown, grid, geometry, or negative-space logic.
 Show why the mark exists.
 
 ## 3. Digital Application
 Browser chrome, app header, terminal, dashboard fragment, or app icon.
 
 ## 4. Brand Essence
-One short tagline. 
-Large readable typography. 
+One short tagline.
+Large readable typography.
 Sparse composition.
 
 ## 5. Color System

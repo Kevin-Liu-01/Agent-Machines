@@ -1,6 +1,8 @@
 ---
 name: state-machine-dfa
-description: Document state machines with mermaid diagrams and DFA transition files. Use when writing, reviewing, or adding state-driven logic to modules that have sequential phase transitions, lifecycle management, or protocol handshakes.
+description: "Find and document state machines: mermaid diagrams, DFA transition tables, an executor per transition. Use for state-driven code, lifecycles, protocol handshakes, or when asked to find all implicit state machines in a system."
+origin: personal
+source_slug: state-machine-dfa
 ---
 
 # State Machine DFA Documentation
@@ -117,6 +119,27 @@ enum Observation {
     Failure { stage: LaunchStage },
 }
 ```
+
+## Finding Implicit State Machines
+
+Systems hold machines nobody wrote down: a status field, a cursor, a
+checkpoint, a ledger row, a page's `updated:` date. Each value an item moves
+through is a state. To find them:
+
+1. List every field or file whose value changes over an item's life.
+2. For each kind of item, write the table: from, event, to, executor.
+3. Mark each transition with no executor. "Manual" or "a weekly session"
+   with no schedule counts as no executor. Queues grow there.
+4. Count every state from the raw records. A last-run time, a generated
+   listing or a hand-set status field is not a count.
+5. Look for states created by defaults (a missing field parsed as a fallback
+   value) and for bulk stamps that set a state without doing the work.
+6. Fix the class: give each transition an executor, make the health check
+   count the queue, and make a missing state field an error.
+7. Report a list first: one line per machine (name, what it tracks, key
+   files), then a document with the tables for the machines worth more
+   thought. On a large codebase, split the reading by directory.
+
 
 ## When to Write a DFA
 

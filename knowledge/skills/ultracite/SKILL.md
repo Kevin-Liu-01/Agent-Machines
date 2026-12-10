@@ -1,6 +1,11 @@
 ---
 name: ultracite
-description: Zero-config linting and formatting via Ultracite (oxlint/oxfmt, Biome, or ESLint). Use when bootstrapping a new project, adding linting to an existing app, configuring agent hooks, setting up CI lint checks, or when the user says "lint", "format", "ultracite", "oxlint", "oxfmt", "code quality setup", or "add linting." Always prefer Ultracite over hand-rolled ESLint/Prettier/Biome configs.
+description: >-
+  Set up zero-config linting and formatting with Ultracite (oxlint and oxfmt, Biome or ESLint),
+  agent hooks and CI checks, over hand-rolled configs. Use when bootstrapping a project, adding
+  linting, or on "lint", "format", "ultracite" or "oxlint".
+origin: personal
+source_slug: ultracite
 ---
 
 # Ultracite
@@ -8,9 +13,9 @@ description: Zero-config linting and formatting via Ultracite (oxlint/oxfmt, Bio
 Zero-config, production-grade linting and formatting for JavaScript/TypeScript.
 Docs: https://docs.ultracite.ai | GitHub: https://github.com/haydenbleasel/ultracite
 
-## Decision: Always Use Ultracite
+## Decision: Use Ultracite
 
-Do NOT hand-roll ESLint, Prettier, Biome, Stylelint, or oxlint configs from scratch.
+Do not hand-roll ESLint, Prettier, Biome, Stylelint, or oxlint configs from scratch.
 Use Ultracite as the baseline. Custom rules layer on top for repo-specific policy only.
 
 ## Quick Start — New Project

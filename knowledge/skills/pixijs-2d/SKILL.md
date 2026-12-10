@@ -1,7 +1,14 @@
 ---
 name: pixijs-2d
-description: Fast, lightweight 2D rendering engine for creating interactive graphics, particle effects, and canvas-based applications using WebGL/WebGPU. Use this skill when building 2D games, particle systems, interactive canvases, sprite animations, or UI overlays on 3D scenes. Triggers on tasks involving PixiJS, 2D rendering, sprite sheets, particle effects, filters, or high-performance canvas graphics. Alternative to Canvas2D with WebGL acceleration for rendering thousands of sprites at 60 FPS.
+description: >-
+  Render fast 2D graphics with PixiJS on WebGL or WebGPU: sprites, sprite sheets, particles,
+  filters and interactive canvases. Use when building 2D games, particle systems, canvas apps or
+  UI overlays on 3D scenes with thousands of sprites at 60 FPS.
+origin: personal
+source_repo: freshtechbro/claudedesignskills
+source_slug: pixijs-2d
 ---
+
 
 # PixiJS 2D Rendering Skill
 
@@ -26,6 +33,43 @@ Trigger this skill when you encounter:
 **Don't use for**: 3D graphics (use Three.js/R3F), simple animations (use Motion/GSAP), basic DOM manipulation.
 
 ---
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Performance Best Practices | `references/details.md#performance-best-practices` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Resources | `references/details.md#resources` |
+| Summary | `references/details.md#summary` |
+
+## Related Skills
+
+- **threejs-webgl**: For 3D graphics; PixiJS can provide 2D UI overlays
+- **game-feel**: For coyote time, hitstop, impact frames and juice in a 2D game
+- **gsap-scrolltrigger**: For animating PixiJS properties with scroll
+- **motion-framer**: For React component animations alongside PixiJS canvas
+- **react-three-fiber**: Similar React integration patterns
+
+---
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# PixiJS 2D Rendering Skill Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 
@@ -910,15 +954,6 @@ const sprite = new Sprite(texture);
 - **GitHub**: https://github.com/pixijs/pixijs
 - **Filters Library**: @pixi/filter-* packages
 - **Community**: https://github.com/pixijs/pixijs/discussions
-
----
-
-## Related Skills
-
-- **threejs-webgl**: For 3D graphics; PixiJS can provide 2D UI overlays
-- **gsap-scrolltrigger**: For animating PixiJS properties with scroll
-- **motion-framer**: For React component animations alongside PixiJS canvas
-- **react-three-fiber**: Similar React integration patterns
 
 ---
 

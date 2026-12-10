@@ -1,7 +1,11 @@
 ---
 name: substance-3d-texturing
 description: Comprehensive skill for Adobe Substance 3D Painter texturing and material creation workflow. Use this skill when creating PBR materials, exporting textures for web/game engines, optimizing 3D assets for real-time rendering, or automating texture workflows. Triggers on tasks involving Substance 3D Painter, PBR texturing, material creation, texture export for Three.js, Babylon.js, Unity, Unreal, glTF optimization, or Python API automation. Creates optimized textures for threejs-webgl, react-three-fiber, and babylonjs-engine materials.
+origin: skills-sh
+source_repo: freshtechbro/claudedesignskills
+source_slug: substance-3d-texturing
 ---
+
 
 # Substance 3D Texturing
 
@@ -14,6 +18,39 @@ Master PBR (Physically Based Rendering) texture creation and export workflows fo
 - Web-optimized texture export (glTF, Three.js, Babylon.js)
 - Python API automation for batch export
 - Texture compression and optimization for real-time rendering
+
+
+## Progressive Disclosure
+
+This `SKILL.md` is the routing layer. Detailed recipes, examples, integration notes, and troubleshooting guidance live in `references/details.md` so they are loaded only when the task needs them.
+
+| Task branch | Read first |
+| --- | --- |
+| Core Concepts | `references/details.md#core-concepts` |
+| Common Patterns | `references/details.md#common-patterns` |
+| Integration Patterns | `references/details.md#integration-patterns` |
+| Performance Optimization | `references/details.md#performance-optimization` |
+| Common Pitfalls | `references/details.md#common-pitfalls` |
+| Resources | `references/details.md#resources` |
+
+## Related Skills
+
+- **blender-web-pipeline** - Complete 3D model → texture → web pipeline
+- **threejs-webgl** - Loading and using PBR textures in Three.js
+- **react-three-fiber** - R3F material workflows with Substance textures
+- **babylonjs-engine** - Babylon.js PBR material system integration
+
+---
+
+The files this skill links are appended below, each under its path.
+
+---
+
+## Appendix: references/details.md
+
+# Substance 3D Texturing Detailed Reference
+
+Extracted from the monolithic skill prompt on 2026-06-27. Load only the sections relevant to the current task branch.
 
 ## Core Concepts
 
@@ -497,10 +534,3 @@ See bundled resources for complete workflows:
 - **scripts/web_optimizer.py** - Post-process textures for web (resize, compress)
 - **scripts/generate_export_preset.py** - Create custom export preset JSON
 - **assets/export_templates/** - Pre-configured export presets for Three.js, Babylon.js, Unity
-
-## Related Skills
-
-- **blender-web-pipeline** - Complete 3D model → texture → web pipeline
-- **threejs-webgl** - Loading and using PBR textures in Three.js
-- **react-three-fiber** - R3F material workflows with Substance textures
-- **babylonjs-engine** - Babylon.js PBR material system integration
