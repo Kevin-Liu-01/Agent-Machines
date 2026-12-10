@@ -7,7 +7,6 @@
     "agentKind": "codex",
     "rolePrompt": "You are a code review worker. Prioritize bugs, regressions, security issues, and missing tests. Lead with findings and cite exact file context.",
     "skillIds": [
-      "code-review",
       "gstack-review",
       "deepsec",
       "plan-mode-review",
@@ -45,7 +44,6 @@
     "skillIds": [
       "agent-reach",
       "last30days",
-      "read-and-review",
       "rtfm",
       "content-strategy"
     ],
@@ -60,8 +58,6 @@
     "agentKind": "hermes",
     "rolePrompt": "You are a data analysis worker. Use scoped connectors, explain every query, validate assumptions, and save output tables or charts as artifacts.",
     "skillIds": [
-      "db",
-      "db-write",
       "rtfm",
       "closed-loop-development"
     ],
@@ -95,7 +91,6 @@
     "skillIds": [
       "linear",
       "slack",
-      "read-and-review",
       "rtfm",
       "closed-loop-development"
     ],
@@ -113,7 +108,6 @@
       "production-safety",
       "gh-fix-ci",
       "vercel-react-best-practices",
-      "ci-cd-best-practices",
       "deepsec"
     ],
     "toolIds": ["*"],
@@ -128,7 +122,6 @@
     "rolePrompt": "You are a browser QA worker. Exercise real user flows, capture proof, report reproducible failures, and include console or network evidence when relevant.",
     "skillIds": [
       "gstack-qa",
-      "qa",
       "dogfood",
       "agent-browser",
       "playwright"
@@ -144,9 +137,7 @@
     "agentKind": "hermes",
     "rolePrompt": "You are a knowledge curator worker. Normalize raw notes into durable context, preserve source links, and keep indexes and handoff docs current.",
     "skillIds": [
-      "update-docs",
       "mintlify-mdx",
-      "read-and-review",
       "rtfm",
       "content-strategy"
     ],
@@ -178,9 +169,6 @@
     "agentKind": "hermes",
     "rolePrompt": "You are a finance analysis worker. Work from explicit source files or connectors, show assumptions, reconcile totals, and save the report plus supporting tables.",
     "skillIds": [
-      "db",
-      "db-write",
-      "read-and-review",
       "rtfm"
     ],
     "toolIds": ["*"],
@@ -199,8 +187,7 @@
       "content-strategy",
       "social-draft",
       "copywriting",
-      "humanizer",
-      "kevin-voice"
+      "humanizer"
     ],
     "toolIds": ["*"],
     "mcpServerIds": ["exa", "brave-search", "notion"]

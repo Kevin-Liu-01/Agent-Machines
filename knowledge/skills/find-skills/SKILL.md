@@ -82,14 +82,9 @@ npx skills add <owner/repo> --skill <skill-name> -g -y
 
 The `-g` flag installs globally (user-level), `-y` skips confirmation prompts.
 
-## Kevin's Installed Skills
+## Installed Skills
 
-Skills live at `skills/personal/<name>/SKILL.md` for Cursor (loaded through the
-`~/.cursor/skills` symlink) and `~/.codex/skills/<name>/SKILL.md` for Codex.
-
-When installing new Cursor skills, install through Cursor normally, then make
-sure the committed source lands under `skills/personal/`. After install, update
-the wiki if the skill represents a new capability worth documenting.
+On an Agent Machine, installed skills live at `~/.agent-machines/skills/<name>/SKILL.md`.
 
 ## Common Skill Categories
 
@@ -108,7 +103,7 @@ the wiki if the skill represents a new capability worth documenting.
 
 1. Acknowledge no existing skill was found
 2. Offer to help with the task directly
-3. If it's a recurring need, suggest creating a custom skill at `skills/personal/`
+3. If it's a recurring need, suggest creating a custom skill
 
 ## Related Skills
 

@@ -1,6 +1,6 @@
 ---
 name: mintlify-mdx
-description: "Mastering Mintlify's MDX pipeline — undocumented constraints, snippet sandbox rules, CSS override patterns, and npm bundling via yoink. Use when writing or debugging Mintlify snippets, customizing docs.json/styles.css, bundling npm packages into snippets, hitting cryptic MDX compile errors, or when the user says 'mintlify', 'snippet won't compile', 'MDX error', 'yoink', 'lint-snippets', 'docs.json', 'Mintlify CSS', 'function-body mode', 'baseUrl error', or 'findExport'. Reverse-engineered from Mintlify internals at Dedalus Labs."
+description: "Mastering Mintlify's MDX pipeline — undocumented constraints, snippet sandbox rules, CSS override patterns, and npm bundling via yoink. Use when writing or debugging Mintlify snippets, customizing docs.json/styles.css, bundling npm packages into snippets, hitting cryptic MDX compile errors, or when the user says 'mintlify', 'snippet won't compile', 'MDX error', 'yoink', 'lint-snippets', 'docs.json', 'Mintlify CSS', 'function-body mode', 'baseUrl error', or 'findExport'. Reverse-engineered from Mintlify internals."
 ---
 
 # Mastering Mintlify
@@ -154,14 +154,14 @@ The `dom-takeover` lint rule warns when a yoinked snippet triggers this need.
 `text-decoration-line` is not animatable (discrete). `text-decoration-color` is. Pin the line to `underline`, start color transparent, transition color on hover:
 
 ```css
-.dedalus-link {
+.brand-link {
   text-decoration-line: underline !important;
   text-decoration-color: transparent !important;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
   transition: text-decoration-color 200ms ease-out;
 }
-.dedalus-link:hover {
+.brand-link:hover {
   text-decoration-color: var(--color-amethyst-deep) !important;
 }
 ```
@@ -179,13 +179,13 @@ Generalization: any `discrete → continuous` property swap needs an animatable 
 | "Invalid hook call" in `mint dev` stdout | Monorepo pins react@19.2.3, @mintlify/components pulls 19.2.4. CLI renderer loads both. | Ignore — browser rendering unaffected |
 | Concurrent `mint dev` instances interfere | Both share `~/.mintlify/mint/apps/client/.next` cache | Run one at a time |
 | `<id>` in JSX strings parsed as tag | MDX treats `<word>` as potential JSX everywhere | Use `[id]`, `{id}`, or escape |
-| CORS failures on DCS shell | `dcs.dedaluslabs.ai` missing `Access-Control-Allow-Origin` | Fix at ingress (Terraform/ALB/CloudFront) |
+| CORS failures on an API-backed snippet | `api.example.com` missing `Access-Control-Allow-Origin` | Fix at ingress (Terraform/ALB/CloudFront) |
 
 ## Deployment Layout
 
 ```
-apps/docs/          → docs.dedaluslabs.ai        (external, public)
-docs/               → docs-internal.dedaluslabs.ai (this site, internal)
+apps/docs/          → docs.example.com        (external, public)
+docs/               → docs-internal.example.com (this site, internal)
 ```
 
 Both run Mintlify's Sequoia theme. Config in each tree's `src/docs.json`. Custom CSS in `src/styles.css`. Snippets in `src/snippets/*.jsx`. Keep stylesheets in sync when touching brand-level CSS.

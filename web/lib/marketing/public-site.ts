@@ -264,7 +264,7 @@ export const AGENT_TEMPLATES: ReadonlyArray<AgentTemplate> = [
 		runtime: "Codex",
 		modelPath: OPENAI_MODEL_ROUTE,
 		providerLane: PROVIDER_CHOICE,
-		loadout: ["code-review", "gstack-review", "deepsec", "rtfm", "cursor-bridge", "playwright"],
+		loadout: ["gstack-review", "deepsec", "rtfm", "cursor-bridge", "playwright"],
 		metrics: [
 			{ label: "Best for", value: "Diffs", detail: "Review and regression checks" },
 			{ label: "Mode", value: "Task", detail: "One run per review" },
@@ -314,7 +314,7 @@ export const AGENT_TEMPLATES: ReadonlyArray<AgentTemplate> = [
 		runtime: "Hermes",
 		modelPath: GATEWAY_MODEL_ROUTE,
 		providerLane: PROVIDER_CHOICE,
-		loadout: ["agent-reach", "last30days", "read-and-review", "exa", "brave-search", "playwright"],
+		loadout: ["agent-reach", "last30days", "exa", "brave-search", "playwright"],
 		metrics: [
 			{ label: "Best for", value: "Briefs", detail: "Cited research reports" },
 			{ label: "Mode", value: "Stateful", detail: "Follow-ups use saved context" },
@@ -339,7 +339,7 @@ export const AGENT_TEMPLATES: ReadonlyArray<AgentTemplate> = [
 		runtime: "Hermes",
 		modelPath: GATEWAY_MODEL_ROUTE,
 		providerLane: PROVIDER_CHOICE,
-		loadout: ["db", "db-write", "rtfm", "closed-loop-development", "supabase", "memory"],
+		loadout: ["rtfm", "closed-loop-development", "supabase", "memory"],
 		metrics: [
 			{ label: "Best for", value: "Analysis", detail: "Questions about your data" },
 			{ label: "Mode", value: "Guided", detail: "Limited to your connectors" },
@@ -389,7 +389,7 @@ export const AGENT_TEMPLATES: ReadonlyArray<AgentTemplate> = [
 		runtime: "Hermes",
 		modelPath: GATEWAY_MODEL_ROUTE,
 		providerLane: PROVIDER_CHOICE,
-		loadout: ["linear", "slack", "read-and-review", "rtfm", "notion"],
+		loadout: ["linear", "slack", "rtfm", "notion"],
 		metrics: [
 			{ label: "Best for", value: "Tickets", detail: "Triage and reply drafts" },
 			{ label: "Mode", value: "Task", detail: "Add a schedule separately" },
@@ -414,7 +414,7 @@ export const AGENT_TEMPLATES: ReadonlyArray<AgentTemplate> = [
 		runtime: "Hermes",
 		modelPath: GATEWAY_MODEL_ROUTE,
 		providerLane: PROVIDER_CHOICE,
-		loadout: ["production-safety", "gh-fix-ci", "ci-cd-best-practices", "vercel", "datadog", "sentry"],
+		loadout: ["production-safety", "gh-fix-ci", "vercel", "datadog", "sentry"],
 		metrics: [
 			{ label: "Best for", value: "Runbooks", detail: "Repeatable ops tasks" },
 			{ label: "Mode", value: "Scoped", detail: "You set the permissions" },
@@ -439,7 +439,7 @@ export const AGENT_TEMPLATES: ReadonlyArray<AgentTemplate> = [
 		runtime: "OpenClaw",
 		modelPath: GATEWAY_MODEL_ROUTE,
 		providerLane: PROVIDER_CHOICE,
-		loadout: ["gstack-qa", "qa", "dogfood", "agent-browser", "playwright", "cursor-bridge"],
+		loadout: ["gstack-qa", "dogfood", "agent-browser", "playwright", "cursor-bridge"],
 		metrics: [
 			{ label: "Best for", value: "Flows", detail: "End-to-end product checks" },
 			{ label: "Mode", value: "Task", detail: "Add a schedule separately" },
@@ -464,7 +464,7 @@ export const AGENT_TEMPLATES: ReadonlyArray<AgentTemplate> = [
 		runtime: "Hermes",
 		modelPath: GATEWAY_MODEL_ROUTE,
 		providerLane: PROVIDER_CHOICE,
-		loadout: ["update-docs", "mintlify-mdx", "read-and-review", "rtfm", "notion", "memory"],
+		loadout: ["mintlify-mdx", "rtfm", "notion", "memory"],
 		metrics: [
 			{ label: "Best for", value: "Memory", detail: "Reusable context" },
 			{ label: "Mode", value: "Stateful", detail: "Sessions and notes persist" },
@@ -514,7 +514,7 @@ export const AGENT_TEMPLATES: ReadonlyArray<AgentTemplate> = [
 		runtime: "Hermes",
 		modelPath: GATEWAY_MODEL_ROUTE,
 		providerLane: PROVIDER_CHOICE,
-		loadout: ["db", "db-write", "read-and-review", "rtfm", "stripe", "supabase"],
+		loadout: ["rtfm", "stripe", "supabase"],
 		metrics: [
 			{ label: "Best for", value: "Reports", detail: "Structured financial analysis" },
 			{ label: "Mode", value: "Guided", detail: "Limited to your sources" },

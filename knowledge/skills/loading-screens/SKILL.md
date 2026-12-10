@@ -13,11 +13,6 @@ allowed-tools: Read, Grep, Glob, StrReplace, Write, Shell
 Braille Unicode spinners are the canonical loading indicator. Skeletons for
 layout preservation. Never a blank screen.
 
-## Wiki reference
-
-Read `~/Documents/GitHub/kevin-wiki/wiki/design/loading-screens.md` for the full
-design rationale, anti-patterns, and loading screen hierarchy.
-
 ## Component
 
 The `BrailleSpinner` lives at `apps/website/components/ui/braille-spinner.tsx`.

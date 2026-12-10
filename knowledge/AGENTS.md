@@ -17,11 +17,11 @@ Read `MEMORY.md` and `~/.agent-machines/mcps/catalog.json` for paths, tools, and
 3. **Fix root causes.**
 4. **Fail closed.**
 5. **Cutover, not compatibility.**
-6. **Close the loop.** Verify before asking the operator.
+6. **Close the loop.** Verify before asking the operator (`closed-loop-development` says how).
 
 ## Skills
 
-161 skills at `~/.agent-machines/skills/<name>/SKILL.md`. Load via `skills_list` / `skill_view`.
+Skills live at `~/.agent-machines/skills/<name>/SKILL.md`. Load via `skills_list` / `skill_view`.
 
 ## MCP and service routing
 

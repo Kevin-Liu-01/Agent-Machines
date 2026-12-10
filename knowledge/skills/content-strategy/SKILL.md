@@ -66,8 +66,8 @@ For each candidate idea: working title, pillar, one-sentence claim, specific pro
 
 ## Integration
 
-This skill provides Kevin's personalized strategic layer. Use alongside:
-- `social-draft` — Kevin's X/LinkedIn drafting rules and anti-patterns
+This skill provides the personal strategic layer. Use alongside:
+- `social-draft` — X/LinkedIn drafting rules and anti-patterns
 - `social-content` — General social media strategy, repurposing, engagement, analytics (upstream from coreyhaines31/marketingskills)
 - `copywriting` — Landing page and conversion copy (upstream from coreyhaines31/marketingskills)
 - `seo-geo-optimization` — AI search optimization for content pages

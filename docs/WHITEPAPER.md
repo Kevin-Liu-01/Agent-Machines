@@ -180,7 +180,7 @@ the files each runtime reads. Pasted import and Markdown export exist, but
 export is instructions plus ability labels—not a complete executable
 configuration bundle or a backup of every skill and secret.
 
-The bundled catalog contains **161 skills and 39 MCP servers**. These are
+The bundled catalog contains **126 skills and 39 MCP servers**. These are
 available procedures and catalog entries, not a claim that every connector is
 installed, credentialed, and verified for every agent. Loadout selection,
 installation attempt, and runtime verification are separate states. Optional

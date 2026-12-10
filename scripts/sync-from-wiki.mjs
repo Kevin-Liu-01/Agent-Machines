@@ -1,21 +1,23 @@
 #!/usr/bin/env node
 /**
- * Sync skill content from the personal wiki into `knowledge/skills/`.
+ * Sync skill content from Kevin-Wiki into `knowledge/skills/`.
  *
- * Two upstream trees:
- *   ~/Documents/GitHub/my-wiki/config/cursor/skills        (canonical personal Cursor skills)
- *   ~/Documents/GitHub/my-wiki/config/dedalus/claude-skills (Dedalus monorepo workflow skills)
+ * Source: `$KEVIN_WIKI_ROOT` or `~/repos/Kevin-Wiki`, layout
+ * `skills/<category>/<slug>/SKILL.md`, plus skills folded into a parent at
+ * `skills/<category>/<parent>/references/skills/<slug>/SKILL.md`. The
+ * `deprecated` and `in-progress` categories are never synced.
  *
  * For each skill we copy `SKILL.md` (only) into a folder named after the
  * skill slug. SKILL assets (rules/, scripts/, references/) are left
- * upstream -- the agent loads SKILL.md as a single file, and pulling in
- * 100+ rule sub-files would balloon the deploy tarball without measurable
- * benefit. Skills that need sub-references can fetch them at runtime.
+ * upstream -- the agent loads SKILL.md as a single file. Skills that need
+ * sub-references can fetch them at runtime.
  *
- * Existing rig-original skills (the curated 13 that shipped with the
- * repo) are preserved unless they're explicitly overwritten by an
- * upstream skill of the same slug. Wiki-version wins on collision -- the
- * wiki is the source of truth for personal skills.
+ * Rig-original skills are preserved unless an upstream skill of the same
+ * slug overwrites them. Wiki-version wins on collision.
+ *
+ * The wiki copies name Kevin and his machine. Strip names, home paths and
+ * employer content from what this writes before committing it (C379 of the
+ * 2026-12-09 prompt audit): this repository is public.
  *
  * Run after editing wiki skills:  node scripts/sync-from-wiki.mjs
  * Then commit knowledge/skills/ + run web sync (predev/prebuild handles).
@@ -39,17 +41,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, "..");
 const SKILLS_DEST = join(REPO_ROOT, "knowledge", "skills");
 
-const WIKI_ROOT = join(homedir(), "Documents", "GitHub", "kevin-wiki");
-const SOURCES = [
-	{
-		root: join(WIKI_ROOT, "skills", "personal"),
-		label: "personal",
-	},
-	{
-		root: join(WIKI_ROOT, "skills", "dedalus"),
-		label: "dedalus",
-	},
-];
+const WIKI_ROOT = process.env.KEVIN_WIKI_ROOT || join(homedir(), "repos", "Kevin-Wiki");
+const CATEGORIES = ["engineering", "productivity", "personal", "misc"];
+const SOURCES = CATEGORIES.map((label) => ({ root: join(WIKI_ROOT, "skills", label), label }));
 
 /**
  * Skills that physically can't run on the Hermes Linux VM and
@@ -80,28 +74,37 @@ const RIG_ORIGINALS = new Set([
 	"cursor-coding",
 ]);
 
-function listSkills(rootDir) {
-	if (!existsSync(rootDir)) return [];
-	const out = [];
-	for (const entry of readdirSync(rootDir, { withFileTypes: true })) {
-		if (!entry.isDirectory()) continue;
-		const skillFile = join(rootDir, entry.name, "SKILL.md");
-		if (!existsSync(skillFile)) continue;
-		try {
-			if (!statSync(skillFile).isFile()) continue;
-		} catch {
-			continue;
-		}
-		out.push(entry.name);
+function isSkillDir(dir) {
+	try {
+		return statSync(join(dir, "SKILL.md")).isFile();
+	} catch {
+		return false;
 	}
-	return out;
 }
 
-function copyOne(slug, sourceRoot, label) {
-	const src = join(sourceRoot, slug, "SKILL.md");
+/** Top-level skills first, then skills folded under a parent's references/skills/. */
+function listSkills(rootDir) {
+	if (!existsSync(rootDir)) return [];
+	const top = [];
+	const folded = [];
+	for (const entry of readdirSync(rootDir, { withFileTypes: true })) {
+		if (!entry.isDirectory()) continue;
+		const dir = join(rootDir, entry.name);
+		if (isSkillDir(dir)) top.push({ slug: entry.name, dir });
+		const nested = join(dir, "references", "skills");
+		if (!existsSync(nested)) continue;
+		for (const sub of readdirSync(nested, { withFileTypes: true })) {
+			const subDir = join(nested, sub.name);
+			if (sub.isDirectory() && isSkillDir(subDir)) folded.push({ slug: sub.name, dir: subDir });
+		}
+	}
+	return [...top, ...folded];
+}
+
+function copyOne(slug, dir, label) {
 	const dest = join(SKILLS_DEST, slug, "SKILL.md");
 	mkdirSync(dirname(dest), { recursive: true });
-	const body = readFileSync(src, "utf8");
+	const body = readFileSync(join(dir, "SKILL.md"), "utf8");
 	writeFileSync(dest, body);
 	return { slug, source: label, bytes: Buffer.byteLength(body, "utf8") };
 }
@@ -120,21 +123,20 @@ function main() {
 			.map((entry) => entry.name),
 	);
 
-	// Wiki wins on slug collision; cursor wins over dedalus on same-slug
-	// duplicates between the two upstream trees (cursor is more curated).
+	// Wiki wins on slug collision with a rig original.
 	const claimed = new Set();
 	const synced = [];
 	const skippedDenylist = [];
 
 	for (const { root, label } of SOURCES) {
-		for (const slug of listSkills(root)) {
+		for (const { slug, dir } of listSkills(root)) {
 			if (DENYLIST.has(slug)) {
 				skippedDenylist.push(`${label}/${slug}`);
 				continue;
 			}
-			if (claimed.has(slug)) continue; // first source wins (cursor first)
+			if (claimed.has(slug)) continue; // first category, then top-level over folded, wins
 			claimed.add(slug);
-			synced.push(copyOne(slug, root, label));
+			synced.push(copyOne(slug, dir, label));
 		}
 	}
 

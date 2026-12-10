@@ -124,7 +124,7 @@ Number each root cause. For each one:
 - Explain the mechanism (how the code/config/process failed)
 - Cite the evidence (query results, code snippets, logs)
 
-Root causes are structural, not human. "Kevin made a mistake" is not
+Root causes are structural, not human. "Alex made a mistake" is not
 a root cause. "The webhook evaluation swallowed errors silently,
 producing no observable signal that it was failing" is a root cause.
 
@@ -228,7 +228,7 @@ These are reusable debugging patterns. Pick the ones that apply.
 - The postmortem is a living document. Update it as fixes ship and
   verification queries confirm results.
 - Blameless means blameless. Name what happened, not who is at fault.
-  "The threshold was set to 90" not "Kevin set the threshold to 90."
+  "The threshold was set to 90" not "Alex set the threshold to 90."
 
 ## Task
 

@@ -3,7 +3,7 @@
  *
  * Surfaces everything that ships with Agent Machines as installable
  * registry items: the full trusted add-on catalog the Loadout builds
- * (~660 entries) -- 161 skills, 30 MCP servers + their 244 tools, the
+ * (~660 entries) -- 126 skills, 30 MCP servers + their 244 tools, the
  * built-in rig tools, the service/task hierarchy, and the curated
  * add-on list. This is the backbone of the registry: it's instant,
  * offline, and always present, so the registry is never bare even when

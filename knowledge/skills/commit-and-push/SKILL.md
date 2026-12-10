@@ -15,7 +15,7 @@ ask for a pull request.
 Examples:
 
 - "commit and push"
-- "commit these to a new branch called `kevin/updated-dashboard`"
+- "commit these to a new branch called `alex/updated-dashboard`"
 - "stage this and push it"
 - "push the current work with an explanation of the changes"
 
@@ -47,7 +47,7 @@ You are looking for:
 - If the user provided a branch name, use it.
 - If the current branch is already a feature branch, stay on it unless the user asked otherwise.
 - If the current branch is `main`/`master` and the user did not explicitly ask to push there, create
-  a feature branch first, preferably `kevin/<slug>`.
+  a feature branch first, preferably `<username>/<slug>`.
 
 Use non-destructive branch commands only:
 

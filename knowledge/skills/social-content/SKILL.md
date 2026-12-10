@@ -1,13 +1,13 @@
 ---
 name: social-content
-description: Social media content creation, scheduling, repurposing, and optimization across LinkedIn, X, Instagram, TikTok, and Facebook. Use when creating social posts, repurposing content across platforms, building engagement routines, analyzing social performance, or when the user says "social content", "social media", "repurpose", "schedule posts", "engagement strategy", or "content calendar." Based on coreyhaines31/marketingskills (40K weekly installs). For Kevin-specific positioning and quality gates, also read content-strategy and social-draft skills.
+description: Social media content creation, scheduling, repurposing, and optimization across LinkedIn, X, Instagram, TikTok, and Facebook. Use when creating social posts, repurposing content across platforms, building engagement routines, analyzing social performance, or when the user says "social content", "social media", "repurpose", "schedule posts", "engagement strategy", or "content calendar." Based on coreyhaines31/marketingskills (40K weekly installs). For user-specific positioning and quality gates, also read content-strategy and social-draft skills.
 ---
 
 # Social Content
 
 Expert social media content creation, scheduling, and optimization across all major platforms.
 
-**Kevin-specific context:** Read the `content-strategy` skill for Kevin's positioning arc, content pillars, and quality gates. Read the `social-draft` skill for X/LinkedIn drafting rules and anti-patterns. This skill provides the general framework; those provide Kevin's personalized layer.
+**Personal context:** Read the `content-strategy` skill for the positioning arc, content pillars, and quality gates, and the `social-draft` skill for X/LinkedIn drafting rules and anti-patterns. This skill provides the general framework; those provide the personal layer.
 
 ## Platform Quick Reference
 
@@ -86,7 +86,7 @@ Quality comments: add new insight, share related experience, ask thoughtful foll
 
 ## Related Skills
 
-- `content-strategy` — Kevin's positioning arc and quality gates
-- `social-draft` — Kevin's X/LinkedIn drafting rules
+- `content-strategy` — positioning arc and quality gates
+- `social-draft` — X/LinkedIn drafting rules
 - `copywriting` — Landing page and conversion copy
 - `seo-geo-optimization` — AI search optimization

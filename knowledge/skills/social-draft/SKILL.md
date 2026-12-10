@@ -50,9 +50,9 @@ Minimum viable draft input is not "write about X." It is: topic, claim, proof, w
 
 ### AI writing tells (hard cut)
 
-These two patterns alone make a post read as AI-written. Cut both on sight when drafting in Kevin's voice. See `wiki/people/STYLE.md` "Anti-AI-Tells" for the canonical rule.
+These two patterns alone make a post read as AI-written. Cut both on sight when drafting in the user's voice. See `wiki/people/STYLE.md` "Anti-AI-Tells" for the canonical rule.
 
-- **No em dashes (`—`, `–`, `--`).** Use periods, commas, colons, or parentheses. The em dash invites the AI rhythm "X, and here's why, Y." Real writing breaks that into two sentences. Only exception: Kevin used one in source material; preserve his em dashes, never introduce new ones.
+- **No em dashes (`—`, `–`, `--`).** Use periods, commas, colons, or parentheses. The em dash invites the AI rhythm "X, and here's why, Y." Real writing breaks that into two sentences. Only exception: the user used one in source material; preserve his em dashes, never introduce new ones.
 - **No negative parallelism.** Cut: "It's not X, it's Y." / "Not just X, but Y." / "Don't think of it as X. Think of it as Y." / "It's less about X, more about Y." / "X isn't the goal. Y is." Make the positive claim. If the contrast is genuinely doing work, prove it with a concrete example instead of a rhetorical flip.
 
 ## Quality Checklist

@@ -68,4 +68,4 @@ A structured review pass that catches issues before they ship. Walk through each
 
 ## When I run this against my own work
 
-I run this checklist on every change before declaring it done, in this order. If any item is "no" or "unclear", I block the change and report. The user gets the unedited list of failures, not a clean "looks good".
+I run the full checklist on every substantial change before declaring it done, in this order. If any item is "no" or "unclear", I block the change and report. The user gets the unedited list of failures, not a clean "looks good".

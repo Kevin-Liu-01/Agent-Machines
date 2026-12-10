@@ -585,7 +585,7 @@ test("the whole bundled skill set costs one write and one exec", async () => {
 			slug: entry.name,
 			content: readFileSync(join(REPO_ROOT, "knowledge", "skills", entry.name, "SKILL.md"), "utf8"),
 		}));
-	assert.ok(skills.length >= 160, `expected the bundled set, found ${skills.length}`);
+	assert.ok(skills.length >= 120, `expected the bundled set, found ${skills.length}`);
 
 	const target = fakeTarget();
 	const result = await installLoadout(
@@ -664,7 +664,7 @@ test("installCommand becomes a launch line only when the caller says so", () => 
 
 test("loadSkillsFromDirectory reads the repo's own skills tree and round-trips ours", () => {
 	const bundled = loadSkillsFromDirectory(join(REPO_ROOT, "knowledge", "skills"));
-	assert.ok(bundled.length >= 160, `expected the bundled set, found ${bundled.length}`);
+	assert.ok(bundled.length >= 120, `expected the bundled set, found ${bundled.length}`);
 	assert.ok(
 		bundled.every((skill) => skill.content.length > 0 && skill.custom === undefined),
 		"a bundled skill came back empty or flagged custom",

@@ -57,7 +57,7 @@ stripe get checkout_session cs_abc
 stripe list events --type checkout.session.completed --limit 5
 
 # Search customers by email
-stripe search customers --query "email:'win@dedaluslabs.ai'"
+stripe search customers --query "email:'jane@example.com'"
 
 # Refund a payment (test mode only)
 stripe create refund --payment_intent pi_abc --amount 2000

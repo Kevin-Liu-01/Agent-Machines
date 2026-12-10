@@ -516,7 +516,7 @@ async function writeAgentEnvironmentDocs({
 		"- `/home/machine` survives sleep/wake on Dedalus; E2B/Sprites use their own home paths but same layout.",
 		"- `/.agent` -> `~/.agent` machine-readable docs (this file).",
 		"- `/.machine` -> `~/.machine` runtime state and service log symlinks.",
-		"- `~/.agent-machines` runtime root: config, 161 skills, MCP catalog, crons, sessions, logs, chats, artifacts.",
+		"- `~/.agent-machines` runtime root: config, 126 skills, MCP catalog, crons, sessions, logs, chats, artifacts.",
 		"- `HERMES_HOME` env var points at the same directory (required by the Hermes agent package).",
 		"- `~/.openclaw` when OpenClaw is the selected agent runtime.",
 		"- `/home/machine/agent-machines` git checkout for dashboard Reload (legacy: hermes-machines).",

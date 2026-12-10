@@ -21,7 +21,7 @@
  *      interfaces (MCP, CLI, plugin skills) so the agent picks the
  *      right one for the job.
  *
- * Plus skills (in `skills.ts`) -- 161 SKILL.md files that load on
+ * Plus skills (in `skills.ts`) -- 126 SKILL.md files that load on
  * demand to nudge the agent's behavior on a specific task type.
  */
 
@@ -580,7 +580,7 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 		id: "code-review",
 		name: "Code review",
 		tools: [
-			{ rank: 1, label: "code-review", use: "staff-engineer review, production bugs", skill: "code-review" },
+			{ rank: 1, label: "gstack-review", use: "staff-engineer review, production bugs", skill: "gstack-review" },
 			{ rank: 2, label: "counterfactual", use: "compare against minimal correct algorithm", skill: "counterfactual" },
 			{ rank: 3, label: "cross-modal-review", use: "second opinion from different model", skill: "cross-modal-review" },
 		],
@@ -589,8 +589,8 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 		id: "design-review",
 		name: "Design review",
 		tools: [
-			{ rank: 1, label: "design-review", use: "6-phase audit, 80-item checklist, letter grades", skill: "design-review" },
-			{ rank: 2, label: "design-engineering", use: "animation decisions, component polish, performance rules", skill: "design-engineering" },
+			{ rank: 1, label: "gstack-design-review", use: "6-phase audit, 80-item checklist, letter grades", skill: "gstack-design-review" },
+			{ rank: 2, label: "emil-design-eng", use: "animation decisions, component polish, performance rules", skill: "emil-design-eng" },
 			{ rank: 3, label: "frontend-design-taste", use: "anti-slop enforcement, art direction", skill: "frontend-design-taste" },
 			{ rank: 4, label: "frontend-design", use: "building new UI", skill: "frontend-design" },
 			{ rank: 5, label: "web-design-guidelines", use: "Vercel Web Interface Guidelines", skill: "web-design-guidelines" },
@@ -600,7 +600,7 @@ export const TASKS: ReadonlyArray<TaskEntry> = [
 		id: "qa",
 		name: "QA + testing",
 		tools: [
-			{ rank: 1, label: "qa", use: "exploratory QA with real browser", skill: "qa" },
+			{ rank: 1, label: "gstack-qa", use: "exploratory QA with real browser", skill: "gstack-qa" },
 			{ rank: 2, label: "dogfood", use: "systematic app exploration, structured bug reports" },
 			{ rank: 3, label: "invariant-first-testing", use: "tests as invariants", skill: "invariant-first-testing" },
 			{ rank: 4, label: "test-writing", use: "terse Unix-tradition harnesses", skill: "test-writing" },

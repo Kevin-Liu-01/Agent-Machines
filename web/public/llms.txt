@@ -38,12 +38,12 @@ component or public Worker marketplace.
 
 ## Catalog facts
 
-The bundled catalog includes 161 skills and 39 MCP servers. Counts come from
+The bundled catalog includes 126 skills and 39 MCP servers. Counts come from
 the same committed registries used by the dashboard:
 
 | Catalog | Entries |
 |---|---|
-| SKILL.md skills | 161 |
+| SKILL.md skills | 126 |
 | Service lanes | 27 |
 | MCP servers | 39 |
 | CLI catalog entries | 24 |

@@ -52,7 +52,7 @@ Blocking Google-Extended is not the same as blocking Googlebot. If the goal is A
 
 ### Step 2: Entity Engineering
 
-**The 5 Required Rules** (from Kevin's playbook):
+**The 5 Required Rules**:
 
 1. **Keyword placement** — primary keyword in at least 4 of 6: URL slug, title tag, meta/social title, H1, at least one H2, body copy intro
 2. **Entity placement** — primary entity + supporting entities in title, H1, intro, core sections, schema

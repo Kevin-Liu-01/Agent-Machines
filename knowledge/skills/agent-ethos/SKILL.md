@@ -36,6 +36,8 @@ Match the surrounding style. Read the file before editing it. If the file uses f
 | Argument count | 5 |
 | PR size | 200 changed LOC |
 
+Keep PRs small; a cutover may exceed 200 lines when splitting would leave both systems live.
+
 If a function name contains "and", split it.
 
 ## Elegance defined

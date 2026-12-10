@@ -131,7 +131,7 @@ the probe earns a spot in regular CI.
 
 ## Worked example: create-path investigation
 
-Baseline: dedalus-fs 1K seq creates = 470 ms vs ext4 18 ms (26×).
+Baseline: a network filesystem's 1K seq creates = 470 ms vs ext4 18 ms (26×).
 
 Concurrency sweep: par=1 → 532 ms, par=4 → 311 ms, par=16 → 251 ms,
 par=64 → 262 ms. Floor at ~260 ms. Serial penalty ~270 ms, parallel

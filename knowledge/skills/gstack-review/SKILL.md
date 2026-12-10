@@ -26,7 +26,7 @@ This skill guarantees:
 - Every finding has a severity (CRITICAL / HIGH / MEDIUM / LOW)
 - CRITICAL and HIGH findings have specific fix suggestions with code
 - Obvious fixes are auto-applied with atomic commits
-- Non-obvious fixes are presented as suggestions for Kevin to approve
+- Non-obvious fixes are presented as suggestions for the user to approve
 - Completeness gaps are flagged (missing error handling, untested paths, edge cases)
 - Review considers production impact, not just code correctness
 - One commit per fix, format: `fix(review): FINDING-NNN — description`
@@ -110,7 +110,7 @@ error, missing await, obvious typo):
 For findings where the fix involves a design decision:
 1. Present the finding with 2-3 fix options
 2. Explain trade-offs
-3. Wait for Kevin's choice
+3. Wait for the user's choice
 
 ### Phase 5: Compile Report
 

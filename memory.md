@@ -34,7 +34,7 @@ Pick template: Full-stack dev agent. Substrate: E2B, Sprites, or Dedalus (same h
 Timer ~30s. Gateway comes online.
 
 "One click. You didn't rent a GPU. You didn't SSH into a box. You got a
-persistent agent machine: 161 skills, 30 MCP servers, browser automation,
+persistent agent machine: 126 skills, 30 MCP servers, browser automation,
 cron, and a live gateway — deployed on infrastructure that survives when
 you close the tab."
 
@@ -74,11 +74,11 @@ trapped in chat history. After six months you have hundreds of custom
 skills on /home/machine. You can't export that to ChatGPT. That's intentional."
 
 [1:00 - 1:20] Insertion layers — your stack, not ours.
-/dashboard/loadout — 161 skills, MCP catalog, tool surface.
+/dashboard/loadout — 126 skills, MCP catalog, tool surface.
 /dashboard/mcps — Vercel, Stripe, Supabase, Datadog cards.
 Optional: /dashboard/registry → add a skill URL.
 
-"161 skills out of the box — but everything is an insertion point.
+"126 skills out of the box — but everything is an insertion point.
 Your skills. Your MCP services. Your governance. The control plane doesn't
 care which agent runtime or substrate you pick; it wires the same observability
 and loadout either way."
@@ -117,7 +117,7 @@ more agents. The control plane is the moat, not any single model."
 quick links. All four machines visible.
 
 "OpenRouter for agents and containers. Persistent workers, supervised fleet. Humans today. Agents tomorrow.
-161 skills. 30 MCP servers. Any substrate. Full observability.
+126 skills. 30 MCP servers. Any substrate. Full observability.
 For humans today — founders, operators, engineers who need trust, not magic.
 For agents tomorrow — the coordination layer they run on.
 
@@ -148,7 +148,7 @@ agent-machines.dev."
 | Activity / control plane | ✅ | `ActivityOverviewPanel`, time-range filters |
 | Security audit + observation | ✅ | Chat stream; Bootstrap once on cold load |
 | Save skill | ⚠️ | Stream OK; align chat count vs 161 UI |
-| Loadout / MCPs | ✅ | 161 skills, 30 MCP servers |
+| Loadout / MCPs | ✅ | 126 skills, 30 MCP servers |
 | Cron 3am story | ✅ | 4 crons, drill-down in demo-config |
 | Fleet (4 machines) | ✅ | full-stack-dev, code-review, research, ops |
 | Terminal / provision | ⚠️ | Manual spin-up; script narrates endgame |
@@ -158,7 +158,7 @@ agent-machines.dev."
 
 | Claim | Source |
 |-------|--------|
-| 161 skills | Skills page, loadout, overview harness |
+| 126 skills | Skills page, loadout, overview harness |
 | 30 MCP servers / 244 tools | MCP page, loadout |
 | 4 crons | Cron panel |
 | 4 demo machines | demo-config fleet |
@@ -178,7 +178,7 @@ agent-machines.dev."
 **Changed:** Activity heatmap panel, fleet machine cards, overview telemetry restore, demo persistence split, starter-prompts client module
 **Why:** Dashboard revamp + runnable demo for YC recording
 **Decision:** Server returns raw activity days; client builds grid with week/month/all scales
-**Open:** Auto-bootstrap polish; keep harness counts registry-derived (161 skills as of last sync)
+**Open:** Auto-bootstrap polish; keep harness counts registry-derived (126 skills as of last sync)
 
 ## [2026-05-29] feat | Substrate benchmark harness + dashboard
 

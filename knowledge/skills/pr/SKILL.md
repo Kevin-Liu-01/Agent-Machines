@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Create a pull request using the Dedalus PR template. Injects git state, commit history, and diff stats automatically.
+description: Create a pull request from the repository's PR template. Injects git state, commit history, and diff stats automatically.
 allowed-tools: Bash(git *), Bash(gh *), Bash(awk *), Bash(sort *), Read
 argument-hint: "[base-branch] [--branch <source-branch>]"
 ---
@@ -67,18 +67,7 @@ done | sort | uniq -c | sort -rn | grep -v "$author" | head -5
 
 ### Step 3: fill reviewers
 
-Map names to GitHub handles using AGENTS.md:
-
-| Name             | Handle          |
-|------------------|-----------------|
-| Windsor Nguyen   | @windsornguyen  |
-| Anny Zhou        | @annyzhou       |
-| Tsion Kergo      | @tsiongk        |
-| Kevin Liu        | @Kevin-Liu-01   |
-| Aryan Mahajan    | @aryanma        |
-| Shengming Liang  | @AgentWings     |
-| Catherine Di     | @cathydi        |
-| Misty            | @super-misty    |
+Map names to GitHub handles using the repository's AGENTS.md or CODEOWNERS.
 
 - **Domain reviewer**: highest-ranked CODEOWNERS match (excluding the PR author).
 - **Readability reviewer**: highest-ranked blame-based contributor who is NOT the domain reviewer

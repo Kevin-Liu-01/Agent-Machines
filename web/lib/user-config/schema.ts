@@ -571,7 +571,7 @@ export const DEFAULT_LOADOUT_SOURCES: LoadoutSource[] = [
 		id: "bundled-skills",
 		name: "Bundled SKILL.md library",
 		kind: "bundled",
-		description: "The curated 161-skill wiki-derived library shipped in knowledge/skills.",
+		description: "The curated 126-skill wiki-derived library shipped in knowledge/skills.",
 		uri: "knowledge/skills",
 		enabled: true,
 		createdAt: DEFAULT_CREATED_AT,

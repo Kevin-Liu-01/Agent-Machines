@@ -63,7 +63,7 @@ By default cron jobs run detached from any repo. Pass `workdir` to load `AGENTS.
 cronjob(
     action="create",
     schedule="every 1d at 09:00",
-    workdir="/home/machine/projects/dedalus-monorepo",
+    workdir="/home/machine/projects/my-app",
     prompt="Audit open PRs, summarize CI health, and post to #eng",
 )
 ```
@@ -90,7 +90,7 @@ Cron-run sessions cannot themselves create more cron jobs. Hermes disables `cron
 These ship with the deployment and run automatically:
 
 - **Hourly health check** -- verify the API server is responsive, restart the gateway if not.
-- **Daily wiki digest** -- summarize what changed in `~/Documents/GitHub/my-wiki` and post to chat.
+- **Daily wiki digest** -- summarize what changed in the wiki repo and post to chat.
 - **Weekly skill audit** -- review my own skills folder, flag stale or duplicated entries.
 - **Nightly memory consolidation** -- fold redundant entries in MEMORY.md, prune to fit the character limit.
 

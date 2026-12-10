@@ -43,12 +43,6 @@ The stronger invariant is that the mutation itself must be replay-safe.
 
 Webhook routes should be thin ingress adapters. Shared billing helpers own verification, dispatch, idempotency, and state transitions. One shared billing path handles all billing mutations.
 
-## Dedalus Canon
-
-- `apps/website/app/api/(webhooks)/stripe/route.ts` — fail-closed ingress pattern
-- `apps/website/services/stripe/webhooks/payment-handlers.ts` — `invoice.payment_failed` state update + checkout idempotency key
-- `apps/website/services/stripe/webhooks/subscription-handlers.ts` — `customer.subscription.deleted` → downgrade to Hobby
-
 ## Verification Workflow
 
 - Missing or invalid signature test → returns `400`

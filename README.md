@@ -30,7 +30,7 @@ no shadcn registry, component install CLI or public marketplace.
 | Lifecycle and multiple-agent dashboard | Manage configured workspaces, launch operations, schedules, files, logs, and results | [Lifecycle kernel](src/control-plane), [dashboard](web/app/dashboard) |
 | SDK and CLI | Use the hosted app from code or talk directly to your sandbox providers | [Public exports](src/index.ts), [CLI](src/cli.ts) |
 
-The bundled catalog contains **161 skills and 39 MCP servers**. An entry is not
+The bundled catalog contains **126 skills and 39 MCP servers**. An entry is not
 installed until you add it, and some entries need their own credentials or
 manual setup. The dashboard shows discovery, installation and verification as
 separate steps.

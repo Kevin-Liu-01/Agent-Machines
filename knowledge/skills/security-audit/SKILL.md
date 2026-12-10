@@ -72,10 +72,10 @@ A "high"-severity finding without a repro is a "med" finding I haven't proven ye
 
 Before reporting, run the repro. If it doesn't fire, downgrade or drop it. False positives cost trust. The bar is "I made it happen and I'll show you how", not "this looks suspicious".
 
-## Recurring patterns from real Dedalus incidents
+## Recurring patterns from real incidents
 
-- **`grant-credits-webhook-500`**: webhook handler that 500'd and the platform retried, double-granting credits. Always idempotent on user-visible state.
-- **`signup-credit-abuse-bot-farming`**: bot farms creating accounts to harvest signup credits. Email + IP fingerprinting alone is insufficient.
-- **`prod-migrations-never-applied`**: a migration file existed but was never applied to prod. Always confirm with a real query against the live database.
+- **Retried webhook**: webhook handler that 500'd and the platform retried, double-granting credits. Always idempotent on user-visible state.
+- **Signup-credit farming**: bot farms creating accounts to harvest signup credits. Email + IP fingerprinting alone is insufficient.
+- **Migration never applied**: a migration file existed but was never applied to prod. Always confirm with a real query against the live database.
 
 When auditing, also pattern-match for these.

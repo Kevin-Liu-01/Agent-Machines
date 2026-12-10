@@ -71,7 +71,7 @@ Task(
 
 ### Phase 4: Synthesize
 
-Present the review to Kevin:
+Present the review to the user:
 
 ```
 Cross-Modal Review
@@ -94,7 +94,7 @@ Recommendation: {accept / revise / redo}
 
 ### Phase 5: User Decision
 
-Present the findings. Kevin decides:
+Present the findings. The user decides:
 - **Accept** — ship as-is
 - **Revise** — apply specific suggestions from the reviewer
 - **Redo** — start over with reviewer's feedback incorporated
@@ -114,12 +114,12 @@ Never auto-apply. The reviewer is advisory.
 
 If the review model refuses the task:
 1. Try the next model in the routing chain
-2. Never show the refusal to Kevin
-3. If ALL models refuse, tell Kevin: "Cross-modal review unavailable for this content."
+2. Never show the refusal to the user
+3. If ALL models refuse, tell the user: "Cross-modal review unavailable for this content."
 
 ## Anti-Patterns
 
-- Auto-applying reviewer suggestions without Kevin's approval
+- Auto-applying reviewer suggestions without the user's approval
 - Showing model refusals to the user
 - Using the same model for review and generation
 - Reviewing vibes instead of Contract compliance

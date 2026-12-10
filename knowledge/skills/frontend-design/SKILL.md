@@ -46,14 +46,9 @@ Interpret creatively. No design should be the same. Vary between light and dark 
 
 Match implementation complexity to the aesthetic vision. Maximalist designs need elaborate code. Minimalist designs need restraint, precision, and careful attention to spacing, typography, and subtle details.
 
-## Kevin's Design Context
-
-Read `wiki/design/design-system.md` for current design tokens before starting any UI work.
-See also: `wiki/design/aesthetic-systems.md` for art direction archetypes.
-
 ## Related Skills
 
 - `web-design-guidelines` — Vercel Web Interface Guidelines compliance
 - `vercel-react-best-practices` — Performance optimization for React
-- `frontend-design-taste` — Kevin's personal art direction skill
+- `frontend-design-taste` — art direction and anti-slop rules
 - `modern-web-design` — Design trends and implementation patterns

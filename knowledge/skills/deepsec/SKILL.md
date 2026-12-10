@@ -2,7 +2,7 @@
 name: deepsec
 description: >-
   Run vercel-labs/deepsec — an agent-powered vulnerability scanner — against
-  any local codebase. Use when Kevin says "deepsec", "security scan", "scan
+  any local codebase. Use when the user says "deepsec", "security scan", "scan
   this repo for vulns", "find security bugs in <repo>", "audit <project> for
   vulnerabilities", "production security review", or before shipping a new
   service. Performs a regex pre-scan, dispatches Opus 4.7 / GPT 5.5 at max
@@ -14,21 +14,21 @@ description: >-
 # deepsec — Agent-Powered Vulnerability Scanner
 
 Run [vercel-labs/deepsec](https://github.com/vercel-labs/deepsec) — Vercel's
-open-source security harness — against any local codebase Kevin asks to audit.
+open-source security harness — against any local codebase the user asks to audit.
 deepsec installs into a `.deepsec/` directory inside the target repo (checked
 into the same git repo so config and matchers travel with the code) and uses
 coding agents to investigate security-sensitive files at maximum thinking.
 
 ## When this fires
 
-- Kevin says "deepsec", "security scan <repo>", "scan <repo> for vulns",
+- The user says "deepsec", "security scan <repo>", "scan <repo> for vulns",
   "find security bugs in <project>", "audit X for vulnerabilities", or
   "run a security review on <path>"
 - Before shipping a new service or backend to production
 - After a CVE drops in a peer/customer codebase
-- Customer / open-source repo due diligence (Kevin reviewing partner repos
+- Customer / open-source repo due diligence (the user reviewing partner repos
   the way Vercel did with dub.co and Unkey)
-- Periodic deep audit on Sigil UI, Dedalus monorepo, or any repo Kevin owns
+- Periodic deep audit on any repo the user owns
 
 ## Cost discipline (read this before running anything)
 
@@ -41,7 +41,7 @@ money:
 | 500 | $130–300 | 25–60 min |
 | 2,000 | $500–1,200 | 1.5–4 hr |
 
-**Iron rule: never run a full `process` without explicit confirmation from Kevin
+**Iron rule: never run a full `process` without explicit confirmation from the user
 of the expected dollar amount.** Always start with `--limit 50` to calibrate.
 For repos > 1,000 files, propose Vercel Sandbox fanout or Codex/GPT 5.5 as a
 cheaper backend before suggesting a default Opus run.
@@ -91,7 +91,7 @@ This creates `.deepsec/` with:
 - `AGENTS.md`, `.env.local`, `.gitignore`
 
 Open `.env.local` and fill in `AI_GATEWAY_API_KEY` (or rely on logged-in
-`claude` / `codex`). Kevin's typical setup: rely on his existing Claude
+`claude` / `codex`). The usual setup: rely on an existing Claude
 subscription unless this is a CI run.
 
 ### Phase 2 — Fill `INFO.md` (project-aware context)
@@ -136,7 +136,7 @@ pnpm deepsec status
 ```
 
 Shows files scanned, files pending AI investigation, count of candidate
-sites. **Report this to Kevin before proceeding to process.**
+sites. **Report this to the user before proceeding to process.**
 
 ### Phase 4 — Calibrate before full process
 
@@ -148,7 +148,7 @@ pnpm deepsec process --limit 50 --concurrency 5
 
 Defaults: Claude Opus, 5 files per batch, 5 batches in parallel. With
 `--limit 50` you'll see real cost per file on this codebase. Multiply
-out, **show Kevin the projected total cost**, get explicit approval
+out, **show the user the projected total cost**, get explicit approval
 before lifting the limit.
 
 For a cheaper backend:
@@ -157,7 +157,7 @@ For a cheaper backend:
 pnpm deepsec process --agent codex --model gpt-5.5 --limit 50
 ```
 
-### Phase 5 — Full process (only after Kevin approves cost)
+### Phase 5 — Full process (only after the user approves cost)
 
 ```bash
 pnpm deepsec process --concurrency 5
@@ -173,7 +173,7 @@ pnpm deepsec revalidate --min-severity HIGH  # cuts FP rate by 50%+
 ```
 
 Both optional but worth running on the HIGH/CRITICAL set before showing
-findings to Kevin or anyone else.
+findings to the user or anyone else.
 
 ### Phase 7 — Enrich with git ownership (optional)
 
@@ -230,10 +230,10 @@ scanner.
 
 See [docs/writing-matchers.md](https://github.com/vercel-labs/deepsec/blob/main/docs/writing-matchers.md).
 
-## Triaging the output for Kevin
+## Triaging the output for the user
 
 deepsec has a 10–20% false positive rate (per Vercel; revalidate cuts it).
-When presenting findings to Kevin:
+When presenting findings to the user:
 
 1. Lead with **CRITICAL** and **HIGH** (after revalidate).
 2. For each: cite file:line, the bug class (auth bypass / SSRI / SQLi /
@@ -250,10 +250,10 @@ When presenting findings to Kevin:
 
 - **Never run `process` without `--limit` on first invocation.** Always
   calibrate.
-- **Never run a full process without Kevin's explicit cost approval.**
+- **Never run a full process without the user's explicit cost approval.**
   Show projected dollar amount, await approval.
-- **Verify every CRITICAL and HIGH yourself** before presenting to Kevin.
-- **Don't fix bugs during the audit.** Report only. Kevin decides what to
+- **Verify every CRITICAL and HIGH yourself** before presenting to the user.
+- **Don't fix bugs during the audit.** Report only. The user decides what to
   fix and when.
 - **Treat deepsec like a coding agent with full shell access.** If running
   on untrusted vendored code, prefer sandbox mode.

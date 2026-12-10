@@ -43,7 +43,7 @@ Understand the app:
 - What is this? (Marketing site, dashboard, SaaS app, docs site)
 - What are the key user flows?
 - What's the tech stack? (Check page source, framework indicators)
-- Is auth required? (If redirected to login, ask Kevin for credentials or use `--engine chrome --profile` for existing session)
+- Is auth required? (If redirected to login, ask the user for credentials or use `--engine chrome --profile` for existing session)
 
 ### Phase 2: Test Key Flows
 
